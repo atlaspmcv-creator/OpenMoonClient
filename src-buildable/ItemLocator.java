@@ -1,0 +1,9 @@
+import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
+
+public class ItemLocator implements IObjectLocator {
+   @Override
+   public Object getObject(ResourceLocation location) {
+      return Item.getByNameOrId(location.toString());
+   }
+}

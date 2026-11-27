@@ -1,0 +1,21 @@
+{
+  "auxx": "net/minecraft/client/renderer/WorldVertexBufferUploader",
+  "akz.JJ()Z": "isCallingFromMainThread",
+  "akz.JK()Z": "isCallingFromMinecraftThread",
+  "asa.PM()V": "updateWeather",
+  "bgk.C(Lbru;)Z": "canApply",
+  "bgp.C(Lbru;)Z": "canApply",
+  "bgr.C(Lbru;)Z": "canApply",
+  "bgs.C(Lbru;)Z": "canApply",
+  "bha.C(Lbru;)Z": "canApply",
+  "bhb.C(Lbru;)Z": "canApply",
+  "cge.PM()V": "updateWeather",
+  "cge.a(Lbng;Lcbv;)Z": "isBlockModifiable",
+  "cfx.PM()V": "updateWeather",
+  "cfx.a(Lbng;Lcbv;)Z": "isBlockModifiable",
+  "cfx.aDo()F": "getCurrentMoonPhaseFactor",
+  "cfx.aDt()V": "calculateInitialWeather",
+  "cfx.fh(F)Lcer;": "getCloudColour",
+  "cfx.g(Lcbv;Z)Z": "canBlockFreeze",
+  "cfx.h(Lcbv;Z)Z": "canSnowAt"
+}

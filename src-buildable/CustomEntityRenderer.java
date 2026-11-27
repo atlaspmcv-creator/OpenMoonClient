@@ -1,0 +1,37 @@
+import net.minecraft.util.ResourceLocation;
+
+public class CustomEntityRenderer {
+   private String name = null;
+   private String basePath = null;
+   private ResourceLocation textureLocation = null;
+   private CustomModelRenderer[] customModelRenderers = null;
+   private float shadowSize = 0.0F;
+
+   public CustomEntityRenderer(String text, String text2, ResourceLocation location, CustomModelRenderer[] customModelRendererArray, float floatValue) {
+      this.name = text;
+      this.basePath = text2;
+      this.textureLocation = location;
+      this.customModelRenderers = customModelRendererArray;
+      this.shadowSize = floatValue;
+   }
+
+   public String getName() {
+      return this.name;
+   }
+
+   public String getBasePath() {
+      return this.basePath;
+   }
+
+   public ResourceLocation getTextureLocation() {
+      return this.textureLocation;
+   }
+
+   public CustomModelRenderer[] getCustomModelRenderers() {
+      return this.customModelRenderers;
+   }
+
+   public float getShadowSize() {
+      return this.shadowSize;
+   }
+}

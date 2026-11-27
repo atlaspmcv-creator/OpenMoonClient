@@ -1,0 +1,72 @@
+# OpenMoonClient
+
+Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, Java 27), published as an **unpacked folder** — `src-buildable/`, no zip.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `src-buildable/` | 1,174 readable, compilable root source files |
+| `unrepresentable/` | 6 malformed anonymous-inner decompiler fragments, reference only |
+| `client-renamed-deobf.jar` | Rename-aware dependency jar used by the build |
+| `mappings/` | Class, member, nested-class and reverse rename maps |
+| `notes/` | Analysis, audit and rename notes |
+| `tools/` | Build and rename tools |
+| `module-index.md` | Module list |
+
+## Readability
+
+| Metric | Result |
+|---|---|
+| Root classes renamed | **799 / 799** |
+| Named nested classes renamed | **29 / 29** |
+| Top-level obfuscated methods / fields | **0 / 0** |
+| Named-nested obfuscated members | **0** |
+| `varN` locals/parameters in `src-buildable` | **0** (71,409 renamed) |
+| Obfuscated source filenames | **0** |
+| Root source files compiling | **1,174 / 1,174** |
+| javac errors | **0** |
+| Compiled class files | **1,572** |
+
+Methods, fields and nested classes were named from trusted library references, hierarchy propagation and 15 subagent batches. Locals and parameters were renamed with a type- and scope-aware AST pass. `src-buildable/` contains no `varN` and no obfuscated identifiers.
+
+## Build
+
+Requirements: JDK 27 and the Moon Client 1.8.9 libraries at:
+
+```text
+%APPDATA%\.minecraft\moon\installs\4.1.0-0ea928f529b5\libraries
+```
+
+Run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build-client.ps1 -Clean
+```
+
+The script compiles `src-buildable/` against `client-renamed-deobf.jar` (it also accepts `-ClientJar`). There are **no excluded source files**.
+
+`unrepresentable/` is kept for reference because those six anonymous-inner fragments contain Vineflower's `<unrepresentable>` marker and decompiler damage; they are not valid Java and are not part of the build.
+
+## Rename maps
+
+- `mappings/root-class-renames.json` — 799 class renames with evidence
+- `mappings/nested-classes.json` — 29 nested class renames
+- `mappings/member-auto.json`, `member-subagent-1..3.json`, `member-direct.txt`, `member-final-interfaces.txt` — member maps
+- `mappings/members-inverse.txt`, `mapping-inverse.json` — reverse maps used by RemapBack
+- `notes/root-class-renames.md`, `notes/member-renames.md` — methodology and verification
+
+## Runtime note
+
+Renames are source-level. The shipped runtime jar remains the original client plus the previously verified 34 overlay classes; recompiling the source is for readability/analysis and is not guaranteed to reproduce runtime behavior byte-for-byte.
+
+## Credits
+
+- Decompiler: Vineflower 1.12.0
+- Remapper: ASM 9.10.1
+- Model: **DeepSeek V4.1 Flash 1017**
+- Subagents used: **40** across class naming, member naming, nested-class naming, mapping, audit and port work.
+
+## Legal
+
+This is reverse-engineered/decompiled code and is **not affiliated with Moon Client**. Do not redistribute it unless you own the client or have explicit permission from its authors. Use at your own risk.

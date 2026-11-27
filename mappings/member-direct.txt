@@ -1,0 +1,85 @@
+F	ClientFunctionsLua	mc	minecraft
+F	ClientStats	mc	minecraft
+M	CollisionBoxEvent	a	(Ljava/util/List;)LCollisionBoxEvent;	setCollisionBoxes
+M	CustomColormap	c	(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I	getColor
+M	CustomColormap	aIx	()Z	isFixedColor
+M	CustomGuiProperties	a	(LCustomGuiProperties$ContainerType;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;)Z	matchesEntity
+M	DisablerVulcan	a	(LAttributeUpdateEvent;)V	onAttributeUpdate
+F	DiscordDescriptionSupplier	mc	minecraft
+M	EntityCulling	b	(LTickEvent;)V	onTick
+F	Esp2DElement	mc	minecraft
+F	EspGlowBlurPass	mc	minecraft
+F	EspOutlineRenderer	mc	minecraft
+M	FlightVelocity	a	(LRenderTickEvent;)V	onRenderTick
+M	FlightVelocity	a	(LUpdateEvent;)V	onUpdate
+M	FlightVelocity	a	(LMoveEvent;)V	onMove
+M	FlightVerus	a	(LUpdateEvent;)V	onUpdate
+M	FlightVerus	a	(LMoveEvent;)V	onMove
+M	FlightVerus	a	(LCollisionBoxEvent;)V	onCollisionBox
+F	FunctionType	PI	piConstant
+F	FunctionType	IF	ifFunction
+F	FunctionType	OR	orFunction
+F	FunctionType	IN	inFunction
+F	InventoryHelper	mc	minecraft
+M	LongJumpVulcan	a	(LMoveEvent;)V	onMove
+M	LongSupplier	aQI	()J	getAsLong
+F	MovementPredictor	mc	minecraft
+M	NoFallWatchdog	a	(LPacketEvent;)V	onPacket
+F	OcclusionCuller	mc	minecraft
+M	OptiFineConfig	a	(Ljava/io/InputStream;Ljava/lang/String;)Ljava/lang/String;	readTextFromStream
+F	RotationManager	pi	piConstant
+F	ScaffoldBlockInteractor	mc	minecraft
+F	ScaffoldRotationController	mc	minecraft
+M	ScaffoldSprintHandler	a	(LPacketEvent;)V	onPacket
+M	ScaffoldSprintHypixel	a	(LPacketEvent;)V	onPacket
+M	ScaffoldSprintNormal	a	(LPacketEvent;)V	onPacket
+M	ScaffoldTowerHandler	a	(LUpdateEvent;)V	onUpdate
+M	ScaffoldTowerHandler	a	(LMoveEvent;)V	onMove
+M	ScaffoldTowerHandler	jJ	()V	tower
+M	ScaffoldTowerHypixel	a	(LUpdateEvent;)V	onUpdate
+M	ScaffoldTowerHypixel	a	(LMoveEvent;)V	onMove
+M	ScaffoldTowerHypixel	jJ	()V	tower
+M	ScaffoldTowerNCP	a	(LUpdateEvent;)V	onUpdate
+M	ScaffoldTowerNCP	a	(LMoveEvent;)V	onMove
+M	ScaffoldTowerNCP	a	(LJumpEvent;)V	onJump
+M	ScaffoldTowerNCP	jJ	()V	tower
+F	ServerIcon	mc	minecraft
+M	SpeedStrafe	a	(LMoveEvent;)V	onMove
+M	SpeedUniverso	a	(LVelocityEvent;)V	onVelocity
+M	SpeedUniverso	a	(LJumpEvent;)V	onJump
+M	SpeedVerus	a	(LMoveEvent;)V	onMove
+M	SpeedVerus	a	(LUpdateEvent;)V	onUpdate
+M	SpeedVulcan	a	(LMoveEvent;)V	onMove
+M	SpeedWatchdog	a	(LVelocityEvent;)V	onVelocity
+M	SpeedWatchdog	a	(LJumpEvent;)V	onJump
+M	StepWatchdog	a	(LUpdateEvent;)V	onUpdate
+M	StepWatchdog	a	(LStepEvent;)V	onStep
+M	TargetFilter	m	(Lnet/minecraft/entity/Entity;)Z	matches
+M	TargetFilter	n	(Lnet/minecraft/entity/Entity;)Ljava/lang/String;	getLabel
+F	TargetSelectionStrategy	mc	minecraft
+M	TickbaseNormal	a	(Lnet/minecraft/network/play/client/C02PacketUseEntity;)V	updateTarget
+M	TickbasePast	a	(LPacketEvent;)V	onPacket
+M	TimerBalance	a	(LPacketEvent;)V	onPacket
+M	TimerBalance	a	(LRender2DEvent;)V	onRender2D
+M	TimerBalance	a	(LEffectRenderEvent;)V	onEffectRender
+F	TintedTextureRect	x1	minX
+F	TintedTextureRect	y1	minY
+F	TintedTextureRect	x2	maxX
+F	TintedTextureRect	y2	maxY
+F	TintedTextureRect	u1	texU1
+F	TintedTextureRect	v1	texV1
+F	TintedTextureRect	u2	texU2
+F	TintedTextureRect	v2	texV2
+M	Triangle	of	(FFFFFFI)LTriangle;	create
+F	Triangle	x1	point1X
+F	Triangle	y1	point1Y
+F	Triangle	x2	point2X
+F	Triangle	y2	point2Y
+F	Triangle	x3	point3X
+F	Triangle	y3	point3Y
+M	VelocityGrimMode	a	(LVelocityEvent;)V	onVelocity
+M	VelocityNormalMode	a	(LMutableVector3d;)V	applyModifiers
+M	VelocityWatchdogMode	a	(LMutableVector3d;)V	applyModifiers
+M	AdaptVanillaTower	a	(LUpdateEvent;)V	onUpdate
+M	AdaptVanillaTower	a	(LMoveEvent;)V	onMove
+M	AdaptVanillaTower	jJ	()V	tower

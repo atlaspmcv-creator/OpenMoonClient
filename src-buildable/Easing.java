@@ -1,0 +1,13 @@
+public enum Easing {
+   QUINT_SIN,
+   EASE_IN_SINE_OUT,
+   LINEAR,
+   EASE_OUT_CIRC,
+   TEST,
+   EASE_OUT_ELASTIC,
+   EASE_OUT_BACK,
+   EASE_OUT_EXPO,
+   EASE_IN_BACK,
+   EASE_IN_OUT_BACK,
+   EASE_IN_OUT_CUBIC;
+}

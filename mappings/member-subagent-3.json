@@ -1,0 +1,730 @@
+{
+ "ClientFunctionsLua": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ClientStats": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "CollisionBoxEvent": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/util/List;)LCollisionBoxEvent;",
+    "new": "setCollisionBoxes"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColormap": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$1": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$2": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$3": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$4": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$5": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomColors$IColorizer": {
+  "methods": [
+   {
+    "old": "c",
+    "desc": "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/BlockPos;)I",
+    "new": "getColor"
+   },
+   {
+    "old": "aIx",
+    "desc": "()Z",
+    "new": "isFixedColor"
+   }
+  ],
+  "fields": []
+ },
+ "CustomGuiProperties": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LCustomGuiProperties$ContainerType;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/IBlockAccess;)Z",
+    "new": "matchesEntity"
+   }
+  ],
+  "fields": []
+ },
+ "DisablerVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LAttributeUpdateEvent;)V",
+    "new": "onAttributeUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "DiscordDescriptionSupplier": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EntityCulling": {
+  "methods": [
+   {
+    "old": "b",
+    "desc": "(LTickEvent;)V",
+    "new": "onTick"
+   }
+  ],
+  "fields": []
+ },
+ "Esp2DElement": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EspGlowBlurPass": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EspOutlineRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "FlightVelocity": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LRenderTickEvent;)V",
+    "new": "onRenderTick"
+   }
+  ],
+  "fields": []
+ },
+ "FlightVerus": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "FunctionType": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "PI",
+    "new": "piConstant",
+    "confidence": "high",
+    "evidence": "enum constant for the pi() function"
+   },
+   {
+    "old": "IF",
+    "new": "ifFunction",
+    "confidence": "high",
+    "evidence": "enum constant for the if() function"
+   },
+   {
+    "old": "OR",
+    "new": "orFunction",
+    "confidence": "high",
+    "evidence": "enum constant for the || operator"
+   },
+   {
+    "old": "IN",
+    "new": "inFunction",
+    "confidence": "high",
+    "evidence": "enum constant for the in() function"
+   }
+  ]
+ },
+ "HttpListener": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LOptiFineHttpRequest;LOptiFineHttpResponse;)V",
+    "new": "onResponse"
+   }
+  ],
+  "fields": []
+ },
+ "HttpPipeline$1": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LOptiFineHttpRequest;LOptiFineHttpResponse;)V",
+    "new": "onResponse"
+   }
+  ],
+  "fields": []
+ },
+ "InventoryHelper": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "LongJumpVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "LongSupplier": {
+  "methods": [
+   {
+    "old": "aQI",
+    "desc": "()J",
+    "new": "getAsLong"
+   }
+  ],
+  "fields": []
+ },
+ "NativeMemory$1": {
+  "methods": [
+   {
+    "old": "aQI",
+    "desc": "()J",
+    "new": "getAsLong"
+   }
+  ],
+  "fields": []
+ },
+ "MovementPredictor": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "NoFallWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "OcclusionCuller": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "OptiFineConfig": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;)Ljava/lang/String;",
+    "new": "readTextFromStream"
+   }
+  ],
+  "fields": []
+ },
+ "RotationManager": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "pi",
+    "new": "piConstant",
+    "confidence": "high",
+    "evidence": "float copy of Math.PI used for angle conversion"
+   }
+  ]
+ },
+ "ScaffoldBlockInteractor": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaffoldRotationController": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaffoldSprintHandler": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldSprintHypixel": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldSprintNormal": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "ServerIcon": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "SpeedStrafe": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedUniverso": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LVelocityEvent;)V",
+    "new": "onVelocity"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedVerus": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LVelocityEvent;)V",
+    "new": "onVelocity"
+   }
+  ],
+  "fields": []
+ },
+ "StepWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "Esp2DIndicators$1": {
+  "methods": [
+   {
+    "old": "m",
+    "desc": "(Lnet/minecraft/entity/Entity;)Z",
+    "new": "matches"
+   },
+   {
+    "old": "n",
+    "desc": "(Lnet/minecraft/entity/Entity;)Ljava/lang/String;",
+    "new": "getLabel"
+   }
+  ],
+  "fields": []
+ },
+ "Esp2DIndicators$2": {
+  "methods": [
+   {
+    "old": "m",
+    "desc": "(Lnet/minecraft/entity/Entity;)Z",
+    "new": "matches"
+   },
+   {
+    "old": "n",
+    "desc": "(Lnet/minecraft/entity/Entity;)Ljava/lang/String;",
+    "new": "getLabel"
+   }
+  ],
+  "fields": []
+ },
+ "Esp2DIndicators$3": {
+  "methods": [
+   {
+    "old": "m",
+    "desc": "(Lnet/minecraft/entity/Entity;)Z",
+    "new": "matches"
+   },
+   {
+    "old": "n",
+    "desc": "(Lnet/minecraft/entity/Entity;)Ljava/lang/String;",
+    "new": "getLabel"
+   }
+  ],
+  "fields": []
+ },
+ "TargetFilter": {
+  "methods": [
+   {
+    "old": "m",
+    "desc": "(Lnet/minecraft/entity/Entity;)Z",
+    "new": "matches"
+   },
+   {
+    "old": "n",
+    "desc": "(Lnet/minecraft/entity/Entity;)Ljava/lang/String;",
+    "new": "getLabel"
+   }
+  ],
+  "fields": []
+ },
+ "TargetSelectionStrategy": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "TickbaseNormal": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/network/play/client/C02PacketUseEntity;)V",
+    "new": "updateTarget"
+   }
+  ],
+  "fields": []
+ },
+ "TickbasePast": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "TimerBalance": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "TintedTextureRect": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "minX",
+    "confidence": "high",
+    "evidence": "left edge used in writeVertices"
+   },
+   {
+    "old": "y1",
+    "new": "minY",
+    "confidence": "high",
+    "evidence": "top edge used in writeVertices"
+   },
+   {
+    "old": "x2",
+    "new": "maxX",
+    "confidence": "high",
+    "evidence": "right edge used in writeVertices"
+   },
+   {
+    "old": "y2",
+    "new": "maxY",
+    "confidence": "high",
+    "evidence": "bottom edge used in writeVertices"
+   },
+   {
+    "old": "u1",
+    "new": "texU1",
+    "confidence": "high",
+    "evidence": "texture u coordinate for minX"
+   },
+   {
+    "old": "v1",
+    "new": "texV1",
+    "confidence": "high",
+    "evidence": "texture v coordinate for minY"
+   },
+   {
+    "old": "u2",
+    "new": "texU2",
+    "confidence": "high",
+    "evidence": "texture u coordinate for maxX"
+   },
+   {
+    "old": "v2",
+    "new": "texV2",
+    "confidence": "high",
+    "evidence": "texture v coordinate for maxY"
+   }
+  ]
+ },
+ "Triangle": {
+  "methods": [
+   {
+    "old": "of",
+    "desc": "(FFFFFFI)LTriangle;",
+    "new": "create"
+   }
+  ],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "point1X",
+    "confidence": "high",
+    "evidence": "x of the first vertex"
+   },
+   {
+    "old": "y1",
+    "new": "point1Y",
+    "confidence": "high",
+    "evidence": "y of the first vertex"
+   },
+   {
+    "old": "x2",
+    "new": "point2X",
+    "confidence": "high",
+    "evidence": "x of the second vertex"
+   },
+   {
+    "old": "y2",
+    "new": "point2Y",
+    "confidence": "high",
+    "evidence": "y of the second vertex"
+   },
+   {
+    "old": "x3",
+    "new": "point3X",
+    "confidence": "high",
+    "evidence": "x of the third vertex"
+   },
+   {
+    "old": "y3",
+    "new": "point3Y",
+    "confidence": "high",
+    "evidence": "y of the third vertex"
+   }
+  ]
+ },
+ "VelocityGrimMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LVelocityEvent;)V",
+    "new": "onVelocity"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityNormalMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMutableVector3d;)V",
+    "new": "applyModifiers"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityWatchdogMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMutableVector3d;)V",
+    "new": "applyModifiers"
+   }
+  ],
+  "fields": []
+ }
+}

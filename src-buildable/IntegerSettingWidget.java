@@ -1,0 +1,141 @@
+import net.minecraft.util.MathHelper;
+
+public class IntegerSettingWidget extends SettingComponent {
+   private final IntegerSetting UG;
+   private String UE;
+   private boolean UF;
+   private boolean dragging;
+
+   public IntegerSettingWidget(Expandable expandable, IntegerSetting integerSetting, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+      super(expandable, floatValue, floatValue2, floatValue3, floatValue4);
+      this.UG = integerSetting;
+   }
+
+   @Override
+   public void renderShadow(int value, int value2) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      float floatValue5 = MathHelper.clamp_float(floatValue + (floatValue3 + 1.0F) * floatValue4 - 4.0F, floatValue - 0.5F, floatValue + floatValue3 - 7.5F);
+      task.a(RoundedRect.a(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, new Color(java.awt.Color.BLACK.getRGB()).cs(0.75F).getRGB()));
+      task.render();
+      super.renderShadow(value, value2);
+   }
+
+   @Override
+   public void renderHighlight(int value, int value2) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      float floatValue5 = MathHelper.clamp_float(floatValue + (floatValue3 + 1.0F) * floatValue4 - 4.0F, floatValue - 0.5F, floatValue + floatValue3 - 7.5F);
+      task.a(RoundedRect.a(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, this.getAccentColor()));
+      task.render();
+      super.renderHighlight(value, value2);
+   }
+
+   @Override
+   public void render(int value, int value2) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      RenderTask task2 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
+      task.a(RoundedRect.a(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), floatValue3 + 1.0F, 3.0F, 0.75F, 1342177280));
+      task.a(RoundedRect.a(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), (floatValue3 + 1.0F) * floatValue4, 3.0F, 0.75F, this.getAccentColor()));
+      font.c(task2, this.UG.displayName(), 7.0F, floatValue, floatValue2, -1);
+      String text = this.UF ? this.UE + "_" : this.UG.getValue().toString();
+      float floatValue5 = font.a(text, 7.0F);
+      task.a(
+         RoundedRect.a(floatValue + floatValue3 - floatValue5 - 3.0F, floatValue2 - 1.5F, floatValue5 + 6.0F, font.M(7.0F) + 3.0F, 2.5F, this.UF ? GuiColors.a(this.getAccentColor(), 0.35F) : 805306368)
+      );
+      this.a(floatValue + font.a(this.UG.displayName(), 7.0F) + 4.0F, floatValue2 + 0.5F, value, value2);
+      String text2 = this.UF ? this.UE + "_" : this.UG.getValue().toString();
+      font.c(task2, text2, 7.0F, floatValue + floatValue3 - font.a(text2, 7.0F), floatValue2, -1);
+      task.render();
+      task2.render();
+      if (this.dragging) {
+         float floatValue6 = (value - floatValue) * (this.UG.getMax() - this.UG.getMin()) / floatValue3 + this.UG.getMin();
+         this.UG.setValueFromFloat(MathHelper.clamp_float(floatValue6, this.UG.getMin(), this.UG.getMax()));
+      }
+
+      super.render(value, value2);
+   }
+
+   @Override
+   public void mouseClicked(int value, int value2, int value3) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      String text = this.UG.getValue().toString();
+      float floatValue4 = font.a(text, 7.0F);
+      boolean flag = this.isInside(value, value2, floatValue + floatValue3 - floatValue4 - 3.0F, floatValue2 - 1.5F, floatValue4 + 6.0F, font.M(7.0F) + 3.0F);
+      if (!flag && this.isInside(value, value2, floatValue - 2.0F, this.y(), floatValue3 + 4.0F, this.TW) && value3 == 0) {
+         this.dragging = true;
+      }
+
+      if (flag && value3 == 0) {
+         this.UE = this.UG.getValue().toString();
+         this.UF = true;
+      } else {
+         this.Bk();
+         this.UF = false;
+      }
+
+      super.mouseClicked(value, value2, value3);
+   }
+
+   @Override
+   public void mouseReleased(int value, int value2, int value3) {
+      this.dragging = false;
+      super.mouseReleased(value, value2, value3);
+   }
+
+   @Override
+   public void keyTyped(char character, int value) {
+      if (value == 28) {
+         this.Bk();
+         this.UF = false;
+      } else if (this.UF) {
+         if (value == 14) {
+            this.UE = this.UE.substring(0, Math.max(this.UE.length() - 1, 0));
+         } else {
+            this.UE = this.UE + character;
+         }
+      }
+
+      super.keyTyped(character, value);
+   }
+
+   @Override
+   public boolean isCapturingInput() {
+      return this.UF;
+   }
+
+   @Override
+   public boolean qL() {
+      return this.UG.isVisible();
+   }
+
+   @Override
+   public Setting AU() {
+      return this.UG;
+   }
+
+   private void Bk() {
+      if (this.UF) {
+         try {
+            int value = Integer.parseInt(this.UE);
+            this.UG.setValueFromFloat(value);
+         } catch (NumberFormatException numberFormatException) {
+            this.UF = false;
+         }
+      }
+   }
+}

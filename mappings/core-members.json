@@ -1,0 +1,695 @@
+{
+  "gj": {
+    "fields": {
+      "eb": "mc",
+      "ec": "name",
+      "ed": "fancyName",
+      "ee": "description",
+      "ef": "category",
+      "eg": "animation",
+      "cT": "enabled",
+      "eh": "hidden",
+      "ei": "inputSource",
+      "ej": "pressType"
+    },
+    "methods": {
+      "r(Z)V": "setEnabled",
+      "s(Z)V": "setHidden",
+      "ag(Ljava/lang/String;)V": "setSuffix",
+      "dX()V": "toggle",
+      "bO()I": "getKey",
+      "bP()Lbr;": "getInputSource",
+      "bQ()Lbs;": "getPressType",
+      "bR()V": "onTrigger",
+      "aO()Lcom/google/gson/JsonObject;": "toJson",
+      "a(Lcom/google/gson/JsonObject;Z)V": "fromJson",
+      "bV()Ljava/lang/String;": "getDescription",
+      "dY()Ljava/lang/String;": "getSuffix",
+      "cP()Lgk;": "getCategory",
+      "dZ()Ladc;": "getAnimation",
+      "cK()Z": "isEnabled",
+      "ea()Z": "isHidden",
+      "x()F": "getX",
+      "y()F": "getY",
+      "q(I)Lgj;": "setKey",
+      "a(Lbr;)Lgj;": "setInputSource",
+      "a(Lbs;)Lgj;": "setPressType",
+      "t(F)Lgj;": "setX",
+      "u(F)Lgj;": "setY"
+    }
+  },
+  "bq": {
+    "fields": {},
+    "methods": {
+      "bO()I": "getKey",
+      "bP()Lbr;": "getInputSource",
+      "bQ()Lbs;": "getPressType",
+      "bR()V": "onTrigger"
+    }
+  },
+  "yl": {
+    "fields": {
+      "OU": "logger"
+    },
+    "methods": {
+      "yA()V": "resolveSettings",
+      "bg(Ljava/lang/String;)Lyk;": "getSetting",
+      "yB()Ljava/util/List;": "getSettings"
+    }
+  },
+  "yk": {
+    "fields": {
+      "OL": "id",
+      "OM": "type",
+      "OO": "onChange",
+      "OP": "visibility",
+      "OQ": "tooltip",
+      "OS": "grouped",
+      "OT": "group"
+    },
+    "methods": {
+      "d(Ljava/lang/Object;)V": "setValue",
+      "qL()Z": "isVisible",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson",
+      "bG()Ljava/lang/String;": "getId",
+      "ci()Ljava/lang/Object;": "getValue",
+      "yu()Lyn;": "getType",
+      "yv()Lyi;": "getChangeListener",
+      "yw()Ljava/util/function/Supplier;": "getVisibility",
+      "yx()Ljava/lang/String;": "getTooltip",
+      "yy()Z": "isGrouped",
+      "yz()Lyu;": "getGroup",
+      "be(Ljava/lang/String;)Lyk;": "displayName",
+      "a(Lyi;)Lyk;": "onChange",
+      "c(Ljava/util/function/Supplier;)Lyk;": "visibility",
+      "bf(Ljava/lang/String;)Lyk;": "tooltip",
+      "ak(Z)Lyk;": "grouped",
+      "a(Lyu;)Lyk;": "group"
+    }
+  },
+  "yp": {
+    "fields": {},
+    "methods": {
+      "bj(Ljava/lang/String;)Lyp$a;": "builder",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yp$a": {
+    "fields": {},
+    "methods": {
+      "b(Ljava/lang/String;Z)Lyp$a;": "defaultValue",
+      "c(Lyi;)Lyp$a;": "onChange",
+      "e(Ljava/util/function/Supplier;)Lyp$a;": "visibility",
+      "bk(Ljava/lang/String;)Lyp$a;": "tooltip",
+      "yK()Lyp;": "build"
+    }
+  },
+  "yt": {
+    "fields": {
+      "ch": "min",
+      "ci": "max",
+      "Pe": "step"
+    },
+    "methods": {
+      "br(Ljava/lang/String;)Lyt$a;": "builder",
+      "yD()F": "getMin",
+      "bn(F)V": "setMin",
+      "yE()F": "getMax",
+      "bo(F)V": "setMax",
+      "yQ()F": "getStep",
+      "bt(F)V": "setStep",
+      "a(Ljava/lang/Float;)V": "setValue",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yt$a": {
+    "fields": {},
+    "methods": {
+      "a(Ljava/lang/String;FFFF)Lyt$a;": "range",
+      "g(Lyi;)Lyt$a;": "onChange",
+      "i(Ljava/util/function/Supplier;)Lyt$a;": "visibility",
+      "bs(Ljava/lang/String;)Lyt$a;": "tooltip",
+      "yS()Lyt;": "build"
+    }
+  },
+  "yv": {
+    "fields": {
+      "cj": "min",
+      "ck": "max",
+      "Pi": "step"
+    },
+    "methods": {
+      "bu(Ljava/lang/String;)Lyv$a;": "builder",
+      "yV()I": "getMin",
+      "ay(I)V": "setMin",
+      "yW()I": "getMax",
+      "az(I)V": "setMax",
+      "yX()I": "getStep",
+      "aA(I)V": "setStep",
+      "a(Ljava/lang/Integer;)V": "setValue",
+      "bv(F)V": "setValueFromFloat",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yv$a": {
+    "fields": {},
+    "methods": {
+      "a(Ljava/lang/String;IIII)Lyv$a;": "range",
+      "h(Lyi;)Lyv$a;": "onChange",
+      "k(Ljava/util/function/Supplier;)Lyv$a;": "visibility",
+      "bv(Ljava/lang/String;)Lyv$a;": "tooltip",
+      "yY()Lyv;": "build"
+    }
+  },
+  "yr": {
+    "fields": {},
+    "methods": {
+      "bo(Ljava/lang/String;)Lyr$a;": "builder",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yr$a": {
+    "fields": {},
+    "methods": {
+      "c(Ljava/lang/String;I)Lyr$a;": "defaultValue",
+      "e(Lyi;)Lyr$a;": "onChange",
+      "g(Ljava/util/function/Supplier;)Lyr$a;": "visibility",
+      "bp(Ljava/lang/String;)Lyr$a;": "tooltip",
+      "yM()Lyr;": "build"
+    }
+  },
+  "ys": {
+    "fields": {
+      "Pb": "enumClass"
+    },
+    "methods": {
+      "b(Ljava/lang/String;Ljava/lang/Class;)Lys$a;": "builder",
+      "yN()[Ljava/lang/Enum;": "getEnumConstants",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "ys$a": {
+    "fields": {},
+    "methods": {
+      "a(Ljava/lang/String;Ljava/lang/Enum;)Lys$a;": "defaultValue",
+      "f(Lyi;)Lys$a;": "onChange",
+      "h(Ljava/util/function/Supplier;)Lys$a;": "visibility",
+      "bq(Ljava/lang/String;)Lys$a;": "tooltip",
+      "yO()Lys;": "build"
+    }
+  },
+  "yx": {
+    "fields": {
+      "Pp": "onModeChange",
+      "Pb": "enumClass"
+    },
+    "methods": {
+      "a(Ljava/lang/String;Ljava/lang/Class;Lgj;)Lyx$a;": "builder",
+      "yN()[Ljava/lang/Enum;": "getEnumConstants",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yx$a": {
+    "fields": {},
+    "methods": {
+      "b(Ljava/lang/String;Ljava/lang/Enum;)Lyx$a;": "defaultValue",
+      "j(Lyi;)Lyx$a;": "onChange",
+      "m(Ljava/util/function/Supplier;)Lyx$a;": "visibility",
+      "bz(Ljava/lang/String;)Lyx$a;": "tooltip",
+      "zd()Lyx;": "build"
+    }
+  },
+  "yz": {
+    "fields": {
+      "Pb": "enumClass"
+    },
+    "methods": {
+      "c(Ljava/lang/String;Ljava/lang/Class;)Lyz$a;": "builder",
+      "a(Ljava/lang/Enum;)V": "toggle",
+      "a(Ljava/lang/Enum;Z)V": "setSelected",
+      "b(Ljava/lang/Enum;)Z": "isSelected",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson",
+      "yN()[Ljava/lang/Enum;": "getEnumConstants"
+    }
+  },
+  "yz$a": {
+    "fields": {},
+    "methods": {
+      "a(Ljava/lang/String;[Ljava/lang/Enum;)Lyz$a;": "defaults",
+      "l(Lyi;)Lyz$a;": "onChange",
+      "o(Ljava/util/function/Supplier;)Lyz$a;": "visibility",
+      "bF(Ljava/lang/String;)Lyz$a;": "tooltip",
+      "zi()Lyz;": "build"
+    }
+  },
+  "yy": {
+    "fields": {
+      "Pr": "availableValues"
+    },
+    "methods": {
+      "bA(Ljava/lang/String;)Z": "contains",
+      "bB(Ljava/lang/String;)V": "remove",
+      "bC(Ljava/lang/String;)V": "add",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson",
+      "bD(Ljava/lang/String;)Lyy$a;": "builder",
+      "ze()Ljava/util/List;": "getAvailableValues"
+    }
+  },
+  "yy$a": {
+    "fields": {},
+    "methods": {
+      "k(Ljava/lang/String;Ljava/lang/String;)Lyy$a;": "defaultValue",
+      "h(Ljava/util/List;)Lyy$a;": "values",
+      "k(Lyi;)Lyy$a;": "onChange",
+      "n(Ljava/util/function/Supplier;)Lyy$a;": "visibility",
+      "bE(Ljava/lang/String;)Lyy$a;": "tooltip",
+      "zh()Lyy;": "build"
+    }
+  },
+  "za": {
+    "fields": {},
+    "methods": {
+      "bG(Ljava/lang/String;)Lza$a;": "builder",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "za$a": {
+    "fields": {},
+    "methods": {
+      "l(Ljava/lang/String;Ljava/lang/String;)Lza$a;": "defaultValue",
+      "m(Lyi;)Lza$a;": "onChange",
+      "p(Ljava/util/function/Supplier;)Lza$a;": "visibility",
+      "bH(Ljava/lang/String;)Lza$a;": "tooltip",
+      "zj()Lza;": "build"
+    }
+  },
+  "yq": {
+    "fields": {},
+    "methods": {
+      "bl(Ljava/lang/String;)Lyq$a;": "builder",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yq$a": {
+    "fields": {},
+    "methods": {
+      "bm(Ljava/lang/String;)Lyq$a;": "displayName",
+      "d(Lyi;)Lyq$a;": "onChange",
+      "f(Ljava/util/function/Supplier;)Lyq$a;": "visibility",
+      "bn(Ljava/lang/String;)Lyq$a;": "tooltip",
+      "yL()Lyq;": "build"
+    }
+  },
+  "yo": {
+    "fields": {
+      "Ey": "begin",
+      "EA": "end",
+      "OV": "points",
+      "OW": "lookupTable"
+    },
+    "methods": {
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson",
+      "bp(F)V": "setBegin",
+      "bq(F)V": "setEnd",
+      "a([[F)V": "setPoints",
+      "yC()V": "rebuildTable",
+      "br(F)[F": "evaluate",
+      "bh(Ljava/lang/String;)Lyo$a;": "builder",
+      "yF()F": "getBegin",
+      "yG()F": "getEnd",
+      "yH()[[F": "getPoints",
+      "yI()[F": "getLookupTable"
+    }
+  },
+  "yo$a": {
+    "fields": {},
+    "methods": {
+      "b(Ljava/lang/String;FF)Lyo$a;": "range",
+      "b([[F)Lyo$a;": "points",
+      "b(Lyi;)Lyo$a;": "onChange",
+      "d(Ljava/util/function/Supplier;)Lyo$a;": "visibility",
+      "bi(Ljava/lang/String;)Lyo$a;": "tooltip",
+      "yJ()Lyo;": "build"
+    }
+  },
+  "yw": {
+    "fields": {
+      "Pk": "SLOT_COUNT",
+      "Pl": "COLUMN_COUNT"
+    },
+    "methods": {
+      "aB(I)Lze;": "getSlot",
+      "a(ILze;)V": "setSlot",
+      "aC(I)V": "clearSlot",
+      "a(Lze;)Z": "contains",
+      "b(Lze;)I": "indexOf",
+      "c(Lze;)I": "hotbarIndex",
+      "yZ()I": "firstEmptyHotbarSlot",
+      "d(Lze;)Ljava/util/List;": "indexesOf",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson",
+      "za()Lyw$a;": "builder"
+    }
+  },
+  "yw$a": {
+    "fields": {},
+    "methods": {
+      "bw(Ljava/lang/String;)Lyw$a;": "id",
+      "bx(Ljava/lang/String;)Lyw$a;": "displayName",
+      "a(Ljava/lang/Integer;Lze;)Lyw$a;": "slot",
+      "e(Ljava/util/Map;)Lyw$a;": "slots",
+      "zb()Lyw$a;": "clearSlots",
+      "i(Lyi;)Lyw$a;": "onChange",
+      "l(Ljava/util/function/Supplier;)Lyw$a;": "visibility",
+      "by(Ljava/lang/String;)Lyw$a;": "tooltip",
+      "zc()Lyw;": "build"
+    }
+  },
+  "yu": {
+    "fields": {},
+    "methods": {
+      "yT()Lyu$a;": "builder",
+      "yt()Lcom/google/gson/JsonObject;": "toJson",
+      "b(Lcom/google/gson/JsonObject;)V": "fromJson"
+    }
+  },
+  "yu$a": {
+    "fields": {},
+    "methods": {
+      "a(Ljava/lang/String;[Lyk;)Lyu$a;": "settings",
+      "j(Ljava/util/function/Supplier;)Lyu$a;": "visibility",
+      "bt(Ljava/lang/String;)Lyu$a;": "tooltip",
+      "yU()Lyu;": "build"
+    }
+  },
+  "gm": {
+    "fields": {
+      "em": "registry"
+    },
+    "methods": {
+      "a(Lgj;)V": "add",
+      "b(Lgj;)V": "remove",
+      "ah(Ljava/lang/String;)Lgj;": "getByName",
+      "f(Ljava/lang/Class;)Lgj;": "getByClass",
+      "a(Lgk;)Ljava/util/List;": "getByCategory",
+      "ee()Lgn;": "getRegistry",
+      "ef()Lcom/google/common/collect/ClassToInstanceMap;": "getClassMap"
+    }
+  },
+  "gn": {
+    "fields": {
+      "en": "modulesByName",
+      "eo": "modulesByClass"
+    },
+    "methods": {
+      "c(Lgj;)V": "register",
+      "ah(Ljava/lang/String;)Lgj;": "getByName",
+      "f(Ljava/lang/Class;)Lgj;": "getByClass",
+      "d(Lgj;)Lgj;": "remove",
+      "eg()Lcom/google/common/collect/ClassToInstanceMap;": "getClassMap",
+      "eh()Ljava/util/Map;": "getNameMap"
+    }
+  },
+  "ah": {
+    "fields": {
+      "aH": "instance",
+      "aI": "logger",
+      "aJ": "eventBus",
+      "aK": "moduleManager",
+      "aL": "moduleStorage",
+      "aM": "commandManager",
+      "aN": "bindableManager",
+      "aO": "bitmapFonts",
+      "aP": "msdfFonts",
+      "aQ": "renderBounds",
+      "aR": "configManager",
+      "aS": "friendManager",
+      "aT": "targetManager",
+      "aU": "dataFolder",
+      "aV": "executor",
+      "aW": "stats",
+      "aX": "accountList",
+      "aY": "accountStorage",
+      "aZ": "scriptManager",
+      "ba": "discordRpc",
+      "bb": "altManager",
+      "bc": "notifications",
+      "bd": "account",
+      "be": "espRenderer",
+      "bf": "globalSettings",
+      "bg": "effectsManager",
+      "bh": "rewoundChannel"
+    },
+    "methods": {
+      "ag()V": "startup",
+      "ah()V": "shutdown",
+      "ai()Lorg/tinylog/TaggedLogger;": "getLogger",
+      "aj()Lcom/moon/events/EventBus;": "getEventBus",
+      "ak()Lgm;": "getModuleManager",
+      "al()Lgo;": "getModuleStorage",
+      "am()Lbv;": "getCommandManager",
+      "an()Lbo;": "getBindableManager",
+      "ao()Luf;": "getBitmapFonts",
+      "ap()Lup;": "getMsdfFonts",
+      "aq()Lpt;": "getRenderBounds",
+      "ar()Ldc;": "getConfigManager",
+      "as()Lgh;": "getFriendManager",
+      "at()Lzl;": "getTargetManager",
+      "au()Ljava/io/File;": "getDataFolder",
+      "av()Ljava/util/concurrent/ExecutorService;": "getExecutor",
+      "aw()Lacq;": "getStats",
+      "ax()Lal;": "getAccountList",
+      "ay()Lam;": "getAccountStorage",
+      "az()Lvq;": "getScriptManager",
+      "aA()Ladm;": "getDiscordRpc",
+      "aB()Law;": "getAltManager",
+      "aC()Lpb;": "getNotifications",
+      "aD()Ljava/lang/String;": "getUsername",
+      "aE()Laj;": "getAccount",
+      "aF()Lnu;": "getEspRenderer",
+      "aG()Lzb;": "getGlobalSettings",
+      "aH()Lnl;": "getEffectsManager",
+      "aI()Lvn;": "getRewoundChannel",
+      "a(Lcom/moon/events/EventBus;)Lah;": "setEventBus",
+      "a(Lgm;)Lah;": "setModuleManager",
+      "a(Lgo;)Lah;": "setModuleStorage",
+      "a(Lbv;)Lah;": "setCommandManager",
+      "a(Lbo;)Lah;": "setBindableManager",
+      "a(Luf;)Lah;": "setBitmapFonts",
+      "a(Lup;)Lah;": "setMsdfFonts",
+      "a(Lpt;)Lah;": "setRenderBounds",
+      "a(Ldc;)Lah;": "setConfigManager",
+      "a(Lgh;)Lah;": "setFriendManager",
+      "a(Lzl;)Lah;": "setTargetManager",
+      "a(Ljava/io/File;)Lah;": "setDataFolder",
+      "a(Ljava/util/concurrent/ExecutorService;)Lah;": "setExecutor",
+      "a(Lacq;)Lah;": "setStats",
+      "a(Lal;)Lah;": "setAccountList",
+      "a(Lam;)Lah;": "setAccountStorage",
+      "a(Lvq;)Lah;": "setScriptManager",
+      "a(Ladm;)Lah;": "setDiscordRpc",
+      "a(Law;)Lah;": "setAltManager",
+      "a(Lpb;)Lah;": "setNotifications",
+      "h(Ljava/lang/String;)Lah;": "setUsername",
+      "a(Laj;)Lah;": "setAccount",
+      "a(Lnu;)Lah;": "setEspRenderer",
+      "a(Lzb;)Lah;": "setGlobalSettings",
+      "a(Lnl;)Lah;": "setEffectsManager",
+      "a(Lvn;)Lah;": "setRewoundChannel",
+      "aJ()Lah;": "getInstance",
+      "aK()J": "getStartTime"
+    }
+  },
+  "dc": {
+    "fields": {
+      "cL": "NAME_PATTERN"
+    },
+    "methods": {
+      "f(Ljava/io/File;)V": "scan",
+      "cz()V": "reload",
+      "cA()Ljava/util/List;": "getConfigs",
+      "X(Ljava/lang/String;)Z": "save",
+      "Y(Ljava/lang/String;)Z": "load",
+      "Z(Ljava/lang/String;)Z": "delete",
+      "aa(Ljava/lang/String;)Ldb;": "get",
+      "cB()Ljava/lang/String;": "getActiveConfig",
+      "ab(Ljava/lang/String;)Ljava/lang/String;": "findIgnoreCase",
+      "ac(Ljava/lang/String;)Z": "isValidName",
+      "aG()Lzb;": "getGlobalSettings",
+      "cC()Ljava/util/Map;": "getConfigMap",
+      "cD()Ljava/io/File;": "getDirectory"
+    }
+  },
+  "db": {
+    "fields": {
+      "cJ": "gson",
+      "cK": "lastModified"
+    },
+    "methods": {
+      "c(Ljava/io/File;)Z": "save",
+      "d(Ljava/io/File;)Z": "load",
+      "b(Lcom/google/gson/JsonElement;)Z": "isString",
+      "e(Ljava/io/File;)Z": "delete",
+      "cw()Lcom/google/gson/JsonArray;": "getModules",
+      "cx()Lcom/google/gson/JsonObject;": "getGlobals",
+      "cy()J": "getLastModified",
+      "W(Ljava/lang/String;)Ldb;": "setName",
+      "a(Lcom/google/gson/JsonArray;)Ldb;": "setModules",
+      "a(Lcom/google/gson/JsonObject;)Ldb;": "setGlobals",
+      "c(J)Ldb;": "setLastModified"
+    }
+  },
+  "bt": {
+    "fields": {
+      "bV": "mc",
+      "bW": "logger",
+      "bX": "name",
+      "bY": "aliases",
+      "bZ": "arguments"
+    },
+    "methods": {
+      "bT()V": "initArguments",
+      "bU()Ljava/util/List;": "getRequiredArguments",
+      "bV()Ljava/lang/String;": "getDescription",
+      "bW()[Ljava/lang/String;": "getAliases",
+      "bX()Ljava/util/List;": "getArguments"
+    }
+  },
+  "bv": {
+    "fields": {
+      "cd": "commands"
+    },
+    "methods": {
+      "a(Lbt;)V": "register",
+      "cd()Ljava/util/Map;": "getCommands"
+    }
+  },
+  "gh": {
+    "fields": {
+      "dY": "gson",
+      "dZ": "friendsByName",
+      "ea": "friendsByPlayer"
+    },
+    "methods": {
+      "f(Ljava/io/File;)V": "load",
+      "g(Ljava/io/File;)V": "save",
+      "f(Ljava/lang/String;Ljava/lang/String;)V": "add",
+      "a(Let;)V": "onTick",
+      "b(Lbng;)Lgg;": "getFriend",
+      "c(Lbng;)Z": "isFriend",
+      "dT()Ljava/util/Map;": "getFriends",
+      "dU()Ljava/util/Map;": "getCache"
+    }
+  },
+  "zl": {
+    "fields": {
+      "PF": "gson",
+      "PG": "targetsByName",
+      "PH": "targetsByPlayer"
+    },
+    "methods": {
+      "f(Ljava/io/File;)V": "load",
+      "g(Ljava/io/File;)V": "save",
+      "bM(Ljava/lang/String;)V": "add",
+      "a(Let;)V": "onTick",
+      "h(Lbng;)Lzk;": "getTarget",
+      "i(Lbng;)Z": "isTarget",
+      "zM()Ljava/util/Map;": "getTargets",
+      "dU()Ljava/util/Map;": "getCache"
+    }
+  },
+  "dg": {
+    "fields": {
+      "cN": "EMPTY_SUBSCRIPTIONS",
+      "cO": "subscriptionCache"
+    },
+    "methods": {
+      "e(Ljava/lang/Class;)[Lcom/moon/events/subscription/Subscription;": "getSubscriptions"
+    }
+  },
+  "dq": {
+    "fields": {
+      "cW": "enabled",
+      "cX": "module"
+    },
+    "methods": {
+      "cK()Z": "isEnabled"
+    }
+  },
+  "do": {
+    "fields": {
+      "cT": "hidden",
+      "cU": "previousHidden",
+      "cV": "module"
+    },
+    "methods": {
+      "cK()Z": "isHidden",
+      "cL()Z": "wasHidden"
+    }
+  },
+  "dr": {
+    "fields": {
+      "cY": "module"
+    },
+    "methods": {}
+  },
+  "fa": {
+    "fields": {
+      "dy": "key",
+      "dz": "pressed"
+    },
+    "methods": {
+      "bO()I": "getKey",
+      "cK()Z": "isPressed"
+    }
+  },
+  "fb": {
+    "fields": {
+      "dA": "button",
+      "dB": "pressed"
+    },
+    "methods": {
+      "bO()I": "getButton",
+      "cK()Z": "isPressed"
+    }
+  },
+  "fe": {
+    "fields": {
+      "dC": "outgoing",
+      "dD": "packet"
+    },
+    "methods": {
+      "dz()Z": "isOutgoing",
+      "dA()Lbtu;": "getPacket",
+      "a(Lbtu;)Lfe;": "setPacket"
+    }
+  },
+  "et": {
+    "fields": {
+      "dn": "phase"
+    },
+    "methods": {
+      "dn()Let$a;": "getPhase"
+    }
+  },
+  "gf": {
+    "fields": {
+      "dX": "phase"
+    },
+    "methods": {
+      "dR()Lgf$a;": "getPhase"
+    }
+  }
+}

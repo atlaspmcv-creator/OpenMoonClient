@@ -1,0 +1,1437 @@
+{
+ "TexturedRect": {
+  "methods": [
+   {
+    "old": "of",
+    "desc": "(FFFFFFFF)LTexturedRect;",
+    "new": "create"
+   }
+  ],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "minX",
+    "confidence": "high",
+    "evidence": "left edge in writeVertices"
+   },
+   {
+    "old": "y1",
+    "new": "minY",
+    "confidence": "high",
+    "evidence": "top edge in writeVertices"
+   },
+   {
+    "old": "x2",
+    "new": "maxX",
+    "confidence": "high",
+    "evidence": "right edge in writeVertices"
+   },
+   {
+    "old": "y2",
+    "new": "maxY",
+    "confidence": "high",
+    "evidence": "bottom edge in writeVertices"
+   },
+   {
+    "old": "u1",
+    "new": "texU1",
+    "confidence": "high",
+    "evidence": "texture u coordinate for minX"
+   },
+   {
+    "old": "v1",
+    "new": "texV1",
+    "confidence": "high",
+    "evidence": "texture v coordinate for minY"
+   },
+   {
+    "old": "u2",
+    "new": "texU2",
+    "confidence": "high",
+    "evidence": "texture u coordinate for maxX"
+   },
+   {
+    "old": "v2",
+    "new": "texV2",
+    "confidence": "high",
+    "evidence": "texture v coordinate for maxY"
+   }
+  ]
+ },
+ "TextDecorationRect": {
+  "methods": [
+   {
+    "old": "of",
+    "desc": "(FFFFI)LTextDecorationRect;",
+    "new": "create"
+   }
+  ],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "minX",
+    "confidence": "high",
+    "evidence": "left edge"
+   },
+   {
+    "old": "y1",
+    "new": "minY",
+    "confidence": "high",
+    "evidence": "top edge"
+   },
+   {
+    "old": "x2",
+    "new": "maxX",
+    "confidence": "high",
+    "evidence": "right edge"
+   },
+   {
+    "old": "y2",
+    "new": "maxY",
+    "confidence": "high",
+    "evidence": "bottom edge"
+   }
+  ]
+ },
+ "FlightVelocity": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "RoundedTextureRect": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "minX",
+    "confidence": "high",
+    "evidence": "left edge"
+   },
+   {
+    "old": "y1",
+    "new": "minY",
+    "confidence": "high",
+    "evidence": "top edge"
+   },
+   {
+    "old": "x2",
+    "new": "maxX",
+    "confidence": "high",
+    "evidence": "right edge"
+   },
+   {
+    "old": "y2",
+    "new": "maxY",
+    "confidence": "high",
+    "evidence": "bottom edge"
+   }
+  ]
+ },
+ "TimerBalance": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedUniverso": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "StepWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LJumpEvent;)V",
+    "new": "onJump"
+   }
+  ],
+  "fields": []
+ },
+ "CustomGuiProperties": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/tileentity/TileEntityEnderChest;Lnet/minecraft/util/BlockPos;Lnet/minecraft/world/IBlockAccess;)Z",
+    "new": "matchesEnderChest"
+   }
+  ],
+  "fields": []
+ },
+ "EspRenderBounds": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/tileentity/TileEntityEnderChest;)Lnet/minecraft/util/AxisAlignedBB;",
+    "new": "getEnderChestBounds"
+   }
+  ],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "LongJumpVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LCollisionBoxEvent;)V",
+    "new": "onCollisionBox"
+   }
+  ],
+  "fields": []
+ },
+ "RotationManager": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "PI",
+    "new": "pi",
+    "confidence": "medium",
+    "evidence": "float PI constant, mirrors RotationUtils.pi"
+   },
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaffoldSprintHandler": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaffoldSprintHypixel": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldSprintNormal": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityGrimMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "AttackSyncAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "AutoBlockHandler": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "FakeAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "HoldAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "HurtTimeAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "InvalidAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "OptimizedAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "PostAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "PreAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "SpoofAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "WatchdogAutoBlock": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "AttributeParser": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+    "new": "parse"
+   }
+  ],
+  "fields": []
+ },
+ "ChatUtils": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "CloudRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "Minecraft instance passed to constructor"
+   }
+  ]
+ },
+ "CriticalsVulcanMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LAttackEvent;)V",
+    "new": "onAttack"
+   }
+  ],
+  "fields": []
+ },
+ "DispatcherStats": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(JJ)V",
+    "new": "add"
+   }
+  ],
+  "fields": []
+ },
+ "EspBloomPass": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EspGlowEntityPass": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EspRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "FlightBlockDrop": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "FlightOldWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "Lagometer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "lazily cached Minecraft instance"
+   }
+  ]
+ },
+ "MathUtil": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "pi",
+    "new": "piValue",
+    "confidence": "medium",
+    "evidence": "float PI constant used by twoPi/DEG_TO_RAD"
+   }
+  ]
+ },
+ "MoveEvent": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "NoFallBlink": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "PlayerControllerOF": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/entity/Entity;Lnet/minecraft/util/MovingObjectPosition;)Z",
+    "new": "isPlayerRightClickingOnEntity"
+   }
+  ],
+  "fields": []
+ },
+ "ProfilerReportWriter": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LProfilerReport;Ljava/time/LocalDateTime;)Ljava/util/List;",
+    "new": "buildReportLines"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldBlockInventory": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaffoldSneakController": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "Shaders": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/lang/String;Ljava/nio/IntBuffer;)V",
+    "new": "logIntBuffer"
+   }
+  ],
+  "fields": []
+ },
+ "TargetSelector": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "VelocityDelayedMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "WorldFunctionsLua": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "LegacyShaderConverter": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "DR",
+    "new": "versionHeader",
+    "confidence": "high",
+    "evidence": "static final GLSL header prepended to converted shaders"
+   },
+   {
+    "old": "DS",
+    "new": "versionLinePattern",
+    "confidence": "high",
+    "evidence": "Pattern matching the existing #version directive line"
+   },
+   {
+    "old": "DT",
+    "new": "layoutQualifierPattern",
+    "confidence": "high",
+    "evidence": "Pattern stripping layout(...) qualifiers"
+   },
+   {
+    "old": "DU",
+    "new": "stageDeclarationPattern",
+    "confidence": "high",
+    "evidence": "Pattern matching in/out declarations and rewriting them to attribute/varying"
+   },
+   {
+    "old": "DV",
+    "new": "varyingDeclarationPattern",
+    "confidence": "high",
+    "evidence": "Pattern matching a simple varying declaration"
+   },
+   {
+    "old": "DW",
+    "new": "textureCallPattern",
+    "confidence": "high",
+    "evidence": "Pattern replacing texture( calls with texture2D("
+   },
+   {
+    "old": "DX",
+    "new": "roundCallPattern",
+    "confidence": "high",
+    "evidence": "Pattern detecting round( calls to emit the macro"
+   },
+   {
+    "old": "DY",
+    "new": "arrayDeclarationPattern",
+    "confidence": "high",
+    "evidence": "Pattern moving array size after the variable name"
+   }
+  ]
+ },
+ "FlightVerus": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldTowerHandler": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "SpeedVerus": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LCameraPositionEvent;)V",
+    "new": "onCameraPosition"
+   }
+  ],
+  "fields": []
+ },
+ "CollisionBoxEvent": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/util/BlockPos$MutableBlockPos;)LCollisionBoxEvent;",
+    "new": "setPos"
+   }
+  ],
+  "fields": []
+ },
+ "DisablerVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "NoFallWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "RotationUtils": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   },
+   {
+    "old": "pi",
+    "new": "piValue",
+    "confidence": "medium",
+    "evidence": "float copy of Math.PI used with DEG_TO_RAD"
+   }
+  ]
+ },
+ "SpeedStrafe": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LStrafeEvent;)V",
+    "new": "onStrafe"
+   }
+  ],
+  "fields": []
+ },
+ "TickbaseNormal": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityNormalMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "BitmapFontRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "Iw",
+    "new": "formatCode",
+    "confidence": "high",
+    "evidence": "the section sign used for colour/format codes"
+   }
+  ]
+ },
+ "ClickScheduler": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ConnectedParser": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/lang/String;Lnet/minecraft/util/EnumWorldBlockLayer;)Lnet/minecraft/util/EnumWorldBlockLayer;",
+    "new": "parseBlockLayer"
+   }
+  ],
+  "fields": []
+ },
+ "CustomGuis": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EntitySorter": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance constant"
+   }
+  ]
+ },
+ "EspElementRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "EspGlowMaskPass": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "FlightFunCraft": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "FlightVanilla": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "HttpPipelineConnection": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LHttpPipelineRequest;Ljava/lang/Exception;)V",
+    "new": "onExceptionSend"
+   }
+  ],
+  "fields": []
+ },
+ "InventoryFunctionsLua": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "MathUtils": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "pi2",
+    "new": "twoPi",
+    "confidence": "high",
+    "evidence": "2 * PI constant"
+   }
+  ]
+ },
+ "MoveUtils": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "NoSlowDownUpdatedNCP": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "PasswordTextField": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "PlayerFunctionsLua": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "PredictedEntity": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "RandomEntities": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/world/World;Lnet/minecraft/world/World;)V",
+    "new": "onWorldChanged"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldBlockSearch": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "minecraft",
+    "confidence": "high",
+    "evidence": "cached Minecraft instance"
+   }
+  ]
+ },
+ "ScaledResolutionManager": {
+  "methods": [
+   {
+    "old": "b",
+    "desc": "(LGuiScaleEvent;)V",
+    "new": "onGuiScale"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedOldNCP": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": []
+ },
+ "StepNCP": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LStepEvent;)V",
+    "new": "onStep"
+   }
+  ],
+  "fields": []
+ },
+ "TickbaseReversed": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/network/play/client/C02PacketUseEntity;)V",
+    "new": "updateTarget"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityJumpMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LVelocityEvent;)V",
+    "new": "onVelocity"
+   }
+  ],
+  "fields": []
+ },
+ "TintedTextureRect": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "x1",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "y1",
+    "new": "y1",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "x2",
+    "new": "x2",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "y2",
+    "new": "y2",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "u1",
+    "new": "u1",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "v1",
+    "new": "v1",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "u2",
+    "new": "u2",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   },
+   {
+    "old": "v2",
+    "new": "v2",
+    "confidence": "high",
+    "evidence": "rect edge/texture coordinate; already final name"
+   }
+  ]
+ },
+ "Triangle": {
+  "methods": [
+   {
+    "old": "of",
+    "desc": "(FFFFFFI)LTriangle;",
+    "new": "of"
+   }
+  ],
+  "fields": [
+   {
+    "old": "x1",
+    "new": "x1",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   },
+   {
+    "old": "y1",
+    "new": "y1",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   },
+   {
+    "old": "x2",
+    "new": "x2",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   },
+   {
+    "old": "y2",
+    "new": "y2",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   },
+   {
+    "old": "x3",
+    "new": "x3",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   },
+   {
+    "old": "y3",
+    "new": "y3",
+    "confidence": "high",
+    "evidence": "triangle vertex coordinate; already final name"
+   }
+  ]
+ },
+ "FunctionType": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "PI",
+    "new": "piConstant",
+    "confidence": "medium",
+    "evidence": "enum constant for the pi() function"
+   },
+   {
+    "old": "IF",
+    "new": "ifFunction",
+    "confidence": "medium",
+    "evidence": "enum constant for the if() function"
+   },
+   {
+    "old": "OR",
+    "new": "orFunction",
+    "confidence": "medium",
+    "evidence": "enum constant for the || function"
+   },
+   {
+    "old": "IN",
+    "new": "inFunction",
+    "confidence": "medium",
+    "evidence": "enum constant for the in() function"
+   }
+  ]
+ },
+ "SpeedWatchdog": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "ClientStats": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LPacketEvent;)V",
+    "new": "onPacket"
+   }
+  ],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "static Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "EntityCulling": {
+  "methods": [
+   {
+    "old": "b",
+    "desc": "(LLivingEntityRenderEvent;)V",
+    "new": "onLivingEntityRender"
+   }
+  ],
+  "fields": []
+ },
+ "OptiFineConfig": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Ljava/lang/String;Ljava/lang/Boolean;)Ljava/lang/Boolean;",
+    "new": "parseBooleanObject"
+   }
+  ],
+  "fields": []
+ },
+ "SpeedVulcan": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "TickbasePast": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "VelocityWatchdogMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "ClientFunctionsLua": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "CriticalsVerusMode": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LAttackEvent;)V",
+    "new": "onAttack"
+   }
+  ],
+  "fields": []
+ },
+ "DiscordDescriptionSupplier": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "Esp2DElement": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "EspGlowBlurPass": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "EspOutlineRenderer": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "FlightNegativity": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMoveEvent;)V",
+    "new": "onMove"
+   }
+  ],
+  "fields": []
+ },
+ "InventoryHelper": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "Matches": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lnet/minecraft/world/biome/BiomeGenBase;[Lnet/minecraft/world/biome/BiomeGenBase;)Z",
+    "new": "biome"
+   }
+  ],
+  "fields": []
+ },
+ "MoonBindableManager": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LMouseEvent;)V",
+    "new": "onMouse"
+   }
+  ],
+  "fields": []
+ },
+ "MovementPredictor": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "OcclusionCuller": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "ProfilerReportFormatter": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LProfilerCounter$Unit;D)Ljava/lang/String;",
+    "new": "formatCounter"
+   }
+  ],
+  "fields": []
+ },
+ "ScaffoldBlockInteractor": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "ScaffoldRotationController": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "ServerIcon": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "SpeedVanilla": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(LUpdateEvent;)V",
+    "new": "onUpdate"
+   }
+  ],
+  "fields": []
+ },
+ "TargetSelectionStrategy": {
+  "methods": [],
+  "fields": [
+   {
+    "old": "mc",
+    "new": "mc",
+    "confidence": "high",
+    "evidence": "Minecraft instance; conventional name"
+   }
+  ]
+ },
+ "TinyLogLogger": {
+  "methods": [
+   {
+    "old": "a",
+    "desc": "(Lorg/tinylog/Level;)Lorg/apache/logging/log4j/Level;",
+    "new": "toLog4jLevel"
+   }
+  ],
+  "fields": []
+ }
+}

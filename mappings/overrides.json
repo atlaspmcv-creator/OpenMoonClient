@@ -1,0 +1,36 @@
+{
+  "pr": "Profiler",
+  "mx$a": "HUD$HudFontType",
+  "if": "WTapBlatant",
+
+  "akz": "net/minecraft/client/Minecraft",
+  "anp": "net/minecraft/client/gui/GuiScreen",
+  "aun": "net/minecraft/client/renderer/RenderGlobal",
+  "auk": "net/minecraft/client/renderer/OpenGlHelper",
+  "bcr": "net/minecraft/client/shader/Framebuffer",
+  "alx": "net/minecraft/client/gui/FontRenderer",
+  "axc": "net/minecraft/client/renderer/entity/RenderItem",
+  "aud": "net/minecraft/client/renderer/GlStateManager",
+  "aps": "net/minecraft/client/main/Main",
+  "apr": "net/minecraft/client/main/GameConfiguration",
+
+  "cbv": "net/minecraft/util/BlockPos",
+  "cer": "net/minecraft/util/Vec3",
+  "ces": "net/minecraft/util/Vec3i",
+  "bhg": "net/minecraft/entity/Entity",
+
+  "aec": "net/minecraft/block/Block",
+  "bph": "net/minecraft/item/Item",
+  "bnx": "net/minecraft/init/Blocks",
+  "bnz": "net/minecraft/init/Items",
+  "bcp": "net/minecraft/client/settings/GameSettings",
+  "bcj": "net/minecraft/client/resources/model/ModelBakery",
+
+  "asg": "net/minecraft/client/network/OldServerPinger",
+  "buk": "net/minecraft/network/play/INetHandlerPlayClient",
+  "bul": "net/minecraft/network/play/INetHandlerPlayServer",
+  "cdp": "net/minecraft/util/MessageDeserializer",
+  "cdq": "net/minecraft/util/MessageDeserializer2",
+  "cdr": "net/minecraft/util/MessageSerializer",
+  "cds": "net/minecraft/util/MessageSerializer2"
+}

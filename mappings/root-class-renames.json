@@ -1,0 +1,3198 @@
+{
+ "aaa": {
+  "name": "ProtocolVersionSlider",
+  "evidence": "GuiButton slider whose display string maps adr protocol versions and calls adq be(int)"
+ },
+ "aaj": {
+  "name": "ClickGuiElement",
+  "evidence": "Base class of ModuleButton/SettingComponent, holds x/y/width/height and ClickGUI reference"
+ },
+ "aak": {
+  "name": "Expandable",
+  "evidence": "Interface boolean AF() returning expanded state, implemented by ModuleButton/SettingGroupWidget"
+ },
+ "abs": {
+  "name": "BezierOverlayContent",
+  "evidence": "extends ModernOverlayContent, draws and edits BezierSetting control points"
+ },
+ "abt": {
+  "name": "BezierPoint",
+  "evidence": "Draggable control point with Consumer<adg> callback used by BezierOverlayContent"
+ },
+ "acd": {
+  "name": "BrowserUtils",
+  "evidence": "Opens URLs via shell32/GIO/xdg-open/Desktop.browse"
+ },
+ "ace": {
+  "name": "ChatUtils",
+  "evidence": "Sends prefixed Moon Client/IRC chat messages via MiniMessage"
+ },
+ "acf": {
+  "name": "ColorUtils",
+  "evidence": "Color array interpolation and int ARGB blending helpers"
+ },
+ "acg": {
+  "name": "RotationUtils",
+  "evidence": "Angle differences, strafe/rotation conversion, mouse sensitivity helpers"
+ },
+ "ach": {
+  "name": "FileDialogUtils",
+  "evidence": "AWT FileDialog / macOS osascript file chooser and file open helpers"
+ },
+ "aci": {
+  "name": "GlColorUtil",
+  "evidence": "OpenGL lightmap/color setup helpers"
+ },
+ "acj": {
+  "name": "FrustumUtils",
+  "evidence": "Wraps Frustum isBoundingBoxInFrustum for entity visibility"
+ },
+ "ack": {
+  "name": "InventoryHelper",
+  "evidence": "Constructed with InventoryManager; finds/scores best slots and items for ChestStealer"
+ },
+ "acl": {
+  "name": "MathUtil",
+  "evidence": "Numeric helpers: vector length, angle between points, random ranges, rounding"
+ },
+ "acn": {
+  "name": "MoveUtils",
+  "evidence": "Player motion/speed helpers, strafe yaw and base move speed"
+ },
+ "aco": {
+  "name": "NumberUtils",
+  "evidence": "Casts Number objects to Double/Float/Integer/Short"
+ },
+ "acp": {
+  "name": "PngReader",
+  "evidence": "PNG chunk parser with inflate/CRC, 'Not a valid PNG file'"
+ },
+ "acq": {
+  "name": "ClientStats",
+  "evidence": "Stored via MoonClient.setStats/getStats, tracks CPS and player speed"
+ },
+ "acr": {
+  "name": "NetworkUtils",
+  "evidence": "Sends chat and spoofed C04 position packet sequences"
+ },
+ "acs": {
+  "name": "ProjectionUtils",
+  "evidence": "Projects world Vec3 to 2D screen via gluProject and ScaledResolution"
+ },
+ "act": {
+  "name": "RayTraceUtils",
+  "evidence": "Block/entity ray tracing with MovingObjectPosition, used for reach checks"
+ },
+ "acu": {
+  "name": "Render2DUtils",
+  "evidence": "Immediate-mode colored rect / rounded rect drawing"
+ },
+ "acv": {
+  "name": "ScaledResolutionManager",
+  "evidence": "Caches and refreshes ScaledResolution on tick/resize events"
+ },
+ "acw": {
+  "name": "RotationSmoother",
+  "evidence": "Computes best GCD-aligned mouse step toward a target yaw/pitch"
+ },
+ "acy": {
+  "name": "Stopwatch",
+  "evidence": "Millisecond elapsed/reached timer used by many modules"
+ },
+ "acz": {
+  "name": "TpsTracker",
+  "evidence": "Averages S03PacketTimeUpdate intervals into server TPS"
+ },
+ "add": {
+  "name": "EntityCulling",
+  "evidence": "Occlusion query based entity culling with Camera module settings"
+ },
+ "ade": {
+  "name": "EntityOcclusionData",
+  "evidence": "Per-UUID occlusion query id/result/visible state holder"
+ },
+ "adf": {
+  "name": "WorldPosition",
+  "evidence": "world position and rotation snapshot, Cloneable"
+ },
+ "adg": {
+  "name": "Vector2f",
+  "evidence": "Mutable float x/y vector with distance/dot helpers"
+ },
+ "adh": {
+  "name": "MutableVector3d",
+  "evidence": "mutable double x/y/z vector"
+ },
+ "adi": {
+  "name": "Vector3f",
+  "evidence": "Immutable record float x/y/z vector with axis constants and eulerAngles"
+ },
+ "adj": {
+  "name": "PredictedEntity",
+  "evidence": "toString prints 'PredictedEntity(trackedPositions=...' simulation state"
+ },
+ "adk": {
+  "name": "MovementPredictor",
+  "evidence": "Double-precision motion simulation used for speed prediction in iv/iw"
+ },
+ "adl": {
+  "name": "MovementInputUtils",
+  "evidence": "Computes friction-adjusted strafe motion from yaw/move input"
+ },
+ "adm": {
+  "name": "DiscordRpcManager",
+  "evidence": "DiscordRPC initialize/update/clear with 'Connecting to discord...'"
+ },
+ "adn": {
+  "name": "DiscordRpcConfig",
+  "evidence": "Builder toString 'DiscordRpcConfig.DiscordRpcConfigBuilder(...)'"
+ },
+ "ado": {
+  "name": "DiscordRpcImage",
+  "evidence": "Image key + tooltip Supplier<String> used for big/small RPC image"
+ },
+ "adp": {
+  "name": "DiscordRpcText",
+  "evidence": "Interface String content() supplying RPC state/description text"
+ },
+ "adq": {
+  "name": "MoonProtocolManager",
+  "evidence": "Singleton initializing Via with MoonProtocol name, folder 'Moon 4.0/protocol'"
+ },
+ "adr": {
+  "name": "GameVersion",
+  "evidence": "Enum of ProtocolVersion entries 1.7-1.19.1 used by version slider"
+ },
+ "ads": {
+  "name": "MoonProtocolLogger",
+  "evidence": "java.util.logging.Logger bridging to log4j, named 'Moon-Protocol'"
+ },
+ "adt": {
+  "name": "ViaPipelineUtil",
+  "evidence": "Via decompress/compress pipeline helpers"
+ },
+ "adu": {
+  "name": "ViaPlatformTask",
+  "evidence": "implements Via PlatformTask<Future<?>> wrapping a Future"
+ },
+ "adv": {
+  "name": "MoonViaConfig",
+  "evidence": "extends AbstractViaConfig, viaversion.yml config with unsupported options"
+ },
+ "adw": {
+  "name": "MoonViaAPI",
+  "evidence": "extends ViaAPIBase<UUID> for the client platform"
+ },
+ "adx": {
+  "name": "ViaBackwardsPlatformImpl",
+  "evidence": "implements the ViaBackwards platform interface"
+ },
+ "ady": {
+  "name": "ViaInjectorImpl",
+  "evidence": "implements the ViaVersion injector interface"
+ },
+ "adz": {
+  "name": "MoonViaPlatform",
+  "evidence": "implements ViaPlatform<UUID>, getPlatformName 'MoonProtocol'"
+ },
+ "aea": {
+  "name": "MoonViaPlatformLoader",
+  "evidence": "implements ViaPlatformLoader, registers BungeeMovementTransmitter"
+ },
+ "aeb": {
+  "name": "MoonViaRewindPlatform",
+  "evidence": "implements ViaRewindPlatform, loads Rewind/config.yml"
+ },
+ "af": {
+  "name": "BuildInfo",
+  "evidence": "Generated build constants: project name, git commit hash, build times"
+ },
+ "alq$2$1": {
+  "name": "ResourcePackUrlConnection",
+  "evidence": "Anonymous URLConnection returning resource-manager stream for a ResourceLocation"
+ },
+ "asg$2$1": {
+  "name": "LegacyServerPingHandler",
+  "evidence": "SimpleChannelInboundHandler sending MC|PingHost 1.6 ping and parsing 0xFF response"
+ },
+ "auxx": {
+  "name": "WorldVertexBufferUploader",
+  "evidence": "audit correction: net.minecraft.client.renderer.WorldVertexBufferUploader"
+ },
+ "ayx": {
+  "name": "LayerUtils",
+  "evidence": "Camera layerLod distance test and render-layer whitelist"
+ },
+ "bny$12$1": {
+  "name": "PotionDispenseBehavior",
+  "evidence": "BehaviorProjectileDispense creating EntityPotion from the dispensed stack"
+ },
+ "bp": {
+  "name": "MoonBindableManager",
+  "evidence": "dispatches key/mouse events to Bindables"
+ },
+ "bts$4$1": {
+  "name": "ViaPipelineNames",
+  "evidence": "pz subclass returning decoder/encoder/decompress/compress handler names"
+ },
+ "by": {
+  "name": "CommandAliases",
+  "evidence": "TYPE annotation with String[] cl() listing command subcommand aliases"
+ },
+ "bz": {
+  "name": "ArgumentSeparator",
+  "evidence": "Enum ALWAYS/SPACE returned by CommandArgument.ce() to control token separation"
+ },
+ "cak": {
+  "name": "OptiFineConfig",
+  "evidence": "shared=151 cov=0.592 margin=2.1 [Config]"
+ },
+ "cbv$1$1": {
+  "name": "BlockPosRangeIterator",
+  "evidence": "AbstractIterator<BlockPos> iterating an inclusive BlockPos cuboid"
+ },
+ "cbv$2$1": {
+  "name": "MutableBlockPosRangeIterator",
+  "evidence": "Same cuboid iterator reusing BlockPos.MutableBlockPos"
+ },
+ "cd": {
+  "name": "IntegerRangeArgumentBuilder",
+  "evidence": "CommandArgumentBuilder<ck> with min/max range"
+ },
+ "ce": {
+  "name": "MessageArgumentBuilder",
+  "evidence": "CommandArgumentBuilder<cl> for the greedy message argument"
+ },
+ "ck": {
+  "name": "IntegerRangeArgument",
+  "evidence": "CommandArgument<Integer> validating a min..max range"
+ },
+ "cl": {
+  "name": "MessageArgument",
+  "evidence": "CommandArgument<String> joining remaining tokens, '[<message>]'"
+ },
+ "cmn": {
+  "name": "IModelPart",
+  "evidence": "Empty marker interface used by cmo.apply(Optional<IModelPart>)"
+ },
+ "cmo": {
+  "name": "IModelState",
+  "evidence": "Optional<TRSRTransformation> apply(Optional<? extends IModelPart>) Forge stub"
+ },
+ "cmp": {
+  "name": "ISmartItemModel",
+  "evidence": "extends IBakedModel with handleItemState(ItemStack) Forge stub"
+ },
+ "cmq": {
+  "name": "ITransformation",
+  "evidence": "getMatrix/rotate(EnumFacing) Forge transform interface stub"
+ },
+ "cmr": {
+  "name": "TRSRTransformation",
+  "evidence": "Throws NotImplementedException(\"Forge dummy class\"), shape match 1.0"
+ },
+ "cms": {
+  "name": "IVertexConsumer",
+  "evidence": "VertexFormat/setQuadTint/setQuadOrientation/setTexture Forge stub"
+ },
+ "cmt": {
+  "name": "IVertexProducer",
+  "evidence": "Single void accept(IVertexConsumer) Forge stub"
+ },
+ "cmu": {
+  "name": "IUnlistedProperty",
+  "evidence": "getName/isValid/getStringValue/type Forge property stub"
+ },
+ "cmv": {
+  "name": "RegistryDelegate",
+  "evidence": "get()/name()/type() Forge registry delegate stub"
+ },
+ "cmw": {
+  "name": "BetterGrass",
+  "evidence": "unique member layout; shared literals=18 [net/optifine/BetterGrass]"
+ },
+ "cmx": {
+  "name": "BetterSnow",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/BetterSnow]"
+ },
+ "cmy": {
+  "name": "BlockDir",
+  "evidence": "shared=25 cov=0.625 margin=1.7 [net/optifine/BlockDir]"
+ },
+ "cmz": {
+  "name": "BlockPosM",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/BlockPosM]"
+ },
+ "cna": {
+  "name": "ChunkPosComparator",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/ChunkPosComparator]"
+ },
+ "cnb": {
+  "name": "ClearWater",
+  "evidence": "OptiFine ClearWater relighting with 'ClearWater (server/client) relighted N chunks'"
+ },
+ "cnc": {
+  "name": "ConnectedProperties",
+  "evidence": "unique member layout; shared literals=75 [net/optifine/ConnectedProperties]"
+ },
+ "cnd": {
+  "name": "ConnectedTextures",
+  "evidence": "unique member layout; shared literals=25 [net/optifine/ConnectedTextures]"
+ },
+ "cne": {
+  "name": "ConnectedTexturesCompact",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/ConnectedTexturesCompact]"
+ },
+ "cnf": {
+  "name": "CrashReporter",
+  "evidence": "shared=21 cov=0.488 margin=5.9 [net/optifine/CrashReporter]"
+ },
+ "cng": {
+  "name": "CustomBlockLayers",
+  "evidence": "unique member layout; shared literals=7 [net/optifine/CustomBlockLayers]"
+ },
+ "cnh": {
+  "name": "CustomColorFader",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/CustomColorFader]"
+ },
+ "cni": {
+  "name": "CustomColormap",
+  "evidence": "unique member layout; shared literals=16 [net/optifine/CustomColormap]"
+ },
+ "cnj": {
+  "name": "CustomColors",
+  "evidence": "shared=102 cov=0.548 margin=5.1 [net/optifine/CustomColors]"
+ },
+ "cnk": {
+  "name": "CustomGuiProperties",
+  "evidence": "shared=36 cov=0.375 margin=4.3 [net/optifine/CustomGuiProperties]"
+ },
+ "cnl": {
+  "name": "CustomGuis",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/CustomGuis]"
+ },
+ "cnm": {
+  "name": "CustomItemProperties",
+  "evidence": "unique member layout; shared literals=64 [net/optifine/CustomItemProperties]"
+ },
+ "cnn": {
+  "name": "CustomItems",
+  "evidence": "shared=54 cov=0.509 margin=3.0 [net/optifine/CustomItems]"
+ },
+ "cno": {
+  "name": "CustomItemsCache",
+  "evidence": "Caches 4 CustomItemProperties per ItemStack key, field customItemsCache in cnn"
+ },
+ "cnp": {
+  "name": "CustomItemsComparator",
+  "evidence": "Sorts cnm (CustomItemProperties) by weight, basePath, name"
+ },
+ "cnq": {
+  "name": "CustomLoadingScreen",
+  "evidence": "unique member layout; shared literals=6 [net/optifine/CustomLoadingScreen]"
+ },
+ "cnr": {
+  "name": "CustomLoadingScreens",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/CustomLoadingScreens]"
+ },
+ "cns": {
+  "name": "CustomPanorama",
+  "evidence": "unique member layout; shared literals=3 [net/optifine/CustomPanorama]"
+ },
+ "cnt": {
+  "name": "CustomPanoramaProperties",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/CustomPanoramaProperties]"
+ },
+ "cnu": {
+  "name": "CustomSky",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/CustomSky]"
+ },
+ "cnv": {
+  "name": "CustomSkyLayer",
+  "evidence": "unique member layout; shared literals=24 [net/optifine/CustomSkyLayer]"
+ },
+ "cnw": {
+  "name": "DynamicLight",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/DynamicLight]"
+ },
+ "cnx": {
+  "name": "DynamicLights",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/DynamicLights]"
+ },
+ "cny": {
+  "name": "DynamicLightsMap",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/DynamicLightsMap]"
+ },
+ "cnz": {
+  "name": "EmissiveTextures",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/EmissiveTextures]"
+ },
+ "coa": {
+  "name": "GlErrors",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/GlErrors]"
+ },
+ "cob": {
+  "name": "IRandomEntity",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/IRandomEntity]"
+ },
+ "coc": {
+  "name": "Lagometer",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/Lagometer]"
+ },
+ "cod": {
+  "name": "Lang",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/Lang]"
+ },
+ "coe": {
+  "name": "LightMap",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/LightMap]"
+ },
+ "cof": {
+  "name": "LightMapPack",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/LightMapPack]"
+ },
+ "cog": {
+  "name": "Log",
+  "evidence": "unique member layout; shared literals=3 [net/optifine/Log]"
+ },
+ "coh": {
+  "name": "Mipmaps",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/Mipmaps]"
+ },
+ "coi": {
+  "name": "NaturalProperties",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/NaturalProperties]"
+ },
+ "coj": {
+  "name": "NaturalTextures",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/NaturalTextures]"
+ },
+ "cok": {
+  "name": "RandomEntities",
+  "evidence": "unique member layout; shared literals=18 [net/optifine/RandomEntities]"
+ },
+ "col": {
+  "name": "RandomEntity",
+  "evidence": "implements cob/IRandomEntity wrapping an Entity with UUID/health/biome"
+ },
+ "com": {
+  "name": "RandomEntityProperties",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/RandomEntityProperties]"
+ },
+ "conn": {
+  "name": "RandomEntityRule",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/RandomEntityRule]"
+ },
+ "coo": {
+  "name": "RandomTileEntity",
+  "evidence": "implements IRandomEntity wrapping TileEntity with pos/name/biome"
+ },
+ "cop": {
+  "name": "SmartAnimations",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/SmartAnimations]"
+ },
+ "coq": {
+  "name": "SmartLeaves",
+  "evidence": "unique member layout; shared literals=7 [net/optifine/SmartLeaves]"
+ },
+ "cor": {
+  "name": "TextureAnimation",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/TextureAnimation]"
+ },
+ "cos": {
+  "name": "TextureAnimationFrame",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/TextureAnimationFrame]"
+ },
+ "cot": {
+  "name": "TextureAnimations",
+  "evidence": "unique member layout; shared literals=10 [net/optifine/TextureAnimations]"
+ },
+ "cou": {
+  "name": "VersionCheckThread",
+  "evidence": "shared=19 cov=0.514 margin=3.9 [net/optifine/VersionCheckThread]"
+ },
+ "cov": {
+  "name": "ConnectedParser",
+  "evidence": "unique member layout; shared literals=37 [net/optifine/config/ConnectedParser]"
+ },
+ "cow": {
+  "name": "EntityClassLocator",
+  "evidence": "IObjectLocator returning entity class from ResourceLocation via czc.jI"
+ },
+ "cox": {
+  "name": "GlVersion",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/GlVersion]"
+ },
+ "coy": {
+  "name": "INameGetter",
+  "evidence": "Generic String getName(T) OptiFine config interface"
+ },
+ "coz": {
+  "name": "IObjectLocator",
+  "evidence": "Object get(ResourceLocation) OptiFine config locator interface"
+ },
+ "cpa": {
+  "name": "IParserInt",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/IParserInt]"
+ },
+ "cpb": {
+  "name": "ItemLocator",
+  "evidence": "IObjectLocator resolving Item.getByNameOrId"
+ },
+ "cpc": {
+  "name": "MatchBlock",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/MatchBlock]"
+ },
+ "cpd": {
+  "name": "Matches",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/Matches]"
+ },
+ "cpe": {
+  "name": "NbtTagValue",
+  "evidence": "shared=7 cov=0.194 margin=2.4 [net/optifine/config/NbtTagValue]"
+ },
+ "cpf": {
+  "name": "ParserEnchantmentId",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/ParserEnchantmentId]"
+ },
+ "cpg": {
+  "name": "RangeInt",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/RangeInt]"
+ },
+ "cph": {
+  "name": "RangeListInt",
+  "evidence": "unique member layout; shared literals=3 [net/optifine/config/RangeListInt]"
+ },
+ "cpi": {
+  "name": "VillagerProfession",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/config/VillagerProfession]"
+ },
+ "cpj": {
+  "name": "Weather",
+  "evidence": "shared=4 cov=0.267 margin=2.5 [net/optifine/config/Weather]"
+ },
+ "cpk": {
+  "name": "ModelPlayerItem",
+  "evidence": "Empty ModelBase subclass matching OptiFine ModelPlayerItem"
+ },
+ "cpl": {
+  "name": "CustomEntityModelParser",
+  "evidence": "unique member layout; shared literals=36 [net/optifine/entity/model/CustomEntityModelParser]"
+ },
+ "cpm": {
+  "name": "CustomEntityModels",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/entity/model/CustomEntityModels]"
+ },
+ "cpn": {
+  "name": "CustomEntityRenderer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/CustomEntityRenderer]"
+ },
+ "cpo": {
+  "name": "CustomModelRegistry",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/CustomModelRegistry]"
+ },
+ "cpp": {
+  "name": "CustomModelRenderer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/CustomModelRenderer]"
+ },
+ "cpq": {
+  "name": "IEntityRenderer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/IEntityRenderer]"
+ },
+ "cpr": {
+  "name": "ModelAdapter",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/ModelAdapter]"
+ },
+ "cps": {
+  "name": "ModelAdapterArmorStand",
+  "evidence": "Registers parts armor_stand/right/left/waist/base"
+ },
+ "cpt": {
+  "name": "ModelAdapterBanner",
+  "evidence": "Registers banner/slate/stand/top model parts"
+ },
+ "cpu": {
+  "name": "ModelAdapterBat",
+  "evidence": "Registers head/body/right_wing/left_wing/outer wings"
+ },
+ "cpv": {
+  "name": "ModelAdapterBiped",
+  "evidence": "Registers head/headwear/body/arms/legs biped parts"
+ },
+ "cpw": {
+  "name": "ModelAdapterBlaze",
+  "evidence": "shared=15 cov=0.577 margin=4.5 [net/optifine/entity/model/ModelAdapterBlaze]"
+ },
+ "cpx": {
+  "name": "ModelAdapterBoat",
+  "evidence": "Registers boat bottom/back/front/right/left parts"
+ },
+ "cpy": {
+  "name": "ModelAdapterBook",
+  "evidence": "shared=8 cov=0.4 margin=4.0 [net/optifine/entity/model/ModelAdapterBook]"
+ },
+ "cpz": {
+  "name": "ModelAdapterCaveSpider",
+  "evidence": "Registers cave_spider model"
+ },
+ "cqa": {
+  "name": "ModelAdapterChest",
+  "evidence": "Registers chest/lid/base/knob parts"
+ },
+ "cqb": {
+  "name": "ModelAdapterChestLarge",
+  "evidence": "Registers chest_large/lid/base/knob parts"
+ },
+ "cqc": {
+  "name": "ModelAdapterChicken",
+  "evidence": "shared=7 cov=0.412 margin=2.6 [net/optifine/entity/model/ModelAdapterChicken]"
+ },
+ "cqd": {
+  "name": "ModelAdapterCow",
+  "evidence": "literal 'cow'; shape 1.0 exact OptiFine ModelAdapterCow, extends quadruped adapter"
+ },
+ "cqe": {
+  "name": "ModelAdapterCreeper",
+  "evidence": "literals creeper/head/armor/body/leg1-4; shape 1.0 ModelAdapterCreeper"
+ },
+ "cqf": {
+  "name": "ModelAdapterDragon",
+  "evidence": "shared=11 cov=0.44 margin=3.9 [net/optifine/entity/model/ModelAdapterDragon]"
+ },
+ "cqg": {
+  "name": "ModelAdapterEnderChest",
+  "evidence": "literals ender_chest/lid/base/knob; shape ModelAdapterEnderChest"
+ },
+ "cqh": {
+  "name": "ModelAdapterEnderCrystal",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/entity/model/ModelAdapterEnderCrystal]"
+ },
+ "cqi": {
+  "name": "ModelAdapterEnderman",
+  "evidence": "literal 'enderman'; extends biped adapter like ModelAdapterEnderman"
+ },
+ "cqj": {
+  "name": "ModelAdapterEndermite",
+  "evidence": "literals endermite/body1-4; shape 1.0 ModelAdapterEndermite"
+ },
+ "cqk": {
+  "name": "ModelAdapterGhast",
+  "evidence": "literals ghast/tentacle1-9; shape 1.0 ModelAdapterGhast"
+ },
+ "cql": {
+  "name": "ModelAdapterGuardian",
+  "evidence": "shared=19 cov=0.594 margin=5.0 [net/optifine/entity/model/ModelAdapterGuardian]"
+ },
+ "cqm": {
+  "name": "ModelAdapterHeadHumanoid",
+  "evidence": "literals head_humanoid/head/head2; shape ModelAdapterHeadHumanoid"
+ },
+ "cqn": {
+  "name": "ModelAdapterHeadSkeleton",
+  "evidence": "literal 'head_skeleton'; shape ModelAdapterHeadSkeleton"
+ },
+ "cqo": {
+  "name": "ModelAdapterHorse",
+  "evidence": "shared=39 cov=0.661 margin=5.7 [net/optifine/entity/model/ModelAdapterHorse]"
+ },
+ "cqp": {
+  "name": "ModelAdapterIronGolem",
+  "evidence": "literals iron_golem/left_arm/right_arm...; shape 1.0 ModelAdapterIronGolem"
+ },
+ "cqq": {
+  "name": "ModelAdapterLeadKnot",
+  "evidence": "literals lead_knot/knot; shape ModelAdapterLeadKnot"
+ },
+ "cqr": {
+  "name": "ModelAdapterMagmaCube",
+  "evidence": "shared=12 cov=0.571 margin=5.0 [net/optifine/entity/model/ModelAdapterMagmaCube]"
+ },
+ "cqs": {
+  "name": "ModelAdapterMinecart",
+  "evidence": "shared=7 cov=0.5 margin=1.6 [net/optifine/entity/model/ModelAdapterMinecart]"
+ },
+ "cqt": {
+  "name": "ModelAdapterMinecartMobSpawner",
+  "evidence": "literal 'spawner_minecart'; extends minecart adapter, token ModelAdapterMinecartMobSpawner"
+ },
+ "cqu": {
+  "name": "ModelAdapterMinecartTnt",
+  "evidence": "literal 'tnt_minecart'; extends minecart adapter, token ModelAdapterMinecartTnt"
+ },
+ "cqv": {
+  "name": "ModelAdapterMooshroom",
+  "evidence": "literal 'mooshroom'; shape 1.0 ModelAdapterMooshroom, extends quadruped adapter"
+ },
+ "cqw": {
+  "name": "ModelAdapterOcelot",
+  "evidence": "literals ocelot/back_left_leg/tail2...; token ModelAdapterOcelot"
+ },
+ "cqx": {
+  "name": "ModelAdapterPig",
+  "evidence": "literal 'pig'; shape 1.0 ModelAdapterPig, extends quadruped adapter"
+ },
+ "cqy": {
+  "name": "ModelAdapterPigZombie",
+  "evidence": "literal 'zombie_pigman'; shape 1.0 ModelAdapterPigZombie"
+ },
+ "cqz": {
+  "name": "ModelAdapterQuadruped",
+  "evidence": "literals head/body/leg1-4; shape 1.0 ModelAdapterQuadruped, base of cow/pig/sheep adapters"
+ },
+ "cra": {
+  "name": "ModelAdapterRabbit",
+  "evidence": "shared=12 cov=0.375 margin=3.8 [net/optifine/entity/model/ModelAdapterRabbit]"
+ },
+ "crb": {
+  "name": "ModelAdapterSheep",
+  "evidence": "literal 'sheep'; shape 1.0 ModelAdapterSheep, extends quadruped adapter"
+ },
+ "crc": {
+  "name": "ModelAdapterSheepWool",
+  "evidence": "literals 'sheep_wool' and 'Not a RenderSheep: ' matching OptiFine ModelAdapterSheepWool"
+ },
+ "crd": {
+  "name": "ModelAdapterSign",
+  "evidence": "literals sign/board/stick; shape ModelAdapterSign"
+ },
+ "cre": {
+  "name": "ModelAdapterSilverfish",
+  "evidence": "shared=13 cov=0.565 margin=2.2 [net/optifine/entity/model/ModelAdapterSilverfish]"
+ },
+ "crf": {
+  "name": "ModelAdapterSkeleton",
+  "evidence": "literal 'skeleton'; shape 1.0 ModelAdapterSkeleton, extends biped adapter"
+ },
+ "crg": {
+  "name": "ModelAdapterSlime",
+  "evidence": "shared=4 cov=0.308 margin=3.8 [net/optifine/entity/model/ModelAdapterSlime]"
+ },
+ "crh": {
+  "name": "ModelAdapterSnowman",
+  "evidence": "shared=5 cov=0.333 margin=2.7 [net/optifine/entity/model/ModelAdapterSnowman]"
+ },
+ "cri": {
+  "name": "ModelAdapterSpider",
+  "evidence": "shared=11 cov=0.379 margin=1.9 [net/optifine/entity/model/ModelAdapterSpider]"
+ },
+ "crj": {
+  "name": "ModelAdapterSquid",
+  "evidence": "literals squid/tentacle1-8; shape 1.0 ModelAdapterSquid"
+ },
+ "crk": {
+  "name": "ModelAdapterVillager",
+  "evidence": "literals villager/arms/nose/left_leg...; shape 1.0 ModelAdapterVillager"
+ },
+ "crl": {
+  "name": "ModelAdapterWitch",
+  "evidence": "literals witch/mole/hat/nose...; shape 1.0 ModelAdapterWitch"
+ },
+ "crm": {
+  "name": "ModelAdapterWither",
+  "evidence": "shared=10 cov=0.526 margin=1.7 [net/optifine/entity/model/ModelAdapterWither]"
+ },
+ "crn": {
+  "name": "ModelAdapterWitherSkull",
+  "evidence": "literal 'wither_skull'; shape ModelAdapterWitherSkull"
+ },
+ "cro": {
+  "name": "ModelAdapterWolf",
+  "evidence": "shared=7 cov=0.333 margin=1.5 [net/optifine/entity/model/ModelAdapterWolf]"
+ },
+ "crp": {
+  "name": "ModelAdapterZombie",
+  "evidence": "literal 'zombie'; shape 1.0 ModelAdapterZombie, extends biped adapter"
+ },
+ "crq": {
+  "name": "IModelResolver",
+  "evidence": "interface extends expression resolver with getModelRenderer(String) and model-variable lookup, matches OptiFine IModelResolver"
+ },
+ "crr": {
+  "name": "IRenderResolver",
+  "evidence": "single method expression lookup by name; implemented by RenderResolverEntity/TileEntity, matches OptiFine IRenderResolver"
+ },
+ "crs": {
+  "name": "ModelResolver",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/entity/model/anim/ModelResolver]"
+ },
+ "crt": {
+  "name": "ModelUpdater",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/anim/ModelUpdater]"
+ },
+ "cru": {
+  "name": "ModelVariableFloat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/anim/ModelVariableFloat]"
+ },
+ "crv": {
+  "name": "ModelVariableType",
+  "evidence": "enum POS_X/POS_Y/.../SCALE_Z with 'GetFloat not supported for: ' matches OptiFine ModelVariableType"
+ },
+ "crw": {
+  "name": "ModelVariableUpdater",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/entity/model/anim/ModelVariableUpdater]"
+ },
+ "crx": {
+  "name": "RenderEntityParameterBool",
+  "evidence": "enum of is_alive..is_glowing..is_wet read from RendererLivingEntity.renderEntity; parsed by RenderResolverEntity"
+ },
+ "cry": {
+  "name": "RenderEntityParameterFloat",
+  "evidence": "shared=46 cov=0.657 margin=2.4 [net/optifine/entity/model/anim/RenderEntityParameterFloat]"
+ },
+ "crz": {
+  "name": "RenderResolverEntity",
+  "evidence": "resolves entity parameters by parsing RenderEntityParameterBool then RenderEntityParameterFloat"
+ },
+ "csa": {
+  "name": "RenderResolverTileEntity",
+  "evidence": "IRenderResolver implementation returning null (tile entities have no parameters), matches OptiFine RenderResolverTileEntity"
+ },
+ "csb": {
+  "name": "ConstantFloat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/ConstantFloat]"
+ },
+ "csc": {
+  "name": "ExpressionFloatArrayCached",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/ExpressionFloatArrayCached]"
+ },
+ "csd": {
+  "name": "ExpressionFloatCached",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/ExpressionFloatCached]"
+ },
+ "cse": {
+  "name": "ExpressionParser",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/expr/ExpressionParser]"
+ },
+ "csf": {
+  "name": "ExpressionType",
+  "evidence": "enum FLOAT/FLOAT_ARRAY/BOOL matching OptiFine ExpressionType"
+ },
+ "csg": {
+  "name": "FunctionBool",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/FunctionBool]"
+ },
+ "csh": {
+  "name": "FunctionFloat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/FunctionFloat]"
+ },
+ "csi": {
+  "name": "FunctionFloatArray",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/FunctionFloatArray]"
+ },
+ "csj": {
+  "name": "FunctionType",
+  "evidence": "shared=69 cov=0.704 margin=2.1 [net/optifine/expr/FunctionType]"
+ },
+ "csk": {
+  "name": "IExpression",
+  "evidence": "interface with only getExpressionType(), base of ExpressionType-typed values"
+ },
+ "csl": {
+  "name": "IExpressionBool",
+  "evidence": "interface extends IExpression, adds boolean eval(), default type BOOL"
+ },
+ "csm": {
+  "name": "IExpressionCached",
+  "evidence": "interface with single void reset() method, matches OptiFine IExpressionCached"
+ },
+ "csn": {
+  "name": "IExpressionFloat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/IExpressionFloat]"
+ },
+ "cso": {
+  "name": "IExpressionFloatArray",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/IExpressionFloatArray]"
+ },
+ "csp": {
+  "name": "IExpressionResolver",
+  "evidence": "interface IExpression getExpression(String); extended by IModelResolver, implemented by MacroExpressionResolver"
+ },
+ "csq": {
+  "name": "IParameters",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/IParameters]"
+ },
+ "csr": {
+  "name": "Parameters",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/Parameters]"
+ },
+ "css": {
+  "name": "ParametersVariable",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/ParametersVariable]"
+ },
+ "cst": {
+  "name": "ParseException",
+  "evidence": "exception with (String,Throwable) and (String) constructors, matches OptiFine expr ParseException"
+ },
+ "csu": {
+  "name": "TestExpressions",
+  "evidence": "main() reading stdin and evaluating expressions via parser and IExpressionBool/IExpressionFloat"
+ },
+ "csv": {
+  "name": "Token",
+  "evidence": "immutable pair of token type + text with toString, matches OptiFine expr Token"
+ },
+ "csw": {
+  "name": "TokenParser",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/expr/TokenParser]"
+ },
+ "csx": {
+  "name": "TokenType",
+  "evidence": "shared=18 cov=0.545 margin=3.9 [net/optifine/expr/TokenType]"
+ },
+ "csy": {
+  "name": "GuiAnimationSettingsOF",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/gui/GuiAnimationSettingsOF]"
+ },
+ "csz": {
+  "name": "GuiButtonOF",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/gui/GuiButtonOF]"
+ },
+ "cta": {
+  "name": "GuiChatOF",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/gui/GuiChatOF]"
+ },
+ "ctb": {
+  "name": "GuiDetailSettingsOF",
+  "evidence": "'of.options.detailsTitle' + detail options CLOUDS/RAIN/SKY/STARS/FOG"
+ },
+ "ctc": {
+  "name": "GuiMessage",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/gui/GuiMessage]"
+ },
+ "ctd": {
+  "name": "GuiOptionButtonOF",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/gui/GuiOptionButtonOF]"
+ },
+ "cte": {
+  "name": "GuiOptionSliderOF",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/gui/GuiOptionSliderOF]"
+ },
+ "ctf": {
+  "name": "GuiOtherSettingsOF",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/gui/GuiOtherSettingsOF]"
+ },
+ "ctg": {
+  "name": "GuiPerformanceSettingsOF",
+  "evidence": "shared=10 cov=0.357 margin=1.8 [net/optifine/gui/GuiPerformanceSettingsOF]"
+ },
+ "cth": {
+  "name": "GuiQualitySettingsOF",
+  "evidence": "'of.options.qualityTitle' + quality options MIPMAP/AF/AA/CLEAR_WATER"
+ },
+ "cti": {
+  "name": "GuiScreenCapeOF",
+  "evidence": "unique member layout; shared literals=14 [net/optifine/gui/GuiScreenCapeOF]"
+ },
+ "ctj": {
+  "name": "GuiScreenOF",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/gui/GuiScreenOF]"
+ },
+ "ctk": {
+  "name": "IOptionControl",
+  "evidence": "interface returning GameSettings.Options, used by OptionButton/Quality buttons"
+ },
+ "ctl": {
+  "name": "TooltipManager",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/gui/TooltipManager]"
+ },
+ "ctm": {
+  "name": "TooltipProvider",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/gui/TooltipProvider]"
+ },
+ "ctn": {
+  "name": "TooltipProviderEnumShaderOptions",
+  "evidence": "'of.options.shaders.DOWNLOAD' tooltip text, tooltip provider for shaded enum buttons"
+ },
+ "cto": {
+  "name": "TooltipProviderOptions",
+  "evidence": "builds tooltips from '<option>.tooltip.N' keys and IOptionControl, matches OptiFine TooltipProviderOptions"
+ },
+ "ctp": {
+  "name": "TooltipProviderShaderOptions",
+  "evidence": "unique member layout; shared literals=6 [net/optifine/gui/TooltipProviderShaderOptions]"
+ },
+ "ctq": {
+  "name": "FileDownloadThread",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/http/FileDownloadThread]"
+ },
+ "ctr": {
+  "name": "FileUploadThread",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/http/FileUploadThread]"
+ },
+ "cts": {
+  "name": "HttpListener",
+  "evidence": "finished(request,response)/failed(request,Exception) callbacks used by OptiFine HTTP pipeline"
+ },
+ "ctt": {
+  "name": "HttpPipeline",
+  "evidence": "unique member layout; shared literals=19 [net/optifine/http/HttpPipeline]"
+ },
+ "ctu": {
+  "name": "HttpPipelineConnection",
+  "evidence": "unique member layout; shared literals=13 [net/optifine/http/HttpPipelineConnection]"
+ },
+ "ctv": {
+  "name": "HttpPipelineReceiver",
+  "evidence": "unique member layout; shared literals=7 [net/optifine/http/HttpPipelineReceiver]"
+ },
+ "ctw": {
+  "name": "HttpPipelineRequest",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/http/HttpPipelineRequest]"
+ },
+ "ctx": {
+  "name": "HttpPipelineSender",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/http/HttpPipelineSender]"
+ },
+ "cty": {
+  "name": "OptiFineHttpRequest",
+  "evidence": "OptiFine HTTP request value object"
+ },
+ "ctz": {
+  "name": "OptiFineHttpResponse",
+  "evidence": "OptiFine HTTP response value object"
+ },
+ "cua": {
+  "name": "HttpUtils",
+  "evidence": "unique member layout; shared literals=10 [net/optifine/http/HttpUtils]"
+ },
+ "cub": {
+  "name": "IFileDownloadListener",
+  "evidence": "fileDownloadFinished(String,byte[],Throwable) callback, used by FileDownloadThread"
+ },
+ "cuc": {
+  "name": "IFileUploadListener",
+  "evidence": "explicit fileUploadFinished(String,byte[],Throwable) callback"
+ },
+ "cud": {
+  "name": "BlockModelCustomizer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/model/BlockModelCustomizer]"
+ },
+ "cue": {
+  "name": "BlockModelUtils",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/model/BlockModelUtils]"
+ },
+ "cuf": {
+  "name": "ListQuadsOverlay",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/model/ListQuadsOverlay]"
+ },
+ "cug": {
+  "name": "ModelSprite",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/model/ModelSprite]"
+ },
+ "cuh": {
+  "name": "ModelUtils",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/model/ModelUtils]"
+ },
+ "cui": {
+  "name": "QuadBounds",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/model/QuadBounds]"
+ },
+ "cuj": {
+  "name": "ChunkCacheOF",
+  "evidence": "IBlockAccess wrapper over ChunkCache caching light/blockstate arrays (OptiFine ChunkCacheOF)"
+ },
+ "cuk": {
+  "name": "PlayerControllerOF",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/override/PlayerControllerOF]"
+ },
+ "cul": {
+  "name": "CapeImageBuffer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/player/CapeImageBuffer]"
+ },
+ "cum": {
+  "name": "CapeUtils",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/player/CapeUtils]"
+ },
+ "cun": {
+  "name": "CustomEntityModel",
+  "evidence": "empty ModelBase subclass used as parent for custom model boxes in CustomEntityModelParser"
+ },
+ "cuo": {
+  "name": "PlayerConfiguration",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/player/PlayerConfiguration]"
+ },
+ "cup": {
+  "name": "PlayerConfigurationParser",
+  "evidence": "unique member layout; shared literals=6 [net/optifine/player/PlayerConfigurationParser]"
+ },
+ "cuq": {
+  "name": "PlayerConfigurationReceiver",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/player/PlayerConfigurationReceiver]"
+ },
+ "cur": {
+  "name": "PlayerConfigurations",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/player/PlayerConfigurations]"
+ },
+ "cus": {
+  "name": "PlayerItemModel",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/player/PlayerItemModel]"
+ },
+ "cut": {
+  "name": "PlayerItemParser",
+  "evidence": "shared=48 cov=0.545 margin=2.3 [net/optifine/player/PlayerItemParser]"
+ },
+ "cuu": {
+  "name": "PlayerItemRenderer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/player/PlayerItemRenderer]"
+ },
+ "cuv": {
+  "name": "PlayerItemsLayer",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/player/PlayerItemsLayer]"
+ },
+ "cuw": {
+  "name": "AabbFrame",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/AabbFrame]"
+ },
+ "cux": {
+  "name": "Blender",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/render/Blender]"
+ },
+ "cuy": {
+  "name": "ChunkVisibility",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/ChunkVisibility]"
+ },
+ "cuz": {
+  "name": "CloudRenderer",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/CloudRenderer]"
+ },
+ "cva": {
+  "name": "GlAlphaState",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/GlAlphaState]"
+ },
+ "cvc": {
+  "name": "RenderEnv",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/RenderEnv]"
+ },
+ "cvd": {
+  "name": "VboRange",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/render/VboRange]"
+ },
+ "cve": {
+  "name": "VboRegion",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/render/VboRegion]"
+ },
+ "cvf": {
+  "name": "BlockAlias",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/BlockAlias]"
+ },
+ "cvg": {
+  "name": "BlockAliases",
+  "evidence": "parses /shaders/block.properties and maps block IDs, '[Shaders] Parsing block mappings: '"
+ },
+ "cvh": {
+  "name": "ClippingHelperShadow",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/ClippingHelperShadow]"
+ },
+ "cvi": {
+  "name": "CustomTexture",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/CustomTexture]"
+ },
+ "cvj": {
+  "name": "CustomTextureLocation",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/CustomTextureLocation]"
+ },
+ "cvk": {
+  "name": "CustomTextureRaw",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/CustomTextureRaw]"
+ },
+ "cvl": {
+  "name": "DefaultTexture",
+  "evidence": "AbstractTexture loading a 1x1 GL texture via ShadersTex, matches OptiFine DefaultTexture"
+ },
+ "cvm": {
+  "name": "EntityAliases",
+  "evidence": "parses /shaders/entity.properties, '[Shaders] Parsing entity mappings: '"
+ },
+ "cvn": {
+  "name": "FlipTextures",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/FlipTextures]"
+ },
+ "cvo": {
+  "name": "HFNoiseTexture",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/HFNoiseTexture]"
+ },
+ "cvp": {
+  "name": "ICustomTexture",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/ICustomTexture]"
+ },
+ "cvq": {
+  "name": "IShaderPack",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/IShaderPack]"
+ },
+ "cvr": {
+  "name": "ItemAliases",
+  "evidence": "parses /shaders/item.properties, '[Shaders] Parsing item mappings: '"
+ },
+ "cvs": {
+  "name": "Iterator3d",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/Iterator3d]"
+ },
+ "cvt": {
+  "name": "IteratorAxis",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/IteratorAxis]"
+ },
+ "cvu": {
+  "name": "IteratorRenderChunks",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/IteratorRenderChunks]"
+ },
+ "cvv": {
+  "name": "MultiTexID",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/MultiTexID]"
+ },
+ "cvw": {
+  "name": "Program",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/shaders/Program]"
+ },
+ "cvx": {
+  "name": "ProgramStack",
+  "evidence": "push/pop Deque<Program> with 'Program stack overflow: '/'Program stack empty'"
+ },
+ "cvy": {
+  "name": "ProgramType",
+  "evidence": "shader program type enum: shadow/gbuffers/deferred/composite"
+ },
+ "cvz": {
+  "name": "Programs",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/Programs]"
+ },
+ "cwa": {
+  "name": "SMCLog",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/SMCLog]"
+ },
+ "cwb": {
+  "name": "SMath",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/SMath]"
+ },
+ "cwc": {
+  "name": "SVertexAttrib",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/SVertexAttrib]"
+ },
+ "cwd": {
+  "name": "SVertexBuilder",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/SVertexBuilder]"
+ },
+ "cwe": {
+  "name": "SVertexFormat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/SVertexFormat]"
+ },
+ "cwf": {
+  "name": "ShaderPackDefault",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/ShaderPackDefault]"
+ },
+ "cwg": {
+  "name": "ShaderPackFolder",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/ShaderPackFolder]"
+ },
+ "cwh": {
+  "name": "ShaderPackNone",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/ShaderPackNone]"
+ },
+ "cwi": {
+  "name": "ShaderPackZip",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/shaders/ShaderPackZip]"
+ },
+ "cwj": {
+  "name": "ShaderProgramData",
+  "evidence": "unique member layout; shared literals=74 [net/optifine/shaders/ShaderProgramData]"
+ },
+ "cwk": {
+  "name": "ShaderUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/ShaderUtils]"
+ },
+ "cwl": {
+  "name": "Shaders",
+  "evidence": "unique member layout; shared literals=406 [net/optifine/shaders/Shaders]"
+ },
+ "cwm": {
+  "name": "ShadersRender",
+  "evidence": "unique member layout; shared literals=29 [net/optifine/shaders/ShadersRender]"
+ },
+ "cwn": {
+  "name": "ShadersTex",
+  "evidence": "unique member layout; shared literals=3 [net/optifine/shaders/ShadersTex]"
+ },
+ "cwo": {
+  "name": "ShadowUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/ShadowUtils]"
+ },
+ "cwp": {
+  "name": "SimpleShaderTexture",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/shaders/SimpleShaderTexture]"
+ },
+ "cwq": {
+  "name": "EnumShaderOption",
+  "evidence": "shared=62 cov=0.838 margin=3.2 [net/optifine/shaders/config/EnumShaderOption]"
+ },
+ "cwr": {
+  "name": "ExpressionShaderOptionSwitch",
+  "evidence": "IExpressionBool whose eval reads ShaderOptionSwitch value via Config.parseBoolean"
+ },
+ "cws": {
+  "name": "MacroExpressionResolver",
+  "evidence": "IExpressionResolver handling 'defined_' macro guard and 'Unknown macro value: '"
+ },
+ "cwt": {
+  "name": "MacroProcessor",
+  "evidence": "unique member layout; shared literals=3 [net/optifine/shaders/config/MacroProcessor]"
+ },
+ "cwu": {
+  "name": "MacroState",
+  "evidence": "unique member layout; shared literals=17 [net/optifine/shaders/config/MacroState]"
+ },
+ "cwv": {
+  "name": "Property",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/config/Property]"
+ },
+ "cww": {
+  "name": "PropertyDefaultFastFancyOff",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/shaders/config/PropertyDefaultFastFancyOff]"
+ },
+ "cwx": {
+  "name": "PropertyDefaultTrueFalse",
+  "evidence": "unique member layout; shared literals=6 [net/optifine/shaders/config/PropertyDefaultTrueFalse]"
+ },
+ "cwy": {
+  "name": "RenderScale",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/config/RenderScale]"
+ },
+ "cwz": {
+  "name": "ShaderScreen",
+  "evidence": "holder of name + ShaderOption[] + column count built from 'screen.' properties by ShaderPackParser"
+ },
+ "cxa": {
+  "name": "ShaderLine",
+  "evidence": "unique member layout; shared literals=7 [net/optifine/shaders/config/ShaderLine]"
+ },
+ "cxb": {
+  "name": "ShaderMacro",
+  "evidence": "name/value pair rendering '#define name value', matches OptiFine ShaderMacro"
+ },
+ "cxc": {
+  "name": "ShaderMacros",
+  "evidence": "shared=36 cov=0.655 margin=16.9 [net/optifine/shaders/config/ShaderMacros]"
+ },
+ "cxd": {
+  "name": "ShaderOption",
+  "evidence": "unique member layout; shared literals=5 [net/optifine/shaders/config/ShaderOption]"
+ },
+ "cxe": {
+  "name": "ShaderOptionProfile",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/shaders/config/ShaderOptionProfile]"
+ },
+ "cxf": {
+  "name": "ShaderOptionResolver",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/config/ShaderOptionResolver]"
+ },
+ "cxg": {
+  "name": "ShaderOptionRest",
+  "evidence": "ShaderOption subclass passing (name, name, null, {null}, null, null) for the '<rest>' wildcard option"
+ },
+ "cxh": {
+  "name": "ShaderOptionScreen",
+  "evidence": "ShaderOption subclass with 'screen.' name/comment lookups, instantiated for [screen] entries"
+ },
+ "cxi": {
+  "name": "ShaderOptionSwitch",
+  "evidence": "unique member layout; shared literals=8 [net/optifine/shaders/config/ShaderOptionSwitch]"
+ },
+ "cxj": {
+  "name": "ShaderOptionSwitchConst",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/shaders/config/ShaderOptionSwitchConst]"
+ },
+ "cxk": {
+  "name": "ShaderOptionVariable",
+  "evidence": "unique member layout; shared literals=9 [net/optifine/shaders/config/ShaderOptionVariable]"
+ },
+ "cxl": {
+  "name": "ShaderOptionVariableConst",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/shaders/config/ShaderOptionVariableConst]"
+ },
+ "cxm": {
+  "name": "ShaderPackParser",
+  "evidence": "shared=80 cov=0.479 margin=2.1 [net/optifine/shaders/config/ShaderPackParser]"
+ },
+ "cxn": {
+  "name": "ShaderParser",
+  "evidence": "unique member layout; shared literals=20 [net/optifine/shaders/config/ShaderParser]"
+ },
+ "cxo": {
+  "name": "ShaderProfile",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/config/ShaderProfile]"
+ },
+ "cxp": {
+  "name": "GuiButtonDownloadShaders",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/shaders/gui/GuiButtonDownloadShaders]"
+ },
+ "cxq": {
+  "name": "GuiButtonEnumShaderOption",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/gui/GuiButtonEnumShaderOption]"
+ },
+ "cxr": {
+  "name": "GuiButtonShaderOption",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/gui/GuiButtonShaderOption]"
+ },
+ "cxs": {
+  "name": "GuiShaderOptions",
+  "evidence": "unique member layout; shared literals=8 [net/optifine/shaders/gui/GuiShaderOptions]"
+ },
+ "cxt": {
+  "name": "GuiShaders",
+  "evidence": "unique member layout; shared literals=35 [net/optifine/shaders/gui/GuiShaders]"
+ },
+ "cxu": {
+  "name": "GuiSliderShaderOption",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/gui/GuiSliderShaderOption]"
+ },
+ "cxv": {
+  "name": "GuiSlotShaders",
+  "evidence": "shared=8 cov=0.296 margin=3.7 [net/optifine/shaders/gui/GuiSlotShaders]"
+ },
+ "cxw": {
+  "name": "CustomUniform",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/CustomUniform]"
+ },
+ "cxx": {
+  "name": "CustomUniforms",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/CustomUniforms]"
+ },
+ "cxy": {
+  "name": "ShaderExpressionResolver",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderExpressionResolver]"
+ },
+ "cxz": {
+  "name": "ShaderParameterBool",
+  "evidence": "shader parameter bool enum (no IS_GLOWING) consumed by ShaderExpressionResolver/values()"
+ },
+ "cya": {
+  "name": "ShaderParameterFloat",
+  "evidence": "shared=60 cov=0.706 margin=10.2 [net/optifine/shaders/uniform/ShaderParameterFloat]"
+ },
+ "cyb": {
+  "name": "ShaderParameterIndexed",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderParameterIndexed]"
+ },
+ "cyc": {
+  "name": "ShaderUniform1f",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform1f]"
+ },
+ "cyd": {
+  "name": "ShaderUniform1i",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform1i]"
+ },
+ "cye": {
+  "name": "ShaderUniform2f",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform2f]"
+ },
+ "cyf": {
+  "name": "ShaderUniform2i",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform2i]"
+ },
+ "cyg": {
+  "name": "ShaderUniform3f",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform3f]"
+ },
+ "cyh": {
+  "name": "ShaderUniform4f",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform4f]"
+ },
+ "cyi": {
+  "name": "ShaderUniform4i",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniform4i]"
+ },
+ "cyj": {
+  "name": "ShaderUniformBase",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniformBase]"
+ },
+ "cyk": {
+  "name": "ShaderUniformM4",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniformM4]"
+ },
+ "cyl": {
+  "name": "ShaderUniforms",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/ShaderUniforms]"
+ },
+ "cym": {
+  "name": "Smoother",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/shaders/uniform/Smoother]"
+ },
+ "cyn": {
+  "name": "UniformType",
+  "evidence": "shared=15 cov=0.375 margin=2.7 [net/optifine/shaders/uniform/UniformType]"
+ },
+ "cyo": {
+  "name": "InternalFormat",
+  "evidence": "GL internal format enum R8=33321/RGBA8=32856..., matches OptiFine net/optifine/texture InternalFormat"
+ },
+ "cyp": {
+  "name": "PixelFormat",
+  "evidence": "shared=8 cov=0.421 margin=2.4 [net/optifine/texture/PixelFormat]"
+ },
+ "cyq": {
+  "name": "PixelType",
+  "evidence": "shared=15 cov=0.5 margin=2.9 [net/optifine/texture/PixelType]"
+ },
+ "cyr": {
+  "name": "TextureType",
+  "evidence": "GL texture target enum TEXTURE_1D/2D/3D/RECTANGLE with GL ids"
+ },
+ "cys": {
+  "name": "ArrayCache",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/util/ArrayCache]"
+ },
+ "cyt": {
+  "name": "OptiFineArrayUtils",
+  "evidence": "unique member layout; shared literals=4 [net/optifine/util/ArrayUtils]"
+ },
+ "cyu": {
+  "name": "CacheLocal",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CacheLocal]"
+ },
+ "cyv": {
+  "name": "CacheLocalByte",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CacheLocalByte]"
+ },
+ "cyw": {
+  "name": "CacheObjectArray",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CacheObjectArray]"
+ },
+ "cyx": {
+  "name": "ChunkUtils",
+  "evidence": "static hasEntities(Chunk) helper, matches OptiFine ChunkUtils"
+ },
+ "cyy": {
+  "name": "CompactArrayList",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CompactArrayList]"
+ },
+ "cyz": {
+  "name": "CompoundKey",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CompoundKey]"
+ },
+ "cza": {
+  "name": "CounterInt",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/CounterInt]"
+ },
+ "czb": {
+  "name": "DisplayModeComparator",
+  "evidence": "Comparator over DisplayMode ordering by width/height/frequency/bpp like OptiFine DisplayModeComparator"
+ },
+ "czc": {
+  "name": "EntityUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/EntityUtils]"
+ },
+ "czd": {
+  "name": "FontUtils",
+  "evidence": "unique member layout; shared literals=8 [net/optifine/util/FontUtils]"
+ },
+ "cze": {
+  "name": "FrameEvent",
+  "evidence": "Map<String,Integer> keyed cooldown compared against entityRenderer.frameCount"
+ },
+ "czf": {
+  "name": "IntArray",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/IntArray]"
+ },
+ "czg": {
+  "name": "IntegratedServerUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/IntegratedServerUtils]"
+ },
+ "czh": {
+  "name": "IteratorCache",
+  "evidence": "pools reusable list iterators with 'Iterator still used, oldList: ' guard"
+ },
+ "czi": {
+  "name": "Json",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/Json]"
+ },
+ "czj": {
+  "name": "KeyUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/KeyUtils]"
+ },
+ "czk": {
+  "name": "LinkedElementList",
+  "evidence": "custom doubly-linked list with element nodes"
+ },
+ "czl": {
+  "name": "LinkedListTest",
+  "evidence": "main() stress test of OptiFine LinkedList with 'Add first: '/'Wrong size, linked: '"
+ },
+ "czm": {
+  "name": "LockCounter",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/LockCounter]"
+ },
+ "czn": {
+  "name": "LongSupplier",
+  "evidence": "functional interface with long getAsLong(), matches OptiFine util LongSupplier"
+ },
+ "czo": {
+  "name": "MathUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/MathUtils]"
+ },
+ "czp": {
+  "name": "MathUtilsTest",
+  "evidence": "unique member layout; shared literals=1 [net/optifine/util/MathUtilsTest]"
+ },
+ "czq": {
+  "name": "MemoryMonitor",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/MemoryMonitor]"
+ },
+ "czr": {
+  "name": "NativeMemory",
+  "evidence": "unique member layout; shared literals=8 [net/optifine/util/NativeMemory]"
+ },
+ "czs": {
+  "name": "NumUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/NumUtils]"
+ },
+ "czt": {
+  "name": "PropertiesOrdered",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/PropertiesOrdered]"
+ },
+ "czu": {
+  "name": "RenderChunkUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/RenderChunkUtils]"
+ },
+ "czv": {
+  "name": "ResUtils",
+  "evidence": "unique member layout; shared literals=2 [net/optifine/util/ResUtils]"
+ },
+ "czw": {
+  "name": "SmoothFloat",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/SmoothFloat]"
+ },
+ "czx": {
+  "name": "StrUtils",
+  "evidence": "large static string helper set (split/removePrefix/trim/equalsMask) matching OptiFine StrUtils"
+ },
+ "czy": {
+  "name": "TextureUtils",
+  "evidence": "unique member layout; shared literals=79 [net/optifine/util/TextureUtils]"
+ },
+ "czz": {
+  "name": "TileEntityUtils",
+  "evidence": "unique member layout; shared literals=0 [net/optifine/util/TileEntityUtils]"
+ },
+ "daa": {
+  "name": "TimedEvent",
+  "evidence": "static Map<String,Long> cooldown keyed by name+millis, matches OptiFine TimedEvent"
+ },
+ "dab": {
+  "name": "TinyLogThreadContextMap",
+  "evidence": "log4j CleanableThreadContextMap backed by tinylog ContextProvider"
+ },
+ "dac": {
+  "name": "TinyLogLogger",
+  "evidence": "log4j AbstractLogger delegating to tinylog LoggingProvider"
+ },
+ "dad": {
+  "name": "TinyLogLoggerContext",
+  "evidence": "log4j LoggerContext returning the tinylog-backed Logger instances"
+ },
+ "dae": {
+  "name": "TinyLogLoggerContextFactory",
+  "evidence": "log4j LoggerContextFactory returning the singleton tinylog context"
+ },
+ "daf": {
+  "name": "TinyLogProvider",
+  "evidence": "log4j spi Provider with super(15, \"2.6.0\", TinyLogLoggerContextFactory, TinyLogThreadContextMap)"
+ },
+ "dd": {
+  "name": "DiscordBackdropTextSupplier",
+  "evidence": "Supplier<String> 'Playing with Moon 4.0/<hash>' bound as big-image 'backdrop' asset text in RPC config"
+ },
+ "de": {
+  "name": "DiscordDescriptionSupplier",
+  "evidence": "adp content 'In menu'/'Playing on <ip>' used as RPC description via adn.b(...)"
+ },
+ "df": {
+  "name": "DiscordStateSupplier",
+  "evidence": "adp content '<enabled>/<total> modules enabled' used as RPC state via adn.a(...)"
+ },
+ "dh": {
+  "name": "CancellableEvent",
+  "evidence": "Event subclass holding cancelled flag with getter/setter; base of PacketEvent, AttackEvent, ChatSendEvent"
+ },
+ "dj": {
+  "name": "Render2DEvent",
+  "evidence": "2D overlay render event"
+ },
+ "dl": {
+  "name": "TabCompleteEvent",
+  "evidence": "published by GuiChat tab handler with chat text, mutable completion and applied flag; CommandCompleter fills it"
+ },
+ "dm": {
+  "name": "ChatSendEvent",
+  "evidence": "published by EntityPlayerSP.sendChatMessage with message; CommandHandler cancels and executes '.' commands"
+ },
+ "dn": {
+  "name": "AuraCheckEvent",
+  "evidence": "cancellable empty event published by KillAura before acting; Scaffold/BedBreaker/InventoryManager/Flight cancel it to suppress aura"
+ },
+ "dp": {
+  "name": "ArraylistUpdateEvent",
+  "evidence": "published when HUD name-formatting/suffix settings change so HudModuleList re-sorts and resizes"
+ },
+ "ds": {
+  "name": "MovementInputEvent",
+  "evidence": "carries moveForward/moveStrafing/yaw; published by Speed/TargetStrafe to modify movement input"
+ },
+ "dt": {
+  "name": "TickbaseEvent",
+  "evidence": "published by Tickbase references when the tick-shift counter reaches zero; KillAura flushes queued clicks on it"
+ },
+ "du": {
+  "name": "ModuleListEvent",
+  "evidence": "HUD event carrying category and toggle state for the module list"
+ },
+ "dv": {
+  "name": "AttackEvent",
+  "evidence": "attack event carrying the target entity"
+ },
+ "dw": {
+  "name": "HeldItemSlotEvent",
+  "evidence": "carries inventory.currentItem and is published by item attribute lookups; BedBreaker overrides it to the bed slot"
+ },
+ "dx": {
+  "name": "HitBoxEvent",
+  "evidence": "HitBox module expands the entity bounding box through this event (published in the entity renderer with entity width)."
+ },
+ "dy": {
+  "name": "CurrentSlotEvent",
+  "evidence": "Published from inventory scroll handling and the player renderer; exposes the current hotbar slot and lets modules set it."
+ },
+ "dz": {
+  "name": "SlotChangeEvent",
+  "evidence": "Cancellable hotbar slot change event published by Minecraft.runTick / InventoryPlayer; AutoTool and ScaffoldWalk cancel it for silent switching."
+ },
+ "ea": {
+  "name": "HurtCamEvent",
+  "evidence": "Cancellable event published in EntityRenderer.setupCameraTransform when the player is hurt; Camera cancels it for NoHurtCam."
+ },
+ "eb": {
+  "name": "BlockingAttackEvent",
+  "evidence": "Published in Minecraft.runTick when attacking while blocking; cancelling skips the attack (KillAura ignore-blocking)."
+ },
+ "ec": {
+  "name": "ClientTickEvent",
+  "evidence": "Cancellable event published at the start of Minecraft.runTick before input/item handling; ScaffoldWalk uses it for per-tick block placement."
+ },
+ "ed": {
+  "name": "ServerJoinEvent",
+  "evidence": "Published when connecting to a server or starting a local world (host string + singleplayer flag); SessionInformation resets session stats."
+ },
+ "ee": {
+  "name": "JumpEvent",
+  "evidence": "Cancellable event published in EntityLivingBase.jump before jumping; Speed/NoFall modules cancel it to control jumps."
+ },
+ "ef": {
+  "name": "MovementYawEvent",
+  "evidence": "Published in EntityPlayerSP movement code with the movement yaw; KillAura rewrites it to correct movement direction."
+ },
+ "eg": {
+  "name": "MoveEvent",
+  "evidence": "Published from Entity.move with x/y/z, forward, strafe and yaw; handlers set speed, y and rotation, used by all movement modules."
+ },
+ "eh": {
+  "name": "PlayerInfoEvent",
+  "evidence": "Published from NetworkPlayerInfo when a game profile/ping response arrives; AntiBot records response time per entity."
+ },
+ "ei": {
+  "name": "CollisionBoxEvent",
+  "evidence": "Published from World.getCollisionBoxes with block, position and mutable AABB list; NoFall/Flight modules add collision boxes."
+ },
+ "ej": {
+  "name": "RotationEvent",
+  "evidence": "Published before look-vector calculation with yaw/pitch; KillAura and ScaffoldWalk override rotations for silent aim."
+ },
+ "ek": {
+  "name": "PostRenderEvent",
+  "evidence": "Published at the end of EntityRenderer.updateCameraAndRender; NotificationRenderer and RenderProfiler draw overlays there."
+ },
+ "el": {
+  "name": "HudDrawEvent",
+  "evidence": "Published at the start of the render frame in EntityRenderer.updateCameraAndRender; the HUD module draws the client HUD."
+ },
+ "em": {
+  "name": "ReachEvent",
+  "evidence": "Published during entity ray-trace with reach distance and pointed entity; KillAura/Reach modules modify the reach."
+ },
+ "en": {
+  "name": "SafeWalkEvent",
+  "evidence": "Published in Entity.moveEntity when about to walk off an edge; SafeWalk/ScaffoldWalk cancel it to stop at edges."
+ },
+ "eo": {
+  "name": "NoSlowDownEvent",
+  "evidence": "Published in movement input handling with a NoSlowDown reason enum (ITEM/SNEAKING/SPRINTING/BLOCKS); NoSlowDown module cancels the slowdown."
+ },
+ "ep": {
+  "name": "InputMoveEvent",
+  "evidence": "Published in EntityPlayerSP.onLivingUpdate with moveForward; KillAura/ScaffoldWalk rewrite forward input for silent movement correction."
+ },
+ "eq": {
+  "name": "AttributeUpdateEvent",
+  "evidence": "Published from NetHandlerPlayClient.handleEntityProperties for the local player; Disabler cancels it while sprinting."
+ },
+ "er": {
+  "name": "StepEvent",
+  "evidence": "Published in Entity.moveEntity around step-height changes with entity, height and pre/post flag; Step module adjusts step height."
+ },
+ "es": {
+  "name": "StrafeEvent",
+  "evidence": "Published in Entity.moveFlying with yaw, forward and strafe; KillAura/ScaffoldWalk/Speed modify strafe input."
+ },
+ "eu": {
+  "name": "TimerEvent",
+  "evidence": "Published from Timer.updateTimer with requested pause ticks; Tickbase module pauses/extends ticks through it."
+ },
+ "ev": {
+  "name": "UpdateEvent",
+  "evidence": "Cancellable PRE/POST/BEFORE player update event with position, rotation and onGround used by nearly every module."
+ },
+ "ew": {
+  "name": "VelocityEvent",
+  "evidence": "Published for S12 entity velocity and explosions with a motion vector; Velocity modes cancel/modify knockback."
+ },
+ "ex": {
+  "name": "ChatRenderEvent",
+  "evidence": "Cancellable event published in IngameGUI.renderGameOverlay before chat rendering; CustomMinecraft hides chat."
+ },
+ "ey": {
+  "name": "ScoreboardRenderEvent",
+  "evidence": "Published when rendering the scoreboard objective; CustomMinecraft cancels to hide the scoreboard."
+ },
+ "ez": {
+  "name": "KeyStateEvent",
+  "evidence": "Published from KeyBinding.setKeyBindState with key code and pressed state; cancelling prevents the key state change."
+ },
+ "fc": {
+  "name": "EmptyEvent",
+  "evidence": "empty unused event class"
+ },
+ "fd": {
+  "name": "UseItemEvent",
+  "evidence": "Cancellable event published in Minecraft.clickMouse before right-click item use; cancelling prevents use."
+ },
+ "ff": {
+  "name": "TeleportEvent",
+  "evidence": "Published on S08PacketPlayerPosLook (teleport) with flags controlling motion reset and silent rotation."
+ },
+ "fg": {
+  "name": "ItemUseRenderEvent",
+  "evidence": "Published in ItemRenderer.renderItemInFirstPerson for the held item; KillAura forces the use/block pose while auto-blocking."
+ },
+ "fh": {
+  "name": "GuiScaleEvent",
+  "evidence": "Published from GuiOptions when the GUI scale changes; ScaledResolution and Camera refresh cached values."
+ },
+ "fi": {
+  "name": "CrosshairRenderEvent",
+  "evidence": "Published in IngameGUI.renderGameOverlay right before the 16x16 crosshair is drawn; Camera cancels to limit HUD FPS."
+ },
+ "fj": {
+  "name": "CurrentItemEvent",
+  "evidence": "Published from InventoryPlayer.getCurrentItem; AutoTool/ScaffoldWalk/ThePit override the selected item stack."
+ },
+ "fk": {
+  "name": "PostBlurRenderEvent",
+  "evidence": "Published after the blur pass in BlurRenderer/EffectsManager; Nametags and Trajectories render 2D elements at this point."
+ },
+ "fn": {
+  "name": "BlurRenderEvent",
+  "evidence": "event that runs the blur renderer pass"
+ },
+ "fo": {
+  "name": "AchievementRenderEvent",
+  "evidence": "Cancellable event published before achievement toast rendering; Camera hides achievements."
+ },
+ "fp": {
+  "name": "ArmorRenderEvent",
+  "evidence": "Published from LayerArmorBase with the entity; ModelModifier cancels it to hide armor."
+ },
+ "fq": {
+  "name": "BlindnessEvent",
+  "evidence": "Published in EntityRenderer when the player has blindness; AntiBlind cancels the blindness overlay."
+ },
+ "fr": {
+  "name": "BossBarRenderEvent",
+  "evidence": "Published before boss health bar rendering in IngameGUI; Camera hides the boss bar."
+ },
+ "fs": {
+  "name": "ModelRenderEvent",
+  "evidence": "Published from RendererLivingEntity before model rendering with entity, model and limb angles; Backtrack and modifier modules cancel it."
+ },
+ "ft": {
+  "name": "HudFrameEvent",
+  "evidence": "Published at the start of the HUD layer in IngameGUI before crosshair/overlay; Camera uses it to skip HUD frames."
+ },
+ "fu": {
+  "name": "HotbarRenderEvent",
+  "evidence": "Published at the start of hotbar rendering in IngameGUI; Camera cancels it to limit HUD FPS."
+ },
+ "fv": {
+  "name": "EntityLayerRenderEvent",
+  "evidence": "Published from RendererLivingEntity after the main model, before layer renderers (armor/held items); cancelling skips layers."
+ },
+ "fw": {
+  "name": "LivingEntityRenderEvent",
+  "evidence": "Published from RendererLivingEntity before model setup; lets modules toggle riding/child state and cancel entity rendering."
+ },
+ "fx": {
+  "name": "EntityRenderEvent",
+  "evidence": "Published from Renderer.doRender before rendering any entity; ESP/Nametags/Camera cancel to hide entities."
+ },
+ "fy": {
+  "name": "NameTagRenderEvent",
+  "evidence": "Published from Renderer.renderName for players; Backtrack/Nametags/Camera cancel vanilla nametags."
+ },
+ "fz": {
+  "name": "RenderTickEvent",
+  "evidence": "Published PRE/POST around each render frame in Minecraft.runGameLoop; Blink/PingSpoof/Backtrack flush queued packets."
+ },
+ "ga": {
+  "name": "TileEntityRenderEvent",
+  "evidence": "Published from TileEntityRendererDispatcher before rendering a tile entity; Camera culls distant/occluded tile entities."
+ },
+ "gb": {
+  "name": "TitleRenderEvent",
+  "evidence": "Published before title/subtitle rendering in IngameGUI; Camera hides titles."
+ },
+ "gc": {
+  "name": "CameraPositionEvent",
+  "evidence": "Published in EntityRenderer before applying camera position; permits overriding x/y/z of the camera/player position."
+ },
+ "gd": {
+  "name": "ScreenOverlayEvent",
+  "evidence": "Published before the screen overlay (portal/pumpkin) rendering in IngameGUI; Camera cancels to limit HUD FPS."
+ },
+ "ge": {
+  "name": "ResolutionEvent",
+  "evidence": "Published from Minecraft when display size/fullscreen changes; ScaledResolution and Camera recompute dimensions."
+ },
+ "gy": {
+  "name": "SoundType",
+  "evidence": "Unused root enum with a single SOUND constant; role could not be determined beyond sound-related naming."
+ },
+ "gz": {
+  "name": "BotCheckData",
+  "evidence": "Per-entity AntiBot record (timestamp, entity id, spawn distance, ticks, animation/movement flags) stored in AntiBot maps."
+ },
+ "ha": {
+  "name": "ClickInterval",
+  "evidence": "Click-delay accumulator with fractional carry used by AutoClicker and KillAura click scheduling."
+ },
+ "hb": {
+  "name": "CriticalsNcpMode",
+  "evidence": "Criticals mode NCP: sends small position packets before a hit (ModuleReference<Criticals>)."
+ },
+ "hc": {
+  "name": "CriticalsVerusMode",
+  "evidence": "Criticals mode VERUS: jump offsets on the update event before an attack (ModuleReference<Criticals>)."
+ },
+ "hd": {
+  "name": "CriticalsVulcanMode",
+  "evidence": "Criticals mode VULCAN: smaller jump offsets on the update event (ModuleReference<Criticals>)."
+ },
+ "he": {
+  "name": "AutoBlockHandler",
+  "evidence": "Abstract auto-block template with per-mode hooks; subclasses are KillAura AutoBlockMode/ClickAutoBlockMode implementations."
+ },
+ "hf": {
+  "name": "ClickScheduler",
+  "evidence": "KillAura attack scheduler: CPS, click patterns, hurt-time sync and click timing."
+ },
+ "hg": {
+  "name": "RotationManager",
+  "evidence": "KillAura rotation engine: computes rotations, randomization, smoothing and circular offsets."
+ },
+ "hh": {
+  "name": "TargetSelector",
+  "evidence": "KillAura target finder: filters entities, friends, AntiBot/Teams and delegates to selection strategies."
+ },
+ "hi": {
+  "name": "AttackSyncAutoBlock",
+  "evidence": "ClickAutoBlockMode ATTACK_SYNC implementation."
+ },
+ "hj": {
+  "name": "FakeAutoBlock",
+  "evidence": "AutoBlockMode/ClickAutoBlockMode FAKE implementation: no packets, just state."
+ },
+ "hk": {
+  "name": "HoldAutoBlock",
+  "evidence": "ClickAutoBlockMode HOLD implementation: keeps the use key held."
+ },
+ "hl": {
+  "name": "HurtTimeAutoBlock",
+  "evidence": "ClickAutoBlockMode HURT_TIME implementation: blocks based on target hurt time."
+ },
+ "hm": {
+  "name": "InvalidAutoBlock",
+  "evidence": "AutoBlockMode INVALID implementation using an invalid block placement packet."
+ },
+ "hn": {
+  "name": "OptimizedAutoBlock",
+  "evidence": "ClickAutoBlockMode OPTIMIZED implementation using timing heuristics."
+ },
+ "ho": {
+  "name": "PostAutoBlock",
+  "evidence": "AutoBlockMode POST implementation: sends use item after the update."
+ },
+ "hp": {
+  "name": "PreAutoBlock",
+  "evidence": "AutoBlockMode PRE implementation: sends use item before the update."
+ },
+ "hq": {
+  "name": "SpoofAutoBlock",
+  "evidence": "AutoBlockMode SPOOF implementation: spoofs held-item packets."
+ },
+ "hr": {
+  "name": "WatchdogAutoBlock",
+  "evidence": "AutoBlockMode WATCHDOG implementation with version checks and watchdog packets."
+ },
+ "hs": {
+  "name": "EntitySorter",
+  "evidence": "Interface for KillAura target comparators (Comparator<Entity>)."
+ },
+ "ht": {
+  "name": "DistanceSorter",
+  "evidence": "KillAura SortingType DISTANCE comparator by distance to player."
+ },
+ "hu": {
+  "name": "FovSorter",
+  "evidence": "KillAura SortingType FOV comparator by angular difference."
+ },
+ "hv": {
+  "name": "HealthSorter",
+  "evidence": "KillAura SortingType HEALTH comparator by entity health."
+ },
+ "hw": {
+  "name": "DynamicTargetSelector",
+  "evidence": "KillAura SelectionMode DYNAMIC strategy: picks the closest hittable target."
+ },
+ "hx": {
+  "name": "SingleTargetSelector",
+  "evidence": "KillAura SelectionMode SINGLE strategy: prioritizes TargetManager targets then sorts."
+ },
+ "hy": {
+  "name": "SwitchTargetSelector",
+  "evidence": "KillAura SelectionMode SWITCH strategy: cycles targets on a delay."
+ },
+ "hz": {
+  "name": "TargetSelectionStrategy",
+  "evidence": "Abstract base for KillAura target selection strategies (SINGLE/SWITCH/DYNAMIC)."
+ },
+ "ia": {
+  "name": "VelocityDelayedMode",
+  "evidence": "Velocity mode DELAYED: queues and replays knockback after a timeout."
+ },
+ "ib": {
+  "name": "VelocityGrimMode",
+  "evidence": "Velocity mode Grim (2.0): delays transaction packets and cancels explosion knockback."
+ },
+ "ic": {
+  "name": "VelocityJumpMode",
+  "evidence": "Velocity mode JUMP: re-presses jump after knockback."
+ },
+ "id": {
+  "name": "VelocityNormalMode",
+  "evidence": "Velocity mode NORMAL: scales horizontal/vertical knockback with optional delay."
+ },
+ "ie": {
+  "name": "VelocityWatchdogMode",
+  "evidence": "Velocity mode WATCHDOG: modifies vertical motion after knockback."
+ },
+ "ig": {
+  "name": "WTapLegitMode",
+  "evidence": "WTap mode LEGIT: stops player movement on hit using hurt-time timing."
+ },
+ "in": {
+  "name": "BlinkRangeTracker",
+  "evidence": "Blink helper that detects attack/range/W-tap conditions and signals when to flush queued packets."
+ },
+ "io": {
+  "name": "ServerPlayerState",
+  "evidence": "Tracks last server-side position, rotation and sneaking from C03/C0B packets for Blink."
+ },
+ "ip": {
+  "name": "BlinkTargetPlayer",
+  "evidence": "Blink field hR stores C02 attack target player, cleared on flush; passes to in"
+ },
+ "iq": {
+  "name": "DisablerDev",
+  "evidence": "Disabler.Mode.DEV entry 'Dev'"
+ },
+ "ir": {
+  "name": "DisablerSentinel",
+  "evidence": "Disabler.Mode.SENTINEL entry"
+ },
+ "is": {
+  "name": "DisablerTeleport",
+  "evidence": "Disabler.Mode.TELEPORT entry"
+ },
+ "it": {
+  "name": "DisablerUniverso",
+  "evidence": "Disabler.Mode.UNIVERSO_CRAFT entry"
+ },
+ "iu": {
+  "name": "DisablerVulcan",
+  "evidence": "Disabler.Mode.VULCAN entry"
+ },
+ "iv": {
+  "name": "TickbasePast",
+  "evidence": "Tickbase.Mode.BLINK 'Past (Experimental)' entry"
+ },
+ "iw": {
+  "name": "TickbaseNormal",
+  "evidence": "Tickbase.Mode.NORMAL entry"
+ },
+ "ix": {
+  "name": "TickbaseReversed",
+  "evidence": "Tickbase.Mode.REVERSE entry"
+ },
+ "jj": {
+  "name": "AntiVoidBoost",
+  "evidence": "AntiVoid.Mode.BOOST entry"
+ },
+ "jk": {
+  "name": "AntiVoidPacket",
+  "evidence": "AntiVoid.Mode.PACKET entry"
+ },
+ "jl": {
+  "name": "AntiVoidPosition",
+  "evidence": "AntiVoid.Mode.POSITION entry"
+ },
+ "jm": {
+  "name": "AntiVoidModeBase",
+  "evidence": "shared base of AntiVoid modes; ground-collision helper hv()"
+ },
+ "jn": {
+  "name": "AntiVoidWatchdog",
+  "evidence": "AntiVoid.Mode.WATCHDOG entry"
+ },
+ "jo": {
+  "name": "FlightBlockDrop",
+  "evidence": "Flight.Mode.BLOCK_DROP entry"
+ },
+ "jp": {
+  "name": "FlightCollision",
+  "evidence": "Flight.Mode.COLLISION entry"
+ },
+ "jq": {
+  "name": "FlightFunCraft",
+  "evidence": "Flight.Mode.FUN_CRAFT entry"
+ },
+ "jr": {
+  "name": "FlightNegativity",
+  "evidence": "Flight.Mode.NEGATIVITY entry"
+ },
+ "js": {
+  "name": "FlightOldWatchdog",
+  "evidence": "Flight.Mode.OLD_WATCHDOG entry; 'Flight' strings"
+ },
+ "jt": {
+  "name": "FlightVanilla",
+  "evidence": "Flight.Mode.VANILLA entry"
+ },
+ "ju": {
+  "name": "FlightVelocity",
+  "evidence": "Flight.Mode.VELOCITY entry"
+ },
+ "jv": {
+  "name": "FlightVerus",
+  "evidence": "Flight.Mode.VERUS entry"
+ },
+ "jw": {
+  "name": "LongJumpVanilla",
+  "evidence": "LongJump.Mode.VANILLA entry"
+ },
+ "jx": {
+  "name": "LongJumpVulcan",
+  "evidence": "LongJump.Mode.VULCAN entry"
+ },
+ "jy": {
+  "name": "NoSlowDownInvalid",
+  "evidence": "NoSlowDown.Mode.INVALID entry"
+ },
+ "jz": {
+  "name": "NoSlowDownNCP",
+  "evidence": "NoSlowDown.Mode.NCP entry"
+ },
+ "k": {
+  "name": "RequiredRewoundPacket",
+  "evidence": "empty marker implemented by versioned packets that RewoundAPI.a(Class) marks required"
+ },
+ "ka": {
+  "name": "NoSlowDownSpoof",
+  "evidence": "NoSlowDown.Mode.SPOOF entry"
+ },
+ "kb": {
+  "name": "NoSlowDownUpdatedNCP",
+  "evidence": "NoSlowDown.Mode.UPDATED_NCP entry"
+ },
+ "kc": {
+  "name": "NoSlowDownVanilla",
+  "evidence": "NoSlowDown.Mode.VANILLA entry"
+ },
+ "kd": {
+  "name": "NoSlowDownWatchdog",
+  "evidence": "NoSlowDown.Mode.WATCHDOG entry"
+ },
+ "ke": {
+  "name": "SpeedLegit",
+  "evidence": "Speed.Mode.LEGIT entry"
+ },
+ "kf": {
+  "name": "SpeedNCP",
+  "evidence": "Speed.Mode.NCP entry"
+ },
+ "kg": {
+  "name": "SpeedOldNCP",
+  "evidence": "Speed.Mode.OLD_NCP entry"
+ },
+ "kh": {
+  "name": "SpeedStrafe",
+  "evidence": "Speed.Mode.STRAFE entry"
+ },
+ "ki": {
+  "name": "SpeedUniverso",
+  "evidence": "Speed.Mode.UNIVERSO entry"
+ },
+ "kj": {
+  "name": "SpeedVanilla",
+  "evidence": "Speed.Mode.VANILLA entry"
+ },
+ "kk": {
+  "name": "SpeedVerus",
+  "evidence": "Speed.Mode.VERUS entry"
+ },
+ "kl": {
+  "name": "SpeedVulcan",
+  "evidence": "Speed.Mode.VULCAN entry"
+ },
+ "km": {
+  "name": "SpeedWatchdog",
+  "evidence": "Speed.Mode.WATCHDOG entry"
+ },
+ "kn": {
+  "name": "SpiderVulcan",
+  "evidence": "Spider.Mode.VULCAN entry"
+ },
+ "ko": {
+  "name": "StepNCP",
+  "evidence": "Step.Mode.NCP entry"
+ },
+ "kp": {
+  "name": "StepWatchdog",
+  "evidence": "Step.Mode.WATCHDOG entry"
+ },
+ "kq": {
+  "name": "TargetStrafePoint",
+  "evidence": "TargetStrafe candidate point: entity + offset Vec3s + flag, interpolated position"
+ },
+ "ll": {
+  "name": "NoFallBlink",
+  "evidence": "NoFall.Mode.BLINK entry"
+ },
+ "lm": {
+  "name": "NoFallCollision",
+  "evidence": "NoFall.Mode.COLLISION entry"
+ },
+ "ln": {
+  "name": "NoFallFlag",
+  "evidence": "NoFall.Mode.FLAG entry"
+ },
+ "lo": {
+  "name": "NoFallReference",
+  "evidence": "ModuleReference subscriber that resets fall distance for NoFall"
+ },
+ "lp": {
+  "name": "NoFallVerus",
+  "evidence": "NoFall.Mode.VERUS entry"
+ },
+ "lq": {
+  "name": "NoFallWatchdog",
+  "evidence": "NoFall.Mode.WATCHDOG entry"
+ },
+ "lr": {
+  "name": "PhaseNcpApr2017",
+  "evidence": "ModuleReference<Phase> packet clip; matches Phase.Mode NCP_APR_2017"
+ },
+ "ls": {
+  "name": "ScaffoldBlockInteractor",
+  "evidence": "right-click placement/raytrace helper owned by ScaffoldWalk"
+ },
+ "lt": {
+  "name": "ScaffoldRotationController",
+  "evidence": "computes rotation candidates (BRUTEFORCE/ECONOMIC/etc) via lv state"
+ },
+ "lu": {
+  "name": "ScaffoldBlockSearch",
+  "evidence": "searches nearby blocks for a placement position"
+ },
+ "lv": {
+  "name": "ScaffoldRotationState",
+  "evidence": "holds current/target/prev yaw-pitch pairs for scaffold rotations"
+ },
+ "lw": {
+  "name": "MoonScaffoldBlockUtil",
+  "evidence": "static block validity/full-cube tests for scaffold"
+ },
+ "lx": {
+  "name": "ScaffoldSneakController",
+  "evidence": "drives sneak keybind state and travel distance"
+ },
+ "ly": {
+  "name": "ScaffoldBlockInventory",
+  "evidence": "hotbar block slot selection using InventoryLayoutSetting"
+ },
+ "lz": {
+  "name": "ScaffoldBlockSlot",
+  "evidence": "item stack + hotbar slot result of block search"
+ },
+ "ma": {
+  "name": "ScaffoldSprintHypixel",
+  "evidence": "ScaffoldWalk.SprintMode.HYPIXEL implementation"
+ },
+ "mb": {
+  "name": "ScaffoldSprintNormal",
+  "evidence": "ScaffoldWalk.SprintMode.NORMAL implementation"
+ },
+ "mc": {
+  "name": "ScaffoldSprintHandler",
+  "evidence": "abstract base of ScaffoldWalk.SprintMode implementations"
+ },
+ "md": {
+  "name": "ScaffoldTowerHypixel",
+  "evidence": "ScaffoldWalk.TowerMode.HYPIXEL implementation"
+ },
+ "me": {
+  "name": "ScaffoldTowerNCP",
+  "evidence": "ScaffoldWalk.TowerMode.NCP implementation"
+ },
+ "mf": {
+  "name": "ScaffoldTowerHandler",
+  "evidence": "abstract base of ScaffoldWalk.TowerMode implementations"
+ },
+ "mg": {
+  "name": "SessionMessageTemplates",
+  "evidence": "SessionInformation per-server kill/death message pattern lists loaded from files"
+ },
+ "mh": {
+  "name": "ServerIcon",
+  "evidence": "loads server favicon into DynamicTexture; 'servers/.../icon', 64x64 validation"
+ },
+ "mi": {
+  "name": "WrappedSessionMeta",
+  "evidence": "builder toString 'WrappedSessionMeta.WrappedSessionMetaBuilder(...)'"
+ },
+ "mj": {
+  "name": "PitItemContext",
+  "evidence": "record of pit item type, slot and stack"
+ },
+ "mk": {
+  "name": "ThePitItemType",
+  "evidence": "ThePit auto-use enum (Golden head/Pizza/steak), gives displayName and itemId"
+ },
+ "ml": {
+  "name": "TimerBalance",
+  "evidence": "Timer.Mode.BALANCE entry; 'Balance ' suffix"
+ },
+ "mm": {
+  "name": "TimerNormal",
+  "evidence": "Timer.Mode.NORMAL entry"
+ },
+ "nh": {
+  "name": "OcclusionCuller",
+  "evidence": "Runnable thread 'Occlusion Culler' raycasts entity/tile occlusion"
+ },
+ "no": {
+  "name": "ViewportFramebuffer",
+  "evidence": "Framebuffer subclass storing viewport offsets for blurred region"
+ },
+ "nr": {
+  "name": "BlurRegion",
+  "evidence": "record of blur region rect/offsets used by BlurTransition"
+ },
+ "ns": {
+  "name": "BlurState",
+  "evidence": "cached blur framebuffers, KawaseBlur and region state used by blur renderers"
+ },
+ "nt": {
+  "name": "EspElementRenderer",
+  "evidence": "abstract ESP sub-renderer with target filter j(Entity)"
+ },
+ "nu": {
+  "name": "EspRenderer",
+  "evidence": "orchestrates ESP glow/outline/2D/3D passes, thread 'Moon Entity Ticking'"
+ },
+ "nv": {
+  "name": "EspBoxRenderer",
+  "evidence": "3D box ESP pass using box settings ms/mx/mt/mv"
+ },
+ "nw": {
+  "name": "EspGlowEntityPass",
+  "evidence": "renders entities/tile entities into glow mask framebuffer"
+ },
+ "nx": {
+  "name": "EspBloomPass",
+  "evidence": "'ESP glow bloom' multi-level bloom down/up/composite"
+ },
+ "ny": {
+  "name": "EspGlowBlurPass",
+  "evidence": "'ESP glow blur' Kawase down/up passes"
+ },
+ "nz": {
+  "name": "EspGlowRenderer",
+  "evidence": "composites glow mask with bloom or blur pass"
+ },
+ "oa": {
+  "name": "EspGlowMaskPass",
+  "evidence": "entity outline + jump-flood mask used as glow source"
+ },
+ "ob": {
+  "name": "EspOutlineRenderer",
+  "evidence": "outline ESP pass with jump-flood outline shaders"
+ },
+ "oc": {
+  "name": "TargetFilter",
+  "evidence": "entity filter interface returning match and display name"
+ },
+ "od": {
+  "name": "Esp2DElement",
+  "evidence": "abstract 2D ESP overlay element (armor/health/box/...)"
+ },
+ "oe": {
+  "name": "Esp2DRenderer",
+  "evidence": "2D ESP overlay renderer iterating od elements and item icons"
+ },
+ "of": {
+  "name": "Esp2DArmorBar",
+  "evidence": "2D armor bar element using twoDArmor settings"
+ },
+ "og": {
+  "name": "Esp2DBox",
+  "evidence": "2D box element using twoDBox settings"
+ },
+ "oh": {
+  "name": "Esp2DHealthBar",
+  "evidence": "2D health bar element using twoDHealth settings"
+ },
+ "oi": {
+  "name": "Esp2DIndicators",
+  "evidence": "2D BLOCK/SNK/LOW indicators element"
+ },
+ "oj": {
+  "name": "Esp2DItemName",
+  "evidence": "2D held item name element using twoDItemName setting"
+ },
+ "ok": {
+  "name": "EspNametagRenderer",
+  "evidence": "ESP nameplate renderer for living entities"
+ },
+ "pd": {
+  "name": "RepeatingTask",
+  "evidence": "Runnable that loops a worker task forever"
+ },
+ "pe": {
+  "name": "OcclusionTracer",
+  "evidence": "Line-of-sight tracer through blocks with per-voxel bitset cache; nh sets Entity/TileEntity.occluded from its result"
+ },
+ "pf": {
+  "name": "BitVoxelOcclusionStore",
+  "evidence": "Bit-packed implementation of pg with 2 bits per voxel (visited/opaque)"
+ },
+ "pg": {
+  "name": "VoxelOcclusionStore",
+  "evidence": "Interface for 2-bit voxel occupancy store used by OcclusionTracer (clear/set/get)"
+ },
+ "pi": {
+  "name": "DispatcherStats",
+  "evidence": "Per-dispatcher rolling 240-frame stats (draws, vertices, cpu nanos); created by Profiler.ax(class simple name) in ShaderDispatcher"
+ },
+ "pj": {
+  "name": "FramebufferAllocationStats",
+  "evidence": "Profiler counters 'Framebuffer allocations' / 'Framebuffer memory allocated', called from MoonFramebuffer resize"
+ },
+ "pk": {
+  "name": "GpuTimerQueryPool",
+  "evidence": "GL timer query pool (glQueryCounter/glGenQueries, GL_ARB_timer_query) feeding GPU section timings"
+ },
+ "pl": {
+  "name": "ProfilerNode",
+  "evidence": "Node in ProfilerSection tree with 240-frame arrays, children map and cpu/gpu bookkeeping"
+ },
+ "pn": {
+  "name": "ProfilerReport",
+  "evidence": "Record snapshot of a profiler window (frame ms, sections, counters, dispatchers)"
+ },
+ "po": {
+  "name": "ProfilerReportWriter",
+  "evidence": "Writes 'render-<timestamp>.txt' Moon render profile files"
+ },
+ "pp": {
+  "name": "ProfilerReportFormatter",
+  "evidence": "Formats ProfilerReport tables (sections/dispatchers/counters) as aligned text"
+ },
+ "ps": {
+  "name": "RenderBoundsProvider",
+  "evidence": "Single-method interface (sA) invoked each WorldRenderEvent PRE to update projected render bounds"
+ },
+ "pt": {
+  "name": "RenderBounds",
+  "evidence": "MoonClient.renderBounds: subscribes to WorldRenderEvent PRE and drives registered providers"
+ },
+ "pu": {
+  "name": "EspRenderBounds",
+  "evidence": "Computes 2D projected bounds from entity/chest AABBs for ESP and writes them to the entity"
+ },
+ "pv": {
+  "name": "MoonUserConnection",
+  "evidence": "ViaVersion UserConnectionImpl subclass cancelling a 1.19.1 packet and sending a raw reply"
+ },
+ "pw": {
+  "name": "CompressionEnabledEvent",
+  "evidence": "Marker event object checked in ViaPipelineHandler.userEventTriggered to relocate via handlers after compression"
+ },
+ "px": {
+  "name": "ViaDecodeHandler",
+  "evidence": "MessageToMessageDecoder<ByteBuf> calling UserConnection.transformIncoming; matches Via's VelocityDecodeHandler"
+ },
+ "py": {
+  "name": "ViaEncodeHandler",
+  "evidence": "MessageToMessageEncoder<ByteBuf> calling UserConnection.transformOutgoing; matches Via's VelocityEncodeHandler"
+ },
+ "pz": {
+  "name": "ViaPipelineHandler",
+  "evidence": "Abstract ChannelInboundHandlerAdapter inserting via-decoder/encoder and repositioning them after decompress/compress"
+ },
+ "qa": {
+  "name": "RawPacket",
+  "evidence": "Abstract Packet base whose subclasses write the packet id (32) inside the payload"
+ },
+ "qb": {
+  "name": "RawIntPacket",
+  "evidence": "Raw packet writing varint id 32 followed by an int payload"
+ },
+ "qc": {
+  "name": "RawVarIntPacket",
+  "evidence": "Raw packet writing varint id 32 followed by a varint payload (e.g. use-item hand)"
+ },
+ "qe": {
+  "name": "MatrixUtils",
+  "evidence": "Ortho/scale matrix builders and Matrix4f <-> FloatBuffer conversion helpers"
+ },
+ "qj": {
+  "name": "TextureUnits",
+  "evidence": "Returns reserved GL texture unit indices 21..23 / GL_TEXTURE0+ offsets for the render backend"
+ },
+ "qp": {
+  "name": "AttributeConverter",
+  "evidence": "Parses an attribute file and compiles it into a result object (tinylog 'attributes/converter')"
+ },
+ "qq": {
+  "name": "AttributeFile",
+  "evidence": "Record of attribute source content plus target class"
+ },
+ "qr": {
+  "name": "AttributeParser",
+  "evidence": "Public entry point: parse InputStream/String into an attribute class instance"
+ },
+ "qs": {
+  "name": "AttributeCompiler",
+  "evidence": "Reflectively populates fields from parsed definitions (tinylog 'attributes/compiler')"
+ },
+ "qt": {
+  "name": "NodeCompiler",
+  "evidence": "Abstract compiler for one attribute AST node kind"
+ },
+ "qu": {
+  "name": "PrimitiveArrayConverter",
+  "evidence": "Converts ArrayList<Integer/Float/...> into primitive arrays"
+ },
+ "qv": {
+  "name": "ArrayNodeCompiler",
+  "evidence": "Compiles ArrayNode into array/list fields"
+ },
+ "qw": {
+  "name": "ValueNodeCompiler",
+  "evidence": "Compiles ValueNode through the TypeAdapter map"
+ },
+ "qx": {
+  "name": "StructNodeCompiler",
+  "evidence": "Compiles StructNode into nested attribute objects, setting _name"
+ },
+ "qy": {
+  "name": "AttributeParseException",
+  "evidence": "RuntimeException thrown for malformed attribute definitions"
+ },
+ "qz": {
+  "name": "AttributeTokenizer",
+  "evidence": "Character-by-character tokenizer building control-flow definitions using token handlers"
+ },
+ "ra": {
+  "name": "AttributeParserState",
+  "evidence": "Mutable tokenizer/parser state (definitions, current token, struct/array flags)"
+ },
+ "rb": {
+  "name": "AttributeNode",
+  "evidence": "Marker interface for attribute AST nodes"
+ },
+ "rc": {
+  "name": "AttributeDefinition",
+  "evidence": "Record of a named control-flow definition with its node list"
+ },
+ "rd": {
+  "name": "ArrayNode",
+  "evidence": "AST node holding array element nodes"
+ },
+ "re": {
+  "name": "ValueNode",
+  "evidence": "AST node holding a literal string value"
+ },
+ "rf": {
+  "name": "StructNode",
+  "evidence": "AST node holding a struct name and field assignments"
+ },
+ "rg": {
+  "name": "AssignmentNode",
+  "evidence": "Record name/value assignment inside a struct node"
+ },
+ "rh": {
+  "name": "AttributeTokenHandler",
+  "evidence": "Abstract handler for one delimiter character in the tokenizer"
+ },
+ "ri": {
+  "name": "AttributeTokenType",
+  "evidence": "Enum of delimiter characters with typeOf(char)"
+ },
+ "rj": {
+  "name": "BracesTokenHandler",
+  "evidence": "Opens a struct definition on '{'"
+ },
+ "rk": {
+  "name": "BracketTokenHandler",
+  "evidence": "Opens an array definition on '['"
+ },
+ "rl": {
+  "name": "ClosingBracesTokenHandler",
+  "evidence": "Closes a struct definition on '}'"
+ },
+ "rm": {
+  "name": "ClosingBracketTokenHandler",
+  "evidence": "Closes an array definition on ']'"
+ },
+ "rn": {
+  "name": "ClosingParenthesesTokenHandler",
+  "evidence": "Closes a type/definition on ')'"
+ },
+ "ro": {
+  "name": "CommaTokenHandler",
+  "evidence": "Splits struct fields / array elements on ','"
+ },
+ "rp": {
+  "name": "EqualsTokenHandler",
+  "evidence": "Starts a struct field assignment on '='"
+ },
+ "rq": {
+  "name": "ParenthesesTokenHandler",
+  "evidence": "Opens a type definition on '('"
+ },
+ "rr": {
+  "name": "QuotationTokenHandler",
+  "evidence": "Toggles string parsing on '\"'"
+ },
+ "rs": {
+  "name": "EnumTypeAdapter",
+  "evidence": "TypeAdapter resolving enum constants by name"
+ },
+ "rt": {
+  "name": "IntegerTypeAdapter",
+  "evidence": "TypeAdapter parsing trimmed integers"
+ },
+ "ru": {
+  "name": "StringTypeAdapter",
+  "evidence": "TypeAdapter returning the raw string"
+ },
+ "rv": {
+  "name": "TypeAdapter",
+  "evidence": "Generic interface converting token text to a value"
+ },
+ "rw": {
+  "name": "RenderBackend",
+  "evidence": "Interface for GL render backend (name, shader source, VAO, version, frag outputs)"
+ },
+ "rx": {
+  "name": "RenderBackendFactory",
+  "evidence": "Selects core/legacy backend from -Dmoon.renderer or GL capabilities"
+ },
+ "ry": {
+  "name": "CoreRenderBackend",
+  "evidence": "OpenGL 3.3 backend ('core (OpenGL 3.3)', #version 130, fragColor outputs)"
+ },
+ "rz": {
+  "name": "CoreVertexArray",
+  "evidence": "VAO-backed vl implementation for the core backend"
+ },
+ "sa": {
+  "name": "LegacyRenderBackend",
+  "evidence": "OpenGL 2.1 backend ('legacy (OpenGL 2.1)', #version 120)"
+ },
+ "sb": {
+  "name": "LegacyShaderConverter",
+  "evidence": "Rewrites GLSL 130 to 120 (layout/in/out/varying, texture2D, frag data defines)"
+ },
+ "sc": {
+  "name": "LegacyVertexArray",
+  "evidence": "No-op singleton vl implementation for the legacy backend"
+ },
+ "sd": {
+  "name": "FramebufferUtils",
+  "evidence": "Resize/clear helpers for Minecraft Framebuffer (aH, filter, color mask)"
+ },
+ "se": {
+  "name": "MoonFramebuffer",
+  "evidence": "Custom Framebuffer reimplementation with RGBA/depth texture options and glCheckFramebufferStatus checks"
+ },
+ "sl": {
+  "name": "TextDecorationRect",
+  "evidence": "Solid quad DrawCommand used by MsdfFont for underline/strikethrough rects"
+ },
+ "ss": {
+  "name": "BorderRect",
+  "evidence": "DrawCommand drawing a 1.5px black border plus inner colored outline for ESP boxes"
+ },
+ "st": {
+  "name": "TexturedRect",
+  "evidence": "DrawCommand quad with UV rectangle, used as entity-outline vertex format"
+ },
+ "sv": {
+  "name": "RoundedTextureRect",
+  "evidence": "DrawCommand textured quad carrying rounded-corner radius/alpha"
+ },
+ "sw": {
+  "name": "TintedTextureRect",
+  "evidence": "DrawCommand textured quad with UVs, tint alpha and color (GUI/Camera watermark)"
+ },
+ "sx": {
+  "name": "Triangle",
+  "evidence": "DrawCommand emitting 3 vertices with one color"
+ },
+ "sy": {
+  "name": "BoxOutline",
+  "evidence": "DrawCommand emitting the 12 edges (48 verts) of an AxisAlignedBB"
+ },
+ "sz": {
+  "name": "SmoothingDispatcher",
+  "evidence": "ShaderDispatcher for ShaderType.SMOOTHING (smoothing/tex/texelSize)"
+ },
+ "ta": {
+  "name": "BloomCompositeDispatcher",
+  "evidence": "Bloom dispatcher with bloom_composite fragment shader"
+ },
+ "tb": {
+  "name": "BloomDownDispatcher",
+  "evidence": "Bloom dispatcher with bloom_down fragment shader"
+ },
+ "tc": {
+  "name": "BloomDispatcher",
+  "evidence": "Abstract KawaseDispatcher base declaring all bloom.* uniforms"
+ },
+ "td": {
+  "name": "BloomUpDispatcher",
+  "evidence": "Bloom dispatcher with bloom_up fragment shader"
+ },
+ "te": {
+  "name": "MsdfDispatcher",
+  "evidence": "MSDF text dispatcher (tex/fontWeight/textureSize/smoothness, GlyphQuad)"
+ },
+ "tf": {
+  "name": "GlowDownDispatcher",
+  "evidence": "KawaseDispatcher with glow_down shader"
+ },
+ "tg": {
+  "name": "GlowUpDispatcher",
+  "evidence": "KawaseDispatcher with glow_up shader plus stencil uniforms"
+ },
+ "ti": {
+  "name": "KawaseDownDispatcher",
+  "evidence": "KawaseDispatcher with kawase_down shader"
+ },
+ "tj": {
+  "name": "KawaseFogDispatcher",
+  "evidence": "KawaseDispatcher with kawase_fog shader and fog depth/blur/distance uniforms"
+ },
+ "tk": {
+  "name": "KawaseStencilDispatcher",
+  "evidence": "KawaseDispatcher with kawase_stencil shader and stencil/texture uniforms"
+ },
+ "tm": {
+  "name": "KawaseUpDispatcher",
+  "evidence": "KawaseDispatcher with kawase_up shader and esp/depth/stencil/time uniforms"
+ },
+ "tn": {
+  "name": "EntityOutlineDispatcher",
+  "evidence": "ShaderDispatcher for entity_outline with distanceScale/bezier/outline/brightness uniforms"
+ },
+ "to": {
+  "name": "JumpFloodOutlineBaseDispatcher",
+  "evidence": "Dispatcher for the flood_base jump-flood outline base pass"
+ },
+ "tp": {
+  "name": "JumpFloodOutlineDispatcher",
+  "evidence": "Dispatcher for the flood jump-flood outline pass (magicTex/u_jumpDistance)"
+ },
+ "tq": {
+  "name": "GradientDispatcher",
+  "evidence": "Dispatcher for the gradient shader (GradientRect)"
+ },
+ "tr": {
+  "name": "OutlineRoundedRectangleDispatcher",
+  "evidence": "Dispatcher for outline_rounded_rectangle shader with smoothness uniform"
+ },
+ "ts": {
+  "name": "RectangleDispatcher",
+  "evidence": "Dispatcher for the rectangle shader (Rect)"
+ },
+ "tt": {
+  "name": "RoundedRectShader",
+  "evidence": "ShaderType.ROUNDED_RECTANGLE -> new tt(); shader rounded_rectangle, RoundedRect task"
+ },
+ "tu": {
+  "name": "SdfShadowShader",
+  "evidence": "ShaderType.SDF_SHADOW -> new tu(); uniforms shadowSigma/shadowExtent/shadowStrength from SdfShadow"
+ },
+ "tv": {
+  "name": "SteppedShapeShader",
+  "evidence": "ShaderType.STEPPED_SHAPE -> new tv(); shader stepped_shape, SteppedShapeTemplate"
+ },
+ "tw": {
+  "name": "TextureColorShader",
+  "evidence": "ShaderType.TEXTURE_COL -> new tw(); shader texture_col"
+ },
+ "tx": {
+  "name": "TextureRoundShader",
+  "evidence": "ShaderType.TEXTURE_ROUND -> new tx(); shader rounded_texture"
+ },
+ "ty": {
+  "name": "TextureShader",
+  "evidence": "ShaderType.TEXTURE -> new ty(); shader texture"
+ },
+ "tz": {
+  "name": "TriangleShader",
+  "evidence": "ShaderType.TRIANGLE -> new tz(); shader triangle"
+ },
+ "ua": {
+  "name": "WorldShader",
+  "evidence": "ShaderType.WORLD -> new ua(); shader world"
+ },
+ "ub": {
+  "name": "AbstractFont",
+  "evidence": "abstract font base: drawString/setColor/width/height over Vector4f transform"
+ },
+ "uc": {
+  "name": "BitmapFont",
+  "evidence": "getBitmapFonts().wi() returns uc; drawString with shadow/outline helpers per scale factor"
+ },
+ "ud": {
+  "name": "FontBuilder",
+  "evidence": "ud.a(path,size,scale).a(type) builds a Font (ub) instance"
+ },
+ "ue": {
+  "name": "BitmapFontType",
+  "evidence": "single-value enum BITMAP selecting font implementation in ud.a"
+ },
+ "uf": {
+  "name": "BitmapFontManager",
+  "evidence": "MoonClient.bitmapFonts field, getBitmapFonts() returns uf; caches uc per scale"
+ },
+ "ug": {
+  "name": "GlyphMetrics",
+  "evidence": "JSON glyph id/x/y/w/h metrics used by ui atlas renderer"
+ },
+ "uh": {
+  "name": "BitmapFontData",
+  "evidence": "Gson model with chars array loaded from bit/<name>.json"
+ },
+ "ui": {
+  "name": "BitmapFontRenderer",
+  "evidence": "ub impl rendering chars from bit/<name>.png atlas"
+ },
+ "uj": {
+  "name": "FontLoader",
+  "evidence": "loads /assets/minecraft/bit/<name>.json into uh"
+ },
+ "uo": {
+  "name": "FontRenderingType",
+  "evidence": "enum MSDF/BITMAP used by FontType.renderingType()"
+ },
+ "vl": {
+  "name": "VertexArrayObject",
+  "evidence": "rw.ut() returns vl; rz wraps glGenVertexArrays, sc is no-op VAO"
+ },
+ "wd": {
+  "name": "BatchedRenderFunctionsImpl",
+  "evidence": "implements scripting API BatchedRenderFunctions (prepare_batch/render_batch)"
+ },
+ "we": {
+  "name": "ClientFunctionsLua",
+  "evidence": "Lua wrapper for ClientFunctions"
+ },
+ "wf": {
+  "name": "FontFunctionsImpl",
+  "evidence": "implements scripting API FontFunctions (minecraft_width, width/height)"
+ },
+ "wg": {
+  "name": "ImmediateRenderFunctionsLua",
+  "evidence": "Lua wrapper for ImmediateRenderFunctions"
+ },
+ "wh": {
+  "name": "InventoryFunctionsLua",
+  "evidence": "Lua wrapper for InventoryFunctions"
+ },
+ "wi": {
+  "name": "ModulesFunctionsLua",
+  "evidence": "Lua wrapper for ModulesFunctions"
+ },
+ "wj": {
+  "name": "PlayerFunctionsLua",
+  "evidence": "Lua wrapper for PlayerFunctions"
+ },
+ "wk": {
+  "name": "StatesRenderFunctionsLua",
+  "evidence": "Lua wrapper for StatesRenderFunctions"
+ },
+ "wl": {
+  "name": "WorldFunctionsLua",
+  "evidence": "Lua wrapper for WorldFunctions"
+ },
+ "wn": {
+  "name": "LuaValueTranslator",
+  "evidence": "abstract translate(T) used by LuaTypeTranslator dispatch"
+ },
+ "wo": {
+  "name": "EnchantmentTranslator",
+  "evidence": "translates Enchantment to LuaTable (id, level)"
+ },
+ "wp": {
+  "name": "ItemLuaTranslator",
+  "evidence": "Lua translator for scripting Item"
+ },
+ "wq": {
+  "name": "PotionLuaTranslator",
+  "evidence": "Lua translator for scripting Potion"
+ },
+ "wr": {
+  "name": "RayCastResultTranslator",
+  "evidence": "translates RayCastResult fields to Lua table"
+ },
+ "ws": {
+  "name": "RenderBatchTranslator",
+  "evidence": "translates RenderBatch to Lua table"
+ },
+ "wt": {
+  "name": "BlockLuaTranslator",
+  "evidence": "Lua translator for scripting Block"
+ },
+ "wx": {
+  "name": "ClientboundKeepAlivePacketTranslator",
+  "evidence": "PacketTranslator<S00PacketKeepAlive>"
+ },
+ "wy": {
+  "name": "ClientboundChatPacketTranslator",
+  "evidence": "PacketTranslator<S02PacketChat>"
+ },
+ "wz": {
+  "name": "ClientboundPlayerPosLookPacketTranslator",
+  "evidence": "PacketTranslator<S08PacketPlayerPosLook>"
+ },
+ "xa": {
+  "name": "ClientboundEntityVelocityPacketTranslator",
+  "evidence": "PacketTranslator<S12PacketEntityVelocity>"
+ },
+ "xb": {
+  "name": "ClientboundExplosionPacketTranslator",
+  "evidence": "PacketTranslator<S27PacketExplosion>"
+ },
+ "xc": {
+  "name": "ClientboundConfirmTransactionPacketTranslator",
+  "evidence": "PacketTranslator<S32PacketConfirmTransaction>"
+ },
+ "xd": {
+  "name": "ClientboundResourcePackSendPacketTranslator",
+  "evidence": "PacketTranslator<S48PacketResourcePackSend>"
+ },
+ "xe": {
+  "name": "ServerboundKeepAlivePacketTranslator",
+  "evidence": "PacketTranslator<C00PacketKeepAlive>"
+ },
+ "xf": {
+  "name": "ServerboundChatPacketTranslator",
+  "evidence": "PacketTranslator<C01PacketChatMessage>"
+ },
+ "xg": {
+  "name": "ServerboundUseEntityPacketTranslator",
+  "evidence": "PacketTranslator<C02PacketUseEntity>"
+ },
+ "xh": {
+  "name": "ServerboundPlayerPacketTranslator",
+  "evidence": "PacketTranslator<C03PacketPlayer>"
+ },
+ "xi": {
+  "name": "ServerboundPlayerPositionPacketTranslator",
+  "evidence": "PacketTranslator<C03PacketPlayer.C04PacketPlayerPosition>"
+ },
+ "xj": {
+  "name": "ServerboundPlayerLookPacketTranslator",
+  "evidence": "PacketTranslator<C03PacketPlayer.C05PacketPlayerLook>"
+ },
+ "xk": {
+  "name": "ServerboundPlayerPosLookPacketTranslator",
+  "evidence": "PacketTranslator<C03PacketPlayer.C06PacketPlayerPosLook>"
+ },
+ "xl": {
+  "name": "ServerboundPlayerDiggingPacketTranslator",
+  "evidence": "PacketTranslator<C07PacketPlayerDigging>"
+ },
+ "xm": {
+  "name": "ServerboundPlayerBlockPlacementPacketTranslator",
+  "evidence": "PacketTranslator<C08PacketPlayerBlockPlacement>"
+ },
+ "xn": {
+  "name": "ServerboundHeldItemChangePacketTranslator",
+  "evidence": "PacketTranslator<C09PacketHeldItemChange>"
+ },
+ "xo": {
+  "name": "ServerboundEntityActionPacketTranslator",
+  "evidence": "PacketTranslator<C0BPacketEntityAction>"
+ },
+ "xp": {
+  "name": "ServerboundInputPacketTranslator",
+  "evidence": "PacketTranslator<C0CPacketInput>"
+ },
+ "xq": {
+  "name": "ServerboundCloseWindowPacketTranslator",
+  "evidence": "PacketTranslator<C0DPacketCloseWindow>"
+ },
+ "xr": {
+  "name": "ServerboundClickWindowPacketTranslator",
+  "evidence": "PacketTranslator<C0EPacketClickWindow>"
+ },
+ "xs": {
+  "name": "ServerboundConfirmTransactionPacketTranslator",
+  "evidence": "PacketTranslator<C0FPacketConfirmTransaction>"
+ },
+ "xt": {
+  "name": "ServerboundEnchantItemPacketTranslator",
+  "evidence": "PacketTranslator<C11PacketEnchantItem>"
+ },
+ "xu": {
+  "name": "ServerboundPlayerAbilitiesPacketTranslator",
+  "evidence": "PacketTranslator<C13PacketPlayerAbilities>"
+ },
+ "xv": {
+  "name": "ServerboundTabCompletePacketTranslator",
+  "evidence": "PacketTranslator<C14PacketTabComplete>"
+ },
+ "xw": {
+  "name": "ServerboundSpectatePacketTranslator",
+  "evidence": "PacketTranslator<C18PacketSpectate>"
+ },
+ "xx": {
+  "name": "ServerboundResourcePackStatusPacketTranslator",
+  "evidence": "PacketTranslator<C19PacketResourcePackStatus>"
+ },
+ "xy": {
+  "name": "TextRenderBatch",
+  "evidence": "RenderBatch that renders text templates"
+ },
+ "xz": {
+  "name": "FontTypeConverter",
+  "evidence": "maps CustomFontType to renderer FontType"
+ },
+ "ya": {
+  "name": "TemplateShaderMapper",
+  "evidence": "maps scripting TemplateType to ShaderType"
+ },
+ "yb": {
+  "name": "RenderTemplateRegistry",
+  "evidence": "registry Map<Class,RenderTemplateTranslator> producing DrawCommand"
+ },
+ "yc": {
+  "name": "RenderTemplateTranslator",
+  "evidence": "abstract translator RenderTemplate -> DrawCommand"
+ },
+ "yd": {
+  "name": "GradientTemplateTranslator",
+  "evidence": "translates GradientTemplate to GradientRect DrawCommand"
+ },
+ "ye": {
+  "name": "OutlinedRoundedRectTemplateTranslator",
+  "evidence": "translates OutlinedRoundedRectTemplate to RoundedOutline"
+ },
+ "yf": {
+  "name": "RectTemplateTranslator",
+  "evidence": "translates RectTemplate to Rect DrawCommand"
+ },
+ "yg": {
+  "name": "RoundedRectTemplateTranslator",
+  "evidence": "translates RoundedRectTemplate to RoundedRect DrawCommand"
+ },
+ "yh": {
+  "name": "TriangleTemplateTranslator",
+  "evidence": "translates TriangleTemplate to sx triangle DrawCommand"
+ },
+ "yj": {
+  "name": "ModuleMode",
+  "evidence": "interface with ModuleReference<T> mode(), implemented by module Mode enums"
+ },
+ "ym": {
+  "name": "DisplayNameProvider",
+  "evidence": "interface String displayName() implemented by setting enums"
+ },
+ "zn": {
+  "name": "SettingImGuiComponent",
+  "evidence": "ImGui setting component interface init()/render(), implemented by zp/zq/zs/zt..."
+ },
+ "zo": {
+  "name": "ImGuiClickGuiScreen",
+  "evidence": "ImGui-based ClickGUI screen"
+ },
+ "zp": {
+  "name": "BooleanSettingImGuiComponent",
+  "evidence": "ImGui checkbox for BooleanSetting"
+ },
+ "zq": {
+  "name": "ColorSettingImGuiComponent",
+  "evidence": "ImGui colorEdit4 bound to ColorSetting"
+ },
+ "zs": {
+  "name": "FloatSettingImGuiComponent",
+  "evidence": "ImGui slider for FloatSetting"
+ },
+ "zt": {
+  "name": "SettingGroupImGuiComponent",
+  "evidence": "ImGui treeNode rendering a SettingGroup recursively"
+ },
+ "zu": {
+  "name": "IntegerSettingImGuiComponent",
+  "evidence": "ImGui slider for IntegerSetting"
+ },
+ "zv": {
+  "name": "ModeSettingImGuiComponent",
+  "evidence": "ImGui combo for ModeSetting"
+ },
+ "zw": {
+  "name": "ModuleImGuiComponent",
+  "evidence": "ImGui component rendering a Module and its settings"
+ },
+ "zx": {
+  "name": "MultiSelectSettingImGuiComponent",
+  "evidence": "ImGui list box for MultiSelectSetting"
+ },
+ "zy": {
+  "name": "StringSettingImGuiComponent",
+  "evidence": "ImGui text input for StringSetting"
+ },
+ "zz": {
+  "name": "PasswordTextField",
+  "evidence": "GuiTextField subclass that masks text with *"
+ }
+}

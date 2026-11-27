@@ -1,0 +1,60 @@
+{
+  "akz": {
+    "methods": {
+      "JJ()Z": "isCallingFromMainThread",
+      "JK()Z": "isCallingFromMinecraftThread"
+    }
+  },
+  "asa": {
+    "methods": {
+      "PM()V": "updateWeather"
+    }
+  },
+  "bgk": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "bgp": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "bgr": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "bgs": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "bha": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "bhb": {
+    "methods": {
+      "C(Lbru;)Z": "canApply"
+    }
+  },
+  "cge": {
+    "methods": {
+      "PM()V": "updateWeather",
+      "a(Lbng;Lcbv;)Z": "isBlockModifiable"
+    }
+  },
+  "cfx": {
+    "methods": {
+      "PM()V": "updateWeather",
+      "a(Lbng;Lcbv;)Z": "isBlockModifiable",
+      "aDo()F": "getCurrentMoonPhaseFactor",
+      "aDt()V": "calculateInitialWeather",
+      "fh(F)Lcer;": "getCloudColour",
+      "g(Lcbv;Z)Z": "canBlockFreeze",
+      "h(Lcbv;Z)Z": "canSnowAt"
+    }
+  }
+}

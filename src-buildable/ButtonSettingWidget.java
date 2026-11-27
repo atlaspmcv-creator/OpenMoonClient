@@ -1,0 +1,50 @@
+public class ButtonSettingWidget extends SettingComponent {
+   private final SmoothAnimation SE = new SmoothAnimation();
+   private static final float SG = 21.0F;
+   private final ButtonSetting SH;
+
+   public ButtonSettingWidget(Expandable expandable, ButtonSetting buttonSetting, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+      super(expandable, floatValue, floatValue2, floatValue3, floatValue4);
+      this.SH = buttonSetting;
+   }
+
+   @Override
+   public void render(int value, int value2) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      RenderTask task2 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
+      task.a(RoundedRect.a(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, this.getAccentColor()));
+      task.a(RoundedRect.a(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, new Color(this.getAccentColor()).Eb().cs(this.SE.Ey()).getRGB()));
+      font.c(task2, this.SH.displayName(), 7.5F, floatValue + floatValue3 / 2.0F - font.a(this.SH.displayName(), 7.5F) / 2.0F, floatValue2 + 10.5F - font.M(7.5F) / 2.0F + 0.5F, -1);
+      task.render();
+      task2.render();
+      this.SE.d(this.isInside(value, value2, floatValue, floatValue2, floatValue3, 21.0F) ? 1.0F : 0.0F, 0.3F);
+      this.TW = 25.5F;
+      super.render(value, value2);
+   }
+
+   @Override
+   public void mouseClicked(int value, int value2, int value3) {
+      float floatValue = this.x() + 8.0F;
+      float floatValue2 = this.y() + 4.5F;
+      float floatValue3 = this.width() - 16.0F;
+      if (this.isInside(value, value2, floatValue, floatValue2, floatValue3, 21.0F) && value3 == 0) {
+         this.SH.getChangeListener().accept(null, null);
+      }
+
+      super.mouseClicked(value, value2, value3);
+   }
+
+   @Override
+   public boolean qL() {
+      return this.SH.isVisible();
+   }
+
+   @Override
+   public Setting AU() {
+      return this.SH;
+   }
+}

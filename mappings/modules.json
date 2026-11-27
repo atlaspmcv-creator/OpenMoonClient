@@ -1,0 +1,172 @@
+{
+  "gj": "Module",
+  "gm": "ModuleManager",
+  "gk": "ModuleCategory",
+  "gn": "ModuleRegistry",
+  "gl": "ModuleReference",
+  "yl": "SettingContainer",
+  "yk": "Setting",
+  "wu": "ScriptModule",
+
+  "jg": "Sprint",
+  "mx": "HUD",
+  "ms": "ClickGUI",
+  "mq": "Camera",
+  "mu": "ESP",
+  "gt": "KillAura",
+  "ih": "Backtrack",
+  "ii": "Blink",
+  "im": "Tickbase",
+  "lb": "InventoryManager",
+  "ky": "ChestStealer",
+  "iz": "Flight",
+  "je": "Speed",
+  "gw": "Velocity",
+  "ij": "Disabler",
+  "lg": "ScaffoldWalk",
+  "le": "NoRotate",
+  "il": "PingSpoof",
+  "ik": "PacketSniffer",
+  "mt": "CustomMinecraft",
+  "jc": "NoSlowDown",
+  "la": "GuiMove",
+  "ld": "NoFall",
+  "lc": "MiddleClickFriends",
+  "kz": "FastPlace",
+  "gq": "AutoClicker",
+  "lj": "ThePit",
+  "mp": "Animations",
+  "nf": "TimeChanger",
+  "kw": "AutoTool",
+  "gp": "AntiBot",
+  "nc": "RichPresence",
+  "ne": "TargetHud",
+  "nb": "RenderProfiler",
+  "gu": "Reach",
+  "gs": "HitBox",
+  "lk": "Timer",
+  "ji": "TargetStrafe",
+  "iy": "AntiVoid",
+  "na": "Pointers",
+  "ja": "LongJump",
+  "jf": "Spider",
+  "gr": "Criticals",
+  "kt": "AntiResourceExploit",
+  "lh": "SessionInformation",
+  "gx": "WTap",
+  "mv": "FullBright",
+  "gv": "Teams",
+  "mr": "Capes",
+  "jb": "NoJumpDelay",
+  "jd": "SafeWalk",
+  "kv": "AutoRespawn",
+  "kr": "AntiBlind",
+  "ku": "AutoPlay",
+  "mz": "Nametags",
+  "mw": "Glint",
+  "my": "ModelModifier",
+  "ng": "Trajectories",
+  "li": "SpeedMine",
+  "ks": "AntiFireball",
+  "nd": "StorageEsp",
+  "jh": "Step",
+  "kx": "BedBreaker",
+  "lf": "Phase",
+
+  "gt$a": "KillAura$a",
+  "gt$b": "KillAura$b",
+  "gt$c": "KillAura$c",
+  "gt$d": "KillAura$d",
+  "gt$e": "KillAura$e",
+  "gt$f": "KillAura$f",
+  "gt$g": "KillAura$g",
+
+  "mx$a": "HUD$a",
+  "mx$b": "HUD$b",
+  "mx$c": "HUD$c",
+  "mx$d": "HUD$d",
+  "mx$e": "HUD$e",
+  "mx$f": "HUD$f",
+  "mx$g": "HUD$g",
+  "mx$h": "HUD$h",
+  "mx$i": "HUD$i",
+
+  "ms$a": "ClickGUI$a",
+
+  "mu$a": "ESP$a",
+  "mu$b": "ESP$b",
+  "mu$c": "ESP$c",
+  "mu$d": "ESP$d",
+  "mu$e": "ESP$e",
+  "mu$f": "ESP$f",
+
+  "ih$a": "Backtrack$a",
+  "ih$b": "Backtrack$b",
+
+  "ii$a": "Blink$a",
+  "ii$b": "Blink$b",
+
+  "im$a": "Tickbase$a",
+
+  "lb$a": "InventoryManager$a",
+  "lb$b": "InventoryManager$b",
+  "lb$c": "InventoryManager$c",
+
+  "iz$a": "Flight$a",
+
+  "je$a": "Speed$a",
+  "je$b": "Speed$b",
+
+  "gw$a": "Velocity$a",
+
+  "ij$a": "Disabler$a",
+
+  "lg$a": "ScaffoldWalk$a",
+  "lg$b": "ScaffoldWalk$b",
+  "lg$c": "ScaffoldWalk$c",
+  "lg$d": "ScaffoldWalk$d",
+  "lg$e": "ScaffoldWalk$e",
+  "lg$f": "ScaffoldWalk$f",
+
+  "ld$a": "NoFall$a",
+
+  "il$a": "PingSpoof$a",
+
+  "ik$a": "PacketSniffer$a",
+  "ik$b": "PacketSniffer$b",
+
+  "jc$a": "NoSlowDown$a",
+  "jc$b": "NoSlowDown$b",
+
+  "lj$a": "ThePit$a",
+
+  "mp$a": "Animations$a",
+
+  "gp$a": "AntiBot$a",
+  "gp$b": "AntiBot$b",
+
+  "ne$a": "TargetHud$a",
+
+  "lk$a": "Timer$a",
+
+  "iy$a": "AntiVoid$a",
+
+  "na$a": "Pointers$a",
+
+  "ja$a": "LongJump$a",
+
+  "jf$a": "Spider$a",
+
+  "gr$a": "Criticals$a",
+
+  "gx$a": "WTap$a",
+  "gx$b": "WTap$b",
+
+  "mz$a": "Nametags$a",
+
+  "my$a": "ModelModifier$a",
+
+  "jh$a": "Step$a",
+
+  "lf$a": "Phase$a"
+}

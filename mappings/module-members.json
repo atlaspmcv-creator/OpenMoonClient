@@ -1,0 +1,939 @@
+{
+  "jg": {
+    "fields": {
+      "jy": "omni",
+      "jz": "noPackets"
+    },
+    "methods": {
+      "disable()V": "onDisable",
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "mx": {
+    "fields": {
+      "sg": "customFontType",
+      "sh": "scale",
+      "si": "alEnabled",
+      "sj": "shownCategories",
+      "sk": "alCustomFont",
+      "sl": "alFontSize",
+      "sm": "alTextShadow",
+      "sn": "alModuleNameFormatting",
+      "so": "alSuffixType",
+      "sp": "text",
+      "sq": "alTextColor",
+      "sr": "alClickguiColor",
+      "ss": "alColorOne",
+      "st": "alColorTwo",
+      "su": "alFadeOffset",
+      "sv": "colors",
+      "sw": "alBackground",
+      "sx": "alBackgroundColor",
+      "sy": "alBackgroundOpacity",
+      "sz": "alBackgroundColoredGlow",
+      "sA": "alRounded",
+      "sB": "alRadius",
+      "sC": "background",
+      "sD": "alSidebar",
+      "sE": "alSidebarType",
+      "sF": "alOutlineWidth",
+      "sG": "alSidebarColor",
+      "sH": "alColorOneSb",
+      "sI": "alColorTwoSb",
+      "sJ": "alFadeOffsetSb",
+      "sK": "sidebar",
+      "sL": "alOffset",
+      "sM": "alSpacing",
+      "sN": "alHorSpacing",
+      "sO": "layout",
+      "sP": "moduleList",
+      "sQ": "wmEnabled",
+      "sR": "wmMode",
+      "sS": "wmClientname",
+      "sT": "wmCustomFont",
+      "sU": "wmColor",
+      "sV": "wmColorOne",
+      "sW": "wmColorTwo",
+      "sX": "watermark",
+      "sY": "infoFpsEnabled",
+      "sZ": "infoBpsEnabled",
+      "ta": "infoBuildEnabled",
+      "tb": "infoCustomFont",
+      "tc": "infoPrefixColor",
+      "td": "infoPrefixColOne",
+      "te": "infoPrefixColTwo",
+      "tf": "information",
+      "tg": "potEnabled",
+      "th": "potShowIcons",
+      "ti": "potCustomFont",
+      "tj": "potions",
+      "tk": "pitEventTracker",
+      "tl": "pitEventTrackerStyle",
+      "tm": "pitEventTrackerRunning",
+      "tn": "pitEventTrackerMajor",
+      "to": "pitEventTrackerHideTitle",
+      "tp": "pitEventTracker2"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "ms": {
+    "fields": {
+      "qo": "postProcessing",
+      "qp": "modernAnimation",
+      "qq": "grayscale",
+      "qr": "blurGame",
+      "qs": "blurGameStrength",
+      "qt": "scale",
+      "qu": "resetLayout"
+    },
+    "methods": {
+      "dW()V": "onEnable"
+    }
+  },
+  "mq": {
+    "fields": {
+      "pL": "limitHudFps",
+      "pM": "batchRenderingEntity",
+      "pN": "entityCulling",
+      "pO": "particleCulling",
+      "pP": "disableArmorStands",
+      "pQ": "disableParticleLighting",
+      "pR": "layerLod",
+      "pS": "optimizations",
+      "pT": "maxEntityDistance",
+      "pU": "maxTileEntityDistance",
+      "pV": "layerLodDistance",
+      "pW": "distanceLimiting",
+      "pX": "noHurtCam",
+      "pY": "handOnlyBobbing",
+      "pZ": "hideBossBar",
+      "qa": "hideTitle",
+      "qb": "hideAchievements",
+      "qc": "hideScoreIndex",
+      "qd": "removeSpeedEffect",
+      "qe": "hideGroundItems",
+      "qf": "hideVanillaNametags",
+      "qg": "hide"
+    },
+    "methods": {
+      "b(Lfm;)V": "onOverlayRender",
+      "b(Let;)V": "onTick"
+    }
+  },
+  "mu": {
+    "fields": {
+      "qK": "targets",
+      "qL": "twoD",
+      "qM": "twoDBoxEnabled",
+      "qN": "twoDBoxColor",
+      "qO": "twoDBoxInfill",
+      "qP": "twoDBoxCornered",
+      "qQ": "twoDBoxCorneredCornerFactor",
+      "qR": "twoDBoxCorneredRelative",
+      "qS": "twoDBox",
+      "qT": "twoDNameEnabled",
+      "qU": "twoDNameCustomColor",
+      "qV": "twoDNameColor",
+      "qW": "twoDName",
+      "qX": "twoDHealthEnabled",
+      "qY": "twoDShowHealth",
+      "qZ": "twoDHealthColorType",
+      "ra": "twoDHealthColorOne",
+      "rb": "twoDHealthColorTwo",
+      "rc": "twoDHealth",
+      "rd": "twoDArmorEnabled",
+      "re": "twoDArmorColorType",
+      "rf": "twoDArmorColorOne",
+      "rg": "twoDArmorColorTwo",
+      "rh": "twoDArmor",
+      "ri": "twoDItemEnabled",
+      "rj": "twoDItemName",
+      "rk": "twoDItemTex",
+      "rl": "twoDItemColor",
+      "rm": "twoDHeldItem",
+      "rn": "twoDIndicatorEnabled",
+      "ro": "twoDIndicatorTypes",
+      "rp": "twoDIndicators",
+      "rq": "glow",
+      "rr": "glowOutlineIntensity",
+      "rs": "glowAlphaBezier",
+      "rt": "glowBlurType",
+      "ru": "glowIterations",
+      "rv": "glowRadius",
+      "rw": "glowAlpha",
+      "rx": "glowBloomLevels",
+      "ry": "glowBloomSpread",
+      "rz": "glowBloomIntensity",
+      "rA": "glowBloomOpacity",
+      "rB": "glowCutInside",
+      "rC": "glowDistanceScale",
+      "rD": "glowScaleDistance",
+      "rE": "glowMinRadius",
+      "rF": "glowSettings",
+      "rG": "outline",
+      "rH": "outlineOutlineIntensity",
+      "rI": "outlineBrightness",
+      "rJ": "outlineContrast",
+      "rK": "outlineSaturation",
+      "rL": "outlineSettings",
+      "rM": "glowPlayerColor",
+      "rN": "glowAnimalColor",
+      "rO": "glowMobsColor",
+      "rP": "glowHurttimeColor",
+      "rQ": "glowHurttimeFade",
+      "rR": "glowOutlineColors",
+      "rS": "box",
+      "rT": "boxNormalColor",
+      "rU": "boxMarkTarget",
+      "rV": "boxTargetColor",
+      "rW": "boxOpacity",
+      "rX": "boxOutline",
+      "rY": "boxWidthExpansion",
+      "rZ": "boxHeightExpansion",
+      "sa": "threeDBoxSettings"
+    },
+    "methods": {}
+  },
+  "gt": {
+    "fields": {
+      "eS": "aimReach",
+      "eT": "reach",
+      "eU": "cps",
+      "eV": "velocityAttackSync",
+      "eW": "targets",
+      "eX": "selectionMode",
+      "eY": "switchDelay",
+      "eZ": "sortingType",
+      "fa": "targetSettings",
+      "fb": "rotate",
+      "fc": "correctMovement",
+      "fd": "silentlyCorrect",
+      "fe": "rotationSpeed",
+      "ff": "onlyRotateWhenNeeded",
+      "fg": "dontRotateInHitbox",
+      "fh": "preventBackSnap",
+      "fi": "randomizationTypes",
+      "fj": "circularSpeed",
+      "fk": "randomizationAmount",
+      "fl": "rotationSettings",
+      "fm": "clickPattern",
+      "fn": "double",
+      "fo": "forceBalancedDeviation",
+      "fp": "forceClickOnTickbase",
+      "fq": "realClick",
+      "fr": "ignoreBlocking",
+      "fs": "attackSettings",
+      "ft": "autoBlock",
+      "fu": "clickAutoBlock",
+      "fv": "unblockOnAttack",
+      "fw": "autoBlockMode",
+      "fx": "clickAutoBlockMode",
+      "fy": "watchdogAlternative",
+      "fz": "blockSettings",
+      "fA": "allowWithScaffold"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "ih": {
+    "fields": {
+      "hn": "mode",
+      "ho": "lagDelay",
+      "hp": "constantSmooth",
+      "hq": "constantSmoothIncrease",
+      "hr": "renderRealPosition",
+      "hs": "outline",
+      "ht": "showOnAttack",
+      "hu": "color"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "a(Lev;)V": "onUpdate",
+      "a(Lfe;)V": "onPacket",
+      "a(Lfm;)V": "onOverlayRender"
+    }
+  },
+  "ii": {
+    "fields": {
+      "hK": "sortingType",
+      "hL": "delay",
+      "hM": "smoothIncrease",
+      "hN": "smoothIncreasePercentage",
+      "hO": "flushActions",
+      "hP": "exitIgnoreWtap"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "a(Lfe;)V": "onPacket",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "im": {
+    "fields": {
+      "ij": "mode",
+      "ik": "maxTicks",
+      "il": "delayTicks"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "lb": {
+    "fields": {
+      "lY": "inventoryMode",
+      "lZ": "features",
+      "ma": "editLayout",
+      "mb": "delay",
+      "md": "delayRandomization",
+      "me": "ignoreCustomDisplayNames",
+      "mf": "potionThrowDelay",
+      "mg": "allowedPotions",
+      "mh": "activationHealth",
+      "mi": "potionOptions"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "ky": {
+    "fields": {
+      "lF": "ignoreTrash",
+      "lG": "shuffle",
+      "lH": "miss",
+      "lI": "silent",
+      "lJ": "renderGui",
+      "lK": "gameGui",
+      "lL": "customInventory",
+      "lM": "delay",
+      "lN": "delayRandomization",
+      "lO": "missChance"
+    },
+    "methods": {
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "iz": {
+    "fields": {
+      "iK": "mode",
+      "iL": "vanillaVerticalSpeed",
+      "iM": "vanillaHorizontalSpeed",
+      "iN": "funcraftSpeed",
+      "iO": "verusDelayTransactions",
+      "iP": "verusDelayTicks",
+      "iQ": "verusWaitForDelay",
+      "iR": "watchdogBoost",
+      "iS": "watchdogWaitForDamage",
+      "iT": "watchdogSpeed",
+      "iU": "watchdogDropFly",
+      "iV": "watchdogDropFlySpeed",
+      "iW": "watchdogTimerBoost",
+      "iX": "watchdogTimerAmount",
+      "iY": "watchdogTimerDuration",
+      "iZ": "viewBobbing"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "je": {
+    "fields": {
+      "jj": "mode",
+      "jk": "lowerJumpMotion",
+      "jl": "wdDamageBoost",
+      "jm": "wdDamageBoostAmount",
+      "jn": "verusMode",
+      "jo": "strafeFast",
+      "jp": "hurtTimeBoost",
+      "jq": "hurtTimeBoostAmount",
+      "jr": "universoDamageBoost",
+      "js": "universoDamageBoostAmount",
+      "jt": "vanillaJump",
+      "ju": "vanillaSpeed",
+      "jv": "oldNcpDamageBoost",
+      "jw": "oldNcpDamageBoostStrength"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "gw": {
+    "fields": {
+      "fM": "mode",
+      "fN": "horizontalMod",
+      "fO": "verticalMod",
+      "fP": "verticalDelay",
+      "fQ": "modifierDuration",
+      "fR": "reverseHorizontal",
+      "fS": "reverseVertical",
+      "fT": "allowCancel",
+      "fU": "delayedStackVelocities",
+      "fV": "delayedTimeoutTicks",
+      "fW": "modifyExplosions"
+    },
+    "methods": {}
+  },
+  "ij": {
+    "fields": {
+      "hV": "mode",
+      "hW": "vulcanStrafeJump",
+      "hX": "vulcanScaffold",
+      "hY": "vulcanVelocity",
+      "hZ": "teleportDelay"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "lg": {
+    "fields": {
+      "ms": "edgeDetection",
+      "mt": "edgeBoxSize",
+      "mu": "searchRadius",
+      "mv": "switchToBlock",
+      "mw": "switchSilently",
+      "mx": "generalSettings",
+      "my": "tower",
+      "mz": "towerMode",
+      "mA": "allowSprinting",
+      "mB": "sprintMode",
+      "mC": "hypixelSlowSprint",
+      "mD": "unSprintOnPlace",
+      "mE": "keepY",
+      "mF": "breezlyPattern",
+      "mG": "breezlydelay",
+      "mH": "safeWalkMode",
+      "mI": "correctMovement",
+      "mJ": "limitMovementSpeed",
+      "mK": "speedLimit",
+      "mL": "sneakFeatures",
+      "mM": "minSneakDuration",
+      "mN": "maxSneakDuration",
+      "mO": "sneakActivationDelay",
+      "mP": "sneakActivationDistance",
+      "mQ": "swingAfterPlace",
+      "mR": "raytrace",
+      "mS": "missClickChance",
+      "mT": "doubleClickChance",
+      "mU": "placementSettings",
+      "mV": "movementSettings",
+      "mW": "sneakSettings",
+      "mX": "rotate",
+      "mY": "backOnStart",
+      "mZ": "keepRotation",
+      "na": "onlyRotateIfRequired",
+      "nb": "middlePoint",
+      "nc": "useSensitivity",
+      "nd": "rotationSpeed",
+      "ne": "rotationMode",
+      "nf": "rotationSettings"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "b(Let;)V": "onTick",
+      "a(Lev;)V": "onUpdate",
+      "a(Leg;)V": "onMove",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "le": {
+    "fields": {},
+    "methods": {}
+  },
+  "il": {
+    "fields": {
+      "if": "latency",
+      "ig": "delayedPackets"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "ik": {
+    "fields": {
+      "ib": "printMethods",
+      "ic": "sniffedPackets"
+    },
+    "methods": {
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "mt": {
+    "fields": {
+      "qv": "replaceIps",
+      "qw": "detectionStrings",
+      "qx": "scoreboard",
+      "qy": "chat"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "a(Lfm;)V": "onOverlayRender",
+      "b(Ldk;)V": "onEffectRender"
+    }
+  },
+  "jc": {
+    "fields": {
+      "jd": "features",
+      "je": "bypassMode",
+      "jf": "reBlock"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "la": {
+    "fields": {
+      "lU": "allowInInventories",
+      "lV": "cancelOpen",
+      "lW": "watchdog"
+    },
+    "methods": {
+      "disable()V": "onDisable",
+      "a(Lfe;)V": "onPacket",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "ld": {
+    "fields": {
+      "mq": "mode"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "lc": {
+    "fields": {},
+    "methods": {
+      "b(Lfb;)V": "onMouse"
+    }
+  },
+  "kz": {
+    "fields": {
+      "lT": "blockOnly"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "gq": {
+    "fields": {
+      "ey": "cps",
+      "ez": "autoBlock",
+      "eA": "targetHurtTimeSync",
+      "eB": "removeAirSwingDelay",
+      "eC": "double",
+      "eD": "forceBalancedDeviation"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "lj": {
+    "fields": {
+      "oc": "automath",
+      "od": "autoUseFeatures",
+      "oe": "hideRewoundBots"
+    },
+    "methods": {
+      "disable()V": "onDisable",
+      "a(Lfe;)V": "onPacket",
+      "b(Let;)V": "onTick"
+    }
+  },
+  "mp": {
+    "fields": {
+      "pC": "mode",
+      "pD": "slowAnimationDown",
+      "pE": "slowDownStrength",
+      "pF": "alwaysTranslate",
+      "pG": "xPos",
+      "pH": "yPos",
+      "pI": "scale"
+    },
+    "methods": {}
+  },
+  "nf": {
+    "fields": {
+      "vh": "time"
+    },
+    "methods": {
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "kw": {
+    "fields": {
+      "lc": "silent"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "gp": {
+    "fields": {
+      "es": "verifications",
+      "et": "pingMode"
+    },
+    "methods": {
+      "disable()V": "onDisable",
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "nc": {
+    "fields": {},
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable"
+    }
+  },
+  "ne": {
+    "fields": {
+      "va": "design",
+      "vb": "syncWithModuleList",
+      "vc": "moonColor",
+      "vd": "blurAnimation",
+      "ve": "x",
+      "vf": "y"
+    },
+    "methods": {
+      "a(Ldk;)V": "onEffectRender"
+    }
+  },
+  "nb": {
+    "fields": {
+      "us": "gpuTiming",
+      "ut": "windowFrames",
+      "uu": "hideBelow",
+      "uv": "showDispatchers",
+      "uw": "showCounters",
+      "ux": "overlayScale"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable"
+    }
+  },
+  "gu": {
+    "fields": {
+      "fG": "minReach",
+      "fH": "maxReach",
+      "fI": "targetHurtTimeSync"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "gs": {
+    "fields": {
+      "eQ": "expansion",
+      "eR": "spoofVector"
+    },
+    "methods": {
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "lk": {
+    "fields": {
+      "os": "mode",
+      "ot": "speed",
+      "ou": "chargeSpeed",
+      "ov": "tickDelay",
+      "ow": "ticks",
+      "ox": "balanceOverlay",
+      "oy": "colorfulBackground"
+    },
+    "methods": {}
+  },
+  "ji": {
+    "fields": {
+      "jF": "radius",
+      "jG": "points",
+      "jH": "onlySpace",
+      "jI": "drawPoints"
+    },
+    "methods": {
+      "a(Lev;)V": "onUpdate",
+      "a(Leg;)V": "onMove",
+      "a(Lfm;)V": "onOverlayRender"
+    }
+  },
+  "iy": {
+    "fields": {
+      "eO": "mode",
+      "iJ": "fallDistance"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "na": {
+    "fields": {
+      "tM": "targets",
+      "tN": "size",
+      "tO": "radius",
+      "tP": "stretch",
+      "tQ": "distanceColored",
+      "tR": "color",
+      "tS": "opacity",
+      "tT": "arrowSettings",
+      "tU": "box",
+      "tV": "name",
+      "tW": "distance",
+      "tX": "health",
+      "tY": "infoSettings"
+    },
+    "methods": {
+      "c(Lfm;)V": "onOverlayRender"
+    }
+  },
+  "ja": {
+    "fields": {
+      "ja": "mode",
+      "jb": "vanillaHeight",
+      "jc": "vanillaSpeed"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "jf": {
+    "fields": {
+      "jx": "mode"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "gr": {
+    "fields": {
+      "eO": "mode",
+      "eP": "delay"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "kt": {
+    "fields": {},
+    "methods": {
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "lh": {
+    "fields": {
+      "ns": "servers",
+      "nt": "autoDetectServer",
+      "nu": "renderScale",
+      "nv": "colorful",
+      "nw": "lowAlphaText",
+      "nx": "syncWithModuleList",
+      "ny": "color",
+      "nz": "openServers",
+      "nA": "reloadDetections",
+      "nB": "x",
+      "nC": "y"
+    },
+    "methods": {
+      "a(Ldk;)V": "onEffectRender",
+      "b(Let;)V": "onTick",
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "gx": {
+    "fields": {
+      "fX": "mode",
+      "fY": "doublePacket",
+      "fZ": "tapTiming",
+      "ga": "tickDelay",
+      "gb": "randomizeDelay",
+      "gc": "randomizeAmount"
+    },
+    "methods": {}
+  },
+  "mv": {
+    "fields": {},
+    "methods": {
+      "disable()V": "onDisable",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "gv": {
+    "fields": {
+      "fJ": "name",
+      "fK": "team",
+      "fL": "wool"
+    },
+    "methods": {}
+  },
+  "mr": {
+    "fields": {},
+    "methods": {}
+  },
+  "jb": {
+    "fields": {},
+    "methods": {
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "jd": {
+    "fields": {
+      "jh": "onlyIfNecessary",
+      "ji": "sneak"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "kv": {
+    "fields": {},
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "kr": {
+    "fields": {},
+    "methods": {}
+  },
+  "ku": {
+    "fields": {},
+    "methods": {
+      "a(Lfe;)V": "onPacket"
+    }
+  },
+  "mz": {
+    "fields": {
+      "tD": "targets",
+      "tE": "health",
+      "tF": "distance",
+      "tG": "informationSettings",
+      "tH": "separateInformation",
+      "tI": "round",
+      "tJ": "appearanceSettings"
+    },
+    "methods": {}
+  },
+  "mw": {
+    "fields": {
+      "sc": "color"
+    },
+    "methods": {}
+  },
+  "my": {
+    "fields": {
+      "tB": "selfModifiers",
+      "tC": "otherModifiers"
+    },
+    "methods": {
+      "disable()V": "onDisable",
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "ng": {
+    "fields": {
+      "hu": "color"
+    },
+    "methods": {}
+  },
+  "li": {
+    "fields": {
+      "nZ": "usePercentage",
+      "oa": "normalSpeed",
+      "ob": "percentageSpeed"
+    },
+    "methods": {
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "ks": {
+    "fields": {
+      "kW": "range",
+      "kX": "rotate"
+    },
+    "methods": {
+      "a(Lev;)V": "onUpdate"
+    }
+  },
+  "nd": {
+    "fields": {
+      "uB": "twoD",
+      "uC": "twoDBoxEnabled",
+      "uD": "twoDBoxCornered",
+      "uE": "twoDBoxCorneredRelative",
+      "uF": "twoDBoxCorneredCornerFactor",
+      "uG": "twoDBoxInfill",
+      "uH": "twoDBoxNormColor",
+      "uI": "twoDBoxRedColor",
+      "uJ": "twoDBoxEndColor",
+      "uK": "boxSettings",
+      "uL": "glow",
+      "uM": "glowNormColor",
+      "uN": "glowRedColor",
+      "uO": "glowEndColor",
+      "uP": "outline",
+      "uQ": "colorSettings",
+      "uR": "box",
+      "uS": "boxOutline",
+      "uT": "boxOpacity",
+      "uU": "boxSettings2",
+      "uV": "boxNormColor",
+      "uW": "boxRedColor",
+      "uX": "boxEndColor",
+      "uY": "colorSettings2"
+    },
+    "methods": {}
+  },
+  "jh": {
+    "fields": {
+      "jA": "mode",
+      "jB": "ncpheight",
+      "jC": "ncpsmooth"
+    },
+    "methods": {
+      "b(Let;)V": "onTick"
+    }
+  },
+  "kx": {
+    "fields": {
+      "lh": "radius",
+      "li": "onlyRotateOnPacket",
+      "lj": "showSwing",
+      "lk": "packetBreak",
+      "ll": "breakBlockAbove",
+      "lm": "maintainGroundSpeed",
+      "ln": "markBreakingBlock",
+      "lo": "colorByProgress",
+      "lp": "progressColor"
+    },
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable",
+      "a(Lev;)V": "onUpdate",
+      "a(Ldk;)V": "onEffectRender",
+      "a(Lfm;)V": "onOverlayRender"
+    }
+  },
+  "lf": {
+    "fields": {
+      "mr": "mode"
+    },
+    "methods": {}
+  }
+}

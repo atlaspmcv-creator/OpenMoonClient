@@ -1,0 +1,14 @@
+{
+  "gj": {
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable"
+    }
+  },
+  "wu": {
+    "methods": {
+      "dW()V": "onEnable",
+      "disable()V": "onDisable"
+    }
+  }
+}

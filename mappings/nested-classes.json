@@ -1,0 +1,502 @@
+{
+ "types": {
+  "BlurState$a": {
+   "parent": "BlurState",
+   "old": "a",
+   "new": "BlurRegionKey"
+  },
+  "BrowserUtils$a": {
+   "parent": "BrowserUtils",
+   "old": "a",
+   "new": "GioLibrary"
+  },
+  "BrowserUtils$b": {
+   "parent": "BrowserUtils",
+   "old": "b",
+   "new": "Shell32Library"
+  },
+  "ConnectedTexturesCompact$a": {
+   "parent": "ConnectedTexturesCompact",
+   "old": "a",
+   "new": "Dir"
+  },
+  "CustomColors$a": {
+   "parent": "CustomColors",
+   "old": "a",
+   "new": "IColorizer"
+  },
+  "CustomGuiProperties$a": {
+   "parent": "CustomGuiProperties",
+   "old": "a",
+   "new": "ContainerType"
+  },
+  "CustomGuiProperties$b": {
+   "parent": "CustomGuiProperties",
+   "old": "b",
+   "new": "ContainerVariant"
+  },
+  "DiscordRpcConfig$a": {
+   "parent": "DiscordRpcConfig",
+   "old": "a",
+   "new": "Builder"
+  },
+  "EspBloomPass$a": {
+   "parent": "EspBloomPass",
+   "old": "a",
+   "new": "PassConfigurator"
+  },
+  "GpuTimerQueryPool$a": {
+   "parent": "GpuTimerQueryPool",
+   "old": "a",
+   "new": "TimerQueryEntry"
+  },
+  "IteratorCache$a": {
+   "parent": "IteratorCache",
+   "old": "a",
+   "new": "CachedIterator"
+  },
+  "IteratorCache$b": {
+   "parent": "IteratorCache",
+   "old": "b",
+   "new": "PooledIterator"
+  },
+  "Lagometer$a": {
+   "parent": "Lagometer",
+   "old": "a",
+   "new": "FrameTimer"
+  },
+  "LinkedElementList$a": {
+   "parent": "LinkedElementList",
+   "old": "a",
+   "new": "Element"
+  },
+  "MathUtilsTest$a": {
+   "parent": "MathUtilsTest",
+   "old": "a",
+   "new": "TrigFunction"
+  },
+  "NoSlowDownEvent$a": {
+   "parent": "NoSlowDownEvent",
+   "old": "a",
+   "new": "Cause"
+  },
+  "OcclusionTracer$a": {
+   "parent": "OcclusionTracer",
+   "old": "a",
+   "new": "AxisRelation"
+  },
+  "PngReader$a": {
+   "parent": "PngReader",
+   "old": "a",
+   "new": "ColorFormat"
+  },
+  "ProfilerReport$a": {
+   "parent": "ProfilerReport",
+   "old": "a",
+   "new": "CounterEntry"
+  },
+  "ProfilerReport$b": {
+   "parent": "ProfilerReport",
+   "old": "b",
+   "new": "DispatcherEntry"
+  },
+  "ProfilerReport$c": {
+   "parent": "ProfilerReport",
+   "old": "c",
+   "new": "SectionEntry"
+  },
+  "ProfilerReportFormatter$a": {
+   "parent": "ProfilerReportFormatter",
+   "old": "a",
+   "new": "TableRow"
+  },
+  "ProfilerReportFormatter$b": {
+   "parent": "ProfilerReportFormatter",
+   "old": "b",
+   "new": "Table"
+  },
+  "ProtocolVersionSlider$a": {
+   "parent": "ProtocolVersionSlider",
+   "old": "a",
+   "new": "LabelProvider"
+  },
+  "RenderTickEvent$a": {
+   "parent": "RenderTickEvent",
+   "old": "a",
+   "new": "Phase"
+  },
+  "RotationSmoother$a": {
+   "parent": "RotationSmoother",
+   "old": "a",
+   "new": "RotationCandidate"
+  },
+  "TokenType$a": {
+   "parent": "TokenType",
+   "old": "a",
+   "new": "IdentifierChars"
+  },
+  "UpdateEvent$a": {
+   "parent": "UpdateEvent",
+   "old": "a",
+   "new": "Phase"
+  },
+  "WrappedSessionMeta$a": {
+   "parent": "WrappedSessionMeta",
+   "old": "a",
+   "new": "Builder"
+  }
+ },
+ "members": {
+  "BlurState$a": {
+   "methods": [],
+   "fields": []
+  },
+  "BrowserUtils$a": {
+   "methods": [
+    {
+     "old": "a",
+     "desc": "(Ljava/lang/String;Lcom/sun/jna/Pointer;Lcom/sun/jna/Pointer;)Z",
+     "new": "launchDefaultForUri"
+    },
+    {
+     "old": "a",
+     "desc": "(Lcom/sun/jna/Pointer;)V",
+     "new": "freeError"
+    }
+   ],
+   "fields": []
+  },
+  "BrowserUtils$b": {
+   "methods": [
+    {
+     "old": "a",
+     "desc": "(Lcom/sun/jna/Pointer;Lcom/sun/jna/WString;Lcom/sun/jna/WString;Lcom/sun/jna/WString;Lcom/sun/jna/WString;I)Lcom/sun/jna/Pointer;",
+     "new": "shellExecuteW"
+    }
+   ],
+   "fields": []
+  },
+  "ConnectedTexturesCompact$a": {
+   "methods": [],
+   "fields": []
+  },
+  "CustomColors$a": {
+   "methods": [],
+   "fields": []
+  },
+  "CustomGuiProperties$a": {
+   "methods": [],
+   "fields": []
+  },
+  "CustomGuiProperties$b": {
+   "methods": [],
+   "fields": []
+  },
+  "DiscordRpcConfig$a": {
+   "methods": [
+    {
+     "old": "a",
+     "desc": "(LDiscordRpcText;)LDiscordRpcConfig$a;",
+     "new": "state"
+    },
+    {
+     "old": "b",
+     "desc": "(LDiscordRpcText;)LDiscordRpcConfig$a;",
+     "new": "description"
+    },
+    {
+     "old": "a",
+     "desc": "(LDiscordRpcImage;)LDiscordRpcConfig$a;",
+     "new": "bigImage"
+    },
+    {
+     "old": "b",
+     "desc": "(LDiscordRpcImage;)LDiscordRpcConfig$a;",
+     "new": "smallImage"
+    },
+    {
+     "old": "aL",
+     "desc": "(Z)LDiscordRpcConfig$a;",
+     "new": "autoRefresh"
+    },
+    {
+     "old": "bd",
+     "desc": "(I)LDiscordRpcConfig$a;",
+     "new": "refreshInterval"
+    },
+    {
+     "old": "FO",
+     "desc": "()LDiscordRpcConfig;",
+     "new": "build"
+    }
+   ],
+   "fields": []
+  },
+  "EspBloomPass$a": {
+   "methods": [],
+   "fields": []
+  },
+  "GpuTimerQueryPool$a": {
+   "methods": [
+    {
+     "old": "G",
+     "desc": "(I)V",
+     "new": "addQueryId"
+    },
+    {
+     "old": "b",
+     "desc": "(LProfilerNode;II)V",
+     "new": "addQuery"
+    },
+    {
+     "old": "si",
+     "desc": "()V",
+     "new": "reset"
+    }
+   ],
+   "fields": [
+    {
+     "old": "BY",
+     "desc": "J",
+     "new": "timestamp"
+    },
+    {
+     "old": "BZ",
+     "desc": "[I",
+     "new": "queryIds"
+    },
+    {
+     "old": "Ca",
+     "desc": "I",
+     "new": "queryCount"
+    },
+    {
+     "old": "Cb",
+     "desc": "[I",
+     "new": "startQueryIds"
+    },
+    {
+     "old": "Cc",
+     "desc": "[I",
+     "new": "endQueryIds"
+    },
+    {
+     "old": "Cd",
+     "desc": "[LProfilerNode;",
+     "new": "profilerNodes"
+    },
+    {
+     "old": "Ce",
+     "desc": "I",
+     "new": "queryRangeCount"
+    }
+   ]
+  },
+  "IteratorCache$a": {
+   "methods": [
+    {
+     "old": "Q",
+     "desc": "(Ljava/util/List;)V",
+     "new": "reset"
+    }
+   ],
+   "fields": [
+    {
+     "old": "aUE",
+     "desc": "Ljava/util/List;",
+     "new": "list"
+    },
+    {
+     "old": "FC",
+     "desc": "Z",
+     "new": "hasMore"
+    }
+   ]
+  },
+  "IteratorCache$b": {
+   "methods": [
+    {
+     "old": "Q",
+     "desc": "(Ljava/util/List;)V",
+     "new": "reset"
+    }
+   ],
+   "fields": []
+  },
+  "Lagometer$a": {
+   "methods": [
+    {
+     "old": "aJy",
+     "desc": "()V",
+     "new": "start"
+    },
+    {
+     "old": "aJz",
+     "desc": "()V",
+     "new": "stop"
+    },
+    {
+     "old": "si",
+     "desc": "()V",
+     "new": "reset"
+    }
+   ],
+   "fields": [
+    {
+     "old": "aVp",
+     "desc": "J",
+     "new": "startNanos"
+    },
+    {
+     "old": "aVq",
+     "desc": "J",
+     "new": "elapsedNanos"
+    }
+   ]
+  },
+  "LinkedElementList$a": {
+   "methods": [
+    {
+     "old": "aQC",
+     "desc": "()Ljava/lang/Object;",
+     "new": "getValue"
+    },
+    {
+     "old": "aQD",
+     "desc": "()LLinkedElementList$a;",
+     "new": "getPrevious"
+    },
+    {
+     "old": "aQE",
+     "desc": "()LLinkedElementList$a;",
+     "new": "getNext"
+    },
+    {
+     "old": "g",
+     "desc": "(LLinkedElementList$a;)V",
+     "new": "setPrevious"
+    },
+    {
+     "old": "h",
+     "desc": "(LLinkedElementList$a;)V",
+     "new": "setNext"
+    },
+    {
+     "old": "a",
+     "desc": "(LLinkedElementList;)V",
+     "new": "setParent"
+    }
+   ],
+   "fields": []
+  },
+  "MathUtilsTest$a": {
+   "methods": [],
+   "fields": []
+  },
+  "NoSlowDownEvent$a": {
+   "methods": [],
+   "fields": []
+  },
+  "OcclusionTracer$a": {
+   "methods": [],
+   "fields": []
+  },
+  "PngReader$a": {
+   "methods": [],
+   "fields": []
+  },
+  "ProfilerReport$a": {
+   "methods": [],
+   "fields": []
+  },
+  "ProfilerReport$b": {
+   "methods": [],
+   "fields": []
+  },
+  "ProfilerReport$c": {
+   "methods": [],
+   "fields": []
+  },
+  "ProfilerReportFormatter$a": {
+   "methods": [],
+   "fields": []
+  },
+  "ProfilerReportFormatter$b": {
+   "methods": [],
+   "fields": []
+  },
+  "ProtocolVersionSlider$a": {
+   "methods": [
+    {
+     "old": "a",
+     "desc": "(ILjava/lang/String;F)Ljava/lang/String;",
+     "new": "format"
+    }
+   ],
+   "fields": []
+  },
+  "RenderTickEvent$a": {
+   "methods": [],
+   "fields": []
+  },
+  "RotationSmoother$a": {
+   "methods": [],
+   "fields": []
+  },
+  "TokenType$a": {
+   "methods": [],
+   "fields": [
+    {
+     "old": "aZa",
+     "desc": "Ljava/lang/String;",
+     "new": "firstChars"
+    },
+    {
+     "old": "aZb",
+     "desc": "Ljava/lang/String;",
+     "new": "nextChars"
+    }
+   ]
+  },
+  "UpdateEvent$a": {
+   "methods": [],
+   "fields": []
+  },
+  "WrappedSessionMeta$a": {
+   "methods": [
+    {
+     "old": "a",
+     "desc": "(Ljava/util/function/Supplier;)LWrappedSessionMeta$a;",
+     "new": "message"
+    },
+    {
+     "old": "ao",
+     "desc": "(Ljava/lang/String;)LWrappedSessionMeta$a;",
+     "new": "icon"
+    },
+    {
+     "old": "jY",
+     "desc": "()LWrappedSessionMeta;",
+     "new": "build"
+    }
+   ],
+   "fields": [
+    {
+     "old": "po",
+     "desc": "Ljava/util/function/Supplier;",
+     "new": "messageSupplier"
+    },
+    {
+     "old": "pp",
+     "desc": "Ljava/lang/String;",
+     "new": "iconName"
+    },
+    {
+     "old": "pq",
+     "desc": "F",
+     "new": "offset"
+    }
+   ]
+  }
+ }
+}

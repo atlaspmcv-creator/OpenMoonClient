@@ -1,0 +1,2637 @@
+{
+  "afk$b": {
+    "common_strings": 15,
+    "runner_up": "net/minecraft/client/renderer/entity/RenderItem",
+    "runner_up_score": 50.67,
+    "sample_strings": [
+      "FERN",
+      "GRASS",
+      "PAEONIA",
+      "ROSE",
+      "SUNFLOWER",
+      "SYRINGA",
+      "double_fern",
+      "double_grass"
+    ],
+    "score": 98.91,
+    "target": "net/minecraft/block/BlockDoublePlant$EnumPlantType"
+  },
+  "aga": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/block/BlockLever$EnumOrientation",
+    "runner_up_score": 21.77,
+    "sample_strings": [
+      "age",
+      "alt",
+      "doFireTick",
+      "east",
+      "fire.fire",
+      "flip",
+      "north",
+      "south"
+    ],
+    "score": 61.26,
+    "target": "net/minecraft/block/BlockFire"
+  },
+  "agb$b": {
+    "common_strings": 26,
+    "runner_up": "net/minecraft/block/BlockFlowerPot$EnumFlowerType",
+    "runner_up_score": 123.5,
+    "sample_strings": [
+      "ALLIUM",
+      "BLUE_ORCHID",
+      "DANDELION",
+      "HOUSTONIA",
+      "ORANGE_TULIP",
+      "OXEYE_DAISY",
+      "PINK_TULIP",
+      "POPPY"
+    ],
+    "score": 172.84,
+    "target": "net/minecraft/block/BlockFlower$EnumFlowerType"
+  },
+  "agc$a": {
+    "common_strings": 44,
+    "runner_up": "net/minecraft/block/BlockFlower$EnumFlowerType",
+    "runner_up_score": 123.5,
+    "sample_strings": [
+      "ACACIA_SAPLING",
+      "ALLIUM",
+      "BIRCH_SAPLING",
+      "BLUE_ORCHID",
+      "CACTUS",
+      "DANDELION",
+      "DARK_OAK_SAPLING",
+      "DEAD_BUSH"
+    ],
+    "score": 292.39,
+    "target": "net/minecraft/block/BlockFlowerPot$EnumFlowerType"
+  },
+  "ago$a": {
+    "common_strings": 26,
+    "runner_up": "net/minecraft/block/BlockRailBase$EnumRailDirection",
+    "runner_up_score": 53.94,
+    "sample_strings": [
+      "ALL_INSIDE",
+      "ALL_OUTSIDE",
+      "ALL_STEM",
+      "CENTER",
+      "EAST",
+      "NORTH",
+      "NORTH_EAST",
+      "NORTH_WEST"
+    ],
+    "score": 169.54,
+    "target": "net/minecraft/block/BlockHugeMushroom$EnumType"
+  },
+  "agu$a": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/block/BlockHugeMushroom$EnumType",
+    "runner_up_score": 44.82,
+    "sample_strings": [
+      "DOWN_X",
+      "DOWN_Z",
+      "EAST",
+      "NORTH",
+      "SOUTH",
+      "UP_X",
+      "UP_Z",
+      "WEST"
+    ],
+    "score": 102.0,
+    "target": "net/minecraft/block/BlockLever$EnumOrientation"
+  },
+  "ahr$a": {
+    "common_strings": 13,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "ACACIA",
+      "BIRCH",
+      "DARK_OAK",
+      "JUNGLE",
+      "OAK",
+      "SPRUCE",
+      "acacia",
+      "big_oak"
+    ],
+    "score": 92.92,
+    "target": "net/minecraft/block/BlockPlanks$EnumType"
+  },
+  "ahw$a": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/client/resources/model/ModelBakery",
+    "runner_up_score": 18.8,
+    "sample_strings": [
+      "BRICKS",
+      "DARK",
+      "ROUGH",
+      "bricks",
+      "dark",
+      "dark_prismarine",
+      "prismarine",
+      "prismarine_bricks"
+    ],
+    "score": 60.88,
+    "target": "net/minecraft/block/BlockPrismarine$EnumType"
+  },
+  "ahy$a": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/block/BlockRedSandstone$EnumType",
+    "runner_up_score": 23.45,
+    "sample_strings": [
+      "CHISELED",
+      "DEFAULT",
+      "LINES_X",
+      "LINES_Y",
+      "LINES_Z",
+      "chiseled",
+      "default",
+      "lines"
+    ],
+    "score": 73.08,
+    "target": "net/minecraft/block/BlockQuartz$EnumType"
+  },
+  "aia$a": {
+    "common_strings": 20,
+    "runner_up": "net/minecraft/block/BlockHugeMushroom$EnumType",
+    "runner_up_score": 53.94,
+    "sample_strings": [
+      "ASCENDING_EAST",
+      "ASCENDING_NORTH",
+      "ASCENDING_SOUTH",
+      "ASCENDING_WEST",
+      "EAST_WEST",
+      "NORTH_EAST",
+      "NORTH_SOUTH",
+      "NORTH_WEST"
+    ],
+    "score": 139.71,
+    "target": "net/minecraft/block/BlockRailBase$EnumRailDirection"
+  },
+  "ait$a": {
+    "common_strings": 17,
+    "runner_up": "net/minecraft/block/BlockStoneSlab$EnumType",
+    "runner_up_score": 43.89,
+    "sample_strings": [
+      "CHISELED_STONEBRICK",
+      "COBBLESTONE",
+      "CRACKED_STONEBRICK",
+      "MOSSY_STONEBRICK",
+      "STONE",
+      "STONEBRICK",
+      "brick",
+      "chiseled_brick"
+    ],
+    "score": 115.37,
+    "target": "net/minecraft/block/BlockSilverfish$EnumType"
+  },
+  "aje$b": {
+    "common_strings": 10,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "INNER_LEFT",
+      "INNER_RIGHT",
+      "OUTER_LEFT",
+      "OUTER_RIGHT",
+      "STRAIGHT",
+      "inner_left",
+      "inner_right",
+      "outer_left"
+    ],
+    "score": 71.48,
+    "target": "net/minecraft/block/BlockStairs$EnumShape"
+  },
+  "aji$a": {
+    "common_strings": 17,
+    "runner_up": "net/minecraft/client/resources/model/ModelBakery",
+    "runner_up_score": 25.01,
+    "sample_strings": [
+      "ANDESITE",
+      "ANDESITE_SMOOTH",
+      "DIORITE",
+      "DIORITE_SMOOTH",
+      "GRANITE",
+      "GRANITE_SMOOTH",
+      "STONE",
+      "andesite"
+    ],
+    "score": 117.01,
+    "target": "net/minecraft/block/BlockStone$EnumType"
+  },
+  "ajj$a": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/client/resources/model/ModelBakery",
+    "runner_up_score": 25.41,
+    "sample_strings": [
+      "CHISELED",
+      "CRACKED",
+      "DEFAULT",
+      "MOSSY",
+      "chiseled",
+      "chiseled_stonebrick",
+      "cracked",
+      "cracked_stonebrick"
+    ],
+    "score": 76.64,
+    "target": "net/minecraft/block/BlockStoneBrick$EnumType"
+  },
+  "ajk$a": {
+    "common_strings": 21,
+    "runner_up": "net/minecraft/block/Block",
+    "runner_up_score": 48.52,
+    "sample_strings": [
+      "BRICK",
+      "COBBLESTONE",
+      "NETHERBRICK",
+      "QUARTZ",
+      "SAND",
+      "SMOOTHBRICK",
+      "STONE",
+      "WOOD"
+    ],
+    "score": 137.29,
+    "target": "net/minecraft/block/BlockStoneSlab$EnumType"
+  },
+  "alh$a": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/world/WorldSettings$GameType",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "CREATIVE",
+      "CREDITS",
+      "END",
+      "END_BOSS",
+      "GAME",
+      "MENU",
+      "NETHER",
+      "minecraft:music.game"
+    ],
+    "score": 98.97,
+    "target": "net/minecraft/client/audio/MusicTicker$MusicType"
+  },
+  "alk": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/entity/EnumCreatureType",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "AMBIENT",
+      "ANIMALS",
+      "BLOCKS",
+      "MASTER",
+      "MOBS",
+      "MUSIC",
+      "PLAYERS",
+      "RECORDS"
+    ],
+    "score": 124.58,
+    "target": "net/minecraft/client/audio/SoundCategory"
+  },
+  "alp": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/client/Minecraft",
+    "runner_up_score": 13.48,
+    "sample_strings": [
+      "Invalid category",
+      "Invalid pitch",
+      "Invalid type",
+      "Invalid volume",
+      "Invalid weight",
+      "category",
+      "entry",
+      "name"
+    ],
+    "score": 108.11,
+    "target": "net/minecraft/client/audio/SoundListSerializer"
+  },
+  "alq": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/client/audio/SoundManager$1",
+    "runner_up_score": 7.15,
+    "sample_strings": [
+      "%s:%s:%s",
+      "Error linking with the LibraryJavaSound plug-in",
+      "Error starting SoundSystem. Turning off sounds & music",
+      "Pausing channel {}",
+      "Playing sound {} for event {} as channel {}",
+      "Removed channel {} because it's not playing anymore",
+      "Resuming channel {}",
+      "SOUNDS"
+    ],
+    "score": 114.36,
+    "target": "net/minecraft/client/audio/SoundManager"
+  },
+  "amc": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/gui/GuiCreateWorld",
+    "runner_up_score": 18.34,
+    "sample_strings": [
+      "",
+      "-",
+      "MC|AdvCdm",
+      "O",
+      "X",
+      "advMode.allEntities",
+      "advMode.allPlayers",
+      "advMode.command"
+    ],
+    "score": 87.3,
+    "target": "net/minecraft/client/gui/GuiCommandBlock"
+  },
+  "amg": {
+    "common_strings": 52,
+    "runner_up": "net/minecraft/client/gui/GuiShareToLan",
+    "runner_up_score": 49.35,
+    "sample_strings": [
+      "",
+      "AUX",
+      "CLOCK$",
+      "COM",
+      "COM1",
+      "COM2",
+      "COM3",
+      "COM4"
+    ],
+    "score": 353.4,
+    "target": "net/minecraft/client/gui/GuiCreateWorld"
+  },
+  "ami": {
+    "common_strings": 74,
+    "runner_up": "net/minecraft/client/gui/GuiScreenBook",
+    "runner_up_score": 19.73,
+    "sample_strings": [
+      "",
+      "\n",
+      "%2.3f",
+      "%5.3f",
+      "%d",
+      "?",
+      "Basic Settings",
+      "Customize World Settings"
+    ],
+    "score": 517.42,
+    "target": "net/minecraft/client/gui/GuiCustomizeWorldScreen"
+  },
+  "amn": {
+    "common_strings": 22,
+    "runner_up": "net/minecraft/world/gen/ChunkProviderFlat",
+    "runner_up_score": 60.17,
+    "sample_strings": [
+      "Bottomless Pit",
+      "Classic Flat",
+      "Desert",
+      "Overworld",
+      "Redstone Ready",
+      "Snowy Kingdom",
+      "Tunnelers' Dream",
+      "Water World"
+    ],
+    "score": 148.52,
+    "target": "net/minecraft/client/gui/GuiFlatPresets"
+  },
+  "amo": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/scoreboard/ScorePlayerTeam",
+    "runner_up_score": 2.8,
+    "sample_strings": [
+      "",
+      "deathScreen.deleteWorld",
+      "deathScreen.hardcoreInfo",
+      "deathScreen.leaveServer",
+      "deathScreen.quit.confirm",
+      "deathScreen.respawn",
+      "deathScreen.score",
+      "deathScreen.title"
+    ],
+    "score": 67.13,
+    "target": "net/minecraft/client/gui/GuiGameOver"
+  },
+  "amq": {
+    "common_strings": 22,
+    "runner_up": "net/minecraft/client/gui/GuiWinGame",
+    "runner_up_score": 9.54,
+    "sample_strings": [
+      "",
+      "air",
+      "armor",
+      "bossHealth",
+      "chat",
+      "demo",
+      "demo.demoExpired",
+      "demo.remainingTime"
+    ],
+    "score": 149.26,
+    "target": "net/minecraft/client/gui/GuiIngame"
+  },
+  "amy": {
+    "common_strings": 29,
+    "runner_up": "net/minecraft/client/gui/GuiScreen",
+    "runner_up_score": 26.99,
+    "sample_strings": [
+      "",
+      "Copyright Mojang AB. Do not distribute!",
+      "Couldn't open link",
+      "Demo_World",
+      "Happy new year!",
+      "Merry X-mas!",
+      "OOoooOOOoooo! Spooky!",
+      "background"
+    ],
+    "score": 196.22,
+    "target": "net/minecraft/client/gui/GuiMainMenu"
+  },
+  "amz": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/client/gui/GuiMainMenu",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "Java Virtual Machine not being allocated enough",
+      "Minecraft has run out of memory.",
+      "Out of memory!",
+      "Please restart the game if you see this message again.",
+      "This could be caused by a bug in the game or by the",
+      "To prevent level corruption, the current game has quit.",
+      "We've tried to free up enough memory to let you go back to",
+      "gui.toTitle"
+    ],
+    "score": 78.22,
+    "target": "net/minecraft/client/gui/GuiMemoryErrorScreen"
+  },
+  "anb": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/gui/GuiScreenServerList",
+    "runner_up_score": 18.38,
+    "sample_strings": [
+      "",
+      "\n",
+      "gui.cancel",
+      "multiplayer.title",
+      "selectServer.add",
+      "selectServer.defaultName",
+      "selectServer.delete",
+      "selectServer.deleteButton"
+    ],
+    "score": 90.95,
+    "target": "net/minecraft/client/gui/GuiMultiplayer"
+  },
+  "anf": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/client/gui/GuiCreateWorld",
+    "runner_up_score": 12.21,
+    "sample_strings": [
+      "",
+      ": ",
+      "Options",
+      "Super Secret Settings...",
+      "difficulty.lock.question",
+      "difficulty.lock.title",
+      "gui.done",
+      "options.chat.title"
+    ],
+    "score": 118.21,
+    "target": "net/minecraft/client/gui/GuiOptions"
+  },
+  "anh": {
+    "common_strings": 23,
+    "runner_up": "net/minecraft/network/rcon/RConThreadQuery",
+    "runner_up_score": 9.25,
+    "sample_strings": [
+      "",
+      "/",
+      "30",
+      "60",
+      "Allocated: % 2d%% %03dMB",
+      "Block: %d %d %d",
+      "CPU: %s",
+      "Chunk-relative: %d %d %d"
+    ],
+    "score": 156.52,
+    "target": "net/minecraft/client/gui/GuiOverlayDebug"
+  },
+  "anr": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/network/NetHandlerPlayServer",
+    "runner_up_score": 35.2,
+    "sample_strings": [
+      "",
+      "\n",
+      "MC|BEdit",
+      "MC|BSign",
+      "author",
+      "book.byAuthor",
+      "book.editTitle",
+      "book.finalizeButton"
+    ],
+    "score": 99.51,
+    "target": "net/minecraft/client/gui/GuiScreenBook"
+  },
+  "ans": {
+    "common_strings": 27,
+    "runner_up": "net/minecraft/client/gui/GuiFlatPresets",
+    "runner_up_score": 25.12,
+    "sample_strings": [
+      "Customize World Presets",
+      "createWorld.customize.custom.preset.caveChaos",
+      "createWorld.customize.custom.preset.caveDelight",
+      "createWorld.customize.custom.preset.drought",
+      "createWorld.customize.custom.preset.goodLuck",
+      "createWorld.customize.custom.preset.isleLand",
+      "createWorld.customize.custom.preset.mountains",
+      "createWorld.customize.custom.preset.waterWorld"
+    ],
+    "score": 189.52,
+    "target": "net/minecraft/client/gui/GuiScreenCustomizePresets"
+  },
+  "ant": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/gui/GuiMainMenu",
+    "runner_up_score": 24.2,
+    "sample_strings": [
+      "Couldn't open link",
+      "browse",
+      "demo.help.buy",
+      "demo.help.fullWrapped",
+      "demo.help.inventory",
+      "demo.help.jump",
+      "demo.help.later",
+      "demo.help.movementMouse"
+    ],
+    "score": 94.86,
+    "target": "net/minecraft/client/gui/GuiScreenDemo"
+  },
+  "anv": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/client/gui/GuiMainMenu",
+    "runner_up_score": 24.2,
+    "sample_strings": [
+      "/usr/bin/open",
+      "Couldn't open file",
+      "Couldn't open link",
+      "Opening via system class!",
+      "browse",
+      "cmd.exe /C start \"Open file\" \"%s\"",
+      "getDesktop",
+      "gui.done"
+    ],
+    "score": 78.98,
+    "target": "net/minecraft/client/gui/GuiScreenResourcePacks"
+  },
+  "any": {
+    "common_strings": 19,
+    "runner_up": "net/minecraft/client/gui/GuiCreateWorld",
+    "runner_up_score": 11.64,
+    "sample_strings": [
+      "Couldn't load level list",
+      "Select world",
+      "Unable to load worlds",
+      "gameMode.adventure",
+      "gameMode.creative",
+      "gameMode.spectator",
+      "gameMode.survival",
+      "gui.cancel"
+    ],
+    "score": 132.74,
+    "target": "net/minecraft/client/gui/GuiSelectWorld"
+  },
+  "anz": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/gui/GuiCreateWorld",
+    "runner_up_score": 49.35,
+    "sample_strings": [
+      "adventure",
+      "commands.publish.failed",
+      "commands.publish.started",
+      "creative",
+      "gui.cancel",
+      "lanServer.otherPlayers",
+      "lanServer.start",
+      "lanServer.title"
+    ],
+    "score": 90.33,
+    "target": "net/minecraft/client/gui/GuiShareToLan"
+  },
+  "aoi": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/client/gui/GuiIngame",
+    "runner_up_score": 9.54,
+    "sample_strings": [
+      "",
+      "\t",
+      "    ",
+      "Couldn't load credits",
+      "PLAYERNAME",
+      "XXXXXXXX",
+      "[C]",
+      "texts/credits.txt"
+    ],
+    "score": 73.06,
+    "target": "net/minecraft/client/gui/GuiWinGame"
+  },
+  "aor": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/server/MinecraftServer",
+    "runner_up_score": 16.28,
+    "sample_strings": [
+      "",
+      "(no connection)",
+      "Client out of date!",
+      "Must be 64 pixels high",
+      "Must be 64 pixels wide",
+      "Pinging...",
+      "Server Pinger #%d",
+      "Server out of date!"
+    ],
+    "score": 65.91,
+    "target": "net/minecraft/client/gui/ServerListEntryNormal"
+  },
+  "aqh": {
+    "common_strings": 39,
+    "runner_up": "net/minecraft/entity/boss/EntityDragon",
+    "runner_up_score": 19.53,
+    "sample_strings": [
+      "body",
+      "body.body",
+      "body.scale",
+      "bone",
+      "box",
+      "frontfoot",
+      "frontfoot.main",
+      "frontleg"
+    ],
+    "score": 274.83,
+    "target": "net/minecraft/client/model/ModelDragon"
+  },
+  "aqu": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/client/model/ModelRabbit",
+    "runner_up_score": 26.97,
+    "sample_strings": [
+      "ear1",
+      "ear2",
+      "head",
+      "head.ear1",
+      "head.ear2",
+      "head.main",
+      "head.nose",
+      "main"
+    ],
+    "score": 61.2,
+    "target": "net/minecraft/client/model/ModelOcelot"
+  },
+  "asv$d": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/item/crafting/RecipeFireworks",
+    "runner_up_score": 37.71,
+    "sample_strings": [
+      "",
+      "Colors",
+      "Explosions",
+      "FadeColors",
+      "Flicker",
+      "Trail",
+      "Type",
+      "_far"
+    ],
+    "score": 76.25,
+    "target": "net/minecraft/client/particle/EntityFirework$StarterFX"
+  },
+  "atu$c": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/client/renderer/BlockModelRenderer$EnumNeighborInfo",
+    "runner_up_score": 34.7,
+    "sample_strings": [
+      "DOWN",
+      "EAST",
+      "FLIP_DOWN",
+      "FLIP_EAST",
+      "FLIP_NORTH",
+      "FLIP_SOUTH",
+      "FLIP_UP",
+      "FLIP_WEST"
+    ],
+    "score": 77.59,
+    "target": "net/minecraft/client/renderer/BlockModelRenderer$Orientation"
+  },
+  "atv": {
+    "common_strings": 19,
+    "runner_up": "net/minecraft/client/renderer/BlockFluidRenderer",
+    "runner_up_score": 13.48,
+    "sample_strings": [
+      "_carpet",
+      "_double_slab",
+      "_leaves",
+      "_log",
+      "_monster_egg",
+      "_planks",
+      "_sapling",
+      "_slab"
+    ],
+    "score": 134.3,
+    "target": "net/minecraft/client/renderer/BlockModelShapes"
+  },
+  "aua": {
+    "common_strings": 58,
+    "runner_up": "net/minecraft/client/Minecraft",
+    "runner_up_score": 32.44,
+    "sample_strings": [
+      "Mouse location",
+      "Rendering screen",
+      "Screen name",
+      "Screen render details",
+      "Screen size",
+      "aboveClouds",
+      "ambient.weather.rain",
+      "camera"
+    ],
+    "score": 406.87,
+    "target": "net/minecraft/client/renderer/EntityRenderer"
+  },
+  "ava$a": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/block/BlockRotatedPillar",
+    "runner_up_score": 6.23,
+    "sample_strings": [
+      "Expected between 1 and 6 unique faces, got 0",
+      "Expected shade to be a Boolean",
+      "angle",
+      "axis",
+      "faces",
+      "from",
+      "origin",
+      "rescale"
+    ],
+    "score": 76.45,
+    "target": "net/minecraft/client/renderer/block/model/BlockPart$Deserializer"
+  },
+  "axh": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/client/resources/DefaultPlayerSkin",
+    "runner_up_score": 12.02,
+    "sample_strings": [
+      "Assigned renderer",
+      "Delta",
+      "Entity being rendered",
+      "Location",
+      "Post-rendering entity in world",
+      "Renderer details",
+      "Rendering entity hitbox in world",
+      "Rendering entity in world"
+    ],
+    "score": 75.02,
+    "target": "net/minecraft/client/renderer/entity/RenderManager"
+  },
+  "axr": {
+    "common_strings": 9,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "Toast",
+      "textures/entity/rabbit/black.png",
+      "textures/entity/rabbit/brown.png",
+      "textures/entity/rabbit/caerbannog.png",
+      "textures/entity/rabbit/gold.png",
+      "textures/entity/rabbit/salt.png",
+      "textures/entity/rabbit/toast.png",
+      "textures/entity/rabbit/white.png"
+    ],
+    "score": 64.33,
+    "target": "net/minecraft/client/renderer/entity/RenderRabbit"
+  },
+  "azw": {
+    "common_strings": 25,
+    "runner_up": "net/minecraft/util/ScreenShotHelper",
+    "runner_up_score": 19.02,
+    "sample_strings": [
+      "%s/%s%s",
+      "%s/mipmaps/%s.%d%s",
+      ".png",
+      "Applying mipmap",
+      "Atlas path",
+      "Created: {}x{} {}-atlas",
+      "Location cannot be null!",
+      "Mipmap levels"
+    ],
+    "score": 173.65,
+    "target": "net/minecraft/client/renderer/texture/TextureMap"
+  },
+  "ban": {
+    "common_strings": 10,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "textures/blocks/destroy_stage_0.png",
+      "textures/blocks/destroy_stage_1.png",
+      "textures/blocks/destroy_stage_2.png",
+      "textures/blocks/destroy_stage_3.png",
+      "textures/blocks/destroy_stage_4.png",
+      "textures/blocks/destroy_stage_5.png",
+      "textures/blocks/destroy_stage_6.png",
+      "textures/blocks/destroy_stage_7.png"
+    ],
+    "score": 71.48,
+    "target": "net/minecraft/client/renderer/tileentity/TileEntitySpecialRenderer"
+  },
+  "bar$a": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/nbt/NBTBase",
+    "runner_up_score": 26.97,
+    "sample_strings": [
+      "BYTE",
+      "Byte",
+      "FLOAT",
+      "Float",
+      "INT",
+      "Int",
+      "SHORT",
+      "Short"
+    ],
+    "score": 98.44,
+    "target": "net/minecraft/client/renderer/vertex/VertexFormatElement$EnumType"
+  },
+  "bar$b": {
+    "common_strings": 13,
+    "runner_up": "net/minecraft/client/renderer/RenderGlobal",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "BLEND_WEIGHT",
+      "Blend Weight",
+      "Bone Matrix",
+      "COLOR",
+      "MATRIX",
+      "NORMAL",
+      "Normal",
+      "PADDING"
+    ],
+    "score": 91.82,
+    "target": "net/minecraft/client/renderer/vertex/VertexFormatElement$EnumUsage"
+  },
+  "bbu": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/resources/data/FontMetadataSectionSerializer",
+    "runner_up_score": 12.79,
+    "sample_strings": [
+      "Invalid default frame time",
+      "Invalid frame index",
+      "Invalid frame time",
+      "Invalid height",
+      "Invalid width",
+      "animation",
+      "frames",
+      "frametime"
+    ],
+    "score": 96.55,
+    "target": "net/minecraft/client/resources/data/AnimationMetadataSectionSerializer"
+  },
+  "bbx": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/client/resources/data/AnimationMetadataSectionSerializer",
+    "runner_up_score": 12.79,
+    "sample_strings": [
+      "Invalid default left",
+      "Invalid default spacing",
+      "Invalid default width",
+      "Invalid left",
+      "Invalid spacing",
+      "Invalid width",
+      "characters",
+      "default"
+    ],
+    "score": 81.58,
+    "target": "net/minecraft/client/resources/data/FontMetadataSectionSerializer"
+  },
+  "bcm": {
+    "common_strings": 16,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "X0_Y0",
+      "X0_Y180",
+      "X0_Y270",
+      "X0_Y90",
+      "X180_Y0",
+      "X180_Y180",
+      "X180_Y270",
+      "X180_Y90"
+    ],
+    "score": 114.36,
+    "target": "net/minecraft/client/resources/model/ModelRotation"
+  },
+  "bcp$a": {
+    "common_strings": 90,
+    "runner_up": "net/minecraft/client/audio/SoundCategory",
+    "runner_up_score": 7.15,
+    "sample_strings": [
+      "AMBIENT_OCCLUSION",
+      "ANAGLYPH",
+      "BLOCK_ALTERNATIVES",
+      "CHAT_COLOR",
+      "CHAT_HEIGHT_FOCUSED",
+      "CHAT_HEIGHT_UNFOCUSED",
+      "CHAT_LINKS",
+      "CHAT_LINKS_PROMPT"
+    ],
+    "score": 643.28,
+    "target": "net/minecraft/client/settings/GameSettings$Options"
+  },
+  "bcu": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/client/shader/ShaderManager",
+    "runner_up_score": 30.88,
+    "sample_strings": [
+      "auxtarget",
+      "auxtargets",
+      "bilinear",
+      "height",
+      "id",
+      "intarget",
+      "minecraft:main",
+      "name"
+    ],
+    "score": 119.65,
+    "target": "net/minecraft/client/shader/ShaderGroup"
+  },
+  "bcx": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/client/shader/ShaderGroup",
+    "runner_up_score": 30.88,
+    "sample_strings": [
+      "attribute",
+      "attributes",
+      "blend",
+      "count",
+      "cull",
+      "file",
+      "fragment",
+      "name"
+    ],
+    "score": 105.61,
+    "target": "net/minecraft/client/shader/ShaderManager"
+  },
+  "bcz": {
+    "common_strings": 25,
+    "runner_up": "net/minecraft/command/CommandBase",
+    "runner_up_score": 14.92,
+    "sample_strings": [
+      "",
+      "-",
+      "0",
+      "1",
+      "1-dstalpha",
+      "1-dstcolor",
+      "1-srcalpha",
+      "1-srccolor"
+    ],
+    "score": 167.35,
+    "target": "net/minecraft/client/util/JsonBlendingMode"
+  },
+  "bdb": {
+    "common_strings": 20,
+    "runner_up": "net/minecraft/command/CommandGameRule",
+    "runner_up_score": 20.34,
+    "sample_strings": [
+      "",
+      " ",
+      " and ",
+      ", ",
+      ".",
+      "0",
+      "1",
+      "You must specify which player you wish to perform this action on."
+    ],
+    "score": 122.92,
+    "target": "net/minecraft/command/CommandBase"
+  },
+  "bdc": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/util/Vec3i",
+    "runner_up_score": 14.87,
+    "sample_strings": [
+      "blockdata",
+      "commands.blockdata.failed",
+      "commands.blockdata.notValid",
+      "commands.blockdata.outOfWorld",
+      "commands.blockdata.success",
+      "commands.blockdata.tagError",
+      "commands.blockdata.usage",
+      "x"
+    ],
+    "score": 64.9,
+    "target": "net/minecraft/command/CommandBlockData"
+  },
+  "bde": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/command/CommandCompare",
+    "runner_up_score": 21.61,
+    "sample_strings": [
+      "clone",
+      "commands.clone.failed",
+      "commands.clone.noOverlap",
+      "commands.clone.outOfWorld",
+      "commands.clone.success",
+      "commands.clone.tooManyBlocks",
+      "commands.clone.usage",
+      "filtered"
+    ],
+    "score": 103.42,
+    "target": "net/minecraft/command/CommandClone"
+  },
+  "bdf": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/command/CommandClone",
+    "runner_up_score": 21.61,
+    "sample_strings": [
+      "all",
+      "commands.compare.failed",
+      "commands.compare.outOfWorld",
+      "commands.compare.success",
+      "commands.compare.tooManyBlocks",
+      "commands.compare.usage",
+      "masked",
+      "testforblocks"
+    ],
+    "score": 70.55,
+    "target": "net/minecraft/command/CommandCompare"
+  },
+  "bdg": {
+    "common_strings": 45,
+    "runner_up": "net/minecraft/client/Minecraft",
+    "runner_up_score": 23.05,
+    "sample_strings": [
+      "\n\n",
+      " ",
+      " - ",
+      " ]]",
+      " ms\n",
+      " ticks\n",
+      " ticks per second\n\n",
+      " ticks per second. It should be "
+    ],
+    "score": 312.46,
+    "target": "net/minecraft/command/CommandDebug"
+  },
+  "bdi": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/command/PlayerSelector",
+    "runner_up_score": 13.2,
+    "sample_strings": [
+      "commands.difficulty.success",
+      "commands.difficulty.usage",
+      "difficulty",
+      "e",
+      "easy",
+      "h",
+      "hard",
+      "n"
+    ],
+    "score": 74.48,
+    "target": "net/minecraft/command/CommandDifficulty"
+  },
+  "bdj": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/command/CommandGameRule",
+    "runner_up_score": 10.8,
+    "sample_strings": [
+      "clear",
+      "commands.effect.failure.notActive",
+      "commands.effect.failure.notActive.all",
+      "commands.effect.notFound",
+      "commands.effect.success",
+      "commands.effect.success.removed",
+      "commands.effect.success.removed.all",
+      "commands.effect.usage"
+    ],
+    "score": 74.03,
+    "target": "net/minecraft/command/CommandEffect"
+  },
+  "bdk": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/item/ItemStack",
+    "runner_up_score": 11.24,
+    "sample_strings": [
+      "commands.enchant.cantCombine",
+      "commands.enchant.cantEnchant",
+      "commands.enchant.noItem",
+      "commands.enchant.notFound",
+      "commands.enchant.success",
+      "commands.enchant.usage",
+      "enchant",
+      "id"
+    ],
+    "score": 61.27,
+    "target": "net/minecraft/command/CommandEnchant"
+  },
+  "bdo": {
+    "common_strings": 15,
+    "runner_up": "net/minecraft/command/server/CommandSetBlock",
+    "runner_up_score": 34.59,
+    "sample_strings": [
+      "commands.fill.failed",
+      "commands.fill.outOfWorld",
+      "commands.fill.success",
+      "commands.fill.tagError",
+      "commands.fill.tooManyBlocks",
+      "commands.fill.usage",
+      "destroy",
+      "fill"
+    ],
+    "score": 98.51,
+    "target": "net/minecraft/command/CommandFill"
+  },
+  "bdp": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/client/gui/GuiShareToLan",
+    "runner_up_score": 25.15,
+    "sample_strings": [
+      "a",
+      "adventure",
+      "c",
+      "commands.gamemode.success.other",
+      "commands.gamemode.success.self",
+      "commands.gamemode.usage",
+      "creative",
+      "gameMode.changed"
+    ],
+    "score": 93.24,
+    "target": "net/minecraft/command/CommandGameMode"
+  },
+  "bdq": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/command/CommandBase",
+    "runner_up_score": 20.34,
+    "sample_strings": [
+      "",
+      " = ",
+      "commands.gamerule.norule",
+      "commands.gamerule.success",
+      "commands.gamerule.usage",
+      "commands.generic.boolean.invalid",
+      "false",
+      "gamerule"
+    ],
+    "score": 61.9,
+    "target": "net/minecraft/command/CommandGameRule"
+  },
+  "bdy": {
+    "common_strings": 20,
+    "runner_up": "net/minecraft/command/CommandStats",
+    "runner_up_score": 12.97,
+    "sample_strings": [
+      "Air",
+      "block",
+      "commands.generic.parameter.invalid",
+      "commands.replaceitem.block.usage",
+      "commands.replaceitem.entity.usage",
+      "commands.replaceitem.failed",
+      "commands.replaceitem.noContainer",
+      "commands.replaceitem.success"
+    ],
+    "score": 140.94,
+    "target": "net/minecraft/command/CommandReplaceItem"
+  },
+  "bdz$a": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/command/server/CommandBlockLogic",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "AFFECTED_BLOCKS",
+      "AFFECTED_ENTITIES",
+      "AFFECTED_ITEMS",
+      "AffectedBlocks",
+      "AffectedEntities",
+      "AffectedItems",
+      "QUERY_RESULT",
+      "QueryResult"
+    ],
+    "score": 71.07,
+    "target": "net/minecraft/command/CommandResultStats$Type"
+  },
+  "bef": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/command/CommandReplaceItem",
+    "runner_up_score": 12.97,
+    "sample_strings": [
+      "block",
+      "clear",
+      "commands.stats.block.clear.usage",
+      "commands.stats.block.set.usage",
+      "commands.stats.block.usage",
+      "commands.stats.cleared",
+      "commands.stats.entity.clear.usage",
+      "commands.stats.entity.set.usage"
+    ],
+    "score": 110.44,
+    "target": "net/minecraft/command/CommandStats"
+  },
+  "beg": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/command/CommandWorldBorder",
+    "runner_up_score": 18.4,
+    "sample_strings": [
+      "add",
+      "commands.time.added",
+      "commands.time.query",
+      "commands.time.set",
+      "commands.time.usage",
+      "day",
+      "daytime",
+      "gametime"
+    ],
+    "score": 82.73,
+    "target": "net/minecraft/command/CommandTime"
+  },
+  "bej": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/command/CommandTime",
+    "runner_up_score": 11.94,
+    "sample_strings": [
+      "add",
+      "commands.trigger.disabled",
+      "commands.trigger.invalidMode",
+      "commands.trigger.invalidObjective",
+      "commands.trigger.invalidPlayer",
+      "commands.trigger.success",
+      "commands.trigger.usage",
+      "set"
+    ],
+    "score": 61.28,
+    "target": "net/minecraft/command/CommandTrigger"
+  },
+  "bel": {
+    "common_strings": 33,
+    "runner_up": "net/minecraft/command/CommandTime",
+    "runner_up_score": 18.4,
+    "sample_strings": [
+      "%.0f",
+      "%.1f",
+      "%.2f",
+      "add",
+      "amount",
+      "buffer",
+      "center",
+      "commands.worldborder.add.usage"
+    ],
+    "score": 229.61,
+    "target": "net/minecraft/command/CommandWorldBorder"
+  },
+  "beu": {
+    "common_strings": 27,
+    "runner_up": "net/minecraft/world/chunk/storage/AnvilChunkLoader",
+    "runner_up_score": 24.12,
+    "sample_strings": [
+      "!",
+      "@",
+      "\\G([-!]?[\\w-]*)(?:$|,)",
+      "a",
+      "c",
+      "commands.generic.entity.invalidType",
+      "dx",
+      "dy"
+    ],
+    "score": 178.14,
+    "target": "net/minecraft/command/PlayerSelector"
+  },
+  "bey": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/util/EnumParticleTypes",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "*",
+      "achievement",
+      "commands.achievement.alreadyHave",
+      "commands.achievement.dontHave",
+      "commands.achievement.give.success.all",
+      "commands.achievement.give.success.one",
+      "commands.achievement.take.success.all",
+      "commands.achievement.take.success.one"
+    ],
+    "score": 83.17,
+    "target": "net/minecraft/command/server/CommandAchievement"
+  },
+  "bfb": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/item/ItemStack",
+    "runner_up_score": 14.57,
+    "sample_strings": [
+      "",
+      "@",
+      "Command",
+      "Command to be executed",
+      "CustomName",
+      "Executing command block",
+      "HH:mm:ss",
+      "LastOutput"
+    ],
+    "score": 76.19,
+    "target": "net/minecraft/command/server/CommandBlockLogic"
+  },
+  "bfq": {
+    "common_strings": 111,
+    "runner_up": "net/minecraft/command/server/CommandWhitelist",
+    "runner_up_score": 18.58,
+    "sample_strings": [
+      "%=",
+      "*",
+      "*=",
+      "+=",
+      "-=",
+      "/=",
+      "<",
+      "="
+    ],
+    "score": 777.34,
+    "target": "net/minecraft/command/server/CommandScoreboard"
+  },
+  "bfr": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/command/CommandFill",
+    "runner_up_score": 34.59,
+    "sample_strings": [
+      "commands.setblock.noChange",
+      "commands.setblock.outOfWorld",
+      "commands.setblock.success",
+      "commands.setblock.tagError",
+      "commands.setblock.usage",
+      "destroy",
+      "keep",
+      "replace"
+    ],
+    "score": 77.07,
+    "target": "net/minecraft/command/server/CommandSetBlock"
+  },
+  "bfu": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/entity/EntityList",
+    "runner_up_score": 11.75,
+    "sample_strings": [
+      "LightningBolt",
+      "Riding",
+      "commands.summon.failed",
+      "commands.summon.outOfWorld",
+      "commands.summon.success",
+      "commands.summon.tagError",
+      "commands.summon.usage",
+      "id"
+    ],
+    "score": 60.68,
+    "target": "net/minecraft/command/server/CommandSummon"
+  },
+  "bfx": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/command/server/CommandSetBlock",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "commands.setblock.notFound",
+      "commands.setblock.tagError",
+      "commands.testforblock.failed.data",
+      "commands.testforblock.failed.nbt",
+      "commands.testforblock.failed.tile",
+      "commands.testforblock.failed.tileEntity",
+      "commands.testforblock.outOfWorld",
+      "commands.testforblock.success"
+    ],
+    "score": 71.07,
+    "target": "net/minecraft/command/server/CommandTestForBlock"
+  },
+  "bfy": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/command/server/CommandScoreboard",
+    "runner_up_score": 18.58,
+    "sample_strings": [
+      "add",
+      "commands.whitelist.add.failed",
+      "commands.whitelist.add.success",
+      "commands.whitelist.add.usage",
+      "commands.whitelist.disabled",
+      "commands.whitelist.enabled",
+      "commands.whitelist.list",
+      "commands.whitelist.reloaded"
+    ],
+    "score": 125.79,
+    "target": "net/minecraft/command/server/CommandWhitelist"
+  },
+  "bfz": {
+    "common_strings": 55,
+    "runner_up": "net/minecraft/profiler/PlayerUsageSnooper",
+    "runner_up_score": 38.52,
+    "sample_strings": [
+      "\t",
+      "\n",
+      "\n\n",
+      "\n\nA detailed walkthrough of the error, its code path and all known details is as follows:\n",
+      "-",
+      "-- Head --\n",
+      "---- Minecraft Crash Report ----\n",
+      "// "
+    ],
+    "score": 388.54,
+    "target": "net/minecraft/crash/CrashReport"
+  },
+  "bga": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/tileentity/TileEntity$3",
+    "runner_up_score": 23.69,
+    "sample_strings": [
+      "\n\t",
+      "\n\tat ",
+      "\nStacktrace:",
+      " --\n",
+      "%.2f,%.2f,%.2f - %s",
+      "(Error finding chunk loc)",
+      "(Error finding world loc)",
+      ", "
+    ],
+    "score": 123.2,
+    "target": "net/minecraft/crash/CrashReportCategory"
+  },
+  "bgb": {
+    "common_strings": 15,
+    "runner_up": "net/minecraft/client/renderer/entity/RenderItem",
+    "runner_up_score": 11.99,
+    "sample_strings": [
+      "brewing",
+      "buildingBlocks",
+      "combat",
+      "decorations",
+      "food",
+      "inventory",
+      "inventory.png",
+      "item_search.png"
+    ],
+    "score": 104.51,
+    "target": "net/minecraft/creativetab/CreativeTabs"
+  },
+  "bgk": {
+    "common_strings": 25,
+    "runner_up": "net/minecraft/entity/EntityLiving",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "aqua_affinity",
+      "bane_of_arthropods",
+      "blast_protection",
+      "depth_strider",
+      "efficiency",
+      "feather_falling",
+      "fire_aspect",
+      "fire_protection"
+    ],
+    "score": 175.86,
+    "target": "net/minecraft/enchantment/Enchantment"
+  },
+  "bhe": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/item/EnumAction",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "ALL",
+      "ARMOR",
+      "ARMOR_FEET",
+      "ARMOR_HEAD",
+      "ARMOR_LEGS",
+      "ARMOR_TORSO",
+      "BOW",
+      "BREAKABLE"
+    ],
+    "score": 78.22,
+    "target": "net/minecraft/enchantment/EnumEnchantmentType"
+  },
+  "bhn": {
+    "common_strings": 60,
+    "runner_up": "net/minecraft/world/gen/feature/WorldGenDungeons",
+    "runner_up_score": 19.94,
+    "sample_strings": [
+      "ArmorStand",
+      "Arrow",
+      "Bat",
+      "Blaze",
+      "Boat",
+      "CaveSpider",
+      "Chicken",
+      "Cow"
+    ],
+    "score": 417.16,
+    "target": "net/minecraft/entity/EntityList"
+  },
+  "bho": {
+    "common_strings": 26,
+    "runner_up": "net/minecraft/entity/Entity",
+    "runner_up_score": 18.92,
+    "sample_strings": [
+      "CanPickUpLoot",
+      "DropChances",
+      "Equipment",
+      "Leash",
+      "Leashed",
+      "NoAI",
+      "PersistenceRequired",
+      "Random spawn bonus"
+    ],
+    "score": 175.09,
+    "target": "net/minecraft/entity/EntityLiving"
+  },
+  "bhp": {
+    "common_strings": 24,
+    "runner_up": "net/minecraft/entity/EntityLiving",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "662A6B8D-DA3E-4C1C-8813-96EA6097278D",
+      "AbsorptionAmount",
+      "ActiveEffects",
+      "Attributes",
+      "DeathTime",
+      "HealF",
+      "Health",
+      "HurtByTimestamp"
+    ],
+    "score": 169.34,
+    "target": "net/minecraft/entity/EntityLivingBase"
+  },
+  "bie": {
+    "common_strings": 16,
+    "runner_up": "net/minecraft/command/CommandEntityData",
+    "runner_up_score": 12.46,
+    "sample_strings": [
+      "Amount",
+      "Base",
+      "Follow Range",
+      "Knockback Resistance",
+      "Max Health",
+      "Modifiers",
+      "Movement Speed",
+      "Name"
+    ],
+    "score": 110.23,
+    "target": "net/minecraft/entity/SharedMonsterAttributes"
+  },
+  "bla": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/util/DamageSource",
+    "runner_up_score": 11.94,
+    "sample_strings": [
+      "Body",
+      "CustomNameVisible",
+      "DisabledSlots",
+      "Equipment",
+      "Head",
+      "Invisible",
+      "LeftArm",
+      "LeftLeg"
+    ],
+    "score": 125.49,
+    "target": "net/minecraft/entity/item/EntityArmorStand"
+  },
+  "blg": {
+    "common_strings": 17,
+    "runner_up": "net/minecraft/world/chunk/storage/AnvilChunkLoader",
+    "runner_up_score": 23.56,
+    "sample_strings": [
+      "",
+      "Block",
+      "Data",
+      "DropItem",
+      "FallHurtAmount",
+      "FallHurtMax",
+      "HurtEntities",
+      "Immitating block ID"
+    ],
+    "score": 106.44,
+    "target": "net/minecraft/entity/item/EntityFallingBlock"
+  },
+  "blk$a": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/tileentity/MobSpawnerBaseLogic",
+    "runner_up_score": 6.45,
+    "sample_strings": [
+      "CHEST",
+      "COMMAND_BLOCK",
+      "FURNACE",
+      "HOPPER",
+      "MinecartChest",
+      "MinecartCommandBlock",
+      "MinecartFurnace",
+      "MinecartHopper"
+    ],
+    "score": 99.37,
+    "target": "net/minecraft/entity/item/EntityMinecart$EnumMinecartType"
+  },
+  "blr$a": {
+    "common_strings": 52,
+    "runner_up": "net/minecraft/world/gen/feature/WorldGenDungeons",
+    "runner_up_score": 6.45,
+    "sample_strings": [
+      "ALBAN",
+      "AZTEC",
+      "AZTEC_2",
+      "Alban",
+      "Aztec",
+      "Aztec2",
+      "BOMB",
+      "BURNING_SKULL"
+    ],
+    "score": 370.98,
+    "target": "net/minecraft/entity/item/EntityPainting$EnumArt"
+  },
+  "blw": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/world/GameRules",
+    "runner_up_score": 11.06,
+    "sample_strings": [
+      "ExplosionRadius",
+      "Fuse",
+      "creeper.primed",
+      "doMobLoot",
+      "fire.ignite",
+      "ignited",
+      "mob.creeper.death",
+      "mob.creeper.say"
+    ],
+    "score": 65.63,
+    "target": "net/minecraft/entity/monster/EntityCreeper"
+  },
+  "blx": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/entity/monster/EntityPigZombie",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "020E0DFB-87AE-4653-9556-831010E291A0",
+      "Attacking speed boost",
+      "carried",
+      "carriedData",
+      "mob.endermen.death",
+      "mob.endermen.hit",
+      "mob.endermen.idle",
+      "mob.endermen.portal"
+    ],
+    "score": 63.92,
+    "target": "net/minecraft/entity/monster/EntityEnderman"
+  },
+  "bmc": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/enchantment/EnchantmentThorns",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "Elder",
+      "damage.thorns",
+      "mob.guardian.death",
+      "mob.guardian.elder.death",
+      "mob.guardian.elder.hit",
+      "mob.guardian.elder.idle",
+      "mob.guardian.flop",
+      "mob.guardian.hit"
+    ],
+    "score": 85.37,
+    "target": "net/minecraft/entity/monster/EntityGuardian"
+  },
+  "bmn": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/entity/EntityLiving",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "B9766B59-9566-4402-BC1F-2EE2A276D836",
+      "Baby speed boost",
+      "CanBreakDoors",
+      "ConversionTime",
+      "IsBaby",
+      "IsVillager",
+      "Leader zombie bonus",
+      "Random spawn bonus"
+    ],
+    "score": 128.25,
+    "target": "net/minecraft/entity/monster/EntityZombie"
+  },
+  "bmu": {
+    "common_strings": 78,
+    "runner_up": "net/minecraft/entity/passive/EntityTameable",
+    "runner_up_score": 15.59,
+    "sample_strings": [
+      "",
+      "ArmorItem",
+      "Bred",
+      "ChestedHorse",
+      "EatingHaystack",
+      "HasReproduced",
+      "HorseChest",
+      "Items"
+    ],
+    "score": 545.62,
+    "target": "net/minecraft/entity/passive/EntityHorse"
+  },
+  "bnc": {
+    "common_strings": 25,
+    "runner_up": "net/minecraft/client/gui/GuiIngame",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "Career",
+      "CareerLevel",
+      "Inventory",
+      "Items",
+      "Offers",
+      "Profession",
+      "Riches",
+      "Willing"
+    ],
+    "score": 175.28,
+    "target": "net/minecraft/entity/passive/EntityVillager"
+  },
+  "bne": {
+    "common_strings": 10,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "Angry",
+      "CollarColor",
+      "mob.wolf.bark",
+      "mob.wolf.death",
+      "mob.wolf.growl",
+      "mob.wolf.hurt",
+      "mob.wolf.panting",
+      "mob.wolf.shake"
+    ],
+    "score": 71.48,
+    "target": "net/minecraft/entity/passive/EntityWolf"
+  },
+  "bng": {
+    "common_strings": 28,
+    "runner_up": "net/minecraft/world/storage/WorldInfo",
+    "runner_up_score": 20.23,
+    "sample_strings": [
+      "EnderItems",
+      "Inventory",
+      "Notch",
+      "Score",
+      "SelectedItem",
+      "SelectedItemSlot",
+      "SleepTimer",
+      "Sleeping"
+    ],
+    "score": 195.47,
+    "target": "net/minecraft/entity/player/EntityPlayer"
+  },
+  "bni": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/block/BlockNote",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "CAPE",
+      "HAT",
+      "JACKET",
+      "LEFT_PANTS_LEG",
+      "LEFT_SLEEVE",
+      "RIGHT_PANTS_LEG",
+      "RIGHT_SLEEVE",
+      "cape"
+    ],
+    "score": 99.66,
+    "target": "net/minecraft/entity/player/EnumPlayerModelParts"
+  },
+  "bnl": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/entity/projectile/EntityThrowable",
+    "runner_up_score": 40.41,
+    "sample_strings": [
+      "",
+      "damage",
+      "inData",
+      "inGround",
+      "inTile",
+      "life",
+      "pickup",
+      "player"
+    ],
+    "score": 87.17,
+    "target": "net/minecraft/entity/projectile/EntityArrow"
+  },
+  "bnv$a": {
+    "common_strings": 10,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "CHANGE_PAGE",
+      "OPEN_FILE",
+      "OPEN_URL",
+      "RUN_COMMAND",
+      "SUGGEST_COMMAND",
+      "change_page",
+      "open_file",
+      "open_url"
+    ],
+    "score": 71.48,
+    "target": "net/minecraft/event/ClickEvent$Action"
+  },
+  "bpf": {
+    "common_strings": 33,
+    "runner_up": "net/minecraft/util/EnumChatFormatting",
+    "runner_up_score": 46.62,
+    "sample_strings": [
+      "BLACK",
+      "BLUE",
+      "BROWN",
+      "CYAN",
+      "GRAY",
+      "GREEN",
+      "LIGHT_BLUE",
+      "LIME"
+    ],
+    "score": 232.05,
+    "target": "net/minecraft/item/EnumDyeColor"
+  },
+  "bpk$a": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/item/Item$ToolMaterial",
+    "runner_up_score": 13.2,
+    "sample_strings": [
+      "CHAIN",
+      "DIAMOND",
+      "GOLD",
+      "IRON",
+      "LEATHER",
+      "chainmail",
+      "diamond",
+      "gold"
+    ],
+    "score": 68.36,
+    "target": "net/minecraft/item/ItemArmor$ArmorMaterial"
+  },
+  "bql": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/item/crafting/RecipeFireworks",
+    "runner_up_score": 38.0,
+    "sample_strings": [
+      ", ",
+      "Colors",
+      "Explosion",
+      "FadeColors",
+      "Flicker",
+      "Trail",
+      "Type",
+      "item.fireworksCharge.customColor"
+    ],
+    "score": 78.32,
+    "target": "net/minecraft/item/ItemFireworkCharge"
+  },
+  "bru": {
+    "common_strings": 29,
+    "runner_up": "net/minecraft/client/Minecraft",
+    "runner_up_score": 25.57,
+    "sample_strings": [
+      "",
+      "#%04d%s",
+      "#%04d/%d%s",
+      "#.###",
+      ")",
+      "AttributeModifiers",
+      "AttributeName",
+      "CanDestroy"
+    ],
+    "score": 187.14,
+    "target": "net/minecraft/item/ItemStack"
+  },
+  "bry": {
+    "common_strings": 49,
+    "runner_up": "net/minecraft/tileentity/TileEntityBanner$EnumBannerPattern",
+    "runner_up_score": 38.78,
+    "sample_strings": [
+      "  #",
+      "  ~",
+      " # ",
+      " #X",
+      " / ",
+      " B ",
+      " I ",
+      " X"
+    ],
+    "score": 336.61,
+    "target": "net/minecraft/item/crafting/CraftingManager"
+  },
+  "bsh": {
+    "common_strings": 21,
+    "runner_up": "net/minecraft/item/crafting/CraftingManager",
+    "runner_up_score": 37.68,
+    "sample_strings": [
+      " R ",
+      "#",
+      "# #",
+      "##",
+      "###",
+      "#-",
+      "#E#",
+      "CCC"
+    ],
+    "score": 144.08,
+    "target": "net/minecraft/item/crafting/RecipesCrafting"
+  },
+  "bss$d": {
+    "common_strings": 13,
+    "runner_up": "net/minecraft/command/CommandGameRule",
+    "runner_up_score": 10.8,
+    "sample_strings": [
+      "\"",
+      "[",
+      "[-+]?[0-9]*\\.?[0-9]+",
+      "[-+]?[0-9]*\\.?[0-9]+[d|D]",
+      "[-+]?[0-9]*\\.?[0-9]+[f|F]",
+      "[-+]?[0-9]+",
+      "[-+]?[0-9]+[b|B]",
+      "[-+]?[0-9]+[l|L]"
+    ],
+    "score": 84.24,
+    "target": "net/minecraft/nbt/JsonToNBT$Primitive"
+  },
+  "bst": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/client/renderer/vertex/VertexFormatElement$EnumType",
+    "runner_up_score": 26.97,
+    "sample_strings": [
+      "BYTE",
+      "BYTE[]",
+      "COMPOUND",
+      "DOUBLE",
+      "END",
+      "FLOAT",
+      "INT",
+      "INT[]"
+    ],
+    "score": 83.46,
+    "target": "net/minecraft/nbt/NBTBase"
+  },
+  "bsy": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/nbt/CompressedStreamTools",
+    "runner_up_score": 29.77,
+    "sample_strings": [
+      "",
+      "Corrupt NBT tag",
+      "Loading NBT data",
+      "NBT Tag",
+      "Reading NBT data",
+      "Tag name",
+      "Tag type",
+      "Tag type expected"
+    ],
+    "score": 71.84,
+    "target": "net/minecraft/nbt/NBTTagCompound"
+  },
+  "byr": {
+    "common_strings": 53,
+    "runner_up": "net/minecraft/client/settings/GameSettings",
+    "runner_up_score": 9.54,
+    "sample_strings": [
+      "",
+      "**:**",
+      "22653B89-116E-49DC-9B6B-9971489B5BE5",
+      "5D6F0BA2-1186-46AC-B896-C61C5CEE99CC",
+      "648D7064-6A60-4F59-8ABE-C2C23A6DD7A9",
+      "7107DE5E-7CE8-4030-940E-514C1F160890",
+      "91AEAA56-376B-4498-935B-2F7F68070635",
+      "absorption"
+    ],
+    "score": 373.37,
+    "target": "net/minecraft/potion/Potion"
+  },
+  "byx": {
+    "common_strings": 46,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "!0 & !1 & !2 & 3 & 3+6",
+      "!0 & !1 & 2 & !3 & 2+6",
+      "!0 & !1 & 2 & 3",
+      "!0 & 1 & !2 & !3 & 1+6",
+      "!0 & 1 & !2 & 3 & 3+6",
+      "!0 & 1 & 2 & !3 & 2+6",
+      "!0 & 1 & 2 & 3 & 2+6",
+      "0 & !1 & !2 & !3 & 0+6"
+    ],
+    "score": 328.79,
+    "target": "net/minecraft/potion/PotionHelper"
+  },
+  "byz": {
+    "common_strings": 18,
+    "runner_up": "net/minecraft/crash/CrashReport$2",
+    "runner_up_score": 19.43,
+    "sample_strings": [
+      "-X",
+      "1.8.9",
+      "Snooper Timer",
+      "cpu_cores",
+      "java.version",
+      "java_version",
+      "jvm_args",
+      "memory_free"
+    ],
+    "score": 122.63,
+    "target": "net/minecraft/profiler/PlayerUsageSnooper"
+  },
+  "bzj": {
+    "common_strings": 21,
+    "runner_up": "net/minecraft/command/CommandResultStats",
+    "runner_up_score": 12.28,
+    "sample_strings": [
+      "AllowFriendlyFire",
+      "CriteriaName",
+      "DeathMessageVisibility",
+      "DisplayName",
+      "DisplaySlots",
+      "Locked",
+      "Name",
+      "NameTagVisibility"
+    ],
+    "score": 146.29,
+    "target": "net/minecraft/scoreboard/ScoreboardSaveData"
+  },
+  "bzo": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/client/Minecraft",
+    "runner_up_score": 25.09,
+    "sample_strings": [
+      "Changing difficulty to {}, from {}",
+      "Changing view distance to {}, from {}",
+      "Generating keypair",
+      "Is Modded",
+      "Locking difficulty to {}",
+      "Saving and pausing game...",
+      "Type",
+      "saves"
+    ],
+    "score": 60.43,
+    "target": "net/minecraft/server/integrated/IntegratedServer"
+  },
+  "bzy": {
+    "common_strings": 24,
+    "runner_up": "net/minecraft/client/network/NetHandlerPlayClient",
+    "runner_up_score": 15.58,
+    "sample_strings": [
+      " (",
+      ")",
+      ", ",
+      "MC|Brand",
+      "Riding",
+      "Server closed",
+      "The server is full!",
+      "You are not white-listed on this server!"
+    ],
+    "score": 160.08,
+    "target": "net/minecraft/server/management/ServerConfigurationManager"
+  },
+  "cam": {
+    "common_strings": 68,
+    "runner_up": "net/minecraft/item/Item",
+    "runner_up_score": 13.2,
+    "sample_strings": [
+      "achievement.acquireIron",
+      "achievement.bakeCake",
+      "achievement.blazeRod",
+      "achievement.bookcase",
+      "achievement.breedCow",
+      "achievement.buildBetterPickaxe",
+      "achievement.buildFurnace",
+      "achievement.buildHoe"
+    ],
+    "score": 483.68,
+    "target": "net/minecraft/stats/AchievementList"
+  },
+  "cau": {
+    "common_strings": 59,
+    "runner_up": "net/minecraft/entity/EntityList$EntityEggInfo",
+    "runner_up_score": 13.2,
+    "sample_strings": [
+      "stat.animalsBred",
+      "stat.armorCleaned",
+      "stat.bannerCleaned",
+      "stat.beaconInteraction",
+      "stat.boatOneCm",
+      "stat.breakItem",
+      "stat.breakItem.",
+      "stat.brewingstandInteraction"
+    ],
+    "score": 420.61,
+    "target": "net/minecraft/stats/StatList"
+  },
+  "cax": {
+    "common_strings": 15,
+    "runner_up": "net/minecraft/entity/EntityList",
+    "runner_up_score": 18.2,
+    "sample_strings": [
+      "Delay",
+      "EntityId",
+      "MaxNearbyEntities",
+      "MaxSpawnDelay",
+      "MinSpawnDelay",
+      "Minecart",
+      "MinecartRideable",
+      "Pig"
+    ],
+    "score": 101.78,
+    "target": "net/minecraft/tileentity/MobSpawnerBaseLogic"
+  },
+  "cay": {
+    "common_strings": 28,
+    "runner_up": "net/minecraft/tileentity/TileEntity$3",
+    "runner_up_score": 23.69,
+    "sample_strings": [
+      "Actual block data value",
+      "Actual block type",
+      "Airportal",
+      "Banner",
+      "Beacon",
+      "Cauldron",
+      "Chest",
+      "Comparator"
+    ],
+    "score": 188.31,
+    "target": "net/minecraft/tileentity/TileEntity"
+  },
+  "caz$a": {
+    "common_strings": 125,
+    "runner_up": "net/minecraft/item/crafting/CraftingManager",
+    "runner_up_score": 38.78,
+    "sample_strings": [
+      "   ",
+      "  #",
+      " # ",
+      " ##",
+      "#  ",
+      "# #",
+      "## ",
+      "###"
+    ],
+    "score": 883.49,
+    "target": "net/minecraft/tileentity/TileEntityBanner$EnumBannerPattern"
+  },
+  "ccf$a": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/network/play/server/S38PacketPlayerListItem",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "action",
+      "bold",
+      "clickEvent",
+      "color",
+      "hoverEvent",
+      "insertion",
+      "italic",
+      "obfuscated"
+    ],
+    "score": 75.51,
+    "target": "net/minecraft/util/ChatStyle$Serializer"
+  },
+  "cci": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/block/Block",
+    "runner_up_score": 12.69,
+    "sample_strings": [
+      "death.attack.generic",
+      "death.fell.assist",
+      "death.fell.assist.item",
+      "death.fell.finish",
+      "death.fell.finish.item",
+      "death.fell.killer",
+      "generic",
+      "ladder"
+    ],
+    "score": 69.17,
+    "target": "net/minecraft/util/CombatTracker"
+  },
+  "cck": {
+    "common_strings": 24,
+    "runner_up": "net/minecraft/item/Item",
+    "runner_up_score": 18.55,
+    "sample_strings": [
+      "anvil",
+      "arrow",
+      "cactus",
+      "drown",
+      "explosion",
+      "explosion.player",
+      "fall",
+      "fallingBlock"
+    ],
+    "score": 162.21,
+    "target": "net/minecraft/util/DamageSource"
+  },
+  "ccp": {
+    "common_strings": 24,
+    "runner_up": "net/minecraft/item/EnumDyeColor",
+    "runner_up_score": 46.62,
+    "sample_strings": [
+      "",
+      "AQUA",
+      "BLACK",
+      "BLUE",
+      "BOLD",
+      "DARK_AQUA",
+      "DARK_BLUE",
+      "DARK_GRAY"
+    ],
+    "score": 162.68,
+    "target": "net/minecraft/util/EnumChatFormatting"
+  },
+  "ccq": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/block/BlockLever$EnumOrientation",
+    "runner_up_score": 44.82,
+    "sample_strings": [
+      "DOWN",
+      "EAST",
+      "NORTH",
+      "SOUTH",
+      "UP",
+      "WEST",
+      "down",
+      "east"
+    ],
+    "score": 69.67,
+    "target": "net/minecraft/util/EnumFacing"
+  },
+  "ccr": {
+    "common_strings": 85,
+    "runner_up": "net/minecraft/block/Block",
+    "runner_up_score": 24.59,
+    "sample_strings": [
+      "BARRIER",
+      "BLOCK_CRACK",
+      "BLOCK_DUST",
+      "CLOUD",
+      "CRIT",
+      "CRIT_MAGIC",
+      "DRIP_LAVA",
+      "DRIP_WATER"
+    ],
+    "score": 599.72,
+    "target": "net/minecraft/util/EnumParticleTypes"
+  },
+  "ccx$a": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/client/shader/ShaderGroup",
+    "runner_up_score": 10.95,
+    "sample_strings": [
+      "A score component needs a least a name and an objective",
+      "Unexpected empty array of components",
+      "extra",
+      "name",
+      "objective",
+      "score",
+      "selector",
+      "text"
+    ],
+    "score": 74.87,
+    "target": "net/minecraft/util/IChatComponent$Serializer"
+  },
+  "cfa": {
+    "common_strings": 23,
+    "runner_up": "net/minecraft/util/EnumFacing$Axis",
+    "runner_up_score": 16.98,
+    "sample_strings": [
+      "ACX",
+      "ACY",
+      "ACZ",
+      "CX",
+      "CY",
+      "CZ",
+      "Doors",
+      "Golems"
+    ],
+    "score": 156.13,
+    "target": "net/minecraft/village/Village"
+  },
+  "cfm": {
+    "common_strings": 19,
+    "runner_up": "net/minecraft/world/WorldServer",
+    "runner_up_score": 24.38,
+    "sample_strings": [
+      "",
+      "3",
+      "commandBlockOutput",
+      "doDaylightCycle",
+      "doEntityDrops",
+      "doFireTick",
+      "doMobLoot",
+      "doMobSpawning"
+    ],
+    "score": 113.55,
+    "target": "net/minecraft/world/GameRules"
+  },
+  "cfx": {
+    "common_strings": 39,
+    "runner_up": "net/minecraft/client/renderer/RenderGlobal",
+    "runner_up_score": 13.2,
+    "sample_strings": [
+      "????",
+      "Affected level",
+      "All players",
+      "Block being updated",
+      "Block coordinates",
+      "Block entity being ticked",
+      "Chunk stats",
+      "Coordinates of biome request"
+    ],
+    "score": 274.54,
+    "target": "net/minecraft/world/World"
+  },
+  "cge": {
+    "common_strings": 25,
+    "runner_up": "net/minecraft/world/GameRules",
+    "runner_up_score": 24.38,
+    "sample_strings": [
+      "Block being ticked",
+      "Exception initializing level",
+      "Exception while ticking a block",
+      "Saving chunks",
+      "Saving level",
+      "TickNextTick list out of synch",
+      "Unable to find spawn biome",
+      "chunkMap"
+    ],
+    "score": 171.65,
+    "target": "net/minecraft/world/WorldServer"
+  },
+  "cgg$a": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/client/gui/GuiShareToLan",
+    "runner_up_score": 25.15,
+    "sample_strings": [
+      "",
+      "ADVENTURE",
+      "CREATIVE",
+      "NOT_SET",
+      "SPECTATOR",
+      "SURVIVAL",
+      "adventure",
+      "creative"
+    ],
+    "score": 63.28,
+    "target": "net/minecraft/world/WorldSettings$GameType"
+  },
+  "cgm": {
+    "common_strings": 42,
+    "runner_up": "net/minecraft/world/WorldProviderEnd",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "Beach",
+      "Birch Forest",
+      "Birch Forest Hills",
+      "Cold Beach",
+      "Cold Taiga",
+      "Cold Taiga Hills",
+      "Deep Ocean",
+      "Desert"
+    ],
+    "score": 299.1,
+    "target": "net/minecraft/world/biome/BiomeGenBase"
+  },
+  "chf": {
+    "common_strings": 14,
+    "runner_up": "net/minecraft/network/NetHandlerPlayServer",
+    "runner_up_score": 12.6,
+    "sample_strings": [
+      "",
+      "DownfallBlock",
+      "Invalid Biome id",
+      "Layer",
+      "RawBiomeBlock",
+      "allowed",
+      "biome id",
+      "biomes[] size"
+    ],
+    "score": 90.41,
+    "target": "net/minecraft/world/biome/WorldChunkManager"
+  },
+  "chp": {
+    "common_strings": 30,
+    "runner_up": "net/minecraft/world/chunk/storage/ChunkLoader",
+    "runner_up_score": 99.19,
+    "sample_strings": [
+      "",
+      "Add",
+      "Biomes",
+      "BlockLight",
+      "Blocks",
+      "Data",
+      "Entities",
+      "Failed to save chunk"
+    ],
+    "score": 193.28,
+    "target": "net/minecraft/world/chunk/storage/AnvilChunkLoader"
+  },
+  "chq": {
+    "common_strings": 12,
+    "runner_up": "net/minecraft/world/chunk/storage/AnvilChunkLoader",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      ".mcr",
+      "Anvil",
+      "DIM-1",
+      "DIM1",
+      "Failed to fetch input stream",
+      "Level",
+      "Scanning folders...",
+      "Unable to create level.dat_mcr backup"
+    ],
+    "score": 83.17,
+    "target": "net/minecraft/world/chunk/storage/AnvilSaveConverter"
+  },
+  "cic": {
+    "common_strings": 13,
+    "runner_up": "net/minecraft/client/gui/GuiFlatPresets",
+    "runner_up_score": 60.17,
+    "sample_strings": [
+      "1",
+      "FlatLevelSource",
+      "Stronghold",
+      "biome_1",
+      "decoration",
+      "dungeon",
+      "lake",
+      "lava_lake"
+    ],
+    "score": 86.34,
+    "target": "net/minecraft/world/gen/ChunkProviderFlat"
+  },
+  "cif": {
+    "common_strings": 10,
+    "runner_up": "net/minecraft/world/gen/structure/MapGenStructure",
+    "runner_up_score": 6.74,
+    "sample_strings": [
+      "%d,%d",
+      "Chunk to be generated",
+      "Couldn't load chunk",
+      "Couldn't save chunk",
+      "Couldn't save chunk; already in use by another instance of Minecraft?",
+      "Couldn't save entities",
+      "Exception generating new chunk",
+      "Generator"
+    ],
+    "score": 70.15,
+    "target": "net/minecraft/world/gen/ChunkProviderServer"
+  },
+  "cig$b": {
+    "common_strings": 78,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "andesiteCount",
+      "andesiteMaxHeight",
+      "andesiteMinHeight",
+      "andesiteSize",
+      "baseSize",
+      "biomeDepthOffset",
+      "biomeDepthWeight",
+      "biomeScaleOffset"
+    ],
+    "score": 557.51,
+    "target": "net/minecraft/world/gen/ChunkProviderSettings$Serializer"
+  },
+  "cih": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/network/NetHandlerPlayServer",
+    "runner_up_score": 14.5,
+    "sample_strings": [
+      " ",
+      "(",
+      ")",
+      ",",
+      ":",
+      ";",
+      "=",
+      "\\("
+    ],
+    "score": 62.91,
+    "target": "net/minecraft/world/gen/FlatGeneratorInfo"
+  },
+  "cli": {
+    "common_strings": 9,
+    "runner_up": "net/minecraft/world/gen/structure/MapGenStructure$1",
+    "runner_up_score": 14.3,
+    "sample_strings": [
+      "%d,%d",
+      "Chunk location",
+      "Chunk pos hash",
+      "ChunkX",
+      "ChunkZ",
+      "Exception preparing structure feature",
+      "Feature being prepared",
+      "Is feature chunk"
+    ],
+    "score": 63.11,
+    "target": "net/minecraft/world/gen/structure/MapGenStructure"
+  },
+  "clq": {
+    "common_strings": 15,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "NeBCr",
+      "NeBEF",
+      "NeBS",
+      "NeCCS",
+      "NeCE",
+      "NeCSR",
+      "NeCTB",
+      "NeMT"
+    ],
+    "score": 107.21,
+    "target": "net/minecraft/world/gen/structure/StructureNetherBridgePieces"
+  },
+  "cls": {
+    "common_strings": 11,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "OMB",
+      "OMCR",
+      "OMDXR",
+      "OMDXYR",
+      "OMDYR",
+      "OMDYZR",
+      "OMDZR",
+      "OMEntry"
+    ],
+    "score": 78.62,
+    "target": "net/minecraft/world/gen/structure/StructureOceanMonumentPieces"
+  },
+  "clu": {
+    "common_strings": 13,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "SH5C",
+      "SHCC",
+      "SHFC",
+      "SHLT",
+      "SHLi",
+      "SHPH",
+      "SHPR",
+      "SHRC"
+    ],
+    "score": 92.92,
+    "target": "net/minecraft/world/gen/structure/StructureStrongholdPieces"
+  },
+  "clv": {
+    "common_strings": 13,
+    "runner_up": null,
+    "runner_up_score": 0.0,
+    "sample_strings": [
+      "ViBH",
+      "ViDF",
+      "ViF",
+      "ViL",
+      "ViPH",
+      "ViS",
+      "ViSH",
+      "ViSR"
+    ],
+    "score": 92.92,
+    "target": "net/minecraft/world/gen/structure/StructureVillagePieces"
+  },
+  "cme": {
+    "common_strings": 13,
+    "runner_up": "net/minecraft/client/shader/ShaderGroup",
+    "runner_up_score": 17.29,
+    "sample_strings": [
+      "Decorations",
+      "colors",
+      "dimension",
+      "height",
+      "id",
+      "rot",
+      "scale",
+      "type"
+    ],
+    "score": 81.71,
+    "target": "net/minecraft/world/storage/MapData"
+  },
+  "cmj": {
+    "common_strings": 11,
+    "runner_up": "net/minecraft/world/storage/SaveFormatOld",
+    "runner_up_score": 19.09,
+    "sample_strings": [
+      ".dat",
+      "Data",
+      "Failed to check session lock, aborting",
+      "Old Chunk Storage is no longer supported.",
+      "The save is being accessed from another location, aborting",
+      "data",
+      "level.dat",
+      "level.dat_new"
+    ],
+    "score": 74.48,
+    "target": "net/minecraft/world/storage/SaveHandler"
+  },
+  "cmm": {
+    "common_strings": 47,
+    "runner_up": "net/minecraft/world/storage/WorldInfo$7",
+    "runner_up_score": 28.18,
+    "sample_strings": [
+      "",
+      "BorderCenterX",
+      "BorderCenterZ",
+      "BorderDamagePerBlock",
+      "BorderSafeZone",
+      "BorderSize",
+      "BorderSizeLerpTarget",
+      "BorderSizeLerpTime"
+    ],
+    "score": 326.23,
+    "target": "net/minecraft/world/storage/WorldInfo"
+  }
+}

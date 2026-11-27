@@ -1,0 +1,27 @@
+{
+  "lg": {
+    "methods": {
+      "if()Lyp;": "getBreezlyPattern"
+    }
+  },
+  "cup": {
+    "methods": {
+      "if(Ljava/lang/String;)Lcus;": "loadItemModel"
+    }
+  },
+  "et": {
+    "fields": {
+      "do": "count"
+    },
+    "methods": {
+      "dl()V": "increment",
+      "dm()Z": "decrement",
+      "do()I": "getCount"
+    }
+  },
+  "bxe": {
+    "methods": {
+      "do(Z)Lbxe;": "setAccepted"
+    }
+  }
+}

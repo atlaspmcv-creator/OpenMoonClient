@@ -13,6 +13,7 @@ Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, J
 | `notes/` | Analysis, audit and rename notes |
 | `tools/` | Build and rename tools |
 | `module-index.md` | Module list |
+| `resources/` | Moon's bundled font files (`*.ttf` and `engine/font/msdf/*.json`) |
 
 ## Readability
 
@@ -29,6 +30,15 @@ Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, J
 | Compiled class files | **1,572** |
 
 Methods, fields and nested classes were named from trusted library references, hierarchy propagation and 15 subagent batches. Locals and parameters were renamed with a type- and scope-aware AST pass. `src-buildable/` contains no `varN` and no obfuscated identifiers.
+
+## Fonts
+
+The client ships its own fonts inside `client.jar`. They are extracted into `resources/` in this repo:
+
+- `resources/*.ttf` — bitmap/ImGui fonts used by the client: `Inter-Bold`, `Inter-Medium`, `Inter-Regular`, `Roboto-Bold`, `Roboto-Medium`, `Roboto-Regular`, `Tahoma`, `Verdana`, `SmallPixel`, `debugger`
+- `resources/engine/font/msdf/*.json` — MSDF font atlases: `Inter-Medium`, `Inter-SemiBold`, `MaterialIcons-Regular`, `MaterialSymbolsOutlined-Regular`, `ProductSans`, `Roboto-Medium`, `SFUI`, `SanFrancisco`, `Tahoma`, `Verdana`, `Volte-SemiBold`
+
+They are loaded by `MsdfFontProvider` / `GlyphProvider` (MSDF) and `ImGuiClickGuiScreen` (`/Tahoma.ttf`).
 
 ## Build
 

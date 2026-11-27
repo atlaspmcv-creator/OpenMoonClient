@@ -19,13 +19,13 @@ public class Animation {
       this.aak = easing;
    }
 
-   public void cw(float floatValue) {
+   public void setValue(float floatValue) {
       this.aaq = floatValue;
       this.aar = System.currentTimeMillis();
       this.aau = false;
    }
 
-   public void Ez() {
+   public void resume() {
       this.aas = this.EA();
       if (this.aas < this.aal) {
          this.aat = true;
@@ -39,7 +39,7 @@ public class Animation {
       return Math.max(Math.min(this.aal - (this.aar + this.aal - System.currentTimeMillis()), this.aal), 0L);
    }
 
-   public void a(float floatValue, float floatValue2, boolean flag) {
+   public void animateTo(float floatValue, float floatValue2, boolean flag) {
       if (!this.aap) {
          this.aar = System.currentTimeMillis();
          this.aap = true;
@@ -119,7 +119,7 @@ public class Animation {
       }
    }
 
-   public void cx(float floatValue) {
+   public void setCurrentValue(float floatValue) {
       this.aaq = floatValue;
    }
 
@@ -141,7 +141,7 @@ public class Animation {
    }
 
    @Generated
-   public Animation w(long longValue) {
+   public Animation setStartTime(long longValue) {
       this.aar = longValue;
       return this;
    }

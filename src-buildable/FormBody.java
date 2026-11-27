@@ -1,3 +1,3 @@
 public abstract class FormBody {
-   public abstract String bB();
+   public abstract String toFormUrlEncoded();
 }

@@ -6,7 +6,7 @@ public class HoldAutoBlock extends AutoBlockHandler {
    @Override
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && this.isHoldingSword()) {
-         boolean flag = this.killAura.eZ().hasTarget();
+         boolean flag = this.killAura.getTargetSelector().hasTarget();
          if (flag) {
             this.pressUseKey();
          } else {
@@ -30,7 +30,7 @@ public class HoldAutoBlock extends AutoBlockHandler {
 
    @Override
    public void reblock() {
-      boolean flag = this.killAura.eZ().hasTarget();
+      boolean flag = this.killAura.getTargetSelector().hasTarget();
       if (flag) {
          this.pressUseKey();
       }

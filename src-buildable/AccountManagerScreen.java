@@ -12,17 +12,17 @@ import org.lwjgl.input.d;
 import org.lwjgl.input.e;
 
 public class AccountManagerScreen extends GuiScreen {
-   private static final float bu = 20.0F;
-   private static final float bv = 440.0F;
-   private static final float bw = 13.0F;
-   private static final float bx = 42.0F;
-   private static final float by = 30.0F;
-   private static final float bz = 20.0F;
-   private static final float bA = 30.0F;
-   private static final float bB = 20.0F;
-   private static final long bC = 400L;
-   private static final long bD = 3000L;
-   private static final float bE = 6.0F;
+   private static final float outerPadding = 20.0F;
+   private static final float maxPanelWidth = 440.0F;
+   private static final float cornerRadius = 13.0F;
+   private static final float headerHeight = 42.0F;
+   private static final float searchRowHeight = 30.0F;
+   private static final float controlHeight = 20.0F;
+   private static final float rowHeight = 30.0F;
+   private static final float buttonHeight = 20.0F;
+   private static final long doubleClickDelay = 400L;
+   private static final long clearConfirmDelay = 3000L;
+   private static final float listGap = 6.0F;
    private final ShadowRenderer shadow = new ShadowRenderer(6.0F);
    private final TextField searchField = new TextField("Search accounts", "\ue8b6");
    private final Button addButton = new Button("Add", "\ue145", Button.Style.PRIMARY);
@@ -54,74 +54,74 @@ public class AccountManagerScreen extends GuiScreen {
    private Object pendingTooltipOwner;
    private String pendingTooltipText;
 
-   public void bd() {
+   public void drawPanelBackground() {
       if (this.mc.currentScreen == this) {
-         RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+         RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
          if (this.dialog != null) {
-            task.a(RoundedRect.a(this.dialog.x(), this.dialog.y(), 236.0F, this.dialog.height(), 10.0F, -872415232));
+            task.addDrawCommand(RoundedRect.of(this.dialog.x(), this.dialog.y(), 236.0F, this.dialog.height(), 10.0F, -872415232));
          } else {
-            task.a(RoundedRect.a(this.panelX, this.panelY, this.panelWidth, this.panelHeight, 13.0F, -872415232));
+            task.addDrawCommand(RoundedRect.of(this.panelX, this.panelY, this.panelWidth, this.panelHeight, 13.0F, -872415232));
          }
 
          task.render();
       }
    }
 
-   public void be() {
-      this.shadow.b(booleanValue -> this.bd());
-      this.searchField.az(true);
-      this.searchField.aw(false);
+   public void initGui() {
+      this.shadow.callback(booleanValue -> this.drawPanelBackground());
+      this.searchField.clearable(true);
+      this.searchField.setFocused(false);
       this.dialog = null;
       this.clearArmedUntil = 0L;
       d.er(true);
       super.initGui();
    }
 
-   public void bf() {
+   public void onGuiClosed() {
       d.er(false);
       super.onGuiClosed();
    }
 
-   public void a(int value, int value2, float floatValue) {
-      if (this.dialog != null && this.dialog.aZ()) {
+   public void drawScreen(int value, int value2, float floatValue) {
+      if (this.dialog != null && this.dialog.isClosed()) {
          this.dialog = null;
       }
 
-      int value3 = bk();
-      this.bg();
-      this.bi();
+      int value3 = getAccentColor();
+      this.updateLayout();
+      this.updateVisibleAccounts();
       boolean flag = this.dialog != null;
       int value4 = flag ? -1073741824 : value;
       int value5 = flag ? -1073741824 : value2;
       GlStateManager.RH();
       GlStateManager.blendFunc(770, 771);
       GlStateManager.LH();
-      RenderTask task = RenderTask.tf().b(ShaderType.GRADIENT).tm();
-      task.a(GradientRect.a(-1.0F, -1.0F, this.width + 2, this.height + 2, -15461354, -16053492, true));
+      RenderTask task = RenderTask.builder().shader(ShaderType.GRADIENT).build();
+      task.addDrawCommand(GradientRect.of(-1.0F, -1.0F, this.width + 2, this.height + 2, -15461354, -16053492, true));
       task.render();
-      this.c(value4, value5, value3);
-      this.d(value4, value5, value3);
-      this.e(value4, value5, value3);
+      this.renderHeader(value4, value5, value3);
+      this.updateButtons(value4, value5, value3);
+      this.renderAccountList(value4, value5, value3);
       if (this.dialog != null) {
-         RenderTask task2 = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-         task2.a(Rect.b(-1.0F, -1.0F, this.width + 2, this.height + 2, -1610612736));
+         RenderTask task2 = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+         task2.addDrawCommand(Rect.create(-1.0F, -1.0F, this.width + 2, this.height + 2, -1610612736));
          task2.render();
-         this.dialog.a((float)this.width, (float)this.height);
-         this.dialog.a(value, value2, value3);
+         this.dialog.layout((float)this.width, (float)this.height);
+         this.dialog.render(value, value2, value3);
       }
 
       super.drawScreen(value, value2, floatValue);
       GlStateManager.RH();
       GlStateManager.blendFunc(1, 0);
       GlStateManager.disableDepth();
-      this.shadow.pJ();
-      this.shadow.pn();
+      this.shadow.invalidate();
+      this.shadow.renderLayer();
       GlStateManager.enableDepth();
       GlStateManager.blendFunc(770, 771);
-      this.b(value, value2);
+      this.renderTooltip(value, value2);
    }
 
-   private void bg() {
+   private void updateLayout() {
       this.panelWidth = Math.min(this.width - 40.0F, 440.0F);
       this.panelHeight = this.height - 40.0F;
       this.panelX = this.width / 2.0F - this.panelWidth / 2.0F;
@@ -131,90 +131,90 @@ public class AccountManagerScreen extends GuiScreen {
       float floatValue = this.panelY + 42.0F + 5.0F - 2.0F;
       float floatValue2 = this.panelX + this.panelWidth - 10.0F;
       boolean flag = System.currentTimeMillis() < this.clearArmedUntil;
-      this.clearButton.a(flag ? Button.Style.DANGER : Button.Style.SECONDARY);
-      this.clearButton.bX(flag ? "Clear all?" : null);
-      this.clearButton.av(!bj().aR().isEmpty());
-      this.randomButton.av(!bj().aR().isEmpty());
+      this.clearButton.setStyle(flag ? Button.Style.DANGER : Button.Style.SECONDARY);
+      this.clearButton.setText(flag ? "Clear all?" : null);
+      this.clearButton.setEnabled(!getAccountList().getAccounts().isEmpty());
+      this.randomButton.setEnabled(!getAccountList().getAccounts().isEmpty());
 
       for (Button button : new Button[]{this.clearButton, this.randomButton, this.directButton, this.addButton}) {
-         button.f(0.0F, floatValue, 0.0F, 20.0F);
+         button.setBounds(0.0F, floatValue, 0.0F, 20.0F);
          float floatValue3 = button.DG();
-         button.f(floatValue2 - floatValue3, floatValue, floatValue3, 20.0F);
+         button.setBounds(floatValue2 - floatValue3, floatValue, floatValue3, 20.0F);
          floatValue2 -= floatValue3 + 5.0F;
       }
 
-      this.searchField.g(this.panelX + 10.0F, floatValue, floatValue2 - (this.panelX + 10.0F), 20.0F);
+      this.searchField.setBounds(this.panelX + 10.0F, floatValue, floatValue2 - (this.panelX + 10.0F), 20.0F);
    }
 
-   private void c(int value, int value2, int value3) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_SEMI_BOLD);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.OUTLINE_ROUNDED_RECTANGLE).tm();
-      RenderTask task4 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      RenderTask task5 = RenderTask.tf().b(ShaderType.MSDF).b(font2).tm();
-      task.a(RoundedRect.a(this.panelX, this.panelY, this.panelWidth, this.panelHeight, 13.0F, -15066598));
-      task3.a(RoundedOutline.a(this.panelX - 0.5F, this.panelY - 0.5F, this.panelWidth + 1.0F, this.panelHeight + 1.0F, 13.0F, 0.25F, -12763843));
-      task2.a(Rect.b(this.panelX + 8.0F, this.panelY + 42.0F + 30.0F, this.panelWidth - 16.0F, 0.5F, 419430399));
+   private void renderHeader(int value, int value2, int value3) {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_SEMI_BOLD);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.OUTLINE_ROUNDED_RECTANGLE).build();
+      RenderTask task4 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      RenderTask task5 = RenderTask.builder().shader(ShaderType.MSDF).font(font2).build();
+      task.addDrawCommand(RoundedRect.of(this.panelX, this.panelY, this.panelWidth, this.panelHeight, 13.0F, -15066598));
+      task3.addDrawCommand(RoundedOutline.create(this.panelX - 0.5F, this.panelY - 0.5F, this.panelWidth + 1.0F, this.panelHeight + 1.0F, 13.0F, 0.25F, -12763843));
+      task2.addDrawCommand(Rect.create(this.panelX + 8.0F, this.panelY + 42.0F + 30.0F, this.panelWidth - 16.0F, 0.5F, 419430399));
       String text = this.mc.getSession().getUsername();
       float floatValue = this.panelY + 21.0F + 2.0F;
       float floatValue2 = this.panelX + 12.0F + 26.0F + 8.0F;
-      font.c(task4, "Account Manager", 11.0F, floatValue2, TextUtil.a(font, 11.0F, floatValue - 5.0F), -1);
+      font.drawText(task4, "Account Manager", 11.0F, floatValue2, TextUtil.centerY(font, 11.0F, floatValue - 5.0F), -1);
       String text2 = "Logged in as ";
-      font2.c(task5, text2, 6.75F, floatValue2, TextUtil.a(font2, 6.75F, floatValue + 7.0F), -9539986);
-      font2.c(task5, text, 6.75F, floatValue2 + font2.a(text2, 6.75F), TextUtil.a(font2, 6.75F, floatValue + 7.0F), -6052957);
-      int value4 = bj().aR().size();
+      font2.drawText(task5, text2, 6.75F, floatValue2, TextUtil.centerY(font2, 6.75F, floatValue + 7.0F), -9539986);
+      font2.drawText(task5, text, 6.75F, floatValue2 + font2.getStringWidth(text2, 6.75F), TextUtil.centerY(font2, 6.75F, floatValue + 7.0F), -6052957);
+      int value4 = getAccountList().getAccounts().size();
       String text3 = value4 + (value4 == 1 ? " account" : " accounts");
-      float floatValue3 = font2.a(text3, 6.5F);
+      float floatValue3 = font2.getStringWidth(text3, 6.5F);
       float floatValue4 = floatValue3 + 10.0F;
       float floatValue5 = this.panelX + this.panelWidth - 10.0F - floatValue4;
-      task.a(RoundedRect.a(floatValue5, floatValue - 6.0F, floatValue4, 12.0F, 4.0F, 486539263));
-      font2.c(task5, text3, 6.5F, floatValue5 + 5.0F, TextUtil.a(font2, 6.5F, floatValue), -6052957);
+      task.addDrawCommand(RoundedRect.of(floatValue5, floatValue - 6.0F, floatValue4, 12.0F, 4.0F, 486539263));
+      font2.drawText(task5, text3, 6.5F, floatValue5 + 5.0F, TextUtil.centerY(font2, 6.5F, floatValue), -6052957);
       task.render();
       task2.render();
       task3.render();
       task4.render();
       task5.render();
-      this.a(text, this.panelX + 12.0F, floatValue - 13.0F, 26.0F, null);
+      this.drawPlayerHead(text, this.panelX + 12.0F, floatValue - 13.0F, 26.0F, null);
    }
 
-   private void d(int value, int value2, int value3) {
-      this.searchField.a(value, value2, value3);
-      this.addButton.a(value, value2, value3);
-      this.directButton.a(value, value2, value3);
-      this.randomButton.a(value, value2, value3);
-      this.clearButton.a(value, value2, value3);
+   private void updateButtons(int value, int value2, int value3) {
+      this.searchField.render(value, value2, value3);
+      this.addButton.render(value, value2, value3);
+      this.directButton.render(value, value2, value3);
+      this.randomButton.render(value, value2, value3);
+      this.clearButton.render(value, value2, value3);
       if (this.randomButton.L(value, value2)) {
-         this.a(this.randomButton, "Log in to a random account");
-      } else if (this.clearButton.L(value, value2) && this.clearButton.pG()) {
-         this.a(this.clearButton, this.clearButton.DH() == null ? "Remove all accounts" : "Click again to remove every account");
+         this.setTooltip(this.randomButton, "Log in to a random account");
+      } else if (this.clearButton.L(value, value2) && this.clearButton.isEnabled()) {
+         this.setTooltip(this.clearButton, this.clearButton.DH() == null ? "Remove all accounts" : "Click again to remove every account");
       }
    }
 
-   private void e(int value, int value2, int value3) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+   private void renderAccountList(int value, int value2, int value3) {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
       float floatValue = this.listBottom - this.listTop;
       float floatValue2 = this.visibleAccounts.size() * 30.0F;
       float floatValue3 = Math.max(0.0F, floatValue2 - floatValue);
       this.scrollTarget = Math.max(0.0F, Math.min(this.scrollTarget, floatValue3));
-      this.scrollAnimation.d(this.scrollTarget, 0.4F);
-      float floatValue4 = Math.max(0.0F, Math.min(this.scrollAnimation.Ey(), floatValue3));
+      this.scrollAnimation.update(this.scrollTarget, 0.4F);
+      float floatValue4 = Math.max(0.0F, Math.min(this.scrollAnimation.getValue(), floatValue3));
       boolean flag = value >= this.panelX && value <= this.panelX + this.panelWidth && value2 >= this.listTop && value2 <= this.listBottom;
-      StencilUniforms stencilUniforms = StencilUniforms.d(this.panelX, this.listTop, this.panelWidth, floatValue);
+      StencilUniforms stencilUniforms = StencilUniforms.of(this.panelX, this.listTop, this.panelWidth, floatValue);
       this.hovered = null;
       if (this.visibleAccounts.isEmpty()) {
-         this.a(font);
+         this.renderEmptyState(font);
       }
 
-      RenderTask task = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.GRADIENT).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task4 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      task.a(stencilUniforms);
-      task2.a(stencilUniforms);
-      task3.a(stencilUniforms);
-      task4.a(stencilUniforms);
+      RenderTask task = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.GRADIENT).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task4 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      task.addUniformBinder(stencilUniforms);
+      task2.addUniformBinder(stencilUniforms);
+      task3.addUniformBinder(stencilUniforms);
+      task4.addUniformBinder(stencilUniforms);
       Account account = MoonClient.getInstance().getAccount();
       float floatValue5 = this.panelX;
       float floatValue6 = this.panelWidth;
@@ -228,11 +228,11 @@ public class AccountManagerScreen extends GuiScreen {
             boolean flag2 = flag && value2 >= floatValue7 && value2 < floatValue7 + 30.0F;
             if (flag2) {
                this.hovered = account2;
-               task.a(Rect.b(floatValue5, floatValue7, floatValue6, 30.0F, GuiColors.a(-1, 0.05F)));
+               task.addDrawCommand(Rect.create(floatValue5, floatValue7, floatValue6, 30.0F, GuiColors.withAlpha(-1, 0.05F)));
             }
 
             if (account2 == this.selected) {
-               task2.a(GradientRect.a(floatValue5, floatValue7, floatValue6, 30.0F, GuiColors.a(value3, 0.42F), GuiColors.a(value3, 0.08F), false));
+               task2.addDrawCommand(GradientRect.of(floatValue5, floatValue7, floatValue6, 30.0F, GuiColors.withAlpha(value3, 0.42F), GuiColors.withAlpha(value3, 0.08F), false));
             }
 
             float floatValue8 = floatValue7 + 15.0F;
@@ -240,21 +240,21 @@ public class AccountManagerScreen extends GuiScreen {
             list.add(new float[]{floatValue9, floatValue8 - 10.0F});
             list2.add(account2);
             float floatValue10 = floatValue9 + 20.0F + 8.0F;
-            String text = account2.aP().name();
-            font.c(task4, text, 8.0F, floatValue10, TextUtil.a(font, 8.0F, floatValue8 - 4.5F), -1);
-            font.c(task4, b(account2.aQ()), 6.25F, floatValue10, TextUtil.a(font, 6.25F, floatValue8 + 6.0F), -9539986);
+            String text = account2.getData().name();
+            font.drawText(task4, text, 8.0F, floatValue10, TextUtil.centerY(font, 8.0F, floatValue8 - 4.5F), -1);
+            font.drawText(task4, getAccountTypeName(account2.getType()), 6.25F, floatValue10, TextUtil.centerY(font, 6.25F, floatValue8 + 6.0F), -9539986);
             float floatValue11 = floatValue5 + floatValue6 - 12.0F;
             if (flag2) {
-               this.rowDeleteButton.f(floatValue11 - 18.0F, floatValue8 - 9.0F, 18.0F, 18.0F);
-               this.rowLoginButton.f(floatValue11 - 18.0F - 22.0F, floatValue8 - 9.0F, 18.0F, 18.0F);
+               this.rowDeleteButton.setBounds(floatValue11 - 18.0F, floatValue8 - 9.0F, 18.0F, 18.0F);
+               this.rowLoginButton.setBounds(floatValue11 - 18.0F - 22.0F, floatValue8 - 9.0F, 18.0F, 18.0F);
                floatValue11 -= 46.0F;
             }
 
             if (account2 == account) {
                String text2 = "Active";
-               float floatValue12 = font.a(text2, 6.25F) + 10.0F;
-               task3.a(RoundedRect.a(floatValue11 - floatValue12, floatValue8 - 6.0F, floatValue12, 12.0F, 4.0F, GuiColors.a(value3, 0.3F)));
-               font.c(task4, text2, 6.25F, floatValue11 - floatValue12 + 5.0F, TextUtil.a(font, 6.25F, floatValue8), -1);
+               float floatValue12 = font.getStringWidth(text2, 6.25F) + 10.0F;
+               task3.addDrawCommand(RoundedRect.of(floatValue11 - floatValue12, floatValue8 - 6.0F, floatValue12, 12.0F, 4.0F, GuiColors.withAlpha(value3, 0.3F)));
+               font.drawText(task4, text2, 6.25F, floatValue11 - floatValue12 + 5.0F, TextUtil.centerY(font, 6.25F, floatValue8), -1);
             }
          }
       }
@@ -266,59 +266,59 @@ public class AccountManagerScreen extends GuiScreen {
 
       for (int value5 = 0; value5 < list.size(); value5++) {
          float[] floatValueArray = (float[])list.get(value5);
-         this.a(((Account)list2.get(value5)).aP().name(), floatValueArray[0], floatValueArray[1], 20.0F, stencilUniforms);
+         this.drawPlayerHead(((Account)list2.get(value5)).getData().name(), floatValueArray[0], floatValueArray[1], 20.0F, stencilUniforms);
       }
 
       if (this.hovered != null) {
-         this.rowLoginButton.a(Button.Style.GHOST);
-         this.rowLoginButton.a(value, value2, value3);
-         this.rowDeleteButton.a(this.rowDeleteButton.L(value, value2) ? Button.Style.DANGER : Button.Style.GHOST);
-         this.rowDeleteButton.a(value, value2, value3);
+         this.rowLoginButton.setStyle(Button.Style.GHOST);
+         this.rowLoginButton.render(value, value2, value3);
+         this.rowDeleteButton.setStyle(this.rowDeleteButton.L(value, value2) ? Button.Style.DANGER : Button.Style.GHOST);
+         this.rowDeleteButton.render(value, value2, value3);
          if (this.rowLoginButton.L(value, value2)) {
-            this.a(this.rowLoginButton, "Log in");
+            this.setTooltip(this.rowLoginButton, "Log in");
          } else if (this.rowDeleteButton.L(value, value2)) {
-            this.a(this.rowDeleteButton, "Remove account");
+            this.setTooltip(this.rowDeleteButton, "Remove account");
          }
       }
 
-      this.scrollbarAlpha.d(floatValue3 > 0.0F ? (flag ? 1.0F : 0.45F) : 0.0F, 0.3F);
-      if (this.scrollbarAlpha.Ey() > 0.01F && floatValue3 > 0.0F) {
+      this.scrollbarAlpha.update(floatValue3 > 0.0F ? (flag ? 1.0F : 0.45F) : 0.0F, 0.3F);
+      if (this.scrollbarAlpha.getValue() > 0.01F && floatValue3 > 0.0F) {
          float floatValue13 = this.listTop + 2.0F;
          float floatValue14 = floatValue - 4.0F;
          float floatValue15 = Math.max(16.0F, floatValue14 * (floatValue / floatValue2));
          float floatValue16 = floatValue13 + (floatValue14 - floatValue15) * (floatValue4 / floatValue3);
-         RenderTask task5 = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-         task5.a(RoundedRect.a(this.panelX + this.panelWidth - 5.0F, floatValue16, 2.0F, floatValue15, 1.0F, GuiColors.a(-1, 0.35F * this.scrollbarAlpha.Ey())));
+         RenderTask task5 = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+         task5.addDrawCommand(RoundedRect.of(this.panelX + this.panelWidth - 5.0F, floatValue16, 2.0F, floatValue15, 1.0F, GuiColors.withAlpha(-1, 0.35F * this.scrollbarAlpha.getValue())));
          task5.render();
       }
    }
 
-   private void a(Font font) {
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
+   private void renderEmptyState(Font font) {
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
       boolean flag = !this.searchField.text().isEmpty();
       float floatValue = this.panelX + this.panelWidth / 2.0F;
       float floatValue2 = this.listTop + (this.listBottom - this.listTop) / 2.0F - 10.0F;
       String text = flag ? "\ue8b6" : "\ue7fe";
       String text2 = flag ? "No matching accounts" : "No accounts yet";
       String text3 = flag ? "Try a different name" : "Click Add to save your first account";
-      RenderTask task = RenderTask.tf().b(ShaderType.MSDF).b(font2).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      font2.c(task, text, 22.0F, floatValue - font2.a(text, 22.0F) / 2.0F, TextUtil.a(font2, text, 22.0F, floatValue2 - 14.0F), -9539986);
-      font.c(task2, text2, 8.0F, floatValue - font.a(text2, 8.0F) / 2.0F, TextUtil.a(font, 8.0F, floatValue2 + 6.0F), -6052957);
-      font.c(task2, text3, 6.5F, floatValue - font.a(text3, 6.5F) / 2.0F, TextUtil.a(font, 6.5F, floatValue2 + 17.0F), -9539986);
+      RenderTask task = RenderTask.builder().shader(ShaderType.MSDF).font(font2).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      font2.drawText(task, text, 22.0F, floatValue - font2.getStringWidth(text, 22.0F) / 2.0F, TextUtil.centerYForText(font2, text, 22.0F, floatValue2 - 14.0F), -9539986);
+      font.drawText(task2, text2, 8.0F, floatValue - font.getStringWidth(text2, 8.0F) / 2.0F, TextUtil.centerY(font, 8.0F, floatValue2 + 6.0F), -6052957);
+      font.drawText(task2, text3, 6.5F, floatValue - font.getStringWidth(text3, 6.5F) / 2.0F, TextUtil.centerY(font, 6.5F, floatValue2 + 17.0F), -9539986);
       task.render();
       task2.render();
    }
 
-   private void a(String text, float floatValue, float floatValue2, float floatValue3, StencilUniforms stencilUniforms) {
+   private void drawPlayerHead(String text, float floatValue, float floatValue2, float floatValue3, StencilUniforms stencilUniforms) {
       try {
          ResourceLocation location = AbstractClientPlayer.getLocationSkin(text);
          AbstractClientPlayer.getDownloadImageSkin(location, text);
          Minecraft.getMinecraft().getTextureManager().f(location);
          GlStateManager.RH();
-         RenderTask task = RenderTask.tf().b(ShaderType.TEXTURE_ROUND).tm();
+         RenderTask task = RenderTask.builder().shader(ShaderType.TEXTURE_ROUND).build();
          if (stencilUniforms != null) {
-            task.a(stencilUniforms);
+            task.addUniformBinder(stencilUniforms);
          }
 
          float floatValue4 = 0.125F;
@@ -326,17 +326,17 @@ public class AccountManagerScreen extends GuiScreen {
          float floatValue6 = 0.625F;
          float floatValue7 = 0.75F;
          float floatValue8 = floatValue3 / 5.0F;
-         task.a(RoundedTextureRect.create(floatValue, floatValue2, floatValue + floatValue3, floatValue2 + floatValue3, floatValue4, floatValue4, floatValue5, floatValue5, floatValue8, -1));
-         task.a(RoundedTextureRect.create(floatValue, floatValue2, floatValue + floatValue3, floatValue2 + floatValue3, floatValue6, floatValue4, floatValue7, floatValue5, floatValue8, -1));
+         task.addDrawCommand(RoundedTextureRect.create(floatValue, floatValue2, floatValue + floatValue3, floatValue2 + floatValue3, floatValue4, floatValue4, floatValue5, floatValue5, floatValue8, -1));
+         task.addDrawCommand(RoundedTextureRect.create(floatValue, floatValue2, floatValue + floatValue3, floatValue2 + floatValue3, floatValue6, floatValue4, floatValue7, floatValue5, floatValue8, -1));
          task.render();
       } catch (Exception exception) {
       }
    }
 
-   private void b(int value, int value2) {
+   private void renderTooltip(int value, int value2) {
       if (this.tooltipOwner != null && System.currentTimeMillis() - this.tooltipSince >= 400L) {
          GlStateManager.RH();
-         Tooltip.a(this.tooltipText, null, value, value2, this.width);
+         Tooltip.drawTooltip(this.tooltipText, null, value, value2, this.width);
       }
 
       if (this.pendingTooltipOwner != this.tooltipOwner) {
@@ -349,29 +349,29 @@ public class AccountManagerScreen extends GuiScreen {
       this.pendingTooltipText = null;
    }
 
-   private void a(Object object, String text) {
+   private void setTooltip(Object object, String text) {
       this.pendingTooltipOwner = object;
       this.pendingTooltipText = text;
    }
 
-   protected void b(int value, int value2, int value3) throws IOException {
+   protected void mouseClicked(int value, int value2, int value3) throws IOException {
       if (this.dialog != null) {
-         this.dialog.b(value, value2, value3);
+         this.dialog.mouseClicked(value, value2, value3);
       } else {
-         this.searchField.q(value, value2, value3);
-         AccountList accountList = bj();
-         if (this.addButton.p(value, value2, value3)) {
-            this.a(AccountDialog.Mode.ADD);
-         } else if (this.directButton.p(value, value2, value3)) {
-            this.a(AccountDialog.Mode.DIRECT);
-         } else if (this.randomButton.p(value, value2, value3)) {
-            List list = accountList.aR();
+         this.searchField.mouseClicked(value, value2, value3);
+         AccountList accountList = getAccountList();
+         if (this.addButton.isClicked(value, value2, value3)) {
+            this.openDialog(AccountDialog.Mode.ADD);
+         } else if (this.directButton.isClicked(value, value2, value3)) {
+            this.openDialog(AccountDialog.Mode.DIRECT);
+         } else if (this.randomButton.isClicked(value, value2, value3)) {
+            List list = accountList.getAccounts();
             Account account = (Account)list.get(MathUtil.randomInt(0, list.size() - 1));
-            this.d(account);
-            this.e(account);
-         } else if (this.clearButton.p(value, value2, value3)) {
+            this.selectAccount(account);
+            this.loginAccount(account);
+         } else if (this.clearButton.isClicked(value, value2, value3)) {
             if (System.currentTimeMillis() < this.clearArmedUntil) {
-               accountList.aR().clear();
+               accountList.getAccounts().clear();
                MoonClient.getInstance().setAccount(null);
                this.selected = null;
                this.clearArmedUntil = 0L;
@@ -382,22 +382,22 @@ public class AccountManagerScreen extends GuiScreen {
             this.clearArmedUntil = 0L;
             if (this.hovered != null) {
                if (value3 == 0 && this.rowDeleteButton.L(value, value2)) {
-                  this.f(this.hovered);
+                  this.deleteAccount(this.hovered);
                   return;
                }
 
                if (value3 == 0 && this.rowLoginButton.L(value, value2)) {
-                  this.d(this.hovered);
-                  this.e(this.hovered);
+                  this.selectAccount(this.hovered);
+                  this.loginAccount(this.hovered);
                   return;
                }
 
                if (value3 == 0) {
                   long longValue = Minecraft.getSystemTime();
                   boolean flag = this.hovered == this.lastClicked && longValue - this.lastClickTime < 250L;
-                  this.d(this.hovered);
+                  this.selectAccount(this.hovered);
                   if (flag) {
-                     this.e(this.hovered);
+                     this.loginAccount(this.hovered);
                   }
 
                   this.lastClicked = this.hovered;
@@ -410,32 +410,32 @@ public class AccountManagerScreen extends GuiScreen {
       }
    }
 
-   protected void a(char character, int value) throws IOException {
+   protected void keyTyped(char character, int value) throws IOException {
       if (this.dialog != null) {
-         this.dialog.a(character, value);
+         this.dialog.keyTyped(character, value);
       } else {
          if (this.searchField.DM()) {
             if (value == 1) {
                if (this.searchField.text().isEmpty()) {
-                  this.searchField.aw(false);
+                  this.searchField.setFocused(false);
                } else {
-                  this.searchField.ca("");
+                  this.searchField.text("");
                }
 
                return;
             }
 
             if (value == 28 || value == 156) {
-               this.searchField.aw(false);
+               this.searchField.setFocused(false);
                if (this.selected == null && !this.visibleAccounts.isEmpty()) {
-                  this.d(this.visibleAccounts.get(0));
+                  this.selectAccount(this.visibleAccounts.get(0));
                }
 
                return;
             }
 
             if (value != 200 && value != 208) {
-               this.searchField.e(character, value);
+               this.searchField.keyTyped(character, value);
                return;
             }
          }
@@ -443,7 +443,7 @@ public class AccountManagerScreen extends GuiScreen {
          switch (value) {
             case 1:
                if (!this.searchField.text().isEmpty()) {
-                  this.searchField.ca("");
+                  this.searchField.text("");
                } else {
                   super.keyTyped(character, value);
                }
@@ -451,32 +451,32 @@ public class AccountManagerScreen extends GuiScreen {
             case 28:
             case 156:
                if (this.selected != null) {
-                  this.e(this.selected);
+                  this.loginAccount(this.selected);
                }
                break;
             case 200:
-               this.g(-1);
+               this.moveSelection(-1);
                break;
             case 208:
-               this.g(1);
+               this.moveSelection(1);
                break;
             case 211:
                if (this.selected != null) {
-                  this.f(this.selected);
+                  this.deleteAccount(this.selected);
                }
                break;
             default:
                if (GuiScreen.isCtrlKeyDown() && value == 33) {
-                  this.searchField.aw(true);
+                  this.searchField.setFocused(true);
                } else if (!GuiScreen.isCtrlKeyDown() && ChatAllowedCharacters.isAllowedCharacter(character) && character != ' ') {
-                  this.searchField.aw(true);
-                  this.searchField.e(character, value);
+                  this.searchField.setFocused(true);
+                  this.searchField.keyTyped(character, value);
                }
          }
       }
    }
 
-   public void bh() throws IOException {
+   public void handleMouseInput() throws IOException {
       super.handleMouseInput();
       int value = e.aRB();
       if (value != 0 && this.dialog == null) {
@@ -484,10 +484,10 @@ public class AccountManagerScreen extends GuiScreen {
       }
    }
 
-   private void bi() {
-      List list = bj().aR();
+   private void updateVisibleAccounts() {
+      List list = getAccountList().getAccounts();
       if (this.lastAccountCount != -1 && list.size() > this.lastAccountCount) {
-         this.d((Account)list.get(list.size() - 1));
+         this.selectAccount((Account)list.get(list.size() - 1));
       }
 
       this.lastAccountCount = list.size();
@@ -499,22 +499,22 @@ public class AccountManagerScreen extends GuiScreen {
       this.visibleAccounts.clear();
 
       for (Account account : (Iterable<Account>)list) {
-         String text2 = account.aP().name();
+         String text2 = account.getData().name();
          if (text.isEmpty() || text2 != null && text2.toLowerCase().contains(text)) {
             this.visibleAccounts.add(account);
          }
       }
    }
 
-   private void g(int value) {
+   private void moveSelection(int value) {
       if (!this.visibleAccounts.isEmpty()) {
          int value2 = this.selected == null ? -1 : this.visibleAccounts.indexOf(this.selected);
          int value3 = value2 == -1 ? (value > 0 ? 0 : this.visibleAccounts.size() - 1) : Math.max(0, Math.min(this.visibleAccounts.size() - 1, value2 + value));
-         this.d(this.visibleAccounts.get(value3));
+         this.selectAccount(this.visibleAccounts.get(value3));
       }
    }
 
-   private void d(Account account) {
+   private void selectAccount(Account account) {
       this.selected = account;
       int value = this.visibleAccounts.indexOf(account);
       if (value != -1) {
@@ -528,12 +528,12 @@ public class AccountManagerScreen extends GuiScreen {
       }
    }
 
-   private void e(Account account) {
-      account.aN();
+   private void loginAccount(Account account) {
+      account.authenticate();
       MoonClient.getInstance().setAccount(account);
    }
 
-   private void f(Account account) {
+   private void deleteAccount(Account account) {
       if (MoonClient.getInstance().getAccount() == account) {
          MoonClient.getInstance().setAccount(null);
       }
@@ -544,30 +544,30 @@ public class AccountManagerScreen extends GuiScreen {
          this.selected = this.visibleAccounts.isEmpty() ? null : this.visibleAccounts.get(Math.min(value, this.visibleAccounts.size() - 1));
       }
 
-      bj().aR().remove(account);
-      this.lastAccountCount = bj().aR().size();
+      getAccountList().getAccounts().remove(account);
+      this.lastAccountCount = getAccountList().getAccounts().size();
    }
 
-   private void a(AccountDialog.Mode mode) {
-      this.searchField.aw(false);
+   private void openDialog(AccountDialog.Mode mode) {
+      this.searchField.setFocused(false);
       this.dialog = new AccountDialog(mode);
-      this.dialog.a((float)this.width, (float)this.height);
+      this.dialog.layout((float)this.width, (float)this.height);
    }
 
-   private static String b(AccountType accountType) {
+   private static String getAccountTypeName(AccountType accountType) {
       return accountType == AccountType.MICROSOFT ? "Microsoft" : "Cracked";
    }
 
-   private static AccountList bj() {
+   private static AccountList getAccountList() {
       return MoonClient.getInstance().getAccountList();
    }
 
-   private static int bk() {
-      return Settings.zm().zK();
+   private static int getAccentColor() {
+      return Settings.getTheme().getAccentColor();
    }
 
    @Generated
-   public ShadowRenderer bl() {
+   public ShadowRenderer getShadow() {
       return this.shadow;
    }
 }

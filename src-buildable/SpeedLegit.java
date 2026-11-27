@@ -7,9 +7,9 @@ public class SpeedLegit extends ModuleReference<Speed> {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (ek.thePlayer != null && tickEvent.getPhase() == TickEvent.a.PRE) {
-         if (ek.thePlayer.onGround && ek.thePlayer.Lx()) {
-            ek.thePlayer.tryJumping = true;
+      if (minecraft.thePlayer != null && tickEvent.getPhase() == TickEvent.a.PRE) {
+         if (minecraft.thePlayer.onGround && minecraft.thePlayer.Lx()) {
+            minecraft.thePlayer.tryJumping = true;
          }
       }
    }

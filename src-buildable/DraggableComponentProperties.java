@@ -1,30 +1,30 @@
 import lombok.Generated;
 
 public class DraggableComponentProperties {
-   private final boolean yK;
-   private boolean yL;
+   private final boolean disableBackground;
+   private boolean disableTitle;
    private final String title;
 
    @Generated
    DraggableComponentProperties(boolean flag, boolean flag2, String text) {
-      this.yK = flag;
-      this.yL = flag2;
+      this.disableBackground = flag;
+      this.disableTitle = flag2;
       this.title = text;
    }
 
    @Generated
-   public static DraggableComponentProperties.DraggableComponentPropertiesBuilder qR() {
+   public static DraggableComponentProperties.DraggableComponentPropertiesBuilder builder() {
       return new DraggableComponentProperties.DraggableComponentPropertiesBuilder();
    }
 
    @Generated
-   public boolean qS() {
-      return this.yK;
+   public boolean isDisableBackground() {
+      return this.disableBackground;
    }
 
    @Generated
-   public boolean qT() {
-      return this.yL;
+   public boolean isDisableTitle() {
+      return this.disableTitle;
    }
 
    @Generated
@@ -34,16 +34,16 @@ public class DraggableComponentProperties {
 
    @Generated
    public DraggableComponentProperties B(boolean flag) {
-      this.yL = flag;
+      this.disableTitle = flag;
       return this;
    }
 
    @Generated
    public static class DraggableComponentPropertiesBuilder {
       @Generated
-      private boolean yK;
+      private boolean disableBackground;
       @Generated
-      private boolean yL;
+      private boolean disableTitle;
       @Generated
       private String title;
 
@@ -53,34 +53,34 @@ public class DraggableComponentProperties {
 
       @Generated
       public DraggableComponentProperties.DraggableComponentPropertiesBuilder C(boolean flag) {
-         this.yK = flag;
+         this.disableBackground = flag;
          return this;
       }
 
       @Generated
       public DraggableComponentProperties.DraggableComponentPropertiesBuilder D(boolean flag) {
-         this.yL = flag;
+         this.disableTitle = flag;
          return this;
       }
 
       @Generated
-      public DraggableComponentProperties.DraggableComponentPropertiesBuilder ap(String text) {
+      public DraggableComponentProperties.DraggableComponentPropertiesBuilder setTitle(String text) {
          this.title = text;
          return this;
       }
 
       @Generated
-      public DraggableComponentProperties qU() {
-         return new DraggableComponentProperties(this.yK, this.yL, this.title);
+      public DraggableComponentProperties build() {
+         return new DraggableComponentProperties(this.disableBackground, this.disableTitle, this.title);
       }
 
       @Generated
       @Override
       public String toString() {
          return "DraggableComponentProperties.DraggableComponentPropertiesBuilder(disableBackground="
-            + this.yK
+            + this.disableBackground
             + ", disableTitle="
-            + this.yL
+            + this.disableTitle
             + ", title="
             + this.title
             + ")";

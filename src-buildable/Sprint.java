@@ -14,14 +14,14 @@ public class Sprint extends Module {
 
    @Override
    public void onDisable() {
-      KeyBinding.setKeyBindState(mc.gameSettings.keyBindSprint.getKeyCode(), false);
+      KeyBinding.setKeyBindState(minecraft.gameSettings.keyBindSprint.getKeyCode(), false);
    }
 
    @Subscribe(priority = Priority.LOWEST)
    public void onTick(TickEvent tickEvent) {
-      if (mc.theWorld != null && mc.thePlayer != null) {
+      if (minecraft.theWorld != null && minecraft.thePlayer != null) {
          if (tickEvent.getPhase() == TickEvent.a.PRE) {
-            KeyBinding.setKeyBindState(mc.gameSettings.keyBindSprint.getKeyCode(), true);
+            KeyBinding.setKeyBindState(minecraft.gameSettings.keyBindSprint.getKeyCode(), true);
          }
       }
    }
@@ -36,12 +36,12 @@ public class Sprint extends Module {
    }
 
    @Generated
-   public BooleanSetting ht() {
+   public BooleanSetting getOmni() {
       return this.omni;
    }
 
    @Generated
-   public BooleanSetting hu() {
+   public BooleanSetting getNoPackets() {
       return this.noPackets;
    }
 }

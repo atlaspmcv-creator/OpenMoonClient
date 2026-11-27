@@ -1,6 +1,6 @@
 public class ModuleArgumentBuilder extends CommandArgumentBuilder<ModuleArgument> {
    public ModuleArgumentBuilder() {
-      this.cb = new ModuleArgument();
-      this.cb.c(Module.class);
+      this.argument = new ModuleArgument();
+      this.argument.setType(Module.class);
    }
 }

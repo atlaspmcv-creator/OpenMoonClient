@@ -8,105 +8,105 @@ import org.lwjgl.input.e;
 import org.lwjgl.opengl.g;
 
 public class HudElementDragger {
-   private final List<DraggableComponent> zZ;
-   private final HUD Aa;
-   private EffectsManager nP;
-   private DraggableComponent Ab = null;
-   private float Ac;
-   private float Ad;
+   private final List<DraggableComponent> components;
+   private final HUD hud;
+   private EffectsManager effectsManager;
+   private DraggableComponent draggedComponent = null;
+   private float dragOffsetX;
+   private float dragOffsetY;
 
    @Subscribe
-   public void b(OverlayRenderEvent overlayRenderEvent) {
-      this.eo();
-      if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.PRE) {
+   public void onOverlayRender(OverlayRenderEvent overlayRenderEvent) {
+      this.ensureEffectsManager();
+      if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.PRE) {
          boolean flag = Minecraft.getMinecraft().currentScreen instanceof GuiChat;
-         if (e.kU(0) && this.Ab == null && flag) {
-            Tuple tuple = this.iP();
+         if (e.kU(0) && this.draggedComponent == null && flag) {
+            Tuple tuple = this.getScaledMouse();
             int value = (Integer)tuple.getFirst();
             int value2 = (Integer)tuple.getSecond();
 
-            for (DraggableComponent draggableComponent : this.zZ) {
-               if (this.a(value, value2, draggableComponent.x(), draggableComponent.y(), draggableComponent.qN(), draggableComponent.qO())) {
-                  this.Ac = draggableComponent.x() - value;
-                  this.Ad = draggableComponent.y() - value2;
-                  this.Ab = draggableComponent;
+            for (DraggableComponent draggableComponent : this.components) {
+               if (this.isInside(value, value2, draggableComponent.x(), draggableComponent.y(), draggableComponent.getWidth(), draggableComponent.getHeight())) {
+                  this.dragOffsetX = draggableComponent.x() - value;
+                  this.dragOffsetY = draggableComponent.y() - value2;
+                  this.draggedComponent = draggableComponent;
                   break;
                }
             }
          } else if (!e.kU(0)) {
-            this.Ab = null;
-            this.Ac = this.Ad = 0.0F;
+            this.draggedComponent = null;
+            this.dragOffsetX = this.dragOffsetY = 0.0F;
          }
 
-         if (this.Ab != null) {
+         if (this.draggedComponent != null) {
             if (flag) {
-               Tuple tuple2 = this.iP();
+               Tuple tuple2 = this.getScaledMouse();
                int value3 = (Integer)tuple2.getFirst();
                int value4 = (Integer)tuple2.getSecond();
-               this.Ab.D(value3 + this.Ac);
-               this.Ab.E(value4 + this.Ad);
+               this.draggedComponent.D(value3 + this.dragOffsetX);
+               this.draggedComponent.E(value4 + this.dragOffsetY);
             }
 
-            this.Aa.x(true);
-            this.nP.pv().y(true);
-            this.nP.pw().pJ();
+            this.hud.x(true);
+            this.effectsManager.getBlurRenderer().y(true);
+            this.effectsManager.getShadowRenderer().invalidate();
          }
       }
    }
 
-   private void eo() {
-      if (this.nP == null) {
-         this.nP = MoonClient.getInstance().getEffectsManager();
+   private void ensureEffectsManager() {
+      if (this.effectsManager == null) {
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
    }
 
-   private Tuple<Integer, Integer> iP() {
+   private Tuple<Integer, Integer> getScaledMouse() {
       int value = e.aoW();
       int value2 = g.Ee() - e.aoX();
       float floatValue = ScaledResolutionManager.getScaledResolution().getScaleFactor();
-      floatValue *= this.Aa.kg().getValue();
+      floatValue *= this.hud.getScale().getValue();
       value = (int)(value / floatValue);
       value2 = (int)(value2 / floatValue);
       return new Tuple<>(value, value2);
    }
 
-   private boolean a(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   private boolean isInside(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       return value >= floatValue && value <= floatValue + floatValue3 && value2 >= floatValue2 && value2 <= floatValue2 + floatValue4;
    }
 
    @Generated
-   public List<DraggableComponent> ou() {
-      return this.zZ;
+   public List<DraggableComponent> getComponents() {
+      return this.components;
    }
 
    @Generated
-   public HUD rt() {
-      return this.Aa;
+   public HUD getHud() {
+      return this.hud;
    }
 
    @Generated
-   public EffectsManager ru() {
-      return this.nP;
+   public EffectsManager getEffectsManager() {
+      return this.effectsManager;
    }
 
    @Generated
-   public DraggableComponent rv() {
-      return this.Ab;
+   public DraggableComponent getDraggedComponent() {
+      return this.draggedComponent;
    }
 
    @Generated
-   public float rw() {
-      return this.Ac;
+   public float getDragOffsetX() {
+      return this.dragOffsetX;
    }
 
    @Generated
-   public float rx() {
-      return this.Ad;
+   public float getDragOffsetY() {
+      return this.dragOffsetY;
    }
 
    @Generated
    public HudElementDragger(List<DraggableComponent> list, HUD hUD) {
-      this.zZ = list;
-      this.Aa = hUD;
+      this.components = list;
+      this.hud = hUD;
    }
 }

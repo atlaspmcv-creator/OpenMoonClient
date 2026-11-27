@@ -11,16 +11,16 @@ public class ClientboundHelloPacket implements ClientboundRewoundPacket {
 
    @Internal
    public ClientboundHelloPacket(RewoundPacketBuffer rewoundPacketBuffer) {
-      this.E = (Environment)Environment.getById(rewoundPacketBuffer.aa()).orElseThrow(() -> new IllegalArgumentException("Invalid environment ID"));
-      rewoundPacketBuffer.ad();
+      this.E = (Environment)Environment.getById(rewoundPacketBuffer.readVarInt()).orElseThrow(() -> new IllegalArgumentException("Invalid environment ID"));
+      rewoundPacketBuffer.skipReadableBytes();
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      rewoundPacketBuffer.b(this.E.getId());
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      rewoundPacketBuffer.writeVarInt(this.E.getId());
    }
 
-   public Environment r() {
+   public Environment getEnvironment() {
       return this.E;
    }
 

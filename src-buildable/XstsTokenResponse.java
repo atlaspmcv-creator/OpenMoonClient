@@ -8,12 +8,12 @@ public class XstsTokenResponse {
    private XstsTokenResponse.DisplayClaims displayClaims;
 
    @Generated
-   public String bH() {
+   public String getToken() {
       return this.token;
    }
 
    @Generated
-   public XstsTokenResponse.DisplayClaims bI() {
+   public XstsTokenResponse.DisplayClaims getDisplayClaims() {
       return this.displayClaims;
    }
 
@@ -24,7 +24,7 @@ public class XstsTokenResponse {
    }
 
    @Generated
-   public XstsTokenResponse a(XstsTokenResponse.DisplayClaims displayClaims2) {
+   public XstsTokenResponse setDisplayClaims(XstsTokenResponse.DisplayClaims displayClaims2) {
       this.displayClaims = displayClaims2;
       return this;
    }
@@ -44,12 +44,12 @@ public class XstsTokenResponse {
       private XstsTokenResponse.DisplayClaims.Xui[] xui;
 
       @Generated
-      public XstsTokenResponse.DisplayClaims.Xui[] bJ() {
+      public XstsTokenResponse.DisplayClaims.Xui[] getXui() {
          return this.xui;
       }
 
       @Generated
-      public XstsTokenResponse.DisplayClaims a(XstsTokenResponse.DisplayClaims.Xui[] xuiArray) {
+      public XstsTokenResponse.DisplayClaims xui(XstsTokenResponse.DisplayClaims.Xui[] xuiArray) {
          this.xui = xuiArray;
          return this;
       }
@@ -68,7 +68,7 @@ public class XstsTokenResponse {
          private String uhs;
 
          @Generated
-         public String bK() {
+         public String getUhs() {
             return this.uhs;
          }
 

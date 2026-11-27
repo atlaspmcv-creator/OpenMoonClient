@@ -14,13 +14,13 @@ public class ClientLibrary extends LuaLibrary {
    public void compose(LuaTable luaTable) {
       luaTable.set("print", new OneArgFunction() {
          public LuaValue call(LuaValue luaValue) {
-            ClientLibrary.this.KV.print(ClientLibrary.this.a(luaValue));
+            ClientLibrary.this.KV.print(ClientLibrary.this.toLuaString(luaValue));
             return LuaValue.NIL;
          }
       });
       luaTable.set("message", new OneArgFunction() {
          public LuaValue call(LuaValue luaValue) {
-            ClientLibrary.this.KV.message(ClientLibrary.this.a(luaValue));
+            ClientLibrary.this.KV.message(ClientLibrary.this.toLuaString(luaValue));
             return LuaValue.NIL;
          }
       });
@@ -63,7 +63,7 @@ public class ClientLibrary extends LuaLibrary {
       });
       luaTable.set("accent_color", new ZeroArgFunction() {
          public LuaValue call() {
-            return LuaValue.valueOf(Settings.zm().zK());
+            return LuaValue.valueOf(Settings.getTheme().getAccentColor());
          }
       });
       luaTable.set("theme_color", new OneArgFunction() {
@@ -108,7 +108,7 @@ public class ClientLibrary extends LuaLibrary {
       });
    }
 
-   private String a(LuaValue luaValue) {
+   private String toLuaString(LuaValue luaValue) {
       return luaValue.isnil() ? "nil" : luaValue.tojstring();
    }
 }

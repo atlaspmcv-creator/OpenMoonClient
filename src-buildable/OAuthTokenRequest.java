@@ -10,7 +10,7 @@ public class OAuthTokenRequest extends FormBody {
    private String scope;
 
    @Override
-   public String bB() {
+   public String toFormUrlEncoded() {
       String text = this.grantType.equals("refresh_token") ? "refresh_token" : "code";
       return "client_id="
          + URLEncoder.encode(this.clientId, StandardCharsets.UTF_8)
@@ -27,27 +27,27 @@ public class OAuthTokenRequest extends FormBody {
    }
 
    @Generated
-   public String bC() {
+   public String getClientId() {
       return this.clientId;
    }
 
    @Generated
-   public String aW() {
+   public String getRefreshToken() {
       return this.refreshToken;
    }
 
    @Generated
-   public String bD() {
+   public String getGrantType() {
       return this.grantType;
    }
 
    @Generated
-   public String bE() {
+   public String getRedirectUri() {
       return this.redirectUri;
    }
 
    @Generated
-   public String bF() {
+   public String getScope() {
       return this.scope;
    }
 

@@ -7,13 +7,13 @@ public class ModuleTooltip extends Tooltip {
    }
 
    @Override
-   protected String Aw() {
-      boolean flag = this.YI.yB().stream().anyMatch(settingComponent -> settingComponent.qL());
+   protected String getDescription() {
+      boolean flag = this.YI.getSettingComponents().stream().anyMatch(settingComponent -> settingComponent.isVisible());
       return (flag ? "Right-click: settings   |   " : "") + "Middle-click: bind";
    }
 
    @Override
-   public boolean Ax() {
+   public boolean shouldShow() {
       return this.YI.AT();
    }
 }

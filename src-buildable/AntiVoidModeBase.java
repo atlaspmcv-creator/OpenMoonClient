@@ -6,13 +6,13 @@ public class AntiVoidModeBase extends ModuleReference<AntiVoid> {
    }
 
    public boolean hasGroundBelow() {
-      if (ek.thePlayer == null) {
+      if (minecraft.thePlayer == null) {
          return true;
       }
 
-      for (int value = 0; value < ek.thePlayer.posY + ek.thePlayer.getEyeHeight(); value++) {
-         AxisAlignedBB box = ek.thePlayer.getEntityBoundingBox().offset(0.0, -value, 0.0);
-         if (!ek.theWorld.getCollidingBoundingBoxes(ek.thePlayer, box).isEmpty()) {
+      for (int value = 0; value < minecraft.thePlayer.posY + minecraft.thePlayer.getEyeHeight(); value++) {
+         AxisAlignedBB box = minecraft.thePlayer.getEntityBoundingBox().offset(0.0, -value, 0.0);
+         if (!minecraft.theWorld.getCollidingBoundingBoxes(minecraft.thePlayer, box).isEmpty()) {
             return true;
          }
       }

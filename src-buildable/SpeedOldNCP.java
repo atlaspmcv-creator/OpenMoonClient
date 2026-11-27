@@ -26,19 +26,19 @@ public class SpeedOldNCP extends ModuleReference<Speed> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      boolean flag = ek.thePlayer.isPotionActive(Potion.moveSpeed);
-      double doubleValue = ek.thePlayer.previousHorizontalSpeed;
-      if (ek.thePlayer.Lx()) {
+      boolean flag = minecraft.thePlayer.isPotionActive(Potion.moveSpeed);
+      double doubleValue = minecraft.thePlayer.previousHorizontalSpeed;
+      if (minecraft.thePlayer.Lx()) {
          double doubleValue2 = this.getBaseMoveSpeed();
-         if (ek.thePlayer.onGround && !this.wasOnGround) {
+         if (minecraft.thePlayer.onGround && !this.wasOnGround) {
             double doubleValue3 = flag ? 2.63F : 2.2;
             this.moveSpeed = doubleValue2 * doubleValue3;
             double doubleValue4 = 0.4F;
-            if (ek.thePlayer.isPotionActive(Potion.jump)) {
-               doubleValue4 += (ek.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.101F;
+            if (minecraft.thePlayer.isPotionActive(Potion.jump)) {
+               doubleValue4 += (minecraft.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.101F;
             }
 
-            moveEvent.setY(ek.thePlayer.motionY = doubleValue4);
+            moveEvent.setY(minecraft.thePlayer.motionY = doubleValue4);
             this.wasOnGround = true;
          } else if (this.wasOnGround) {
             this.wasOnGround = false;
@@ -50,8 +50,8 @@ public class SpeedOldNCP extends ModuleReference<Speed> {
          }
 
          if (this.velocityApplied) {
-            if (this.module().hr().getValue()) {
-               this.moveSpeed = Math.max(this.moveSpeed, this.velocitySpeed * this.module().hs().getValue().floatValue());
+            if (this.module().getOldNcpDamageBoostSetting().getValue()) {
+               this.moveSpeed = Math.max(this.moveSpeed, this.velocitySpeed * this.module().getOldNcpDamageBoostStrengthSetting().getValue().floatValue());
             }
 
             this.velocityApplied = false;
@@ -70,7 +70,7 @@ public class SpeedOldNCP extends ModuleReference<Speed> {
          this.velocityApplied = floatValue != 0.0F || s27PacketExplosion.func_149144_d() != 0.0F || floatValue2 != 0.0F;
          this.velocitySpeed = Math.hypot(floatValue, floatValue2);
       } else if (packetEvent.getPacket() instanceof S12PacketEntityVelocity s12PacketEntityVelocity) {
-         if (s12PacketEntityVelocity.getEntityID() != ek.thePlayer.getEntityId()) {
+         if (s12PacketEntityVelocity.getEntityID() != minecraft.thePlayer.getEntityId()) {
             return;
          }
 
@@ -83,8 +83,8 @@ public class SpeedOldNCP extends ModuleReference<Speed> {
 
    private double getBaseMoveSpeed() {
       double doubleValue = 0.2873;
-      if (ek.thePlayer.isPotionActive(Potion.moveSpeed)) {
-         doubleValue *= 1.0 + 0.2 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+      if (minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
+         doubleValue *= 1.0 + 0.2 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
       }
 
       return doubleValue;

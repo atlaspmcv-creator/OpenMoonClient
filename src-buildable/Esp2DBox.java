@@ -22,32 +22,32 @@ public class Esp2DBox extends Esp2DElement {
       float floatValue5 = floatValue3 - floatValue;
       float floatValue6 = floatValue4 - floatValue2;
       int value = java.awt.Color.BLACK.getRGB();
-      int value2 = this.getEsp().ln().getValue();
-      if (this.getEsp().lo().getValue()) {
-         this.rectTask.a(Rect.b(floatValue + 1.0F, floatValue2 + 1.0F, floatValue5 - 2.0F, floatValue6 - 2.0F, Integer.MIN_VALUE));
+      int value2 = this.getEsp().getTwoDBoxColor().getValue();
+      if (this.getEsp().getTwoDBoxInfill().getValue()) {
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 1.0F, floatValue2 + 1.0F, floatValue5 - 2.0F, floatValue6 - 2.0F, Integer.MIN_VALUE));
       }
 
-      if (this.getEsp().lp().getValue()) {
-         float floatValue7 = (floatValue3 - floatValue) / this.getEsp().lq().getValue();
-         float floatValue8 = this.getEsp().lr().getValue() ? (floatValue4 - floatValue2) / this.getEsp().lq().getValue() : floatValue7;
-         this.rectTask.a(Rect.b(floatValue, floatValue2, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue2, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7, floatValue2, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue3 - 1.5F, floatValue2, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue4 - 1.5F, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue4 - floatValue8, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7, floatValue4 - 1.5F, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue3 - 1.5F, floatValue4 - floatValue8, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7 + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - 1.0F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7 + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - 1.0F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+      if (this.getEsp().getTwoDBoxCornered().getValue()) {
+         float floatValue7 = (floatValue3 - floatValue) / this.getEsp().getTwoDBoxCorneredCornerFactor().getValue();
+         float floatValue8 = this.getEsp().getTwoDBoxCorneredRelative().getValue() ? (floatValue4 - floatValue2) / this.getEsp().getTwoDBoxCorneredCornerFactor().getValue() : floatValue7;
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue2, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue2, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7, floatValue2, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.5F, floatValue2, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue4 - 1.5F, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue4 - floatValue8, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7, floatValue4 - 1.5F, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.5F, floatValue4 - floatValue8, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7 + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.0F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7 + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.0F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
       } else {
-         this.rectTask.a(BorderRect.create(floatValue, floatValue2, floatValue3, floatValue4, value, value2));
+         this.rectTask.addDrawCommand(BorderRect.create(floatValue, floatValue2, floatValue3, floatValue4, value, value2));
       }
    }
 
@@ -61,44 +61,44 @@ public class Esp2DBox extends Esp2DElement {
       float floatValue6 = floatValue4 - floatValue2;
       int value = java.awt.Color.BLACK.getRGB();
       int value2 = this.getBoxColor(tileEntity);
-      if (this.storageEsp.lo().getValue()) {
-         this.rectTask.a(Rect.b(floatValue + 1.0F, floatValue2 + 1.0F, floatValue5 - 2.0F, floatValue6 - 2.0F, Integer.MIN_VALUE));
+      if (this.storageEsp.getTwoDBoxInfill().getValue()) {
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 1.0F, floatValue2 + 1.0F, floatValue5 - 2.0F, floatValue6 - 2.0F, Integer.MIN_VALUE));
       }
 
-      if (this.storageEsp.lp().getValue()) {
-         float floatValue7 = (floatValue3 - floatValue) / this.storageEsp.lq().getValue();
-         float floatValue8 = this.storageEsp.lr().getValue() ? (floatValue4 - floatValue2) / this.storageEsp.lq().getValue() : floatValue7;
-         this.rectTask.a(Rect.b(floatValue, floatValue2, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue2, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7, floatValue2, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue3 - 1.5F, floatValue2, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue4 - 1.5F, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue, floatValue4 - floatValue8, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7, floatValue4 - 1.5F, floatValue7, 1.5F, value));
-         this.rectTask.a(Rect.b(floatValue3 - 1.5F, floatValue4 - floatValue8, 1.5F, floatValue8, value));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7 + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - 1.0F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue + 0.5F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - floatValue7 + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
-         this.rectTask.a(Rect.b(floatValue3 - 1.0F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+      if (this.storageEsp.getTwoDBoxCornered().getValue()) {
+         float floatValue7 = (floatValue3 - floatValue) / this.storageEsp.getTwoDBoxCorneredCornerFactor().getValue();
+         float floatValue8 = this.storageEsp.getTwoDBoxCorneredRelative().getValue() ? (floatValue4 - floatValue2) / this.storageEsp.getTwoDBoxCorneredCornerFactor().getValue() : floatValue7;
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue2, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue2, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7, floatValue2, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.5F, floatValue2, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue4 - 1.5F, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue4 - floatValue8, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7, floatValue4 - 1.5F, floatValue7, 1.5F, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.5F, floatValue4 - floatValue8, 1.5F, floatValue8, value));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7 + 0.5F, floatValue2 + 0.5F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.0F, floatValue2 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + 0.5F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - floatValue7 + 0.5F, floatValue4 - 1.0F, floatValue7 - 1.0F, 0.5F, value2));
+         this.rectTask.addDrawCommand(Rect.create(floatValue3 - 1.0F, floatValue4 - floatValue8 + 0.5F, 0.5F, floatValue8 - 1.0F, value2));
       } else {
-         this.rectTask.a(BorderRect.create(floatValue, floatValue2, floatValue3, floatValue4, value, value2));
+         this.rectTask.addDrawCommand(BorderRect.create(floatValue, floatValue2, floatValue3, floatValue4, value, value2));
       }
    }
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lm().getValue();
+      return this.getEsp().getTwoDBoxEnabled().getValue();
    }
 
    public int getBoxColor(TileEntity tileEntity) {
       if (tileEntity instanceof TileEntityChest tileEntityChest) {
-         return tileEntityChest.getChestType() == 1 ? this.storageEsp.oS().getValue() : this.storageEsp.oR().getValue();
+         return tileEntityChest.getChestType() == 1 ? this.storageEsp.getTwoDBoxRedColor().getValue() : this.storageEsp.getTwoDBoxNormColor().getValue();
       } else {
-         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.oT().getValue() : -1;
+         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.getTwoDBoxEndColor().getValue() : -1;
       }
    }
 }

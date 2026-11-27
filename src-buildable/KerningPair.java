@@ -10,34 +10,34 @@ public class KerningPair {
    private float advance;
 
    @Generated
-   public int xf() {
+   public int getGlyphOne() {
       return this.glyphOne;
    }
 
    @Generated
-   public int xg() {
+   public int getGlyphTwo() {
       return this.glyphTwo;
    }
 
    @Generated
-   public float wO() {
+   public float getAdvance() {
       return this.advance;
    }
 
    @Generated
-   public KerningPair aq(int value) {
+   public KerningPair setGlyphOne(int value) {
       this.glyphOne = value;
       return this;
    }
 
    @Generated
-   public KerningPair ar(int value) {
+   public KerningPair setGlyphTwo(int value) {
       this.glyphTwo = value;
       return this;
    }
 
    @Generated
-   public KerningPair ba(float floatValue) {
+   public KerningPair setAdvance(float floatValue) {
       this.advance = floatValue;
       return this;
    }

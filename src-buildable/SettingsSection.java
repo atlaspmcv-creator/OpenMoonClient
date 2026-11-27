@@ -32,15 +32,15 @@ public abstract class SettingsSection extends SettingContainer {
       }
    }
 
-   protected void a(Setting<?> setting, String text) {
+   protected void setHeading(Setting<?> setting, String text) {
       this.headings.put(setting, text);
    }
 
-   public String a(Setting<?> setting) {
+   public String getHeading(Setting<?> setting) {
       return this.headings.get(setting);
    }
 
-   public void si() {
+   public void resetDefaults() {
       for (Setting setting : this.getSettings()) {
          JsonObject jsonObject = this.defaults.get(setting.getId());
          if (jsonObject != null) {
@@ -49,7 +49,7 @@ public abstract class SettingsSection extends SettingContainer {
       }
    }
 
-   public boolean zG() {
+   public boolean isModified() {
       for (Setting setting : this.getSettings()) {
          JsonObject jsonObject = this.defaults.get(setting.getId());
          if (jsonObject != null && !jsonObject.equals(setting.toJson())) {
@@ -60,7 +60,7 @@ public abstract class SettingsSection extends SettingContainer {
       return false;
    }
 
-   public boolean bL(String text) {
+   public boolean matchesSearch(String text) {
       if (text.isEmpty()) {
          return false;
       }
@@ -80,7 +80,7 @@ public abstract class SettingsSection extends SettingContainer {
       return false;
    }
 
-   public JsonArray zH() {
+   public JsonArray getSettingsJson() {
       JsonArray jsonArray = new JsonArray();
 
       for (Setting setting : this.getSettings()) {
@@ -93,7 +93,7 @@ public abstract class SettingsSection extends SettingContainer {
       return jsonArray;
    }
 
-   public void b(JsonArray jsonArray) {
+   public void loadJsonArray(JsonArray jsonArray) {
       for (JsonElement jsonElement : jsonArray) {
          if (jsonElement.isJsonObject()) {
             JsonObject jsonObject = jsonElement.getAsJsonObject();
@@ -112,7 +112,7 @@ public abstract class SettingsSection extends SettingContainer {
    }
 
    @Generated
-   public String bG() {
+   public String getId() {
       return this.id;
    }
 
@@ -122,7 +122,7 @@ public abstract class SettingsSection extends SettingContainer {
    }
 
    @Generated
-   public String bV() {
+   public String getDescription() {
       return this.description;
    }
 
@@ -132,12 +132,12 @@ public abstract class SettingsSection extends SettingContainer {
    }
 
    @Generated
-   public Map<String, JsonObject> zI() {
+   public Map<String, JsonObject> getDefaults() {
       return this.defaults;
    }
 
    @Generated
-   public Map<Setting<?>, String> zJ() {
+   public Map<Setting<?>, String> getHeadings() {
       return this.headings;
    }
 }

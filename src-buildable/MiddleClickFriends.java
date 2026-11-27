@@ -8,7 +8,7 @@ public class MiddleClickFriends extends Module {
 
    @Subscribe
    public void onMouse(MouseEvent mouseEvent) {
-      if (mouseEvent.getButton() == 2 && mouseEvent.isPressed() && mc.objectMouseOver != null && mc.objectMouseOver.entityHit instanceof EntityPlayer player) {
+      if (mouseEvent.getButton() == 2 && mouseEvent.isPressed() && minecraft.objectMouseOver != null && minecraft.objectMouseOver.entityHit instanceof EntityPlayer player) {
          String text = player.getName();
          FriendManager friendManager = MoonClient.getInstance().getFriendManager();
          if (friendManager.isFriend(player)) {

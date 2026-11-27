@@ -6,12 +6,12 @@ public class MinecraftLoginRequest {
    private String identityToken;
 
    @Generated
-   public String bq() {
+   public String getIdentityToken() {
       return this.identityToken;
    }
 
    @Generated
-   public MinecraftLoginRequest t(String text) {
+   public MinecraftLoginRequest setIdentityToken(String text) {
       this.identityToken = text;
       return this;
    }

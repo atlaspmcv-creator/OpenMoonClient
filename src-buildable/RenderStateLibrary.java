@@ -6,7 +6,7 @@ import org.luaj.vm2.lib.VarArgFunction;
 import org.luaj.vm2.lib.ZeroArgFunction;
 
 public class RenderStateLibrary extends LuaLibrary {
-   private final StatesRenderFunctionsLua Nu = new StatesRenderFunctionsLua();
+   private final StatesRenderFunctionsLua statesRenderFunctions = new StatesRenderFunctionsLua();
 
    public RenderStateLibrary() {
       super("render.state");
@@ -16,25 +16,25 @@ public class RenderStateLibrary extends LuaLibrary {
    public void compose(LuaTable luaTable) {
       luaTable.set("enable_depth", new ZeroArgFunction() {
          public LuaValue call() {
-            RenderStateLibrary.this.Nu.enable_depth();
+            RenderStateLibrary.this.statesRenderFunctions.enable_depth();
             return NIL;
          }
       });
       luaTable.set("disable_depth", new ZeroArgFunction() {
          public LuaValue call() {
-            RenderStateLibrary.this.Nu.disable_depth();
+            RenderStateLibrary.this.statesRenderFunctions.disable_depth();
             return NIL;
          }
       });
       luaTable.set("enable_blend", new ZeroArgFunction() {
          public LuaValue call() {
-            RenderStateLibrary.this.Nu.enable_blend();
+            RenderStateLibrary.this.statesRenderFunctions.enable_blend();
             return NIL;
          }
       });
       luaTable.set("disable_blend", new ZeroArgFunction() {
          public LuaValue call() {
-            RenderStateLibrary.this.Nu.disable_blend();
+            RenderStateLibrary.this.statesRenderFunctions.disable_blend();
             return NIL;
          }
       });
@@ -48,7 +48,7 @@ public class RenderStateLibrary extends LuaLibrary {
                return LuaValue.error("Expected type number at 1, got " + luaValue2.typename());
             }
 
-            RenderStateLibrary.this.Nu.blend_func(luaValue.toint(), luaValue2.toint());
+            RenderStateLibrary.this.statesRenderFunctions.blend_func(luaValue.toint(), luaValue2.toint());
             return NIL;
          }
       });
@@ -74,7 +74,7 @@ public class RenderStateLibrary extends LuaLibrary {
                return LuaValue.error("Expected type number at 3, got " + luaValue4.typename());
             }
 
-            RenderStateLibrary.this.Nu.blend_func_separate(luaValue.toint(), luaValue2.toint(), luaValue3.toint(), luaValue4.toint());
+            RenderStateLibrary.this.statesRenderFunctions.blend_func_separate(luaValue.toint(), luaValue2.toint(), luaValue3.toint(), luaValue4.toint());
             return NIL;
          }
       });

@@ -8,22 +8,22 @@ public class PhaseNcpApr2017 extends ModuleReference<Phase> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.isCollidedHorizontally && ek.thePlayer.Lx() && ek.thePlayer.onGround && ek.thePlayer.isSneaking()) {
-         float floatValue = ek.thePlayer.rotationYaw;
+      if (minecraft.thePlayer.isCollidedHorizontally && minecraft.thePlayer.Lx() && minecraft.thePlayer.onGround && minecraft.thePlayer.isSneaking()) {
+         float floatValue = minecraft.thePlayer.rotationYaw;
          double doubleValue = Math.toRadians(floatValue);
          double doubleValue2 = -Math.sin(doubleValue);
          double doubleValue3 = Math.cos(doubleValue);
          double doubleValue4 = 0.8;
-         ek.thePlayer
+         minecraft.thePlayer
             .sendQueue
             .addToSendQueue(
                new C03PacketPlayer.C04PacketPlayerPosition(
-                  ek.thePlayer.posX + ek.thePlayer.motionX * (doubleValue4 / 2.0), ek.thePlayer.posY, ek.thePlayer.posZ + ek.thePlayer.motionZ * (doubleValue4 / 2.0), true
+                  minecraft.thePlayer.posX + minecraft.thePlayer.motionX * (doubleValue4 / 2.0), minecraft.thePlayer.posY, minecraft.thePlayer.posZ + minecraft.thePlayer.motionZ * (doubleValue4 / 2.0), true
                )
             );
 
          for (int value = 0; value < 2; value++) {
-            ek.thePlayer.setPosition(ek.thePlayer.posX + doubleValue4 * doubleValue2, ek.thePlayer.posY, ek.thePlayer.posZ + doubleValue4 * doubleValue3);
+            minecraft.thePlayer.setPosition(minecraft.thePlayer.posX + doubleValue4 * doubleValue2, minecraft.thePlayer.posY, minecraft.thePlayer.posZ + doubleValue4 * doubleValue3);
          }
       }
    }

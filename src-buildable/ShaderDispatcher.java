@@ -10,40 +10,40 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public abstract class ShaderDispatcher {
-   private static final TaggedLogger Eg = Logger.tag("engine/task/dispatcher");
-   public static final int Eh = 2048;
-   private final FloatBuffer Ei = BufferUtils.createFloatBuffer(16);
-   private final FloatBuffer Ej = BufferUtils.createFloatBuffer(16);
-   private VertexArrayObject Ek;
-   private VertexBuffer El;
-   private AttributeSet Em;
+   private static final TaggedLogger logger = Logger.tag("engine/task/dispatcher");
+   public static final int maxVertices = 2048;
+   private final FloatBuffer modelViewBuffer = BufferUtils.createFloatBuffer(16);
+   private final FloatBuffer projectionBuffer = BufferUtils.createFloatBuffer(16);
+   private VertexArrayObject vertexArray;
+   private VertexBuffer vertexBuffer;
+   private AttributeSet attributeSet;
    protected ShaderProgram shader;
-   private final DispatcherStats En = Profiler.ax(this.getClass().getSimpleName());
-   private final Uniform Eo = Uniform.xJ().aV("matrix.modelview").b(() -> this.shader).xL();
-   private final Uniform Ep = Uniform.xJ().aV("matrix.projection").b(() -> this.shader).xL();
+   private final DispatcherStats stats = Profiler.dispatcherStats(this.getClass().getSimpleName());
+   private final Uniform modelViewUniform = Uniform.builder().name("matrix.modelview").shader(() -> this.shader).build();
+   private final Uniform projectionUniform = Uniform.builder().name("matrix.projection").shader(() -> this.shader).build();
 
    public abstract ShaderDefinition getDefinition();
 
-   public void te() {
+   public void initialize() {
       ShaderDefinition shaderDefinition = this.getDefinition();
-      this.shader = new ShaderProgram(shaderDefinition.vd() + ".vert", shaderDefinition.vc() + ".frag", shaderDefinition.vf());
-      this.uO();
-      this.shader.xH();
-      this.Em = AttributeSet.ul().aC(shaderDefinition.vb()).d(this.shader).uo();
+      this.shader = new ShaderProgram(shaderDefinition.getVertex() + ".vert", shaderDefinition.getFragment() + ".frag", shaderDefinition.isOptionalBuffer());
+      this.createBuffers();
+      this.shader.use();
+      this.attributeSet = AttributeSet.builder().setData(shaderDefinition.getAttributes()).setShader(this.shader).build();
       this.setupUniforms();
-      this.Em.uh();
-      this.Em.R(true);
-      this.Ep.tU();
-      this.Eo.tU();
+      this.attributeSet.load();
+      this.attributeSet.R(true);
+      this.projectionUniform.link();
+      this.modelViewUniform.link();
       RenderBackend renderBackend = RenderBackendFactory.getBackend();
       if (!renderBackend.isCoreProfile()) {
-         this.Em.uj();
+         this.attributeSet.disable();
       }
 
       o.glBindBuffer(34962, 0);
       renderBackend.unbindVertexArray();
       GL20.glUseProgram(0);
-      Eg.info("Setup task dispatcher successful for {}", new Object[]{this.getClass()});
+      logger.info("Setup task dispatcher successful for {}", new Object[]{this.getClass()});
    }
 
    protected abstract void setupUniforms();
@@ -58,183 +58,183 @@ public abstract class ShaderDispatcher {
       return this.getFallbackDispatcher() != null;
    }
 
-   protected void uO() {
-      this.Ek = VertexArrayObject.create();
-      this.El = new VertexBuffer();
-      this.Ek.bind();
-      this.El.aw(34962);
-      this.El.a(34962, 2048L, 35048);
+   protected void createBuffers() {
+      this.vertexArray = VertexArrayObject.create();
+      this.vertexBuffer = new VertexBuffer();
+      this.vertexArray.bind();
+      this.vertexBuffer.bind(34962);
+      this.vertexBuffer.allocate(34962, 2048L, 35048);
    }
 
-   protected void a(RenderTaskState renderTaskState) {
-      VertexWriter vertexWriter = renderTaskState.ty();
-      if (vertexWriter.uI() == 0) {
-         vertexWriter.h(1.0F, 0.0F).h(1.0F, 1.0F);
-         vertexWriter.h(0.0F, 0.0F).h(0.0F, 1.0F);
-         vertexWriter.h(0.0F, 1.0F).h(0.0F, 0.0F);
-         vertexWriter.h(1.0F, 1.0F).h(1.0F, 0.0F);
+   protected void writeQuadVertices(RenderTaskState renderTaskState) {
+      VertexWriter vertexWriter = renderTaskState.getVertexWriter();
+      if (vertexWriter.getOffset() == 0) {
+         vertexWriter.position2(1.0F, 0.0F).position2(1.0F, 1.0F);
+         vertexWriter.position2(0.0F, 0.0F).position2(0.0F, 1.0F);
+         vertexWriter.position2(0.0F, 1.0F).position2(0.0F, 0.0F);
+         vertexWriter.position2(1.0F, 1.0F).position2(1.0F, 0.0F);
       }
 
       renderTaskState.L(4);
    }
 
    public void render(RenderTaskState renderTaskState) {
-      long longValue = Profiler.aK();
+      long longValue = Profiler.nanoTime();
       GlStateManager.alphaFunc(516, 0.0F);
-      this.shader.xH();
-      if (!renderTaskState.tN()) {
-         renderTaskState.tr();
+      this.shader.use();
+      if (!renderTaskState.hasWrittenVertices()) {
+         renderTaskState.writeVertices();
       }
 
       RenderBackend renderBackend = RenderBackendFactory.getBackend();
       boolean flag = renderBackend.isCoreProfile();
-      if (renderTaskState.tt()) {
-         boolean flag2 = renderTaskState.c(this) || !flag;
-         if (!renderTaskState.tM()) {
-            renderTaskState.ts();
+      if (renderTaskState.hasBuffers()) {
+         boolean flag2 = renderTaskState.bindShader(this) || !flag;
+         if (!renderTaskState.isCompiled()) {
+            renderTaskState.compile();
          } else if (flag2) {
-            renderTaskState.tE().aw(34962);
+            renderTaskState.getVertexBuffer().bind(34962);
          }
 
          if (flag2) {
-            this.Em.ui();
-            this.Em.R(false);
+            this.attributeSet.enable();
+            this.attributeSet.R(false);
          }
       } else {
-         this.Ek.bind();
-         this.El.aw(34962);
-         this.El.a(34962, renderTaskState.ty().uI(), 35048);
-         this.El.a(34962, 0L, renderTaskState.ty());
+         this.vertexArray.bind();
+         this.vertexBuffer.bind(34962);
+         this.vertexBuffer.allocate(34962, renderTaskState.getVertexWriter().getOffset(), 35048);
+         this.vertexBuffer.upload(34962, 0L, renderTaskState.getVertexWriter());
          if (!flag) {
-            this.Em.ui();
-            this.Em.R(false);
+            this.attributeSet.enable();
+            this.attributeSet.R(false);
          }
       }
 
-      if (renderTaskState.tv()) {
+      if (renderTaskState.hasBitmapFont()) {
          renderTaskState.to();
       }
 
-      if (renderTaskState.tw()) {
-         renderTaskState.tp();
+      if (renderTaskState.hasFont()) {
+         renderTaskState.bindFontTexture();
       }
 
-      float floatValue = RenderTransform.sP();
-      float floatValue2 = RenderTransform.sQ();
-      float floatValue3 = RenderTransform.sR();
-      float floatValue4 = RenderTransform.sS();
-      float floatValue5 = RenderTransform.sT();
-      float floatValue6 = RenderTransform.sU();
-      float floatValue7 = RenderTransform.sV();
-      float floatValue8 = RenderTransform.sW();
-      float floatValue9 = RenderTransform.sX();
-      float floatValue10 = RenderTransform.sY();
-      if (RenderTransform.sM()) {
-         renderTaskState.tz().h(new l(floatValue, floatValue2, floatValue3));
+      float floatValue = RenderTransform.getScaleX();
+      float floatValue2 = RenderTransform.getScaleY();
+      float floatValue3 = RenderTransform.getScaleZ();
+      float floatValue4 = RenderTransform.getTranslationX();
+      float floatValue5 = RenderTransform.getTranslationY();
+      float floatValue6 = RenderTransform.getTranslationZ();
+      float floatValue7 = RenderTransform.getRotationX();
+      float floatValue8 = RenderTransform.getRotationY();
+      float floatValue9 = RenderTransform.getRotationZ();
+      float floatValue10 = RenderTransform.getRotationW();
+      if (RenderTransform.isScaled()) {
+         renderTaskState.getTransform().h(new l(floatValue, floatValue2, floatValue3));
       }
 
-      if (RenderTransform.sN()) {
-         renderTaskState.tz().f(new l(floatValue4, floatValue5, floatValue6));
+      if (RenderTransform.isTranslated()) {
+         renderTaskState.getTransform().f(new l(floatValue4, floatValue5, floatValue6));
       }
 
-      if (RenderTransform.sO()) {
-         renderTaskState.tz().a(floatValue7, new l(floatValue8, floatValue9, floatValue10));
+      if (RenderTransform.isRotated()) {
+         renderTaskState.getTransform().a(floatValue7, new l(floatValue8, floatValue9, floatValue10));
       }
 
-      if (renderTaskState.tx()) {
-         renderTaskState.a(this.shader);
+      if (renderTaskState.hasUniformBinders()) {
+         renderTaskState.applyUniforms(this.shader);
       }
 
       this.updateUniforms();
-      this.Ei.clear();
-      this.Ej.clear();
-      MatrixUtils.writeToBuffer(renderTaskState.tu() ? renderTaskState.tI() : renderTaskState.tz(), this.Ei);
-      this.Eo.a(false, this.Ei);
+      this.modelViewBuffer.clear();
+      this.projectionBuffer.clear();
+      MatrixUtils.writeToBuffer(renderTaskState.hasMatrices() ? renderTaskState.getModelViewMatrix() : renderTaskState.getTransform(), this.modelViewBuffer);
+      this.modelViewUniform.setMatrix4(false, this.modelViewBuffer);
       d d = MatrixUtils.ortho(0.0F, 1.0F, 1.0F, 0.0F, 0.0F, 1.0F);
-      MatrixUtils.writeToBuffer(renderTaskState.tu() ? renderTaskState.tJ() : d, this.Ej);
-      this.Ep.a(false, this.Ej);
-      o.glDrawArrays(renderTaskState.tP(), 0, renderTaskState.tL());
-      Profiler.a(this.En, renderTaskState.tL(), longValue);
+      MatrixUtils.writeToBuffer(renderTaskState.hasMatrices() ? renderTaskState.getProjectionMatrix() : d, this.projectionBuffer);
+      this.projectionUniform.setMatrix4(false, this.projectionBuffer);
+      o.glDrawArrays(renderTaskState.getPrimitiveMode(), 0, renderTaskState.getVertexCount());
+      Profiler.recordDispatcher(this.stats, renderTaskState.getVertexCount(), longValue);
       if (!flag) {
-         this.Em.uj();
+         this.attributeSet.disable();
       }
 
-      if (!renderTaskState.tO()) {
-         renderTaskState.rV();
+      if (!renderTaskState.isKeepAlive()) {
+         renderTaskState.release();
       }
 
       o.glBindBuffer(34962, 0);
       renderBackend.unbindVertexArray();
       GL20.glUseProgram(0);
-      if (renderTaskState.tv()) {
-         renderTaskState.tq();
+      if (renderTaskState.hasBitmapFont()) {
+         renderTaskState.endText();
       }
 
-      if (renderTaskState.tw()) {
+      if (renderTaskState.hasFont()) {
          GlStateManager.bindTexture(0);
       }
 
-      if (RenderTransform.sM()) {
-         renderTaskState.tz().h(new l(1.0F / floatValue, 1.0F / floatValue2, 1.0F / floatValue3));
+      if (RenderTransform.isScaled()) {
+         renderTaskState.getTransform().h(new l(1.0F / floatValue, 1.0F / floatValue2, 1.0F / floatValue3));
       }
 
-      if (RenderTransform.sN()) {
-         renderTaskState.tz().f(new l(-floatValue4, -floatValue5, -floatValue6));
+      if (RenderTransform.isTranslated()) {
+         renderTaskState.getTransform().f(new l(-floatValue4, -floatValue5, -floatValue6));
       }
 
-      if (RenderTransform.sO()) {
-         renderTaskState.tz().a(-floatValue7, new l(floatValue8, floatValue9, floatValue10));
+      if (RenderTransform.isRotated()) {
+         renderTaskState.getTransform().a(-floatValue7, new l(floatValue8, floatValue9, floatValue10));
       }
 
-      if (renderTaskState.tx()) {
-         renderTaskState.tn();
+      if (renderTaskState.hasUniformBinders()) {
+         renderTaskState.unbindUniforms();
       }
 
       GlStateManager.alphaFunc(516, 0.1F);
    }
 
    @Generated
-   public FloatBuffer uP() {
-      return this.Ei;
+   public FloatBuffer getModelViewBuffer() {
+      return this.modelViewBuffer;
    }
 
    @Generated
-   public FloatBuffer uQ() {
-      return this.Ej;
+   public FloatBuffer getProjectionBuffer() {
+      return this.projectionBuffer;
    }
 
    @Generated
-   public VertexArrayObject uR() {
-      return this.Ek;
+   public VertexArrayObject getVertexArrayObject() {
+      return this.vertexArray;
    }
 
    @Generated
-   public VertexBuffer uS() {
-      return this.El;
+   public VertexBuffer getVertexBuffer() {
+      return this.vertexBuffer;
    }
 
    @Generated
-   public AttributeSet uT() {
-      return this.Em;
+   public AttributeSet getAttributeSet() {
+      return this.attributeSet;
    }
 
    @Generated
-   public ShaderProgram tX() {
+   public ShaderProgram getShaderProgram() {
       return this.shader;
    }
 
    @Generated
-   public DispatcherStats uU() {
-      return this.En;
+   public DispatcherStats getStats() {
+      return this.stats;
    }
 
    @Generated
-   public Uniform uV() {
-      return this.Eo;
+   public Uniform getModelViewUniform() {
+      return this.modelViewUniform;
    }
 
    @Generated
-   public Uniform uW() {
-      return this.Ep;
+   public Uniform getProjectionUniform() {
+      return this.projectionUniform;
    }
 }

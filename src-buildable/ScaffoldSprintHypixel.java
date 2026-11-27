@@ -23,8 +23,8 @@ public class ScaffoldSprintHypixel extends ScaffoldSprintHandler {
          }
 
          if (MoveUtils.getBaseSpeed() > 0.216 && minecraft.thePlayer.Lx() && minecraft.thePlayer.onGround && minecraft.thePlayer.isPotionActive(Potion.moveSpeed.id)) {
-            MoveUtils.setSpeed(this.scaffold.ic().getValue() ? 0.108 : (MoonProtocolManager.getInstance().getProtocolVersion() > GameVersion.R1_12_2.version().getVersion() ? 0.176 : 0.126));
-         } else if (minecraft.thePlayer.Lx() && this.scaffold.ic().getValue()) {
+            MoveUtils.setSpeed(this.scaffold.getHypixelSlowSprint().getValue() ? 0.108 : (MoonProtocolManager.getInstance().getProtocolVersion() > GameVersion.R1_12_2.version().getVersion() ? 0.176 : 0.126));
+         } else if (minecraft.thePlayer.Lx() && this.scaffold.getHypixelSlowSprint().getValue()) {
             MoveUtils.setSpeed(0.122);
          }
       }
@@ -49,7 +49,7 @@ public class ScaffoldSprintHypixel extends ScaffoldSprintHandler {
                   double doubleValue2 = MoveUtils.getMovementYaw();
                   double doubleValue3 = -Math.sin(doubleValue2);
                   double doubleValue4 = Math.cos(doubleValue2);
-                  double doubleValue5 = this.scaffold.ic().getValue()
+                  double doubleValue5 = this.scaffold.getHypixelSlowSprint().getValue()
                      ? Math.abs(doubleValue - (minecraft.thePlayer.isPotionActive(Potion.moveSpeed.id) ? MathUtil.randomDouble(0.16, 0.18) : MathUtil.randomDouble(0.08, 0.1)))
                      : Math.max(doubleValue - MathUtil.randomDouble(0.12, 0.125), 0.0);
                   this.splitStage++;

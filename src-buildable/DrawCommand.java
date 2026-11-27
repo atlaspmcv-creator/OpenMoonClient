@@ -1,5 +1,5 @@
 public interface DrawCommand {
-   int Ew = 4;
+   int VERTEX_COUNT = 4;
 
    int writeVertices(VertexWriter vertexWriter, float floatValue, float floatValue2);
 

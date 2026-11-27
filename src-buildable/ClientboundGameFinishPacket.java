@@ -1,15 +1,15 @@
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class ClientboundGameFinishPacket extends ClientboundGameEventPacket {
-   public static final int aa = 1;
-   private ClientboundGameFinishPacket.Outcome ab;
-   private int ac;
+   public static final int packetId = 1;
+   private ClientboundGameFinishPacket.Outcome outcome;
+   private int secondsPlayed;
 
    @Internal
    public ClientboundGameFinishPacket(String text, String text2, String text3, String text4, ClientboundGameFinishPacket.Outcome outcome, int value) {
       super(1, text, text2, text3, text4);
-      this.ab = outcome;
-      this.ac = value;
+      this.outcome = outcome;
+      this.secondsPlayed = value;
    }
 
    @Internal
@@ -18,39 +18,39 @@ public class ClientboundGameFinishPacket extends ClientboundGameEventPacket {
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.ab = ClientboundGameFinishPacket.Outcome.getById(rewoundPacketBuffer.aa());
-      this.ac = rewoundPacketBuffer.aa();
+      this.outcome = ClientboundGameFinishPacket.Outcome.getById(rewoundPacketBuffer.readVarInt());
+      this.secondsPlayed = rewoundPacketBuffer.readVarInt();
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.b(this.ab.getId());
-      rewoundPacketBuffer.b(this.ac);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeVarInt(this.outcome.getId());
+      rewoundPacketBuffer.writeVarInt(this.secondsPlayed);
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 
    public ClientboundGameFinishPacket.Outcome O() {
-      return this.ab;
+      return this.outcome;
    }
 
    public int P() {
-      return this.ac;
+      return this.secondsPlayed;
    }
 
    @Override
    public String toString() {
-      return "ClientboundGameFinishPacket{outcome=" + this.ab + ", secondsPlayed=" + this.ac + "} " + super.toString();
+      return "ClientboundGameFinishPacket{outcome=" + this.outcome + ", secondsPlayed=" + this.secondsPlayed + "} " + super.toString();
    }
 
    public enum Outcome {

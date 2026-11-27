@@ -18,23 +18,23 @@ public class WTapBlatant extends ModuleReference<WTap> {
    }
 
    @Subscribe
-   public void a(PacketEvent packetEvent) {
+   public void onPacket(PacketEvent packetEvent) {
       this.module().setSuffix("Blatant");
-      if (packetEvent.getPacket() instanceof C02PacketUseEntity c02PacketUseEntity && c02PacketUseEntity.getAction() == C02PacketUseEntity.Action.ATTACK && ek.thePlayer.Lx()) {
-         boolean flag = ek.thePlayer.isSprinting();
+      if (packetEvent.getPacket() instanceof C02PacketUseEntity c02PacketUseEntity && c02PacketUseEntity.getAction() == C02PacketUseEntity.Action.ATTACK && minecraft.thePlayer.Lx()) {
+         boolean flag = minecraft.thePlayer.isSprinting();
          if (flag) {
-            ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
+            minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
          }
 
-         ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
-         if (this.module().fo().getValue()) {
-            ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
-            ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
+         minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
+         if (this.module().getDoublePacket().getValue()) {
+            minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
+            minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
          }
 
-         ek.thePlayer.sendQueue.m(packetEvent.getPacket());
+         minecraft.thePlayer.sendQueue.m(packetEvent.getPacket());
          if (!flag) {
-            ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
+            minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.STOP_SPRINTING));
          }
 
          packetEvent.setCancelled(true);

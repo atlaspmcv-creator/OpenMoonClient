@@ -21,15 +21,16 @@ Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, J
 |---|---|
 | Root classes renamed | **799 / 799** |
 | Named nested classes renamed | **29 / 29** |
-| Top-level obfuscated methods / fields | **0 / 0** |
+| Top-level obfuscated methods / fields | **0 / 0** (3,199 residual members renamed) |
 | Named-nested obfuscated members | **0** |
+| Intentional obf exceptions | **5 methods / 6 fields** (`aL`/`aM` Minecraft overrides, `mc`, `of`) |
 | `varN` locals/parameters in `src-buildable` | **0** (71,409 renamed) |
 | Obfuscated source filenames | **0** |
 | Root source files compiling | **1,174 / 1,174** |
 | javac errors | **0** |
 | Compiled class files | **1,572** |
 
-Methods, fields and nested classes were named from trusted library references, hierarchy propagation and 15 subagent batches. Locals and parameters were renamed with a type- and scope-aware AST pass. `src-buildable/` contains no `varN` and no obfuscated identifiers.
+Methods, fields and nested classes were named from trusted library references, hierarchy propagation and 27 subagent batches. Locals and parameters were renamed with a type- and scope-aware AST pass. `src-buildable/` contains no `varN` and no obfuscated identifiers.
 
 ## Fonts
 
@@ -75,7 +76,7 @@ Renames are source-level. The shipped runtime jar remains the original client pl
 - Decompiler: Vineflower 1.12.0
 - Remapper: ASM 9.10.1
 - Model: **DeepSeek V4.1 Flash 1017**
-- Subagents used: **40** across class naming, member naming, nested-class naming, mapping, audit and port work.
+- Subagents used: **52** across class naming, member naming, nested-class naming, mapping, audit and port work.
 
 ## Legal
 

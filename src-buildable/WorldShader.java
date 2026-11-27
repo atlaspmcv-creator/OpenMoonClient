@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class WorldShader extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(Rect.class).aI("world").aK("world").aJ("world").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(Rect.class).setAttributes("world").setVertex("world").setFragment("world").build();
 
    @Override
    protected void setupUniforms() {

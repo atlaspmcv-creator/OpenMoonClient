@@ -44,14 +44,14 @@ public class FlightVerus extends ModuleReference<Flight> {
 
    @Subscribe
    public void onAuraCheck(AuraCheckEvent auraCheckEvent) {
-      if (this.module().gP().getValue()) {
+      if (this.module().getVerusDelayTransactions().getValue()) {
          auraCheckEvent.setCancelled(true);
       }
    }
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
-      boolean flag = this.module().gP().getValue();
+      boolean flag = this.module().getVerusDelayTransactions().getValue();
       if (flag) {
          Packet packet = packetEvent.getPacket();
          boolean flag2 = packet instanceof S00PacketKeepAlive || packet instanceof S32PacketConfirmTransaction;
@@ -68,9 +68,9 @@ public class FlightVerus extends ModuleReference<Flight> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         boolean flag = this.module().gP().getValue();
-         int value = this.module().gQ().getValue();
-         boolean flag2 = this.module().gR().getValue();
+         boolean flag = this.module().getVerusDelayTransactions().getValue();
+         int value = this.module().getVerusDelayTicks().getValue();
+         boolean flag2 = this.module().getVerusWaitForDelay().getValue();
          if (!this.pendingPackets.isEmpty()) {
             this.flushPackets(value * 50L);
          }
@@ -80,31 +80,31 @@ public class FlightVerus extends ModuleReference<Flight> {
          }
 
          if (!this.blinkAllowed && flag2 && flag) {
-            double doubleValue = ek.thePlayer.posX;
-            double doubleValue2 = ek.thePlayer.posY;
-            double doubleValue3 = ek.thePlayer.posZ;
+            double doubleValue = minecraft.thePlayer.posX;
+            double doubleValue2 = minecraft.thePlayer.posY;
+            double doubleValue3 = minecraft.thePlayer.posZ;
             BlockPos pos = new BlockPos(doubleValue, doubleValue2 - 1.5, doubleValue3);
-            ItemStack stack = new ItemStack(Blocks.stone.getItem(ek.theWorld, pos));
-            ek.thePlayer.sendQueue.m(new C08PacketPlayerBlockPlacement(pos, 1, stack, 0.0F, (float)(0.5 + Math.random() * 0.1F), 0.0F));
+            ItemStack stack = new ItemStack(Blocks.stone.getItem(minecraft.theWorld, pos));
+            minecraft.thePlayer.sendQueue.m(new C08PacketPlayerBlockPlacement(pos, 1, stack, 0.0F, (float)(0.5 + Math.random() * 0.1F), 0.0F));
             this.blinkStage++;
             if (this.blinkStage < 4) {
                updateEvent.setCancelled(true);
                if (this.blinkStage == 2) {
-                  ek.thePlayer.sendQueue.m(new C0BPacketEntityAction(ek.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
+                  minecraft.thePlayer.sendQueue.m(new C0BPacketEntityAction(minecraft.thePlayer, C0BPacketEntityAction.Action.START_SPRINTING));
                }
             } else if (this.blinkStage == 4) {
-               ek.thePlayer
+               minecraft.thePlayer
                   .sendQueue
-                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2 + 5.0, doubleValue3, ek.thePlayer.rotationYaw, ek.thePlayer.rotationPitch, false));
-               ek.thePlayer
+                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2 + 5.0, doubleValue3, minecraft.thePlayer.rotationYaw, minecraft.thePlayer.rotationPitch, false));
+               minecraft.thePlayer
                   .sendQueue
-                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2, doubleValue3, ek.thePlayer.rotationYaw, ek.thePlayer.rotationPitch, false));
-               ek.thePlayer
+                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2, doubleValue3, minecraft.thePlayer.rotationYaw, minecraft.thePlayer.rotationPitch, false));
+               minecraft.thePlayer
                   .sendQueue
-                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2, doubleValue3, ek.thePlayer.rotationYaw, ek.thePlayer.rotationPitch, true));
+                  .m(new C03PacketPlayer.C06PacketPlayerPosLook(doubleValue, doubleValue2, doubleValue3, minecraft.thePlayer.rotationYaw, minecraft.thePlayer.rotationPitch, true));
             }
 
-            if (ek.thePlayer.hurtResistantTime >= 15) {
+            if (minecraft.thePlayer.hurtResistantTime >= 15) {
                this.wasHit = true;
             }
 
@@ -126,8 +126,8 @@ public class FlightVerus extends ModuleReference<Flight> {
             break;
          }
 
-         if (ek.getNetHandler() != null) {
-            ek.k(packet);
+         if (minecraft.getNetHandler() != null) {
+            minecraft.k(packet);
          }
 
          this.pendingPackets.poll();
@@ -137,14 +137,14 @@ public class FlightVerus extends ModuleReference<Flight> {
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
       if (this.blinkStage >= 5 && this.wasHit) {
-         if (ek.thePlayer.onGround && !this.jumped) {
+         if (minecraft.thePlayer.onGround && !this.jumped) {
             moveEvent.setY(0.42F);
             this.jumped = true;
          } else {
             moveEvent.setY(0.0);
          }
 
-         int value = 9 + this.module().gQ().getValue() * 2;
+         int value = 9 + this.module().getVerusDelayTicks().getValue() * 2;
          if (this.slowdownTicks < value) {
             moveEvent.setDirection(2.5);
          } else {
@@ -157,6 +157,6 @@ public class FlightVerus extends ModuleReference<Flight> {
 
    @Subscribe
    public void onCollisionBox(CollisionBoxEvent collisionBoxEvent) {
-      collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(ek.thePlayer.posX, Math.floor(ek.thePlayer.posY), ek.thePlayer.posZ));
+      collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(minecraft.thePlayer.posX, Math.floor(minecraft.thePlayer.posY), minecraft.thePlayer.posZ));
    }
 }

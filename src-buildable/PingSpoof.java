@@ -52,7 +52,7 @@ public class PingSpoof extends Module {
          "Delayed packets", PingSpoof.PacketType.KEEPALIVE, PingSpoof.PacketType.TRANSACTION, PingSpoof.PacketType.VELOCITY, PingSpoof.PacketType.TELEPORT
       )
       .build();
-   private final Predicate<Packet<?>> ih = packet -> packet instanceof S00PacketKeepAlive && this.delayedPackets.isSelected(PingSpoof.PacketType.KEEPALIVE)
+   private final Predicate<Packet<?>> delayFilter = packet -> packet instanceof S00PacketKeepAlive && this.delayedPackets.isSelected(PingSpoof.PacketType.KEEPALIVE)
       || packet instanceof S32PacketConfirmTransaction && this.delayedPackets.isSelected(PingSpoof.PacketType.TRANSACTION)
       || (packet instanceof S12PacketEntityVelocity || packet instanceof S27PacketExplosion) && this.delayedPackets.isSelected(PingSpoof.PacketType.VELOCITY)
       || packet instanceof S08PacketPlayerPosLook && this.delayedPackets.isSelected(PingSpoof.PacketType.TELEPORT)
@@ -100,7 +100,7 @@ public class PingSpoof extends Module {
                || packet instanceof S39PacketPlayerAbilities
          )
          && this.delayedPackets.isSelected(PingSpoof.PacketType.GAME_STATE);
-   private final LinkedList<Tuple<Packet<?>, Long>> ii = new LinkedList<>();
+   private final LinkedList<Tuple<Packet<?>, Long>> queue = new LinkedList<>();
 
    public PingSpoof(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -110,51 +110,51 @@ public class PingSpoof extends Module {
    public void onPacket(PacketEvent packetEvent) {
       if (!packetEvent.isOutgoing()) {
          Packet packet = packetEvent.getPacket();
-         if (this.ih.test(packet)) {
+         if (this.delayFilter.test(packet)) {
             long longValue = System.currentTimeMillis();
             Tuple tuple = new Tuple<>(packet, longValue);
-            this.ii.add(tuple);
+            this.queue.add(tuple);
             packetEvent.setCancelled(true);
          }
       }
    }
 
    @Subscribe
-   public void a(RenderTickEvent renderTickEvent) {
+   public void onRenderTick(RenderTickEvent renderTickEvent) {
       if (renderTickEvent.getPhase() == RenderTickEvent.Phase.PRE) {
-         if (!this.ii.isEmpty()) {
-            this.f(this.latency.getValue().intValue());
+         if (!this.queue.isEmpty()) {
+            this.flushDelayed(this.latency.getValue().intValue());
          }
       }
    }
 
-   private void f(long longValue) {
+   private void flushDelayed(long longValue) {
       long longValue2 = System.currentTimeMillis();
 
       Tuple tuple;
-      while ((tuple = this.ii.peek()) != null) {
+      while ((tuple = this.queue.peek()) != null) {
          Packet packet = (Packet)tuple.getFirst();
          long longValue3 = (Long)tuple.getSecond();
          if (longValue2 - longValue3 < longValue) {
             break;
          }
 
-         if (mc.getNetHandler() != null) {
-            mc.k(packet);
+         if (minecraft.getNetHandler() != null) {
+            minecraft.k(packet);
          }
 
-         this.ii.poll();
+         this.queue.poll();
       }
    }
 
    @Override
    public void onDisable() {
-      this.f(0L);
+      this.flushDelayed(0L);
    }
 
    @Override
    public void onEnable() {
-      this.f(0L);
+      this.flushDelayed(0L);
    }
 
    public enum PacketType implements DisplayNameProvider {

@@ -7,58 +7,58 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class Account {
-   private static final Gson bi = new GsonBuilder().setPrettyPrinting().create();
-   private static final TaggedLogger bj = Logger.tag("accounts/account");
+   private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+   private static final TaggedLogger logger = Logger.tag("accounts/account");
    private AccountData data;
    private AccountType type;
 
-   public void aN() {
+   public void authenticate() {
       Authenticator authenticator = this.type.authenticator();
-      authenticator.c(this);
+      authenticator.authenticate(this);
    }
 
-   public JsonObject aO() {
+   public JsonObject toJson() {
       JsonObject jsonObject = new JsonObject();
       jsonObject.addProperty("type", this.type.name());
-      jsonObject.add("data", bi.toJsonTree(this.data));
+      jsonObject.add("data", gson.toJsonTree(this.data));
       return jsonObject;
    }
 
-   public static Account a(JsonElement jsonElement) {
+   public static Account fromJson(JsonElement jsonElement) {
       if (jsonElement.isJsonObject()) {
          JsonObject jsonObject = jsonElement.getAsJsonObject();
          if (jsonObject.has("type") && jsonObject.has("data")) {
             AccountType accountType = AccountType.valueOf(jsonObject.get("type").getAsString());
-            AccountData accountData = (AccountData)bi.fromJson(jsonObject.get("data"), accountType.dataType());
+            AccountData accountData = (AccountData)gson.fromJson(jsonObject.get("data"), accountType.dataType());
             return new Account(accountData, accountType);
          } else {
-            bj.error("Invalid json object received to parse, continuing");
+            logger.error("Invalid json object received to parse, continuing");
             return null;
          }
       } else {
-         bj.error("Invalid json type received, continuing");
+         logger.error("Invalid json type received, continuing");
          return null;
       }
    }
 
    @Generated
-   public AccountData aP() {
+   public AccountData getData() {
       return this.data;
    }
 
    @Generated
-   public AccountType aQ() {
+   public AccountType getType() {
       return this.type;
    }
 
    @Generated
-   public Account a(AccountData accountData) {
+   public Account setData(AccountData accountData) {
       this.data = accountData;
       return this;
    }
 
    @Generated
-   public Account a(AccountType accountType) {
+   public Account setType(AccountType accountType) {
       this.type = accountType;
       return this;
    }

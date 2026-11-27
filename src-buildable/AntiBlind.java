@@ -6,7 +6,7 @@ public class AntiBlind extends Module {
    }
 
    @Subscribe
-   public void a(BlindnessEvent blindnessEvent) {
+   public void onBlindness(BlindnessEvent blindnessEvent) {
       blindnessEvent.setCancelled(true);
    }
 }

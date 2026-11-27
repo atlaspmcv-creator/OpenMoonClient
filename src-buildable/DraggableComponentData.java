@@ -14,7 +14,7 @@ public class DraggableComponentData {
          return true;
       } else if (!(object instanceof DraggableComponentData draggableComponentData)) {
          return false;
-      } else if (!draggableComponentData.b(this)) {
+      } else if (!draggableComponentData.canEqual(this)) {
          return false;
       } else {
          return Float.compare(this.x(), draggableComponentData.x()) != 0 ? false : Float.compare(this.y(), draggableComponentData.y()) == 0;
@@ -22,7 +22,7 @@ public class DraggableComponentData {
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof DraggableComponentData;
    }
 

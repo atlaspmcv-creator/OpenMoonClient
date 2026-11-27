@@ -20,12 +20,12 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
 
    @Subscribe
    public void onTimer(TimerEvent timerEvent) {
-      if (ek.thePlayer == null || ek.thePlayer.ticksExisted <= 1) {
+      if (minecraft.thePlayer == null || minecraft.thePlayer.ticksExisted <= 1) {
          this.tickBalance = 0L;
       } else if (this.target != null) {
-         if (ek.timer.timerSpeed == 1.0) {
-            Vector2f vector2f = new Vector2f(ek.thePlayer.lastReportedYaw, ek.thePlayer.lastReportedPitch);
-            Vec3 vec = ek.thePlayer.getPositionEyes(1.0F);
+         if (minecraft.timer.timerSpeed == 1.0) {
+            Vector2f vector2f = new Vector2f(minecraft.thePlayer.lastReportedYaw, minecraft.thePlayer.lastReportedPitch);
+            Vec3 vec = minecraft.thePlayer.getPositionEyes(1.0F);
             MovingObjectPosition movingObjectPosition = RayTraceUtils.rayTraceFromEyes(vector2f.x(), vector2f.y(), 8.0F, 1.0F);
             if (movingObjectPosition != null && movingObjectPosition.entityHit != null) {
                double doubleValue = movingObjectPosition.hitVec.distanceTo(vec);
@@ -38,7 +38,7 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
                if (flag) {
                }
 
-               boolean flag2 = doubleValue > 3.0 && doubleValue <= 4.8F && (ek.thePlayer.hurtResistantTime < 8 || ek.thePlayer.hurtTime == 0);
+               boolean flag2 = doubleValue > 3.0 && doubleValue <= 4.8F && (minecraft.thePlayer.hurtResistantTime < 8 || minecraft.thePlayer.hurtTime == 0);
                if (flag2 && value >= 1) {
                   timerEvent.setExtraTicks(1);
                   this.hitRegistered = true;
@@ -77,7 +77,7 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
             this.tickBalance = Math.max(this.tickBalance, -this.getMaxTickBalance());
             if (this.pendingTicks == 0.0) {
                int value = (int)((this.getMaxTickBalance() + this.tickBalance) / 50.0);
-               int value2 = ek.thePlayer.hurtResistantTime - 12;
+               int value2 = minecraft.thePlayer.hurtResistantTime - 12;
                int value3 = Math.min(value, Math.max(value2, 0));
                if (value3 > 0) {
                   this.pendingTicks = value3;
@@ -91,14 +91,14 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
 
    private void updateTarget(C02PacketUseEntity c02PacketUseEntity) {
       if (this.target == null || this.target.getEntityId() != c02PacketUseEntity.fx()) {
-         this.target = c02PacketUseEntity.getEntityFromWorld(ek.theWorld);
+         this.target = c02PacketUseEntity.getEntityFromWorld(minecraft.theWorld);
       }
 
       if (this.hitRegistered && this.target.hurtResistantTime <= 11) {
          this.lastAttackTime = System.currentTimeMillis();
       }
 
-      if (this.target.hurtResistantTime <= 10 && (ek.thePlayer.hurtResistantTime > 12 || ek.thePlayer.hurtResistantTime == 0) && this.pendingTicks == 0.0) {
+      if (this.target.hurtResistantTime <= 10 && (minecraft.thePlayer.hurtResistantTime > 12 || minecraft.thePlayer.hurtResistantTime == 0) && this.pendingTicks == 0.0) {
          int value = (int)((this.getMaxTickBalance() + this.tickBalance) / 50.0);
          int value2 = Math.min(value, 8);
          if (value2 > 0) {
@@ -107,7 +107,7 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
    }
 
    private long getMaxTickBalance() {
-      return this.module().gz().getValue().intValue() * 50L;
+      return this.module().getMaxTicks().getValue().intValue() * 50L;
    }
 
    @Override
@@ -118,8 +118,8 @@ public class TickbaseReversed extends ModuleReference<Tickbase> {
 
    @Override
    public void onDisable() {
-      if (ek.thePlayer != null) {
-         ek.timer.timerSpeed = 1.0F;
+      if (minecraft.thePlayer != null) {
+         minecraft.timer.timerSpeed = 1.0F;
       }
    }
 }

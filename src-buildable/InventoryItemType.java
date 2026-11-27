@@ -18,30 +18,30 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 
 public enum InventoryItemType implements DisplayNameProvider {
-   SWORD("Sword", true, List.of(InventoryItemType.IconLayer.of("items/diamond_sword")), stack -> stack.getItem() instanceof ItemSword),
-   BOW("Bow", true, List.of(InventoryItemType.IconLayer.of("items/bow_standby")), stack -> stack.getItem() instanceof ItemBow),
-   PICKAXE("Pickaxe", true, List.of(InventoryItemType.IconLayer.of("items/diamond_pickaxe")), stack -> stack.getItem() instanceof ItemPickaxe),
-   AXE("Axe", true, List.of(InventoryItemType.IconLayer.of("items/diamond_axe")), stack -> stack.getItem() instanceof ItemAxe),
-   SHOVEL("Shovel", true, List.of(InventoryItemType.IconLayer.of("items/diamond_shovel")), stack -> stack.getItem() instanceof ItemSpade),
-   FISHING_ROD("Fishing Rod", true, List.of(InventoryItemType.IconLayer.of("items/fishing_rod_uncast")), stack -> stack.getItem() instanceof ItemFishingRod),
+   SWORD("Sword", true, List.of(InventoryItemType.IconLayer.withSprite("items/diamond_sword")), stack -> stack.getItem() instanceof ItemSword),
+   BOW("Bow", true, List.of(InventoryItemType.IconLayer.withSprite("items/bow_standby")), stack -> stack.getItem() instanceof ItemBow),
+   PICKAXE("Pickaxe", true, List.of(InventoryItemType.IconLayer.withSprite("items/diamond_pickaxe")), stack -> stack.getItem() instanceof ItemPickaxe),
+   AXE("Axe", true, List.of(InventoryItemType.IconLayer.withSprite("items/diamond_axe")), stack -> stack.getItem() instanceof ItemAxe),
+   SHOVEL("Shovel", true, List.of(InventoryItemType.IconLayer.withSprite("items/diamond_shovel")), stack -> stack.getItem() instanceof ItemSpade),
+   FISHING_ROD("Fishing Rod", true, List.of(InventoryItemType.IconLayer.withSprite("items/fishing_rod_uncast")), stack -> stack.getItem() instanceof ItemFishingRod),
    BLOCKS(
       "Blocks",
       false,
       List.of(InventoryItemType.IconLayer.cube("blocks/planks_oak")),
       stack -> stack.getItem() instanceof ItemBlock itemBlock && MoonScaffoldBlockUtil.isValidBlock(itemBlock.getBlock())
    ),
-   GOLDEN_APPLE("Golden Apple", true, List.of(InventoryItemType.IconLayer.of("items/apple_golden")), stack -> stack.getItem() instanceof ItemAppleGold),
-   ENDER_PEARL("Ender Pearl", true, List.of(InventoryItemType.IconLayer.of("items/ender_pearl")), stack -> stack.getItem() instanceof ItemEnderPearl),
-   WATER_BUCKET("Water Bucket", false, List.of(InventoryItemType.IconLayer.of("items/bucket_water")), stack -> stack.getItem() == Items.water_bucket),
-   LAVA_BUCKET("Lava Bucket", false, List.of(InventoryItemType.IconLayer.of("items/bucket_lava")), stack -> stack.getItem() == Items.lava_bucket),
+   GOLDEN_APPLE("Golden Apple", true, List.of(InventoryItemType.IconLayer.withSprite("items/apple_golden")), stack -> stack.getItem() instanceof ItemAppleGold),
+   ENDER_PEARL("Ender Pearl", true, List.of(InventoryItemType.IconLayer.withSprite("items/ender_pearl")), stack -> stack.getItem() instanceof ItemEnderPearl),
+   WATER_BUCKET("Water Bucket", false, List.of(InventoryItemType.IconLayer.withSprite("items/bucket_water")), stack -> stack.getItem() == Items.water_bucket),
+   LAVA_BUCKET("Lava Bucket", false, List.of(InventoryItemType.IconLayer.withSprite("items/bucket_lava")), stack -> stack.getItem() == Items.lava_bucket),
    POTION(
       "Potion",
       false,
-      List.of(InventoryItemType.IconLayer.builder().bK("items/potion_overlay").aD(-515037).zt(), InventoryItemType.IconLayer.of("items/potion_bottle_splash")),
+      List.of(InventoryItemType.IconLayer.builder().sprite("items/potion_overlay").tint(-515037).build(), InventoryItemType.IconLayer.withSprite("items/potion_bottle_splash")),
       stack -> stack.getItem() instanceof ItemPotion && ItemPotion.isSplash(stack.getMetadata())
    ),
-   SOUP("Soup", false, List.of(InventoryItemType.IconLayer.of("items/mushroom_stew")), stack -> stack.getItem() instanceof ItemSoup),
-   FOOD("Food", false, List.of(InventoryItemType.IconLayer.of("items/beef_cooked")), stack -> {
+   SOUP("Soup", false, List.of(InventoryItemType.IconLayer.withSprite("items/mushroom_stew")), stack -> stack.getItem() instanceof ItemSoup),
+   FOOD("Food", false, List.of(InventoryItemType.IconLayer.withSprite("items/beef_cooked")), stack -> {
       Item item = stack.getItem();
       return item instanceof ItemFood && !(item instanceof ItemAppleGold) && !(item instanceof ItemSoup);
    });
@@ -63,7 +63,7 @@ public enum InventoryItemType implements DisplayNameProvider {
       return stack != null && stack.getItem() != null && this.matcher.test(stack);
    }
 
-   public static InventoryItemType of(ItemStack stack) {
+   public static InventoryItemType fromItemStack(ItemStack stack) {
       for (InventoryItemType inventoryItemType : VALUES) {
          if (inventoryItemType.matches(stack)) {
             return inventoryItemType;
@@ -104,12 +104,12 @@ public enum InventoryItemType implements DisplayNameProvider {
          this.cube = cube;
       }
 
-      public static InventoryItemType.IconLayer of(String text) {
-         return builder().bK(text).zt();
+      public static InventoryItemType.IconLayer withSprite(String text) {
+         return builder().sprite(text).build();
       }
 
       public static InventoryItemType.IconLayer cube(String text) {
-         return builder().bK(text).al(true).zt();
+         return builder().sprite(text).cube(true).build();
       }
 
       @Generated
@@ -129,25 +129,25 @@ public enum InventoryItemType implements DisplayNameProvider {
          }
 
          @Generated
-         public InventoryItemType.IconLayer.IconLayerBuilder bK(String text) {
+         public InventoryItemType.IconLayer.IconLayerBuilder sprite(String text) {
             this.sprite = text;
             return this;
          }
 
          @Generated
-         public InventoryItemType.IconLayer.IconLayerBuilder aD(int value) {
+         public InventoryItemType.IconLayer.IconLayerBuilder tint(int value) {
             this.tint = value;
             return this;
          }
 
          @Generated
-         public InventoryItemType.IconLayer.IconLayerBuilder al(boolean flag) {
+         public InventoryItemType.IconLayer.IconLayerBuilder cube(boolean flag) {
             this.cube = flag;
             return this;
          }
 
          @Generated
-         public InventoryItemType.IconLayer zt() {
+         public InventoryItemType.IconLayer build() {
             return new InventoryItemType.IconLayer(this.sprite, this.tint, this.cube);
          }
 

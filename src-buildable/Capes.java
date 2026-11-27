@@ -5,7 +5,7 @@ public class Capes extends Module {
       super(text, text2, text3, moduleCategory);
    }
 
-   public boolean g(EntityPlayer player) {
-      return player == mc.thePlayer;
+   public boolean isLocalPlayer(EntityPlayer player) {
+      return player == minecraft.thePlayer;
    }
 }

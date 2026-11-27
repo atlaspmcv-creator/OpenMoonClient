@@ -24,9 +24,9 @@ public class ModelModifier extends Module {
    }
 
    @Subscribe
-   public void a(ArmorRenderEvent armorRenderEvent) {
+   public void onArmorRender(ArmorRenderEvent armorRenderEvent) {
       if (armorRenderEvent.getEntity() instanceof EntityPlayer) {
-         if (armorRenderEvent.getEntity().getEntityId() == mc.thePlayer.getEntityId()) {
+         if (armorRenderEvent.getEntity().getEntityId() == minecraft.thePlayer.getEntityId()) {
             armorRenderEvent.setCancelled(this.selfModifiers.isSelected(ModelModifier.Modifier.HIDE_ARMOR));
          } else {
             armorRenderEvent.setCancelled(this.otherModifiers.isSelected(ModelModifier.Modifier.HIDE_ARMOR));
@@ -35,9 +35,9 @@ public class ModelModifier extends Module {
    }
 
    @Subscribe(priority = Priority.HIGH)
-   public void a(LivingEntityRenderEvent livingEntityRenderEvent) {
+   public void onLivingEntityRender(LivingEntityRenderEvent livingEntityRenderEvent) {
       if (livingEntityRenderEvent.getEntity() instanceof EntityPlayer) {
-         if (livingEntityRenderEvent.getEntity().getEntityId() == mc.thePlayer.getEntityId()) {
+         if (livingEntityRenderEvent.getEntity().getEntityId() == minecraft.thePlayer.getEntityId()) {
             livingEntityRenderEvent.setBaby(this.selfModifiers.isSelected(ModelModifier.Modifier.BABY));
             livingEntityRenderEvent.setRiding(this.selfModifiers.isSelected(ModelModifier.Modifier.RIDING));
          } else {

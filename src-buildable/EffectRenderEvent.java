@@ -1,15 +1,15 @@
 import lombok.Generated;
 
 public class EffectRenderEvent extends Event {
-   private final boolean cQ;
+   private final boolean darkBackground;
 
    @Generated
-   public boolean cG() {
-      return this.cQ;
+   public boolean isDarkBackground() {
+      return this.darkBackground;
    }
 
    @Generated
    public EffectRenderEvent(boolean flag) {
-      this.cQ = flag;
+      this.darkBackground = flag;
    }
 }

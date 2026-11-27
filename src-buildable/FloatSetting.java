@@ -3,11 +3,11 @@ import java.util.function.Supplier;
 import net.minecraft.util.MathHelper;
 
 public class FloatSetting extends Setting<Float> {
-   private float Pd;
+   private float rawValue;
    private float min;
    private float max;
    private float step;
-   private float Pf;
+   private float minBound;
 
    public FloatSetting(String text) {
       super(text, SettingType.FLOAT);
@@ -17,12 +17,12 @@ public class FloatSetting extends Setting<Float> {
       return new FloatSetting.a(text);
    }
 
-   public float yP() {
-      return this.Pd;
+   public float getRawValue() {
+      return this.rawValue;
    }
 
-   public void bs(float floatValue) {
-      this.Pd = floatValue;
+   public void setRawValue(float floatValue) {
+      this.rawValue = floatValue;
    }
 
    public float getMin() {
@@ -49,18 +49,18 @@ public class FloatSetting extends Setting<Float> {
       this.step = floatValue;
    }
 
-   public float yR() {
-      return this.Pf;
+   public float getMinBound() {
+      return this.minBound;
    }
 
-   public void bu(float floatValue) {
-      this.Pf = floatValue;
+   public void setMinBound(float floatValue) {
+      this.minBound = floatValue;
    }
 
    public void setValue(Float floatValue) {
       floatValue = MathHelper.clamp_float(floatValue, this.min, this.max);
       double doubleValue = MathUtil.round(MathHelper.P(this.step * Math.ceil(floatValue / this.step), this.min, this.max), 3);
-      this.bs(floatValue);
+      this.setRawValue(floatValue);
       super.setValue((float)doubleValue);
    }
 
@@ -75,46 +75,46 @@ public class FloatSetting extends Setting<Float> {
    @Override
    public void fromJson(JsonObject jsonObject) {
       if (jsonObject.has("value")) {
-         this.bs(jsonObject.get("value").getAsFloat());
+         this.setRawValue(jsonObject.get("value").getAsFloat());
          this.setValue(jsonObject.get("value").getAsFloat());
       }
    }
 
    public static class a {
-      private final FloatSetting Pg;
+      private final FloatSetting setting;
 
       public a(String text) {
-         this.Pg = new FloatSetting(text);
+         this.setting = new FloatSetting(text);
       }
 
       public FloatSetting.a range(String text, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
-         this.Pg.displayName(text);
-         this.Pg.setMin(floatValue2);
-         this.Pg.bu(floatValue2);
-         this.Pg.setMax(floatValue3);
-         this.Pg.setStep(floatValue4);
-         this.Pg.setValue(floatValue);
-         this.Pg.bs(floatValue);
+         this.setting.displayName(text);
+         this.setting.setMin(floatValue2);
+         this.setting.setMinBound(floatValue2);
+         this.setting.setMax(floatValue3);
+         this.setting.setStep(floatValue4);
+         this.setting.setValue(floatValue);
+         this.setting.setRawValue(floatValue);
          return this;
       }
 
       public FloatSetting.a onChange(SettingChangeListener<Float> settingChangeListener) {
-         this.Pg.onChange(settingChangeListener);
+         this.setting.onChange(settingChangeListener);
          return this;
       }
 
       public FloatSetting.a visibility(Supplier<Boolean> supplier) {
-         this.Pg.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public FloatSetting.a tooltip(String text) {
-         this.Pg.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public FloatSetting build() {
-         return this.Pg;
+         return this.setting;
       }
    }
 }

@@ -50,3 +50,29 @@ contains no `varN` locals or obfuscated names.
 Member/nested renames are source-only. The working runtime jar
 (`Moon-Adapt-client.jar`) is still the original client plus the previously
 verified 34 overlay classes, so its behavior is unchanged.
+## Second member pass (all classes)
+
+The first audit only covered the 799 class-rename targets. A second pass
+audited **every** class that has a source file and found 349 classes with
+residual obfuscated members (`Account.aN`, `HUD.na`, `ClickGuiScreen.zU`, ...).
+
+- 3,199 members renamed by 12 subagent batches:
+  `deobf/member_names4_batch_*.json`
+- override families canonicalized with a hierarchy union-find so a
+  superclass, interface and every override share one name
+  (`deobf/member_names4_canon.txt`)
+- generic-erasure overrides (e.g. `ListPage<T>.onRowLeftClick(T)`) aligned by
+  reading the original descriptors from `client-renamed-deobf.jar`
+- final map: `deobf/member_names4_final.txt` (3,199 rows)
+
+Intentional exceptions, verified against the dependency jar:
+
+- `MoonMinecraft.aL()` / `aM()` keep their original names because they
+  override `net.minecraft.client.Minecraft.aL/aM` in
+  `client-renamed-deobf.jar`, which is not member-renamed.
+- `mc` fields are the conventional Minecraft instance field.
+- `of(...)` static factories (`RoundedRect.of`, `GradientRect.of`,
+  `StencilUniforms.of`) are real names, not obfuscation.
+
+Result: every other top-level/named-nested method and field in
+`src-buildable` is readable; build is 1,572 classes with 0 javac errors.

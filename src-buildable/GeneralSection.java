@@ -11,7 +11,7 @@ public class GeneralSection extends SettingsSection {
    }
 
    @Generated
-   public BooleanSetting zE() {
+   public BooleanSetting getApplyConfigTheme() {
       return this.applyConfigTheme;
    }
 }

@@ -12,13 +12,13 @@ public abstract class VersionedServerboundPacket extends VersionedPacket impleme
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      this.version = rewoundPacketBuffer.aa();
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      this.version = rewoundPacketBuffer.readVarInt();
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      rewoundPacketBuffer.b(this.version);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      rewoundPacketBuffer.writeVarInt(this.version);
    }
 }

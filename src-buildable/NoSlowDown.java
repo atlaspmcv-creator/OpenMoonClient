@@ -35,14 +35,14 @@ public class NoSlowDown extends Module {
    }
 
    @Subscribe
-   public void a(NoSlowDownEvent noSlowDownEvent) {
+   public void onNoSlowDown(NoSlowDownEvent noSlowDownEvent) {
       switch (noSlowDownEvent.getCause()) {
          case ITEM:
-            if (mc.thePlayer.getHeldItem() == null) {
+            if (minecraft.thePlayer.getHeldItem() == null) {
                return;
             }
 
-            Item item = mc.thePlayer.getHeldItem().getItem();
+            Item item = minecraft.thePlayer.getHeldItem().getItem();
             if (item instanceof ItemSword) {
                noSlowDownEvent.setCancelled(this.features.isSelected(NoSlowDown.Feature.SWORDS));
             } else if (item instanceof ItemBow) {
@@ -51,8 +51,8 @@ public class NoSlowDown extends Module {
                noSlowDownEvent.setCancelled(this.features.isSelected(NoSlowDown.Feature.CONSUMABLE));
             }
 
-            if (mc.gameSettings.keyBindSprint.isKeyDown() && mc.thePlayer.movementInput.moveForward > 0.0F) {
-               mc.thePlayer.setSprinting(true);
+            if (minecraft.gameSettings.keyBindSprint.isKeyDown() && minecraft.thePlayer.movementInput.moveForward > 0.0F) {
+               minecraft.thePlayer.setSprinting(true);
             }
             break;
          case SNEAKING:

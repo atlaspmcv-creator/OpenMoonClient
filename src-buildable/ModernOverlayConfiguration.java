@@ -3,65 +3,65 @@ import java.util.function.Supplier;
 import lombok.Generated;
 
 public class ModernOverlayConfiguration {
-   private final String Xg;
-   private final String Xh;
-   private final Supplier<Float> Xi;
-   private final Supplier<Float> Xj;
-   private final ClickGuiScreen Xk;
-   private final ModernOverlayContent Xl;
-   private final List<ModernOverlayButton> Xm;
+   private final String titleText;
+   private final String descriptionText;
+   private final Supplier<Float> x;
+   private final Supplier<Float> y;
+   private final ClickGuiScreen clickGuiScreen;
+   private final ModernOverlayContent content;
+   private final List<ModernOverlayButton> buttons;
 
    @Generated
    ModernOverlayConfiguration(
       String text, String text2, Supplier<Float> supplier, Supplier<Float> supplier2, ClickGuiScreen clickGuiScreen, ModernOverlayContent modernOverlayContent, List<ModernOverlayButton> list
    ) {
-      this.Xg = text;
-      this.Xh = text2;
-      this.Xi = supplier;
-      this.Xj = supplier2;
-      this.Xk = clickGuiScreen;
-      this.Xl = modernOverlayContent;
-      this.Xm = list;
+      this.titleText = text;
+      this.descriptionText = text2;
+      this.x = supplier;
+      this.y = supplier2;
+      this.clickGuiScreen = clickGuiScreen;
+      this.content = modernOverlayContent;
+      this.buttons = list;
    }
 
    @Generated
-   public static ModernOverlayConfiguration.ModernOverlayConfigurationBuilder Cu() {
+   public static ModernOverlayConfiguration.ModernOverlayConfigurationBuilder builder() {
       return new ModernOverlayConfiguration.ModernOverlayConfigurationBuilder();
    }
 
    @Generated
    public String title() {
-      return this.Xg;
+      return this.titleText;
    }
 
    @Generated
-   public String bV() {
-      return this.Xh;
+   public String description() {
+      return this.descriptionText;
    }
 
    @Generated
-   public Supplier<Float> Cv() {
-      return this.Xi;
+   public Supplier<Float> x() {
+      return this.x;
    }
 
    @Generated
-   public Supplier<Float> Cw() {
-      return this.Xj;
+   public Supplier<Float> y() {
+      return this.y;
    }
 
    @Generated
-   public ClickGuiScreen Cx() {
-      return this.Xk;
+   public ClickGuiScreen clickGuiScreen() {
+      return this.clickGuiScreen;
    }
 
    @Generated
-   public ModernOverlayContent Cy() {
-      return this.Xl;
+   public ModernOverlayContent content() {
+      return this.content;
    }
 
    @Generated
-   public List<ModernOverlayButton> Cz() {
-      return this.Xm;
+   public List<ModernOverlayButton> buttons() {
+      return this.buttons;
    }
 
    @Generated
@@ -71,65 +71,65 @@ public class ModernOverlayConfiguration {
       @Generated
       private String description;
       @Generated
-      private Supplier<Float> Xi;
+      private Supplier<Float> x;
       @Generated
-      private Supplier<Float> Xj;
+      private Supplier<Float> y;
       @Generated
-      private ClickGuiScreen Xk;
+      private ClickGuiScreen clickGuiScreen;
       @Generated
-      private ModernOverlayContent Xl;
+      private ModernOverlayContent content;
       @Generated
-      private List<ModernOverlayButton> Xm;
+      private List<ModernOverlayButton> buttons;
 
       @Generated
       ModernOverlayConfigurationBuilder() {
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder bV(String text) {
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setTitle(String text) {
          this.title = text;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder bW(String text) {
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setDescription(String text) {
          this.description = text;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder q(Supplier<Float> supplier) {
-         this.Xi = supplier;
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setX(Supplier<Float> supplier) {
+         this.x = supplier;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder r(Supplier<Float> supplier) {
-         this.Xj = supplier;
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setY(Supplier<Float> supplier) {
+         this.y = supplier;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder b(ClickGuiScreen clickGuiScreen) {
-         this.Xk = clickGuiScreen;
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setClickGuiScreen(ClickGuiScreen clickGuiScreen) {
+         this.clickGuiScreen = clickGuiScreen;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder a(ModernOverlayContent modernOverlayContent) {
-         this.Xl = modernOverlayContent;
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setContent(ModernOverlayContent modernOverlayContent) {
+         this.content = modernOverlayContent;
          return this;
       }
 
       @Generated
-      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder j(List<ModernOverlayButton> list) {
-         this.Xm = list;
+      public ModernOverlayConfiguration.ModernOverlayConfigurationBuilder setButtons(List<ModernOverlayButton> list) {
+         this.buttons = list;
          return this;
       }
 
       @Generated
       public ModernOverlayConfiguration CA() {
-         return new ModernOverlayConfiguration(this.title, this.description, this.Xi, this.Xj, this.Xk, this.Xl, this.Xm);
+         return new ModernOverlayConfiguration(this.title, this.description, this.x, this.y, this.clickGuiScreen, this.content, this.buttons);
       }
 
       @Generated
@@ -140,15 +140,15 @@ public class ModernOverlayConfiguration {
             + ", description="
             + this.description
             + ", x="
-            + this.Xi
+            + this.x
             + ", y="
-            + this.Xj
+            + this.y
             + ", clickGuiScreen="
-            + this.Xk
+            + this.clickGuiScreen
             + ", content="
-            + this.Xl
+            + this.content
             + ", buttons="
-            + this.Xm
+            + this.buttons
             + ")";
       }
    }

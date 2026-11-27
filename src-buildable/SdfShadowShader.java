@@ -1,23 +1,23 @@
 import lombok.Generated;
 
 public class SdfShadowShader extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(RoundedRect.class).aI("rounded_rectangle").aK("sdf_shadow").aJ("sdf_shadow").vg();
-   private final Uniform sigmaUniform = Uniform.xJ().aV("shadowSigma").b(() -> this.shader).xL();
-   private final Uniform extentUniform = Uniform.xJ().aV("shadowExtent").b(() -> this.shader).xL();
-   private final Uniform strengthUniform = Uniform.xJ().aV("shadowStrength").b(() -> this.shader).xL();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(RoundedRect.class).setAttributes("rounded_rectangle").setVertex("sdf_shadow").setFragment("sdf_shadow").build();
+   private final Uniform sigmaUniform = Uniform.builder().name("shadowSigma").shader(() -> this.shader).build();
+   private final Uniform extentUniform = Uniform.builder().name("shadowExtent").shader(() -> this.shader).build();
+   private final Uniform strengthUniform = Uniform.builder().name("shadowStrength").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.sigmaUniform.tU();
-      this.extentUniform.tU();
-      this.strengthUniform.tU();
+      this.sigmaUniform.link();
+      this.extentUniform.link();
+      this.strengthUniform.link();
    }
 
    @Override
    protected void updateUniforms() {
-      this.sigmaUniform.bk(SdfShadow.xM());
-      this.extentUniform.bk(SdfShadow.xN());
-      this.strengthUniform.bk(SdfShadow.strength());
+      this.sigmaUniform.set1f(SdfShadow.getRadius());
+      this.extentUniform.set1f(SdfShadow.getSpread());
+      this.strengthUniform.set1f(SdfShadow.strength());
    }
 
    @Generated

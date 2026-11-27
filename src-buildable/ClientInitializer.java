@@ -18,9 +18,9 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class ClientInitializer {
-   private final TaggedLogger aG = Logger.tag("client/init");
+   private final TaggedLogger logger = Logger.tag("client/init");
 
-   public void ae() {
+   public void init() {
       try {
          Minecraft.getMinecraft()
             .h(
@@ -47,8 +47,8 @@ public class ClientInitializer {
                      accountStorage.load();
                      GlobalSettings globalSettings = new GlobalSettings();
                      moonClient.setGlobalSettings(globalSettings);
-                     globalSettings.a(moonClient.getDataFolder().toPath());
-                     EffectsManager effectsManager = new EffectsManager(globalSettings.zn());
+                     globalSettings.load(moonClient.getDataFolder().toPath());
+                     EffectsManager effectsManager = new EffectsManager(globalSettings.getEffects());
                      moonClient.setEffectsManager(effectsManager);
                      moonClient.getEventBus().subscribe(effectsManager);
                      ModuleManager moduleManager = moonClient.getModuleManager();
@@ -153,9 +153,9 @@ public class ClientInitializer {
                      EspRenderer espRenderer = new EspRenderer(eSP, storageEsp);
                      MoonClient.getInstance().getEventBus().subscribe(espRenderer);
                      MoonClient.getInstance().setEspRenderer(espRenderer);
-                     List list = hUD.tA;
+                     List list = hUD.components;
                      HudModuleList hudModuleList = new HudModuleList();
-                     hUD.b(hudModuleList);
+                     hUD.setModuleListComponent(hudModuleList);
                      list.add(hudModuleList);
                      list.add(new HudWatermark());
                      list.add(new HudPotionEffects());
@@ -170,11 +170,11 @@ public class ClientInitializer {
                         file.mkdirs();
                      }
 
-                     List list2 = hUD.tz;
+                     List list2 = hUD.draggableComponents;
                      list2.add(new PitEventTracker("pit-event-tracker", hUD));
 
                      for (DraggableComponent draggableComponent : (Iterable<DraggableComponent>)list2) {
-                        draggableComponent.f(file);
+                        draggableComponent.load(file);
                         moonClient.getEventBus().subscribe(draggableComponent);
                      }
 
@@ -182,7 +182,7 @@ public class ClientInitializer {
 
                      for (Module module : moduleManager.getRegistry().values()) {
                         module.resolveSettings();
-                        MoonClient.getInstance().getBindableManager().a(module);
+                        MoonClient.getInstance().getBindableManager().add(module);
                      }
 
                      for (Module module2 : moduleManager.getRegistry().values()) {
@@ -198,10 +198,10 @@ public class ClientInitializer {
                      moonClient.setDiscordRpc(DiscordRpcManager.create(DiscordRpcConfig.builder().state(new DiscordStateSupplier()).description(new DiscordDescriptionSupplier()).bigImage(DiscordRpcImage.create("backdrop", new DiscordBackdropTextSupplier())).y(1148897201188249600L).autoRefresh(true).refreshInterval(2000).build()));
                      ScriptManager scriptManager = new ScriptManager();
                      moonClient.setScriptManager(scriptManager);
-                     scriptManager.a(moonClient.getDataFolder(), true);
+                     scriptManager.init(moonClient.getDataFolder(), true);
                      moonClient.setModuleStorage(new ModuleStorage(moonClient.getDataFolder().toPath()));
                      ClickGUI clickGUI = moduleManager.getByClass(ClickGUI.class);
-                     if (!moonClient.getModuleStorage().a(moduleManager.getRegistry())) {
+                     if (!moonClient.getModuleStorage().load(moduleManager.getRegistry())) {
                         MoonClient.getInstance().getLogger().info("Applying default settings on first launch!");
                         clickGUI.setKey(54);
                         clickGUI.setInputSource(InputSource.KEYBOARD);
@@ -210,9 +210,9 @@ public class ClientInitializer {
                         module3.setEnabled(true);
                      }
 
-                     if (clickGUI.kL() == null) {
-                        clickGUI.a(new ClickGuiScreen());
-                        clickGUI.kL().init();
+                     if (clickGUI.getClickGuiScreen() == null) {
+                        clickGUI.setClickGuiScreen(new ClickGuiScreen());
+                        clickGUI.getClickGuiScreen().init();
                      }
 
                      Map map = moonClient.getCommandManager().getCommands();
@@ -283,12 +283,12 @@ public class ClientInitializer {
                      PlayerControllerMP.ajB = floatValue2;
                      C08PacketPlayerBlockPlacement.field_179726_a = pos;
                   } catch (Throwable throwable) {
-                     this.aG.error(throwable);
+                     this.logger.error(throwable);
                   }
                }
             );
       } catch (Throwable throwable2) {
-         this.aG.error(throwable2);
+         this.logger.error(throwable2);
       }
    }
 }

@@ -19,16 +19,16 @@ public class BezierOverlayContent extends ModernOverlayContent {
 
    @Override
    public void render(int value, int value2) {
-      this.yH = 150.0F;
-      this.yG = 150.0F;
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      task.a(RoundedRect.a(this.x, this.y, this.yG, this.yH, 6.0F, -14606047));
+      this.height = 150.0F;
+      this.width = 150.0F;
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      task.addDrawCommand(RoundedRect.of(this.x, this.y, this.width, this.height, 6.0F, -14606047));
       task.render();
       float floatValue = 8.0F;
       float floatValue2 = this.x + floatValue;
       float floatValue3 = this.y + floatValue;
-      float floatValue4 = this.yG - floatValue * 2.0F;
-      float floatValue5 = this.yH - floatValue * 2.0F;
+      float floatValue4 = this.width - floatValue * 2.0F;
+      float floatValue5 = this.height - floatValue * 2.0F;
       float floatValue6 = floatValue3 + floatValue5;
       this.points[0].setX(floatValue2);
       this.points[0].setY(floatValue6 - this.setting.getBegin() * floatValue5);
@@ -39,30 +39,30 @@ public class BezierOverlayContent extends ModernOverlayContent {
       this.points[3].setX(floatValue2 + floatValue4);
       this.points[3].setY(floatValue6 - this.setting.getEnd() * floatValue5);
       GL11.glEnable(2848);
-      RenderTask task2 = RenderTask.tf().b(ShaderType.RECTANGLE).J(3).tm();
-      VertexWriter vertexWriter = task2.tg().ty();
-      float floatValue7 = task2.tg().width();
-      float floatValue8 = task2.tg().height();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.RECTANGLE).J(3).build();
+      VertexWriter vertexWriter = task2.getState().getVertexWriter();
+      float floatValue7 = task2.getState().width();
+      float floatValue8 = task2.getState().height();
 
       for (int value3 = 0; value3 < 101; value3++) {
          float[] floatValueArray = this.setting.evaluate(value3 / 100.0F);
          float floatValue9 = floatValue2 + floatValueArray[0] * floatValue4;
          float floatValue10 = floatValue6 - floatValueArray[1] * floatValue5;
-         vertexWriter.h(floatValue9 / floatValue7, floatValue10 / floatValue8).aa(-5592406);
+         vertexWriter.position2(floatValue9 / floatValue7, floatValue10 / floatValue8).pushColor(-5592406);
       }
 
-      task2.tg().L(task2.tg().tL() + 101);
+      task2.getState().L(task2.getState().getVertexCount() + 101);
       task2.render();
       GL11.glEnable(2832);
       GL11.glPointSize(10.0F);
-      RenderTask task3 = RenderTask.tf().b(ShaderType.RECTANGLE).J(0).tm();
-      VertexWriter vertexWriter2 = task3.tg().ty();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.RECTANGLE).J(0).build();
+      VertexWriter vertexWriter2 = task3.getState().getVertexWriter();
 
       for (BezierPoint bezierPoint : this.points) {
-         vertexWriter2.h(bezierPoint.x() / floatValue7, bezierPoint.y() / floatValue8).aa(-1);
+         vertexWriter2.position2(bezierPoint.x() / floatValue7, bezierPoint.y() / floatValue8).pushColor(-1);
       }
 
-      task3.tg().L(task3.tg().tL() + 4);
+      task3.getState().L(task3.getState().getVertexCount() + 4);
       task3.render();
       if (this.draggedPoint != null) {
          float floatValue11 = 1.0F - (value2 - floatValue3) / floatValue5;

@@ -11,9 +11,9 @@ public class Triangle implements DrawCommand {
 
    @Override
    public int writeVertices(VertexWriter vertexWriter, float floatValue, float floatValue2) {
-      vertexWriter.h(this.point1X / floatValue, this.point1Y / floatValue2).aa(this.color);
-      vertexWriter.h(this.point2X / floatValue, this.point2Y / floatValue2).aa(this.color);
-      vertexWriter.h(this.point3X / floatValue, this.point3Y / floatValue2).aa(this.color);
+      vertexWriter.position2(this.point1X / floatValue, this.point1Y / floatValue2).pushColor(this.color);
+      vertexWriter.position2(this.point2X / floatValue, this.point2Y / floatValue2).pushColor(this.color);
+      vertexWriter.position2(this.point3X / floatValue, this.point3Y / floatValue2).pushColor(this.color);
       return 3;
    }
 

@@ -7,7 +7,7 @@ import lombok.Generated;
 import net.minecraft.client.Minecraft;
 
 public class Module extends SettingContainer implements Bindable {
-   protected static final Minecraft mc = Minecraft.getMinecraft();
+   protected static final Minecraft minecraft = Minecraft.getMinecraft();
    private final String name;
    private final String fancyName;
    private final String description;

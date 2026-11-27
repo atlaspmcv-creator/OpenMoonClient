@@ -9,14 +9,14 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class PitEventTracker extends DraggableComponent {
-   private static final String yO = "Pit Events";
-   private static final String yP = "\ue878";
-   private static final String yQ = "Major";
-   private static final String yR = "LIVE";
-   private static final int[] yS = new int[]{
+   private static final String titleText = "Pit Events";
+   private static final String iconGlyph = "\ue878";
+   private static final String majorLabel = "Major";
+   private static final String liveLabel = "LIVE";
+   private static final int[] colorPalette = new int[]{
       0, 170, 43520, 43690, 11141120, 11141290, 16755200, 11184810, 5592405, 5592575, 5635925, 5636095, 16733525, 16733695, 16777045, 16777215
    };
-   private static final Map<String, Character> yT = Map.ofEntries(
+   private static final Map<String, Character> eventIcons = Map.ofEntries(
       Map.entry("quickmaths", '5'),
       Map.entry("2xrewards", '2'),
       Map.entry("doublerewards", '2'),
@@ -41,7 +41,7 @@ public class PitEventTracker extends DraggableComponent {
       Map.entry("beast", 'a'),
       Map.entry("pizza", 'c')
    );
-   private static final Set<String> yU = Set.of(
+   private static final Set<String> lowercaseWords = Set.of(
       "of",
       "the",
       "RewoundAPI",
@@ -52,212 +52,212 @@ public class PitEventTracker extends DraggableComponent {
       "MicrosoftAccountData",
       "to"
    );
-   private static final Set<String> yV = Set.of("kotl", "koth", "tdm", "xp");
-   private static final float yW = 8.0F;
-   private static final float yX = 8.0F;
-   private static final float yY = 22.0F;
-   private static final float yZ = 9.0F;
-   private static final float za = 10.0F;
-   private static final float zb = 5.0F;
-   private static final float zc = 4.0F;
-   private static final float zd = 20.0F;
-   private static final float ze = 7.75F;
-   private static final float zf = 5.75F;
-   private static final float zg = 11.0F;
-   private static final float zh = 4.0F;
-   private static final float zi = 3.0F;
-   private static final float zj = 14.0F;
-   private static final float zk = 22.0F;
-   private static final float zl = 7.0F;
-   private static final float zm = 130.0F;
-   private static final int zn = -639573792;
-   private static final int zo = 3;
-   private static final int zp = 12;
-   private static final int zq = 10;
-   private static final int zr = 12;
-   private static final int zs = 110;
-   private static final int zt = 1711276032;
-   private static final int zu = 1342177280;
-   private final DraggableComponentProperties zv = DraggableComponentProperties.qR().ap("Pit Events").C(true).D(true).qU();
-   private final List<PitEventTracker.a> zw = new ArrayList<>();
-   private final List<RenderTask> zx = new ArrayList<>();
-   private RenderTask yl;
-   private RenderTask tw;
-   private String zy;
-   private boolean zz;
-   private float zA;
+   private static final Set<String> uppercaseWords = Set.of("kotl", "koth", "tdm", "xp");
+   private static final float paddingX = 8.0F;
+   private static final float paddingY = 8.0F;
+   private static final float headerHeight = 22.0F;
+   private static final float titleFontSize = 9.0F;
+   private static final float iconFontSize = 10.0F;
+   private static final float iconGap = 5.0F;
+   private static final float badgePadding = 4.0F;
+   private static final float rowHeight = 20.0F;
+   private static final float nameFontSize = 7.75F;
+   private static final float labelFontSize = 5.75F;
+   private static final float badgeHeight = 11.0F;
+   private static final float badgeTextOffset = 4.0F;
+   private static final float badgeRadius = 3.0F;
+   private static final float nameExtraWidth = 14.0F;
+   private static final float compactHeight = 22.0F;
+   private static final float smallFontSize = 7.0F;
+   private static final float minWidth = 130.0F;
+   private static final int labelColor = -639573792;
+   private static final int maxRows = 3;
+   private static final int legacyHeaderHeight = 12;
+   private static final int legacyRowHeight = 10;
+   private static final int rightColumnOffset = 12;
+   private static final int legacyMinWidth = 110;
+   private static final int headerBackground = 1711276032;
+   private static final int bodyBackground = 1342177280;
+   private final DraggableComponentProperties properties = DraggableComponentProperties.builder().setTitle("Pit Events").C(true).D(true).build();
+   private final List<PitEventTracker.a> rows = new ArrayList<>();
+   private final List<RenderTask> renderTasks = new ArrayList<>();
+   private RenderTask gradientTask;
+   private RenderTask outlineTask;
+   private String statusText;
+   private boolean showHeader;
+   private float contentTop;
 
    public PitEventTracker(String text, HUD hUD) {
       super(text, hUD);
    }
 
    @Override
-   public void e(RenderTask task) {
-      if (this.re()) {
-         this.qZ();
+   public void prepare(RenderTask task) {
+      if (this.isModernStyle()) {
+         this.updateSize();
       }
    }
 
    @Override
-   public void g(RenderTask task) {
-      if (this.re()) {
-         task.a(RoundedRect.a(this.x(), this.y(), this.qN(), this.qO(), 8.0F, -16777216));
+   public void renderShadow(RenderTask task) {
+      if (this.isModernStyle()) {
+         task.addDrawCommand(RoundedRect.of(this.x(), this.y(), this.getWidth(), this.getHeight(), 8.0F, -16777216));
       }
    }
 
    @Override
-   public void f(RenderTask task) {
-      if (this.re()) {
-         task.a(RoundedRect.a(this.x(), this.y(), this.qN(), this.qO(), 8.0F, -870704614));
+   public void renderBackground(RenderTask task) {
+      if (this.isModernStyle()) {
+         task.addDrawCommand(RoundedRect.of(this.x(), this.y(), this.getWidth(), this.getHeight(), 8.0F, -870704614));
       }
    }
 
    @Override
-   public void h(RenderTask task) {
-      this.rf();
-      if (this.re()) {
-         Font font = rg();
-         Font font2 = ri();
-         RenderTask task2 = this.a(ShaderType.RECTANGLE, null);
-         this.yl = this.a(ShaderType.GRADIENT, null);
-         RenderTask task3 = this.a(ShaderType.ROUNDED_RECTANGLE, null);
-         RenderTask task4 = this.a(ShaderType.MSDF, rh());
-         RenderTask task5 = this.a(ShaderType.MSDF, font);
-         RenderTask task6 = this.a(ShaderType.MSDF, font2);
-         this.tw = this.a(ShaderType.OUTLINE_ROUNDED_RECTANGLE, null);
-         this.tw.a(RoundedOutline.a(this.x() - 0.5F, this.y() - 0.5F, this.qN() + 1.0F, this.qO() + 1.0F, 8.0F, 0.25F, -12763843));
+   public void renderContent(RenderTask task) {
+      this.clearRenderTasks();
+      if (this.isModernStyle()) {
+         Font font = getBoldFont();
+         Font font2 = getMediumFont();
+         RenderTask task2 = this.createRenderTask(ShaderType.RECTANGLE, null);
+         this.gradientTask = this.createRenderTask(ShaderType.GRADIENT, null);
+         RenderTask task3 = this.createRenderTask(ShaderType.ROUNDED_RECTANGLE, null);
+         RenderTask task4 = this.createRenderTask(ShaderType.MSDF, getIconFont());
+         RenderTask task5 = this.createRenderTask(ShaderType.MSDF, font);
+         RenderTask task6 = this.createRenderTask(ShaderType.MSDF, font2);
+         this.outlineTask = this.createRenderTask(ShaderType.OUTLINE_ROUNDED_RECTANGLE, null);
+         this.outlineTask.addDrawCommand(RoundedOutline.create(this.x() - 0.5F, this.y() - 0.5F, this.getWidth() + 1.0F, this.getHeight() + 1.0F, 8.0F, 0.25F, -12763843));
          float floatValue = this.x() + 8.0F;
-         float floatValue2 = this.x() + this.qN() - 8.0F;
-         if (this.zz) {
-            Font font3 = rh();
+         float floatValue2 = this.x() + this.getWidth() - 8.0F;
+         if (this.showHeader) {
+            Font font3 = getIconFont();
             float floatValue3 = this.y() + 11.0F;
-            font3.a(task4, "\ue878", 10.0F, floatValue, TextUtil.a(font3, "\ue878", 10.0F, floatValue3), -1, false);
-            font.a(task5, "Pit Events", 9.0F, floatValue + font3.a("\ue878", 10.0F) + 5.0F, TextUtil.a(font, 9.0F, floatValue3), -1, false);
-            task2.a(Rect.b(floatValue, this.y() + 22.0F - 0.5F, this.qN() - 16.0F, 0.5F, 419430399));
+            font3.drawTextWithFormatting(task4, "\ue878", 10.0F, floatValue, TextUtil.centerYForText(font3, "\ue878", 10.0F, floatValue3), -1, false);
+            font.drawTextWithFormatting(task5, "Pit Events", 9.0F, floatValue + font3.getStringWidth("\ue878", 10.0F) + 5.0F, TextUtil.centerY(font, 9.0F, floatValue3), -1, false);
+            task2.addDrawCommand(Rect.create(floatValue, this.y() + 22.0F - 0.5F, this.getWidth() - 16.0F, 0.5F, 419430399));
          }
 
-         if (this.zy != null) {
-            font2.a(task6, this.zy, 7.0F, this.x() + this.qN() / 2.0F - font2.a(this.zy, 7.0F) / 2.0F, TextUtil.a(font2, 7.0F, this.zA + 11.0F), -9539986, false);
+         if (this.statusText != null) {
+            font2.drawTextWithFormatting(task6, this.statusText, 7.0F, this.x() + this.getWidth() / 2.0F - font2.getStringWidth(this.statusText, 7.0F) / 2.0F, TextUtil.centerY(font2, 7.0F, this.contentTop + 11.0F), -9539986, false);
          } else {
             long longValue = System.currentTimeMillis();
 
-            for (PitEventTracker.a a2 : this.zw) {
+            for (PitEventTracker.a a2 : this.rows) {
                float floatValue4 = a2.y() + 10.0F;
-               this.yl.a(GradientRect.a(this.x(), a2.y(), this.qN(), 20.0F, GuiColors.a(a2.color(), 0.42F), GuiColors.a(a2.color(), 0.08F), false));
-               font2.a(task6, a2.name(), 7.75F, floatValue, TextUtil.a(font2, 7.75F, floatValue4), -1, false);
+               this.gradientTask.addDrawCommand(GradientRect.of(this.x(), a2.y(), this.getWidth(), 20.0F, GuiColors.withAlpha(a2.color(), 0.42F), GuiColors.withAlpha(a2.color(), 0.08F), false));
+               font2.drawTextWithFormatting(task6, a2.name(), 7.75F, floatValue, TextUtil.centerY(font2, 7.75F, floatValue4), -1, false);
                String text = a2.label(longValue);
-               float floatValue5 = font.a(text, 5.75F) + 8.0F;
+               float floatValue5 = font.getStringWidth(text, 5.75F) + 8.0F;
                float floatValue6 = floatValue2 - floatValue5;
-               task3.a(RoundedRect.a(floatValue6, floatValue4 - 5.5F, floatValue5, 11.0F, 3.0F, 1073741824));
-               font.a(task5, text, 5.75F, floatValue6 + 4.0F, TextUtil.a(font, 5.75F, floatValue4), -639573792, false);
+               task3.addDrawCommand(RoundedRect.of(floatValue6, floatValue4 - 5.5F, floatValue5, 11.0F, 3.0F, 1073741824));
+               font.drawTextWithFormatting(task5, text, 5.75F, floatValue6 + 4.0F, TextUtil.centerY(font, 5.75F, floatValue4), -639573792, false);
             }
          }
       }
    }
 
    @Override
-   public void qJ() {
-      if (!this.re()) {
-         this.rb();
-      } else if (!this.zx.isEmpty()) {
-         RenderTransform.e(this.yF.kg().getValue(), this.yF.kg().getValue(), 1.0F);
-         if (this.yl != null && !this.zw.isEmpty()) {
-            this.ra();
-            this.yl.render();
-            StencilUtil.Ev();
+   public void render() {
+      if (!this.isModernStyle()) {
+         this.renderLegacy();
+      } else if (!this.renderTasks.isEmpty()) {
+         RenderTransform.setScale(this.hud.getScale().getValue(), this.hud.getScale().getValue(), 1.0F);
+         if (this.gradientTask != null && !this.rows.isEmpty()) {
+            this.renderBackdrop();
+            this.gradientTask.render();
+            StencilUtil.clear();
          }
 
-         for (RenderTask task : this.zx) {
-            if (task != this.yl && task != this.tw) {
+         for (RenderTask task : this.renderTasks) {
+            if (task != this.gradientTask && task != this.outlineTask) {
                task.render();
             }
          }
 
-         if (this.tw != null) {
-            this.tw.render();
+         if (this.outlineTask != null) {
+            this.outlineTask.render();
          }
 
-         RenderTransform.sI();
+         RenderTransform.resetScale();
       }
    }
 
    @Override
-   public boolean qL() {
-      return this.yF.oe().getValue();
+   public boolean isEnabled() {
+      return this.hud.getPitEventTracker().getValue();
    }
 
-   private void qZ() {
-      Font font = rg();
-      Font font2 = ri();
+   private void updateSize() {
+      Font font = getBoldFont();
+      Font font2 = getMediumFont();
       long longValue = System.currentTimeMillis();
       ArrayList list = new ArrayList();
       ArrayList list2 = new ArrayList();
-      this.a(list, list2);
-      this.zz = !this.yF.oi().getValue();
-      this.zy = list.isEmpty() ? this.rc() : null;
-      this.zA = this.zz ? this.y() + 22.0F : this.y();
-      this.zw.clear();
-      float floatValue = this.zz ? rh().a("\ue878", 10.0F) + 5.0F + font.a("Pit Events", 9.0F) : 0.0F;
+      this.collectEvents(list, list2);
+      this.showHeader = !this.hud.getPitEventTrackerHideTitle().getValue();
+      this.statusText = list.isEmpty() ? this.getStatusText() : null;
+      this.contentTop = this.showHeader ? this.y() + 22.0F : this.y();
+      this.rows.clear();
+      float floatValue = this.showHeader ? getIconFont().getStringWidth("\ue878", 10.0F) + 5.0F + font.getStringWidth("Pit Events", 9.0F) : 0.0F;
       float floatValue2;
-      if (this.zy != null) {
-         floatValue = Math.max(floatValue, font2.a(this.zy, 7.0F));
+      if (this.statusText != null) {
+         floatValue = Math.max(floatValue, font2.getStringWidth(this.statusText, 7.0F));
          floatValue2 = 22.0F;
       } else {
-         float floatValue3 = this.zz ? this.zA + 4.0F : this.zA;
+         float floatValue3 = this.showHeader ? this.contentTop + 4.0F : this.contentTop;
 
          for (int value = 0; value < list.size(); value++) {
             ClientboundPitEventsPacket.PitEvent pitEvent = (ClientboundPitEventsPacket.PitEvent)list.get(value);
-            PitEventTracker.a a2 = new PitEventTracker.a(c(pitEvent), b(pitEvent), pitEvent.W(), pitEvent.X(), pitEvent.Y(), (Boolean)list2.get(value), floatValue3);
-            this.zw.add(a2);
-            floatValue = Math.max(floatValue, font2.a(a2.name(), 7.75F) + 14.0F + font.a(a2.label(longValue), 5.75F) + 8.0F);
+            PitEventTracker.a a2 = new PitEventTracker.a(formatEventName(pitEvent), getEventColor(pitEvent), pitEvent.W(), pitEvent.X(), pitEvent.Y(), (Boolean)list2.get(value), floatValue3);
+            this.rows.add(a2);
+            floatValue = Math.max(floatValue, font2.getStringWidth(a2.name(), 7.75F) + 14.0F + font.getStringWidth(a2.label(longValue), 5.75F) + 8.0F);
             floatValue3 += 20.0F;
          }
 
-         floatValue2 = floatValue3 - this.zA;
+         floatValue2 = floatValue3 - this.contentTop;
       }
 
       this.F(Math.max(130.0F, floatValue + 16.0F));
-      this.G(this.zA - this.y() + floatValue2 + 1.0F);
+      this.G(this.contentTop - this.y() + floatValue2 + 1.0F);
    }
 
-   private void ra() {
-      float floatValue = RenderTransform.sZ();
+   private void renderBackdrop() {
+      float floatValue = RenderTransform.getAlpha();
       RenderTransform.X(1.0F);
-      StencilUtil.aB(false);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RoundedRect roundedRect = RoundedRect.a(this.x() + 0.5F, this.y() + 0.5F, this.qN() - 1.0F, this.qO() - 1.0F, 8.0F, -1);
+      StencilUtil.beginMask(false);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RoundedRect roundedRect = RoundedRect.of(this.x() + 0.5F, this.y() + 0.5F, this.getWidth() - 1.0F, this.getHeight() - 1.0F, 8.0F, -1);
       roundedRect.Y(false);
-      task.a(roundedRect);
-      SdfShadow.a(task::render);
-      StencilUtil.aC(true);
+      task.addDrawCommand(roundedRect);
+      SdfShadow.runGuarded(task::render);
+      StencilUtil.endMask(true);
       RenderTransform.X(floatValue);
    }
 
-   private void rb() {
-      FontRenderer fontRenderer = yC.fontRendererObj;
+   private void renderLegacy() {
+      FontRenderer fontRenderer = mc.fontRendererObj;
       long longValue = System.currentTimeMillis();
       ArrayList list = new ArrayList();
       ArrayList list2 = new ArrayList();
-      this.a(list, list2);
-      boolean flag = !this.yF.oi().getValue();
+      this.collectEvents(list, list2);
+      boolean flag = !this.hud.getPitEventTrackerHideTitle().getValue();
       String text = "§e§lPit Events";
       ArrayList list3 = new ArrayList();
       ArrayList list4 = new ArrayList();
       if (list.isEmpty()) {
-         list3.add("§7" + this.rc());
+         list3.add("§7" + this.getStatusText());
          list4.add("");
       }
 
       for (int value = 0; value < list.size(); value++) {
          ClientboundPitEventsPacket.PitEvent pitEvent = (ClientboundPitEventsPacket.PitEvent)list.get(value);
          boolean flag2 = (Boolean)list2.get(value);
-         String text2 = "§" + a(pitEvent) + (pitEvent.W() ? "§l" : "") + c(pitEvent);
+         String text2 = "§" + getColorCode(pitEvent) + (pitEvent.W() ? "§l" : "") + formatEventName(pitEvent);
          if (flag2) {
             list3.add("§a§lLIVE §r" + text2);
-            list4.add("§7" + (pitEvent.Y() > longValue ? i(pitEvent.Y() - longValue) + " left" : "Ending"));
+            list4.add("§7" + (pitEvent.Y() > longValue ? formatDuration(pitEvent.Y() - longValue) + " left" : "Ending"));
          } else {
             list3.add(text2);
-            list4.add(pitEvent.X() > longValue ? "§7in §f" + i(pitEvent.X() - longValue) : "§aStarting");
+            list4.add(pitEvent.X() > longValue ? "§7in §f" + formatDuration(pitEvent.X() - longValue) : "§aStarting");
          }
       }
 
@@ -297,11 +297,11 @@ public class PitEventTracker extends DraggableComponent {
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
    }
 
-   private void a(List<ClientboundPitEventsPacket.PitEvent> list, List<Boolean> list2) {
-      ClientboundPitEventsPacket clientboundPitEventsPacket = this.rd();
+   private void collectEvents(List<ClientboundPitEventsPacket.PitEvent> list, List<Boolean> list2) {
+      ClientboundPitEventsPacket clientboundPitEventsPacket = this.getPitEventsPacket();
       if (clientboundPitEventsPacket != null) {
-         boolean flag = this.yF.oh().getValue();
-         if (this.yF.og().getValue()) {
+         boolean flag = this.hud.getPitEventTrackerMajor().getValue();
+         if (this.hud.getPitEventTrackerRunning().getValue()) {
             clientboundPitEventsPacket.T().filter(pitEvent -> !flag || pitEvent.W()).ifPresent(pitEvent2 -> {
                list.add(pitEvent2);
                list2.add(true);
@@ -317,63 +317,63 @@ public class PitEventTracker extends DraggableComponent {
       }
    }
 
-   private String rc() {
+   private String getStatusText() {
       RewoundChannel rewoundChannel = MoonClient.getInstance().getRewoundChannel();
-      if (rewoundChannel == null || !rewoundChannel.g()) {
+      if (rewoundChannel == null || !rewoundChannel.isAvailable()) {
          return "Join The Pit on Rewound";
-      } else if (rewoundChannel.xR() == null) {
+      } else if (rewoundChannel.getPitEvents() == null) {
          return "Waiting for The Pit";
       } else {
-         return this.yF.oh().getValue() ? "No major events scheduled" : "No events scheduled";
+         return this.hud.getPitEventTrackerMajor().getValue() ? "No major events scheduled" : "No events scheduled";
       }
    }
 
-   private ClientboundPitEventsPacket rd() {
+   private ClientboundPitEventsPacket getPitEventsPacket() {
       RewoundChannel rewoundChannel = MoonClient.getInstance().getRewoundChannel();
-      return rewoundChannel == null ? null : rewoundChannel.xR();
+      return rewoundChannel == null ? null : rewoundChannel.getPitEvents();
    }
 
-   private boolean re() {
-      return this.yF.of().getValue() == HUD.PitEventTrackerStyle.MODERN;
+   private boolean isModernStyle() {
+      return this.hud.getPitEventTrackerStyle().getValue() == HUD.PitEventTrackerStyle.MODERN;
    }
 
-   private RenderTask a(ShaderType shaderType, Font font) {
-      RenderTaskBuilder renderTaskBuilder = RenderTask.tf().b(shaderType).tj().tl();
+   private RenderTask createRenderTask(ShaderType shaderType, Font font) {
+      RenderTaskBuilder renderTaskBuilder = RenderTask.builder().shader(shaderType).vertexBuffer().pipelineOption();
       if (font != null) {
-         renderTaskBuilder.b(font);
+         renderTaskBuilder.font(font);
       }
 
-      RenderTask task = renderTaskBuilder.tm();
-      this.zx.add(task);
+      RenderTask task = renderTaskBuilder.build();
+      this.renderTasks.add(task);
       return task;
    }
 
-   private void rf() {
-      for (RenderTask task : this.zx) {
-         task.tg().rV();
+   private void clearRenderTasks() {
+      for (RenderTask task : this.renderTasks) {
+         task.getState().release();
       }
 
-      this.zx.clear();
-      this.yl = null;
-      this.tw = null;
+      this.renderTasks.clear();
+      this.gradientTask = null;
+      this.outlineTask = null;
    }
 
-   private static Font rg() {
-      return MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_SEMI_BOLD);
+   private static Font getBoldFont() {
+      return MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_SEMI_BOLD);
    }
 
-   private static Font rh() {
-      return MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
+   private static Font getIconFont() {
+      return MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
    }
 
-   private static Font ri() {
-      return MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+   private static Font getMediumFont() {
+      return MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
    }
 
-   private static char a(ClientboundPitEventsPacket.PitEvent pitEvent) {
-      Character character = yT.get(aq(pitEvent.V()));
+   private static char getColorCode(ClientboundPitEventsPacket.PitEvent pitEvent) {
+      Character character = eventIcons.get(normalizeKey(pitEvent.V()));
       if (character == null) {
-         character = yT.get(aq(pitEvent.getName()));
+         character = eventIcons.get(normalizeKey(pitEvent.getName()));
       }
 
       if (character == null) {
@@ -383,16 +383,16 @@ public class PitEventTracker extends DraggableComponent {
       return character;
    }
 
-   private static int b(ClientboundPitEventsPacket.PitEvent pitEvent) {
-      int value = yS[Character.digit(a(pitEvent), 16)];
-      return GuiColors.d(value | 0xFF000000, -1, 0.2F);
+   private static int getEventColor(ClientboundPitEventsPacket.PitEvent pitEvent) {
+      int value = colorPalette[Character.digit(getColorCode(pitEvent), 16)];
+      return GuiColors.lerpColor(value | 0xFF000000, -1, 0.2F);
    }
 
-   private static String aq(String text) {
+   private static String normalizeKey(String text) {
       return text == null ? "" : text.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
    }
 
-   private static String c(ClientboundPitEventsPacket.PitEvent pitEvent) {
+   private static String formatEventName(ClientboundPitEventsPacket.PitEvent pitEvent) {
       String text = pitEvent.getName();
       if (text == null || text.isBlank()) {
          text = pitEvent.V() == null ? "Unknown" : pitEvent.V().replace('-', ' ');
@@ -407,9 +407,9 @@ public class PitEventTracker extends DraggableComponent {
             stringBuilder.append(' ');
          }
 
-         if (yV.contains(text2)) {
+         if (uppercaseWords.contains(text2)) {
             stringBuilder.append(text2.toUpperCase(Locale.ROOT));
-         } else if (value > 0 && yU.contains(text2)) {
+         } else if (value > 0 && lowercaseWords.contains(text2)) {
             stringBuilder.append(text2);
          } else {
             stringBuilder.append(Character.toUpperCase(text2.charAt(0))).append(text2.substring(1));
@@ -419,7 +419,7 @@ public class PitEventTracker extends DraggableComponent {
       return stringBuilder.toString();
    }
 
-   private static String i(long longValue) {
+   private static String formatDuration(long longValue) {
       long longValue2 = Math.max(0L, (longValue + 999L) / 1000L);
       long longValue3 = longValue2 / 3600L;
       long longValue4 = longValue2 % 3600L / 60L;
@@ -433,8 +433,8 @@ public class PitEventTracker extends DraggableComponent {
 
    @Generated
    @Override
-   public DraggableComponentProperties qK() {
-      return this.zv;
+   public DraggableComponentProperties getProperties() {
+      return this.properties;
    }
 
    private record a(String name, int color, boolean major, long start, long end, boolean running, float y) {
@@ -449,9 +449,9 @@ public class PitEventTracker extends DraggableComponent {
          }
 
          if (this.running) {
-            list.add(this.end > longValue ? PitEventTracker.i(this.end - longValue) : "Ending");
+            list.add(this.end > longValue ? PitEventTracker.formatDuration(this.end - longValue) : "Ending");
          } else {
-            list.add(this.start > longValue ? PitEventTracker.i(this.start - longValue) : "Starting");
+            list.add(this.start > longValue ? PitEventTracker.formatDuration(this.start - longValue) : "Starting");
          }
 
          return String.join(" · ", list);

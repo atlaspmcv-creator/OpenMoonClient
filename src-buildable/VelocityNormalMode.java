@@ -46,10 +46,10 @@ public class VelocityNormalMode extends ModuleReference<Velocity> {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && this.pendingModification) {
          int value = 20 - this.module().verticalDelay.getValue();
          int value2 = value - (this.module().modifierDuration.getValue() - 1);
-         if (ek.thePlayer.hurtResistantTime >= value2 && ek.thePlayer.hurtResistantTime <= value) {
-            MutableVector3d mutableVector3d = new MutableVector3d(ek.thePlayer.motionX, ek.thePlayer.motionY, ek.thePlayer.motionZ);
+         if (minecraft.thePlayer.hurtResistantTime >= value2 && minecraft.thePlayer.hurtResistantTime <= value) {
+            MutableVector3d mutableVector3d = new MutableVector3d(minecraft.thePlayer.motionX, minecraft.thePlayer.motionY, minecraft.thePlayer.motionZ);
             this.applyModifiers(mutableVector3d);
-            ek.thePlayer.g(mutableVector3d);
+            minecraft.thePlayer.g(mutableVector3d);
          }
       }
    }
@@ -58,7 +58,7 @@ public class VelocityNormalMode extends ModuleReference<Velocity> {
       int value = this.module().horizontalMod.getValue();
       int value2 = this.module().verticalMod.getValue();
       mutableVector3d.multiply(value / 100.0, value2 / 100.0, value / 100.0);
-      if (this.module().reverseVertical.getValue() && ek.thePlayer.motionY > 0.0) {
+      if (this.module().reverseVertical.getValue() && minecraft.thePlayer.motionY > 0.0) {
          mutableVector3d.multiplyY(-1.0);
       }
 

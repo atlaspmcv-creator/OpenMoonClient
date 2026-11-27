@@ -260,7 +260,7 @@ public class WorldFunctionsLua implements WorldFunctions {
          this.antiBot = MoonClient.getInstance().getModuleManager().getByClass(AntiBot.class);
       }
 
-      return this.antiBot.r(value);
+      return this.antiBot.isBot(value);
    }
 
    public boolean is_target(int value) {

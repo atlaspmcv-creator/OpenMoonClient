@@ -1,12 +1,12 @@
 import lombok.Generated;
 
 public class JumpFloodOutlineBaseDispatcher extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(TexturedRect.class).aI("flood_base").aK("flood_base").aJ("flood_base").vg();
-   protected final Uniform textureUniform = Uniform.xJ().aV("tex").b(() -> this.shader).xL();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(TexturedRect.class).setAttributes("flood_base").setVertex("flood_base").setFragment("flood_base").build();
+   protected final Uniform textureUniform = Uniform.builder().name("tex").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.textureUniform.tU();
+      this.textureUniform.link();
    }
 
    @Override
@@ -15,7 +15,7 @@ public class JumpFloodOutlineBaseDispatcher extends ShaderDispatcher {
 
    @Override
    public void render(RenderTaskState renderTaskState) {
-      this.a(renderTaskState);
+      this.writeQuadVertices(renderTaskState);
       super.render(renderTaskState);
    }
 

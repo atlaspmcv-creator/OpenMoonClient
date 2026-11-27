@@ -18,7 +18,7 @@ public class VelocityDelayedMode extends ModuleReference<Velocity> {
             this.pendingVelocities.clear();
          }
 
-         int value = tuple != null ? (Integer)tuple.getSecond() : ek.thePlayer.ticksExisted;
+         int value = tuple != null ? (Integer)tuple.getSecond() : minecraft.thePlayer.ticksExisted;
          this.pendingVelocities.add(new Tuple<>(velocityEvent, value));
          velocityEvent.setCancelled(true);
       }
@@ -32,14 +32,14 @@ public class VelocityDelayedMode extends ModuleReference<Velocity> {
             VelocityEvent velocityEvent = (VelocityEvent)tuple.getFirst();
             MutableVector3d mutableVector3d = velocityEvent.getMotion();
             int value = (Integer)tuple.getSecond();
-            if (ek.thePlayer.ticksExisted - value < this.module().delayedTimeoutTicks.getValue()) {
+            if (minecraft.thePlayer.ticksExisted - value < this.module().delayedTimeoutTicks.getValue()) {
                break;
             }
 
             if (velocityEvent.isExplosion()) {
-               ek.thePlayer.f(mutableVector3d);
+               minecraft.thePlayer.f(mutableVector3d);
             } else {
-               ek.thePlayer.g(mutableVector3d);
+               minecraft.thePlayer.g(mutableVector3d);
             }
 
             this.pendingVelocities.poll();

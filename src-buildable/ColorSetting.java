@@ -26,35 +26,35 @@ public class ColorSetting extends Setting<Integer> {
    }
 
    public static class a {
-      private final ColorSetting Pa;
+      private final ColorSetting setting;
 
       public a(String text) {
-         this.Pa = new ColorSetting(text);
+         this.setting = new ColorSetting(text);
       }
 
       public ColorSetting.a defaultValue(String text, int value) {
-         this.Pa.displayName(text);
-         this.Pa.setValue(value);
+         this.setting.displayName(text);
+         this.setting.setValue(value);
          return this;
       }
 
       public ColorSetting.a onChange(SettingChangeListener<Integer> settingChangeListener) {
-         this.Pa.onChange(settingChangeListener);
+         this.setting.onChange(settingChangeListener);
          return this;
       }
 
       public ColorSetting.a visibility(Supplier<Boolean> supplier) {
-         this.Pa.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public ColorSetting.a tooltip(String text) {
-         this.Pa.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public ColorSetting build() {
-         return this.Pa;
+         return this.setting;
       }
    }
 }

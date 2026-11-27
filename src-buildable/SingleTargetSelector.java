@@ -15,11 +15,11 @@ public class SingleTargetSelector extends TargetSelectionStrategy {
       return flag
          ? (EntityLivingBase)list.stream()
             .filter(entity2 -> entity2 instanceof EntityPlayer player2 && targetManager.isTarget(player2))
-            .min(this.killAura.ex().getValue().sorter().getComparator())
+            .min(this.killAura.getSortingType().getValue().sorter().getComparator())
             .orElse(null)
          : (EntityLivingBase)list.stream()
             .sorted(Comparator.comparingInt(entity3 -> entity3 instanceof EntityPlayer player3 && targetManager.isTarget(player3) ? 1 : 0))
-            .min(this.killAura.ex().getValue().sorter().getComparator())
+            .min(this.killAura.getSortingType().getValue().sorter().getComparator())
             .orElse(null);
    }
 }

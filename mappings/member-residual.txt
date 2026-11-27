@@ -1,0 +1,3200 @@
+# final residual member renames (source-only)
+M	Account	a	(LAccountData;)LAccount;	setData
+M	Account	a	(LAccountType;)LAccount;	setType
+M	Account	a	(Lcom/google/gson/JsonElement;)LAccount;	fromJson
+M	Account	aN	()V	authenticate
+M	Account	aO	()Lcom/google/gson/JsonObject;	toJson
+M	Account	aP	()LAccountData;	getData
+M	Account	aQ	()LAccountType;	getType
+M	AccountData	a	(Ljava/util/Map;)LAccountData;	setSessions
+M	AccountData	aS	()Ljava/util/Map;	getSessions
+M	AccountData	j	(Ljava/lang/String;)LAccountData;	setName
+M	AccountDialog	a	(CI)V	keyTyped
+M	AccountDialog	a	(FF)V	layout
+M	AccountDialog	a	(II)Z	isInside
+M	AccountDialog	a	(III)V	render
+M	AccountDialog	aY	()V	submit
+M	AccountDialog	aZ	()Z	isClosed
+M	AccountDialog	b	(III)V	mouseClicked
+M	AccountDialog	n	(Ljava/lang/String;)V	setWaiting
+M	AccountFactory	a	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LAccount;	createMicrosoftAccount
+M	AccountFactory	i	(Ljava/lang/String;)LAccount;	createCrackedAccount
+M	AccountList	aR	()Ljava/util/List;	getAccounts
+M	AccountList	b	(LAccount;)V	add
+M	AccountLoginManager	a	(LAccountTokens;ZLjava/lang/String;)V	handleLoginResult
+M	AccountLoginManager	a	(Ljava/lang/String;LNotificationType;)V	notify
+M	AccountLoginManager	a	(Ljava/lang/String;Z)V	setAccount
+M	AccountLoginManager	a	(Ljava/lang/String;ZLjava/lang/Runnable;Ljava/lang/Runnable;)V	loginAccount
+M	AccountLoginManager	a	(ZLjava/lang/Runnable;)V	loginWithCookies
+M	AccountLoginManager	m	(Ljava/lang/String;)Z	isNameAvailable
+M	AccountManagerScreen	a	(CI)V	keyTyped
+M	AccountManagerScreen	a	(IIF)V	drawScreen
+M	AccountManagerScreen	a	(LAccountDialog$Mode;)V	openDialog
+M	AccountManagerScreen	a	(LFont;)V	renderEmptyState
+M	AccountManagerScreen	a	(Ljava/lang/Object;Ljava/lang/String;)V	setTooltip
+M	AccountManagerScreen	a	(Ljava/lang/String;FFFLStencilUniforms;)V	drawPlayerHead
+M	AccountManagerScreen	b	(II)V	renderTooltip
+M	AccountManagerScreen	b	(III)V	mouseClicked
+M	AccountManagerScreen	b	(LAccountType;)Ljava/lang/String;	getAccountTypeName
+M	AccountManagerScreen	bd	()V	drawPanelBackground
+M	AccountManagerScreen	be	()V	initGui
+M	AccountManagerScreen	bf	()V	onGuiClosed
+M	AccountManagerScreen	bg	()V	updateLayout
+M	AccountManagerScreen	bh	()V	handleMouseInput
+M	AccountManagerScreen	bi	()V	updateVisibleAccounts
+M	AccountManagerScreen	bj	()LAccountList;	getAccountList
+M	AccountManagerScreen	bk	()I	getAccentColor
+M	AccountManagerScreen	bl	()LShadowRenderer;	getShadow
+M	AccountManagerScreen	c	(III)V	renderHeader
+M	AccountManagerScreen	d	(III)V	updateButtons
+M	AccountManagerScreen	d	(LAccount;)V	selectAccount
+M	AccountManagerScreen	e	(III)V	renderAccountList
+M	AccountManagerScreen	e	(LAccount;)V	loginAccount
+M	AccountManagerScreen	f	(LAccount;)V	deleteAccount
+M	AccountManagerScreen	g	(I)V	moveSelection
+M	AccountSessionData	aT	()I	getKills
+M	AccountSessionData	aU	()I	getDeaths
+M	AccountSessionData	aV	()J	getPlayTime
+M	AccountSessionData	b	(J)LAccountSessionData;	setPlayTime
+M	AccountSessionData	e	(I)LAccountSessionData;	setKills
+M	AccountSessionData	f	(I)LAccountSessionData;	setDeaths
+M	AccountStorage	a	(Ljava/util/Collection;)V	save
+M	AccountTokens	aW	()Ljava/lang/String;	getRefreshToken
+M	AccountTokens	aX	()Ljava/lang/String;	getAccessToken
+M	AccountTokens	bN	()Ljava/lang/String;	getXAccessToken
+M	Animation	Ez	()V	resume
+M	Animation	a	(FFZ)V	animateTo
+M	Animation	cw	(F)V	setValue
+M	Animation	cx	(F)V	setCurrentValue
+M	Animation	w	(J)LAnimation;	setStartTime
+M	Animations	ka	()LEnumSetting;	getMode
+M	Animations	kb	()LBooleanSetting;	getSlowAnimationDown
+M	Animations	kc	()LIntegerSetting;	getSlowDownStrength
+M	Animations	kd	()LBooleanSetting;	getAlwaysTranslate
+M	Animations	ke	()LFloatSetting;	getXPos
+M	Animations	kf	()LFloatSetting;	getYPos
+M	Animations	kg	()LFloatSetting;	getScale
+M	AntiBlind	a	(LBlindnessEvent;)V	onBlindness
+M	AntiBot	a	(LPlayerInfoEvent;)V	onPlayerInfo
+M	AntiBot	a	(Ljava/util/UUID;I)LBotCheckData;	getCheck
+M	AntiBot	a	(Ljava/util/UUID;ID)V	trackEntity
+M	AntiBot	a	(Ljava/util/UUID;IZ)LBotCheckData;	getOrCreateCheck
+M	AntiBot	b	(Ljava/util/UUID;)LBotCheckData;	getCheckByUuid
+M	AntiBot	r	(I)Z	isBot
+M	AntiVoid	ek	()LModeSetting;	getMode
+M	AntiVoid	gL	()LFloatSetting;	getFallDistance
+M	Attribute	a	(LAttributeSet;)LAttribute;	group
+M	Attribute	ay	(Ljava/lang/String;)LAttribute;	path
+M	Attribute	b	(LShaderProgram;)LAttribute;	shader
+M	Attribute	dW	()V	enable
+M	Attribute	tU	()V	link
+M	Attribute	tV	()LAttribute$AttributeBuilder;	builder
+M	Attribute	tW	()LAttributeType;	getType
+M	Attribute	tX	()LShaderProgram;	getShader
+M	Attribute	tY	()I	getCachedLocation
+M	Attribute	tZ	()I	getStride
+M	Attribute	ua	()I	getPointer
+M	Attribute	ub	()LAttributeSet;	getGroup
+M	Attribute	uc	()I	getLocation
+M	Attribute$AttributeBuilder	a	(LAttributeType;)LAttribute$AttributeBuilder;	setType
+M	Attribute$AttributeBuilder	az	(Ljava/lang/String;)LAttribute$AttributeBuilder;	setPath
+M	Attribute$AttributeBuilder	b	(LAttributeSet;)LAttribute$AttributeBuilder;	setGroup
+M	Attribute$AttributeBuilder	c	(LShaderProgram;)LAttribute$AttributeBuilder;	setShader
+M	Attribute$AttributeBuilder	ud	()LAttribute;	build
+M	AttributeData	a	([LAttributeDataPart;)LAttributeData;	setData
+M	AttributeData	aA	(Ljava/lang/String;)LAttributeData;	setPath
+M	AttributeData	b	(Ljava/lang/Object;)Z	canEqual
+M	AttributeData	ue	()[LAttributeDataPart;	getData
+M	AttributeDataPart	aB	(Ljava/lang/String;)LAttributeDataPart;	setName
+M	AttributeDataPart	b	(LAttributeType;)LAttributeDataPart;	setDataType
+M	AttributeDataPart	b	(Ljava/lang/Object;)Z	canEqual
+M	AttributeDataPart	uf	()Ljava/lang/String;	getName
+M	AttributeDataPart	ug	()LAttributeType;	getDataType
+M	AttributeSet	tX	()LShaderProgram;	getShader
+M	AttributeSet	uh	()V	load
+M	AttributeSet	ui	()V	enable
+M	AttributeSet	uj	()V	disable
+M	AttributeSet	uk	()I	stride
+M	AttributeSet	ul	()LAttributeSet$AttributeSetBuilder;	builder
+M	AttributeSet	um	()Ljava/lang/String;	getData
+M	AttributeSet	un	()Ljava/util/List;	getAttributes
+M	AttributeSet$AttributeSetBuilder	aC	(Ljava/lang/String;)LAttributeSet$AttributeSetBuilder;	setData
+M	AttributeSet$AttributeSetBuilder	aD	(Ljava/lang/String;)LAttributeSet$AttributeSetBuilder;	setPath
+M	AttributeSet$AttributeSetBuilder	d	(LShaderProgram;)LAttributeSet$AttributeSetBuilder;	setShader
+M	AttributeSet$AttributeSetBuilder	uo	()LAttributeSet;	build
+M	Authenticator	c	(LAccount;)V	authenticate
+M	AutoClicker	a	(DD)D	computeDelay
+M	AutoClicker	a	(DZZ)D	computeNextDelay
+M	AutoClicker	ej	()V	doClick
+M	AutoClicker	t	(Z)V	setUseKey
+M	AutoTool	a	(LCurrentItemEvent;)V	onCurrentItem
+M	AutoTool	a	(LCurrentSlotEvent;)V	onCurrentSlot
+M	AutoTool	a	(LPacketEvent;Lnet/minecraft/network/play/client/C07PacketPlayerDigging;)V	onStartDigging
+M	AutoTool	a	(LSlotChangeEvent;)V	onSlotChange
+M	AutoTool	a	(Lnet/minecraft/util/BlockPos;)I	findBestToolSlot
+M	AutoTool	b	(LPacketEvent;Lnet/minecraft/network/play/client/C07PacketPlayerDigging;)V	onStopDigging
+M	AutoTool	hE	()V	restoreSlot
+M	Backtrack	a	(LEntityLayerRenderEvent;)V	onEntityLayerRender
+M	Backtrack	a	(LEntityRenderEvent;)V	onEntityRender
+M	Backtrack	a	(LModelRenderEvent;)V	onModelRender
+M	Backtrack	a	(LNameTagRenderEvent;)V	onNameTagRender
+M	Backtrack	a	(LRenderTickEvent;)V	onRenderTick
+M	Backtrack	a	(Lnet/minecraft/network/play/client/C02PacketUseEntity;)V	onAttack
+M	Backtrack	a	(Lnet/minecraft/util/Vector3d;Lnet/minecraft/util/Vector3d;)D	horizontalDistance
+M	Backtrack	b	(Lnet/minecraft/network/Packet;)Z	shouldDelay
+M	Backtrack	c	(Lnet/minecraft/network/Packet;)I	applyPacket
+M	Backtrack	e	(J)V	processQueue
+M	Backtrack	e	(Lnet/minecraft/entity/Entity;)Z	isFakePlayer
+M	Backtrack	f	(J)V	releasePackets
+M	Backtrack	gs	()V	syncLastPosition
+M	BasicTargetHudRenderer	a	(FDLHUD;LHUD$ColorMode;II)I	getColor
+M	BasicTargetHudRenderer	iO	()V	ensureModules
+M	BasicTargetHudRenderer	rD	()V	renderHud
+M	BasicTargetHudRenderer	ry	()V	onRender2D
+M	BedBreaker	a	(LHeldItemSlotEvent;)V	onHeldItemSlot
+M	BedBreaker	a	(LVector3f;LVector3f;)Lorg/lwjgl/util/vector/k;	calculateRotation
+M	BedBreaker	a	(Lnet/minecraft/util/BlockPos;)I	findBestToolSlot
+M	BedBreaker	a	(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/BlockPos;)Z	isBedExposed
+M	BedBreaker	a	(Lnet/minecraft/util/BlockPos;Z)V	stopBreaking
+M	BedBreaker	b	(LAuraCheckEvent;)V	onAuraCheck
+M	BedBreaker	b	(Lnet/minecraft/util/BlockPos;)V	startBreaking
+M	BedBreaker	b	(Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/BlockPos;)Lnet/minecraft/util/Tuple;	findBestBreakPos
+M	BedBreaker	c	(Lnet/minecraft/util/BlockPos;)LBedBreaker;	setBreakingPos
+M	BedBreaker	hF	()V	searchForBed
+M	BedBreaker	hG	()D	getBreakProgress
+M	BedBreaker	hH	()Lnet/minecraft/util/BlockPos;	getBreakingPos
+M	BedBreaker	p	(D)LBedBreaker;	setBreakProgress
+M	BezierSetting	bn	(F)V	setCurveStart
+M	BezierSetting	bo	(F)V	setCurveEnd
+M	BezierSetting	yD	()F	getCurveStart
+M	BezierSetting	yE	()F	getCurveEnd
+M	BezierSettingWidget	qL	()Z	isVisible
+M	BindCommand	bS	()LCommandExecutionResult;	execute
+M	BindableManager	a	(LBindable;)V	add
+M	BindableManager	b	(LBindable;)V	remove
+M	BlendState	Sl	()V	disable
+M	BlendState	Sm	()V	enable
+M	BlendState	a	(ZIIII)V	set
+M	BlendState	aLr	()Z	isEnabled
+M	BlendState	aLu	()I	getSrcFactor
+M	BlendState	aLv	()I	getDstFactor
+M	BlendState	aLw	()I	getSrcFactorAlpha
+M	BlendState	aLx	()I	getDstFactorAlpha
+M	BlendState	aLy	()Z	hasSeparateAlpha
+M	BlendState	bg	(Z)V	setEnabled
+M	BlendState	ce	(II)V	setFactors
+M	BlendState	e	(LBlendState;)V	copyFrom
+M	Blink	a	(LRenderTickEvent;)V	onRenderTick
+M	Blink	f	(J)V	flushPackets
+M	Blink	gt	()J	getCurrentDelay
+M	Blink	gu	()V	increaseDelay
+M	BlockPosM$1$1	aIk	()LBlockPosM;	nextBlockPos
+M	BlurRenderer	pl	()V	prepareLayer
+M	BlurRenderer	pm	()V	copyDepth
+M	BlurRenderer	pn	()V	renderLayer
+M	BlurRenderer	po	()V	renderFogBlur
+M	BlurRenderer	pp	()I	getTargetFps
+M	BlurRenderer	pq	()Lnet/minecraft/client/shader/Framebuffer;	getOutputFramebuffer
+M	BlurTransition	a	(LBlurState;JFFFFFLjava/util/function/Consumer;Ljava/lang/Runnable;)V	renderTransition
+M	BlurTransition	a	(LBlurTransition$a;FFFFLjava/util/function/Consumer;Ljava/lang/Runnable;)V	render
+M	BlurTransition	a	(LEffectsManager;LBlurState;LBlurRegion;LBlurState$BlurRegionKey;Ljava/util/function/Consumer;)V	renderEffects
+M	BlurTransition	a	(Lnet/minecraft/client/shader/Framebuffer;ILBlurRegion;FFF)V	composite
+M	BlurTransition	pO	()Z	isSupported
+M	BlurTransition$a	pP	()F	getProgress
+M	BlurTransition$a	pQ	()Z	isActive
+M	BlurTransition$a	pR	()Z	hasChanged
+M	BooleanSettingWidget	qL	()Z	isVisible
+M	Bounds	aV	(F)LBounds;	setLeft
+M	Bounds	aW	(F)LBounds;	setTop
+M	Bounds	aX	(F)LBounds;	setRight
+M	Bounds	aY	(F)LBounds;	setBottom
+M	Button	a	(III)V	render
+M	Button	a	(LButton$Style;)LButton;	setStyle
+M	Button	av	(Z)LButton;	setEnabled
+M	Button	bX	(Ljava/lang/String;)LButton;	setText
+M	Button	bY	(Ljava/lang/String;)LButton;	setIcon
+M	Button	cj	(F)LButton;	setX
+M	Button	ck	(F)LButton;	setY
+M	Button	cl	(F)LButton;	setWidth
+M	Button	cm	(F)LButton;	setHeight
+M	Button	f	(FFFF)LButton;	setBounds
+M	Button	p	(III)Z	isClicked
+M	Button	pG	()Z	isEnabled
+M	ButtonSettingWidget	qL	()Z	isVisible
+M	CachedTextMetrics	aN	(Ljava/lang/String;)F	width
+M	CachedTextMetrics	aO	(Ljava/lang/String;)F	height
+M	CachedTextMetrics	wE	()Ljava/util/Map;	getWidthCache
+M	CachedTextMetrics	wF	()Ljava/util/Map;	getHeightCache
+M	CachedTextMetrics	wG	()LGlyphProvider;	getGlyphProvider
+M	CachedTextMetrics	wp	()F	lineHeight
+M	Camera	a	(IIIIII)V	drawTextureRegion
+M	Camera	a	(LAchievementRenderEvent;)V	onAchievementRender
+M	Camera	a	(LBossBarRenderEvent;)V	onBossBarRender
+M	Camera	a	(LCrosshairRenderEvent;)V	onCrosshairRender
+M	Camera	a	(LGuiScaleEvent;)V	onGuiScale
+M	Camera	a	(LHotbarRenderEvent;)V	onHotbarRender
+M	Camera	a	(LHudFrameEvent;)V	onHudFrame
+M	Camera	a	(LHurtCamEvent;)V	onHurtCam
+M	Camera	a	(LLivingEntityRenderEvent;)V	onLivingEntityRender
+M	Camera	a	(LResolutionEvent;)V	onResolution
+M	Camera	a	(LScreenOverlayEvent;)V	onScreenOverlay
+M	Camera	a	(LTileEntityRenderEvent;)V	onTileEntityRender
+M	Camera	a	(LTitleRenderEvent;)V	onTitleRender
+M	Camera	b	(LEntityRenderEvent;)V	onEntityRender
+M	Camera	b	(LHudFrameEvent;)V	beginHudFrame
+M	Camera	kA	()LBooleanSetting;	getRemoveSpeedEffect
+M	Camera	kB	()LBooleanSetting;	getHideGroundItems
+M	Camera	kC	()LBooleanSetting;	getHideVanillaNametags
+M	Camera	kD	()LSettingGroup;	getHide
+M	Camera	kE	()Lnet/minecraft/client/shader/Framebuffer;	getHudFramebuffer
+M	Camera	kF	()Z	isHudFramePending
+M	Camera	kG	()Z	isHudDirty
+M	Camera	kH	()LRenderTask;	getHudTextureTask
+M	Camera	kI	()LRenderTask;	getHotbarTask
+M	Camera	kJ	()I	getLastHotbarSlot
+M	Camera	kh	()V	endHudFrame
+M	Camera	ki	()LBooleanSetting;	getLimitHudFps
+M	Camera	kj	()LBooleanSetting;	getBatchRenderingEntity
+M	Camera	kk	()LBooleanSetting;	getEntityCulling
+M	Camera	kl	()LBooleanSetting;	getParticleCulling
+M	Camera	km	()LBooleanSetting;	getDisableArmorStands
+M	Camera	kn	()LBooleanSetting;	getDisableParticleLighting
+M	Camera	ko	()LBooleanSetting;	getLayerLod
+M	Camera	kp	()LSettingGroup;	getOptimizations
+M	Camera	kq	()LIntegerSetting;	getMaxEntityDistance
+M	Camera	kr	()LIntegerSetting;	getMaxTileEntityDistance
+M	Camera	ks	()LIntegerSetting;	getLayerLodDistance
+M	Camera	kt	()LSettingGroup;	getDistanceLimiting
+M	Camera	ku	()LBooleanSetting;	getNoHurtCam
+M	Camera	kv	()LBooleanSetting;	getHandOnlyBobbing
+M	Camera	kw	()LBooleanSetting;	getHideBossBar
+M	Camera	kx	()LBooleanSetting;	getHideTitle
+M	Camera	ky	()LBooleanSetting;	getHideAchievements
+M	Camera	kz	()LBooleanSetting;	getHideScoreIndex
+M	Capes	g	(Lnet/minecraft/entity/player/EntityPlayer;)Z	isLocalPlayer
+M	CategoryPanel	bL	(F)V	layoutChildren
+M	CategoryPanel	bQ	(Ljava/lang/String;)V	setSearchQuery
+M	CategoryPanel	bX	(F)V	repositionButtons
+M	CategoryPanel	cP	()LModuleCategory;	getCategory
+M	CategoryPanel	d	(CI)V	onContentKeyTyped
+M	CategoryPanel	n	(III)V	onContentClicked
+M	CategoryPanel	o	(III)V	onContentReleased
+M	CategoryPanel	rk	()Ljava/util/List;	getButtons
+M	ClickGUI	a	(LClickGuiScreen;)LClickGUI;	setClickGuiScreen
+M	ClickGUI	kK	()LColorSetting;	getAccentColor
+M	ClickGUI	kL	()LClickGuiScreen;	getClickGuiScreen
+M	ClickGUI	kM	()LBooleanSetting;	getPostProcessing
+M	ClickGUI	kN	()LEnumSetting;	getModernAnimation
+M	ClickGUI	kO	()LBooleanSetting;	getGrayscale
+M	ClickGUI	kP	()LBooleanSetting;	getBlurGame
+M	ClickGUI	kQ	()LFloatSetting;	getBlurGameStrength
+M	ClickGUI	kR	()LButtonSetting;	getResetLayout
+M	ClickGUI	kg	()LFloatSetting;	getScale
+M	ClickGuiBlur	Ay	()Z	captureScene
+M	ClickGuiBlur	a	(ILjava/lang/Runnable;)V	blurContent
+M	ClickGuiBlur	by	(F)V	applyBlur
+M	ClickGuiBlur	pO	()Z	isSupported
+M	ClickGuiLayer	a	(Lnet/minecraft/client/Minecraft;Ljava/lang/Runnable;)V	renderToFramebuffer
+M	ClickGuiLayer	b	(Ljava/lang/Runnable;)V	render
+M	ClickGuiLayer	oH	()V	composite
+M	ClickGuiLayer	pt	()V	invalidate
+M	ClickGuiLayer	ti	()Z	isRendering
+M	ClickGuiScreen	Aa	()F	getSearchResultX
+M	ClickGuiScreen	Ab	()Ljava/util/List;	getActiveComponents
+M	ClickGuiScreen	Ac	()Ljava/util/List;	getVisibleComponents
+M	ClickGuiScreen	Ad	()Ljava/util/List;	getAllPanels
+M	ClickGuiScreen	Ae	()Z	isTyping
+M	ClickGuiScreen	Af	()Z	isBinding
+M	ClickGuiScreen	Ag	()Z	isAnyCategoryEmpty
+M	ClickGuiScreen	Ah	()V	clearFocus
+M	ClickGuiScreen	Ai	()F	getStartX
+M	ClickGuiScreen	Aj	()F	getSearchBarX
+M	ClickGuiScreen	Ak	()F	getSettingsButtonX
+M	ClickGuiScreen	Al	()F	getTopY
+M	ClickGuiScreen	Am	()V	invalidateEffects
+M	ClickGuiScreen	An	()V	applyTransform
+M	ClickGuiScreen	Ao	()F	getEffectStrength
+M	ClickGuiScreen	Ap	()F	getEasedProgress
+M	ClickGuiScreen	Aq	()V	resetTransform
+M	ClickGuiScreen	Ar	()LCategoryPanel;	getScriptsPanel
+M	ClickGuiScreen	As	()LClickGUI;	getClickGuiModule
+M	ClickGuiScreen	At	()LOverlay;	getOverlay
+M	ClickGuiScreen	Au	()LPageManager;	getPageManager
+M	ClickGuiScreen	a	(CI)V	keyTyped
+M	ClickGuiScreen	a	(CIZ)V	handlePageKey
+M	ClickGuiScreen	a	(IIF)V	drawScreen
+M	ClickGuiScreen	a	(IIFFFF)Z	isInsideRect
+M	ClickGuiScreen	a	(LFont;LRenderTask;Ljava/lang/String;FFFI)V	drawCenteredText
+M	ClickGuiScreen	a	(LGuiComponent;)Z	isComponentVisible
+M	ClickGuiScreen	a	(LGuiComponent;Ljava/lang/Runnable;)V	runWithExpansion
+M	ClickGuiScreen	a	(LOverlay;)V	setOverlay
+M	ClickGuiScreen	a	(LRenderTask;LRenderTask;LRenderTask;IIIZ)V	renderSearchResult
+M	ClickGuiScreen	a	(LSearchResult;)V	openSearchResult
+M	ClickGuiScreen	a	(LTooltipRequest;)LClickGuiScreen;	setTooltipRequest
+M	ClickGuiScreen	an	(Z)V	setTyping
+M	ClickGuiScreen	b	(CI)V	handleSearchKey
+M	ClickGuiScreen	b	(IIF)V	renderScreen
+M	ClickGuiScreen	b	(III)V	mouseClicked
+M	ClickGuiScreen	b	(LFont;LRenderTask;Ljava/lang/String;FFFI)V	drawText
+M	ClickGuiScreen	b	(LGuiComponent;)F	getExpandScale
+M	ClickGuiScreen	bO	(Ljava/lang/String;)V	setSearchText
+M	ClickGuiScreen	be	()V	initGui
+M	ClickGuiScreen	bf	()V	onGuiClosed
+M	ClickGuiScreen	bl	()LShadowRenderer;	getShadowRenderer
+M	ClickGuiScreen	c	(LRender2DEvent;)V	onRender2D
+M	ClickGuiScreen	d	(LEffectRenderEvent;)V	onEffectRender
+M	ClickGuiScreen	k	(III)V	renderPanels
+M	ClickGuiScreen	l	(III)V	mouseReleased
+M	ClickGuiScreen	p	(II)V	renderSearchBar
+M	ClickGuiScreen	q	(II)Z	isSearchResultHovered
+M	ClickGuiScreen	r	(II)V	renderSettingsButton
+M	ClickGuiScreen	s	(II)LGuiComponent;	getComponentAt
+M	ClickGuiScreen	zU	()V	renderShadows
+M	ClickGuiScreen	zV	()V	resetLayout
+M	ClickGuiScreen	zW	()V	renderBackground
+M	ClickGuiScreen	zX	()V	closeSearch
+M	ClickGuiScreen	zY	()Z	doesGuiPauseGame
+M	ClickGuiScreen	zZ	()F	getSearchResultWidth
+M	ClickGuiScreen$1	Aw	()Ljava/lang/String;	getDescription
+M	ClickGuiScreen$1	Ax	()Z	shouldShow
+M	ClickGuiScreen$2	Aw	()Ljava/lang/String;	getDescription
+M	ClickGuiScreen$2	Ax	()Z	shouldShow
+M	ClickGuiState	Az	()F	getGuiWidth
+M	ClientInitializer	ae	()V	init
+M	ClientLibrary	a	(Lorg/luaj/vm2/LuaValue;)Ljava/lang/String;	toLuaString
+M	ClientboundGameEventPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundGameEventPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundGameFinishPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundGameFinishPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundGameFinishPacket	t	()I	getProtocolVersion
+M	ClientboundGameRejoinPacket	t	()I	getProtocolVersion
+M	ClientboundGameStartPacket	t	()I	getProtocolVersion
+M	ClientboundHelloPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundHelloPacket	r	()Lnet/hypixel/data/region/Environment;	getEnvironment
+M	ClientboundLocationPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundLocationPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundLocationPacket	t	()I	getProtocolVersion
+M	ClientboundPartyInfoPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundPartyInfoPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundPartyInfoPacket	t	()I	getProtocolVersion
+M	ClientboundPartyInfoPacket	u	()Z	isInParty
+M	ClientboundPartyInfoPacket	v	()Ljava/util/Optional;	getLeaderId
+M	ClientboundPartyInfoPacket	w	()Ljava/util/Set;	getMemberIds
+M	ClientboundPartyInfoPacket$PartyMember	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundPingPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundPingPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundPingPacket	t	()I	getProtocolVersion
+M	ClientboundPitEventsPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundPitEventsPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundPitEventsPacket	b	(Z)Ljava/util/Optional;	findEvent
+M	ClientboundPitEventsPacket	t	()I	getProtocolVersion
+M	ClientboundPitEventsPacket$PitEvent	c	(LRewoundPacketBuffer;)LClientboundPitEventsPacket$PitEvent;	readFull
+M	ClientboundPitEventsPacket$PitEvent	d	(LRewoundPacketBuffer;)LClientboundPitEventsPacket$PitEvent;	readPartial
+M	ClientboundPitEventsPacket$PitEvent	e	(LRewoundPacketBuffer;)V	writeFull
+M	ClientboundPitEventsPacket$PitEvent	f	(LRewoundPacketBuffer;)V	writePartial
+M	ClientboundPlayerInfoPacket	a	(LRewoundPacketBuffer;)V	write
+M	ClientboundPlayerInfoPacket	b	(LRewoundPacketBuffer;)Z	read
+M	ClientboundPlayerInfoPacket	t	()I	getProtocolVersion
+M	Color	Ea	()LColor;	brighterCopy
+M	Color	Eb	()LColor;	darkerCopy
+M	Color	aU	(I)LColor;	withAlpha
+M	Color	aV	(I)I	withBrightnessPercent
+M	Color	b	(DDD)D	clamp
+M	Color	cs	(F)LColor;	withAlphaFloat
+M	Color	ct	(F)LColor;	withSaturation
+M	Color	cu	(F)LColor;	withBrightness
+M	Color	u	(D)LColor;	fromHue
+M	ColorSettingWidget	Ba	()V	pasteColor
+M	ColorSettingWidget	Bb	()V	updateColorValues
+M	ColorSettingWidget	Bc	()V	applyColorValues
+M	ColorSettingWidget	Bd	()Ljava/lang/String;	getHexColor
+M	ColorSettingWidget	a	(LRenderTask;FFFI)V	drawDot
+M	ColorSettingWidget	a	(LRenderTask;FFI)V	drawCircle
+M	ColorSettingWidget	a	(LRenderTask;LFont;LRenderTask;Ljava/lang/String;FFFLSmoothAnimation;IIZ)V	drawIconButton
+M	ColorSettingWidget	bE	(F)F	getSwatchY
+M	ColorSettingWidget	bF	(F)F	getSaturationY
+M	ColorSettingWidget	bG	(F)F	getHueY
+M	ColorSettingWidget	bH	(F)F	clamp01
+M	ColorSettingWidget	l	(FF)F	getSwatchX
+M	ColorSettingWidget	m	(FF)F	getSaturationX
+M	ColorSettingWidget	n	(FF)F	getHueX
+M	ColorSettingWidget	qL	()Z	isVisible
+M	ColorSettingWidget	w	(II)V	drawPopup
+M	Command	bS	()LCommandExecutionResult;	execute
+M	CommandArgument	a	(Ljava/lang/Object;)LCommandArgument;	setValue
+M	CommandArgument	bV	()Ljava/lang/String;	getDescription
+M	CommandArgument	c	(Ljava/lang/Class;)LCommandArgument;	setType
+M	CommandArgument	cg	()Ljava/lang/Class;	getType
+M	CommandArgument	ch	()Z	isRequired
+M	CommandArgument	ci	()Ljava/lang/Object;	getValue
+M	CommandArgument	e	(Z)LCommandArgument;	setRequired
+M	CommandArgumentBuilder	cj	()LCommandArgumentBuilder;	greedy
+M	CommandArgumentBuilder	ck	()LCommandArgument;	build
+M	CommandCompleter	a	(LCommandArgument;[Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;	buildSuggestion
+M	CommandCompleter	a	(LTabCompleteEvent;)V	onTabComplete
+M	CommandCompleter	a	(LTabCompleteEvent;Ljava/lang/String;)V	resetSuggestion
+M	CommandExecutionResult	bY	()LCommandExecutionResult$a;	builder
+M	CommandExecutionResult	bZ	()Z	isSuccess
+M	CommandExecutionResult	ca	()LCommandArgument;	getArgument
+M	CommandExecutionResult	cb	()Ljava/lang/String;	getInfo
+M	CommandExecutionResult$a	a	(LCommandArgument;)LCommandExecutionResult$a;	setArgument
+M	CommandExecutionResult$a	cc	()LCommandExecutionResult;	build
+M	CommandExecutionResult$a	d	(Z)LCommandExecutionResult$a;	setSuccess
+M	CommandHandler	a	(LChatSendEvent;)V	onChatSend
+M	CommandHandler	b	(LCommand;)V	sendUsage
+M	ConfigArgument	cn	()LConfigArgumentBuilder;	builder
+M	ConfigCommand	bS	()LCommandExecutionResult;	execute
+M	ConfigsPage	a	(FIII)V	renderFooter
+M	ConfigsPage	a	(LConfig;FF)V	layoutRowActions
+M	ConfigsPage	a	(LConfig;FFFIIILStencilUniforms;)V	renderExpandedContent
+M	ConfigsPage	a	(LConfig;III)V	onRowContentClick
+M	ConfigsPage	bR	(Ljava/lang/String;)LSearchResult;	search
+M	ConfigsPage	c	(CI)Z	handleKeyTyped
+M	ConfigsPage	e	(LConfig;)Ljava/lang/String;	hint
+M	ConfigsPage	f	(LConfig;)Ljava/lang/String;	tooltip
+M	ConfigsPage	g	(LConfig;)V	activateRow
+M	ConfigsPage	h	(LConfig;)V	onRowEnterPress
+M	ConfigsPage	i	(LConfig;)V	onRowLeftClick
+M	ConfigsPage	j	(LConfig;)F	getRowExpansionHeight
+M	ConfigsPage	k	(LConfig;)LListPage$Badge;	getRowBadge
+M	ConfigsPage	l	(LConfig;)LListPage$RowState;	getRowState
+M	ConfigsPage	m	(III)Z	handleClick
+M	ConfigsPage	m	(LConfig;)Ljava/lang/String;	getRowLabel
+M	CookieData	bo	()Ljava/lang/String;	toCookieHeader
+M	CookieData	bp	()Ljava/util/Map;	getCookies
+M	CookieFileParser	b	(Ljava/io/File;)LCookieData;	parse
+M	CrackedAuthenticator	c	(LAccount;)V	authenticate
+M	Criticals	ek	()LModeSetting;	getMode
+M	Criticals	el	()LIntegerSetting;	getDelay
+M	CustomMinecraft	a	(LChatRenderEvent;)V	onChatRender
+M	CustomMinecraft	a	(LScoreboardRenderEvent;)V	onScoreboardRender
+M	CustomMinecraft	a	(Lnet/minecraft/scoreboard/ScoreObjective;)V	renderScoreboard
+M	CustomMinecraft	aH	()LEffectsManager;	getEffectsManager
+M	CustomMinecraft	b	(LRender2DEvent;)V	onRender2D
+M	CustomMinecraft	dy	()Lnet/minecraft/scoreboard/ScoreObjective;	getScoreObjective
+M	CustomMinecraft	kS	()V	renderChat
+M	CustomMinecraft	kT	()Z	isChatReady
+M	CustomMinecraft	kU	()V	refreshChat
+M	CustomMinecraft	kV	()LBooleanSetting;	getReplaceIps
+M	CustomMinecraft	kW	()LModularListSetting;	getDetectionStrings
+M	CustomMinecraft	kX	()LBooleanSetting;	getScoreboard
+M	CustomMinecraft	kY	()LBooleanSetting;	getChat
+M	CustomMinecraft	kZ	()LCamera;	getCamera
+M	CustomMinecraft	la	()Z	isChatDirty
+M	CustomMinecraft	lb	()LRenderTask;	getChatRenderTask
+M	CustomMinecraft	lc	()LRenderTask;	getChatBackgroundTask
+M	CustomMinecraft	ld	()LRenderTask;	getChatOverlayTask
+M	CustomMinecraft	le	()I	getLastVisibleChatLines
+M	CustomMinecraft	lf	()I	getVisibleChatLines
+M	CustomMinecraft	lg	()F	getLastScoreboardX
+M	CustomMinecraft	lh	()F	getLastScoreboardY
+M	CustomMinecraft	li	()F	getScoreboardX
+M	CustomMinecraft	lj	()F	getScoreboardY
+M	Disabler	fn	()LModeSetting;	getMode
+M	Disabler	gv	()LBooleanSetting;	getVulcanStrafeJump
+M	Disabler	gw	()LBooleanSetting;	getVulcanScaffold
+M	Disabler	gx	()LBooleanSetting;	getVulcanVelocity
+M	Disabler	gy	()LIntegerSetting;	getTeleportDelay
+M	DraggableComponent	bG	()Ljava/lang/String;	getName
+M	DraggableComponent	e	(LRenderTask;)V	prepare
+M	DraggableComponent	f	(LRenderTask;)V	renderBackground
+M	DraggableComponent	f	(Ljava/io/File;)V	load
+M	DraggableComponent	g	(LRenderTask;)V	renderShadow
+M	DraggableComponent	g	(Ljava/io/File;)V	save
+M	DraggableComponent	h	(LRenderTask;)V	renderContent
+M	DraggableComponent	qJ	()V	render
+M	DraggableComponent	qK	()LDraggableComponentProperties;	getProperties
+M	DraggableComponent	qL	()Z	isEnabled
+M	DraggableComponent	qM	()LHUD;	getHud
+M	DraggableComponent	qN	()F	getWidth
+M	DraggableComponent	qO	()F	getHeight
+M	DraggableComponent	qP	()F	getContentX
+M	DraggableComponent	qQ	()F	getContentY
+M	DraggableComponentData	b	(Ljava/lang/Object;)Z	canEqual
+M	DraggableComponentProperties	qR	()LDraggableComponentProperties$DraggableComponentPropertiesBuilder;	builder
+M	DraggableComponentProperties	qS	()Z	isDisableBackground
+M	DraggableComponentProperties	qT	()Z	isDisableTitle
+M	DraggableComponentProperties$DraggableComponentPropertiesBuilder	ap	(Ljava/lang/String;)LDraggableComponentProperties$DraggableComponentPropertiesBuilder;	setTitle
+M	DraggableComponentProperties$DraggableComponentPropertiesBuilder	qU	()LDraggableComponentProperties;	build
+M	ESP	a	(LEntityRenderEvent;)V	onEntityRender
+M	ESP	eo	()V	ensureThePit
+M	ESP	eu	()LMultiSelectSetting;	getTargets
+M	ESP	j	(Lnet/minecraft/entity/Entity;)Z	isTarget
+M	ESP	lA	()LColorSetting;	getTwoDHealthColorOne
+M	ESP	lB	()LColorSetting;	getTwoDHealthColorTwo
+M	ESP	lC	()LSettingGroup;	getTwoDHealth
+M	ESP	lD	()LBooleanSetting;	getTwoDArmorEnabled
+M	ESP	lE	()LEnumSetting;	getTwoDArmorColorType
+M	ESP	lF	()LColorSetting;	getTwoDArmorColorOne
+M	ESP	lG	()LColorSetting;	getTwoDArmorColorTwo
+M	ESP	lH	()LSettingGroup;	getTwoDArmor
+M	ESP	lI	()LBooleanSetting;	getTwoDItemEnabled
+M	ESP	lJ	()LBooleanSetting;	getTwoDItemName
+M	ESP	lK	()LBooleanSetting;	getTwoDItemTex
+M	ESP	lL	()LColorSetting;	getTwoDItemColor
+M	ESP	lM	()LSettingGroup;	getTwoDHeldItem
+M	ESP	lN	()LBooleanSetting;	getTwoDIndicatorEnabled
+M	ESP	lO	()LMultiSelectSetting;	getTwoDIndicatorTypes
+M	ESP	lP	()LSettingGroup;	getTwoDIndicators
+M	ESP	lQ	()LBooleanSetting;	getGlow
+M	ESP	lR	()LIntegerSetting;	getGlowOutlineIntensity
+M	ESP	lS	()LBezierSetting;	getGlowAlphaBezier
+M	ESP	lT	()LEnumSetting;	getGlowBlurType
+M	ESP	lU	()LIntegerSetting;	getGlowIterations
+M	ESP	lV	()LFloatSetting;	getGlowRadius
+M	ESP	lW	()LFloatSetting;	getGlowAlpha
+M	ESP	lX	()LIntegerSetting;	getGlowBloomLevels
+M	ESP	lY	()LFloatSetting;	getGlowBloomSpread
+M	ESP	lZ	()LFloatSetting;	getGlowBloomIntensity
+M	ESP	lk	()LBitmapFont;	getBitmapFont
+M	ESP	ll	()LBooleanSetting;	getTwoD
+M	ESP	lm	()LBooleanSetting;	getTwoDBoxEnabled
+M	ESP	ln	()LColorSetting;	getTwoDBoxColor
+M	ESP	lo	()LBooleanSetting;	getTwoDBoxInfill
+M	ESP	lp	()LBooleanSetting;	getTwoDBoxCornered
+M	ESP	lq	()LFloatSetting;	getTwoDBoxCorneredCornerFactor
+M	ESP	lr	()LBooleanSetting;	getTwoDBoxCorneredRelative
+M	ESP	ls	()LSettingGroup;	getTwoDBox
+M	ESP	lt	()LBooleanSetting;	getTwoDNameEnabled
+M	ESP	lu	()LBooleanSetting;	getTwoDNameCustomColor
+M	ESP	lv	()LColorSetting;	getTwoDNameColor
+M	ESP	lw	()LSettingGroup;	getTwoDName
+M	ESP	lx	()LBooleanSetting;	getTwoDHealthEnabled
+M	ESP	ly	()LBooleanSetting;	getTwoDShowHealth
+M	ESP	lz	()LEnumSetting;	getTwoDHealthColorType
+M	ESP	mA	()LSettingGroup;	getThreeDBoxSettings
+M	ESP	mB	()LThePit;	getThePit
+M	ESP	ma	()LFloatSetting;	getGlowBloomOpacity
+M	ESP	mb	()LBooleanSetting;	getGlowCutInside
+M	ESP	mc	()LBooleanSetting;	getGlowDistanceScale
+M	ESP	md	()LFloatSetting;	getGlowScaleDistance
+M	ESP	me	()LIntegerSetting;	getGlowMinRadius
+M	ESP	mf	()LSettingGroup;	getGlowSettings
+M	ESP	mg	()LBooleanSetting;	getOutline
+M	ESP	mh	()LIntegerSetting;	getOutlineOutlineIntensity
+M	ESP	mi	()LFloatSetting;	getOutlineBrightness
+M	ESP	mj	()LFloatSetting;	getOutlineContrast
+M	ESP	mk	()LFloatSetting;	getOutlineSaturation
+M	ESP	ml	()LSettingGroup;	getOutlineSettings
+M	ESP	mm	()LColorSetting;	getGlowPlayerColor
+M	ESP	mn	()LColorSetting;	getGlowAnimalColor
+M	ESP	mo	()LColorSetting;	getGlowMobsColor
+M	ESP	mp	()LColorSetting;	getGlowHurttimeColor
+M	ESP	mq	()LBooleanSetting;	getGlowHurttimeFade
+M	ESP	mr	()LSettingGroup;	getGlowOutlineColors
+M	ESP	ms	()LBooleanSetting;	getBox
+M	ESP	mt	()LColorSetting;	getBoxNormalColor
+M	ESP	mu	()LBooleanSetting;	getBoxMarkTarget
+M	ESP	mv	()LColorSetting;	getBoxTargetColor
+M	ESP	mw	()LFloatSetting;	getBoxOpacity
+M	ESP	mx	()LBooleanSetting;	getBoxOutline
+M	ESP	my	()LFloatSetting;	getBoxWidthExpansion
+M	ESP	mz	()LFloatSetting;	getBoxHeightExpansion
+M	EffectBackdrop	a	(JLjava/lang/Runnable;)V	renderBackdrop
+M	EffectBackdrop	a	(LEffectsManager;Lnet/minecraft/client/shader/Framebuffer;JLjava/lang/Runnable;)V	renderBlurBackdrop
+M	EffectBackdrop	a	(LShadowRenderer;Lnet/minecraft/client/shader/Framebuffer;JLjava/lang/Runnable;)V	renderShadowBackdrop
+M	EffectBackdrop	a	(Lnet/minecraft/client/shader/Framebuffer;)Z	resizeIfNeeded
+M	EffectRenderEvent	cG	()Z	isDarkBackground
+M	EffectsManager	a	(LBlurRenderEvent;)V	onBlurRender
+M	EffectsManager	b	(LOverlayRenderEvent;)V	onOverlayRenderPre
+M	EffectsManager	b	(LTickEvent;)V	onTick
+M	EffectsManager	d	(LOverlayRenderEvent;)V	onOverlayRenderPost
+M	EffectsManager	pr	()Z	isBlurEnabled
+M	EffectsManager	ps	()Z	isShadowEnabled
+M	EffectsManager	pt	()V	invalidate
+M	EffectsManager	pu	()LEffectsSection;	getEffectsSection
+M	EffectsManager	pv	()LBlurRenderer;	getBlurRenderer
+M	EffectsManager	pw	()LShadowRenderer;	getShadowRenderer
+M	EffectsManager	px	()LHudLayer;	getHudLayer
+M	EffectsManager	py	()Ljava/lang/Boolean;	getSecretFogging
+M	EffectsSection	f	(Ljava/util/function/Consumer;)V	withEffectsManager
+M	EffectsSection	zA	()LFloatSetting;	getShadowRadius
+M	EffectsSection	zB	()LFloatSetting;	getShadowStrength
+M	EffectsSection	zC	()LBooleanSetting;	getHudLayer
+M	EffectsSection	zD	()LBooleanSetting;	getNotificationBlurAnimation
+M	EffectsSection	zu	()LBooleanSetting;	getBlur
+M	EffectsSection	zv	()LIntegerSetting;	getBlurIterations
+M	EffectsSection	zw	()LIntegerSetting;	getBlurOffset
+M	EffectsSection	zx	()LBooleanSetting;	getFogBlur
+M	EffectsSection	zy	()LFloatSetting;	getFogBlurDistance
+M	EffectsSection	zz	()LBooleanSetting;	getShadow
+M	EnumArgument	co	()V	loadAliases
+M	EnumArgument	d	(Ljava/lang/Class;)LEnumArgumentBuilder;	builder
+M	EnumArgumentBuilder	cm	()LEnumArgument;	build
+M	EnumSettingWidget	qL	()Z	isVisible
+M	ErrorReason	a	(I)LErrorReason;	fromId
+M	ExpandAnimation	Bw	()F	getVelocity
+M	ExpandAnimation	Bx	()Z	isFinished
+M	ExpandAnimation	By	()F	getTarget
+M	ExpandAnimation	Bz	()F	getEasedProgress
+M	ExpandAnimation	a	(FJJ)V	animateTo
+M	ExpandAnimation	bK	(F)V	setValue
+M	ExpandAnimation	pP	()F	getProgress
+M	ExpandAnimation	sZ	()F	getValue
+M	Flight	fn	()LModeSetting;	getMode
+M	Flight	gM	()LFloatSetting;	getVanillaVerticalSpeed
+M	Flight	gN	()LFloatSetting;	getVanillaHorizontalSpeed
+M	Flight	gO	()LFloatSetting;	getFuncraftSpeed
+M	Flight	gP	()LBooleanSetting;	getVerusDelayTransactions
+M	Flight	gQ	()LIntegerSetting;	getVerusDelayTicks
+M	Flight	gR	()LBooleanSetting;	getVerusWaitForDelay
+M	Flight	gS	()LBooleanSetting;	getWatchdogBoost
+M	Flight	gT	()LBooleanSetting;	getWatchdogWaitForDamage
+M	Flight	gU	()LFloatSetting;	getWatchdogSpeed
+M	Flight	gV	()LBooleanSetting;	getWatchdogDropFly
+M	Flight	gW	()LFloatSetting;	getWatchdogDropFlySpeed
+M	Flight	gX	()LBooleanSetting;	getWatchdogTimerBoost
+M	Flight	gY	()LFloatSetting;	getWatchdogTimerAmount
+M	Flight	gZ	()LIntegerSetting;	getWatchdogTimerDuration
+M	Flight	ha	()LBooleanSetting;	getViewBobbing
+M	FloatArgument	a	(F)LFloatArgument;	setMin
+M	FloatArgument	b	(F)LFloatArgument;	setMax
+M	FloatArgument	cp	()LFloatArgumentBuilder;	builder
+M	FloatArgumentBuilder	b	(FF)LFloatArgumentBuilder;	range
+M	FloatSetting	bs	(F)V	setRawValue
+M	FloatSetting	bu	(F)V	setMinBound
+M	FloatSetting	yP	()F	getRawValue
+M	FloatSetting	yR	()F	getMinBound
+M	FloatSettingWidget	Bk	()V	commitInput
+M	FloatSettingWidget	qL	()Z	isVisible
+M	Font	a	(LRenderTask;Ljava/lang/String;FFFI)V	drawTextOutlined
+M	Font	a	(LRenderTask;Ljava/lang/String;FFFIZ)V	drawTextWithFormatting
+M	Font	a	(LRenderTask;Ljava/lang/String;FFFIZZF)V	renderText
+M	Font	a	(Ljava/lang/String;F)F	getStringWidth
+M	Font	a	(Ljava/lang/String;IFZ)Ljava/lang/String;	trimToWidth
+M	Font	b	(LRenderTask;Ljava/lang/String;FFFI)V	drawTextShadowed
+M	Font	b	(Ljava/lang/String;F)F	getStringHeight
+M	Font	c	(LRenderTask;Ljava/lang/String;FFFI)V	drawText
+M	Font	wC	()V	reloadTexture
+M	FontAtlas	aP	(Ljava/lang/String;)LFontAtlas;	setType
+M	FontAtlas	aQ	(Ljava/lang/String;)LFontAtlas;	setYOrigin
+M	FontAtlas	aR	(F)LFontAtlas;	setDistanceRange
+M	FontAtlas	aS	(F)LFontAtlas;	setSize
+M	FontAtlas	aT	(F)LFontAtlas;	setWidth
+M	FontAtlas	aU	(F)LFontAtlas;	setHeight
+M	FontAtlas	wP	()F	getSize
+M	FontAtlas	wW	()Ljava/lang/String;	getType
+M	FontAtlas	wX	()F	getDistanceRange
+M	FontAtlas	wY	()Ljava/lang/String;	getYOrigin
+M	FontColorState	ab	(Z)LFontColorState;	setBold
+M	FontColorState	ac	(Z)LFontColorState;	setItalic
+M	FontColorState	ad	(Z)LFontColorState;	setObfuscated
+M	FontColorState	ae	(Z)LFontColorState;	setStrikethrough
+M	FontColorState	af	(Z)LFontColorState;	setUnderlined
+M	FontColorState	b	(Ljava/lang/Object;)Z	canEqual
+M	FontColorState	si	()V	reset
+M	FontColorState	wq	()Z	isBold
+M	FontColorState	wr	()Z	isItalic
+M	FontColorState	ws	()Z	isObfuscated
+M	FontColorState	wt	()Z	isStrikethrough
+M	FontColorState	wu	()Z	isUnderlined
+M	FontData	a	(LFontAtlas;)LFontData;	atlas
+M	FontData	b	(LFontMetrics;)LFontData;	metrics
+M	FontData	e	(Ljava/util/List;)LFontData;	glyphs
+M	FontData	f	(Ljava/util/List;)LFontData;	kerning
+M	FontData	wJ	()LFontMetrics;	getMetrics
+M	FontData	wZ	()LFontAtlas;	getAtlas
+M	FontData	xa	()Ljava/util/List;	getGlyphs
+M	FontData	xb	()Ljava/util/List;	getKerning
+M	FontManager	a	(LFontType;)LFont;	getFont
+M	FontManager	b	(LFontType;)V	loadFont
+M	FontManager	wD	()V	markDirty
+M	FontMetrics	bb	(F)LFontMetrics;	setEmSize
+M	FontMetrics	bc	(F)LFontMetrics;	setLineHeight
+M	FontMetrics	bd	(F)LFontMetrics;	setAscender
+M	FontMetrics	be	(F)LFontMetrics;	setDescender
+M	FontMetrics	bf	(F)LFontMetrics;	setUnderlineY
+M	FontMetrics	bg	(F)LFontMetrics;	setUnderlineThickness
+M	FontMetrics	wR	()F	getLineHeight
+M	FontMetrics	xh	()F	getLineBottom
+M	FontMetrics	xi	()F	getEmSize
+M	FontMetrics	xj	()F	getAscender
+M	FontMetrics	xk	()F	getDescender
+M	FontMetrics	xl	()F	getUnderlineY
+M	FontMetrics	xm	()F	getUnderlineThickness
+M	FontRenderContext	ag	(Z)LFontRenderContext;	setApplyColorCodes
+M	FontRenderContext	am	(I)Z	isColorCode
+M	FontRenderContext	wA	()Z	isApplyColorCodes
+M	FontRenderContext	wv	()LFontRenderContext$FontRenderContextBuilder;	builder
+M	FontRenderContext	ww	()LFontColorState;	getColorState
+M	FontRenderContext	wx	()[C	getCharacters
+M	FontRenderContext	wy	()I	getInitialColor
+M	FontRenderContext	wz	()I	getRenderedColor
+M	FontRenderContext$FontRenderContextBuilder	a	([C)LFontRenderContext$FontRenderContextBuilder;	characters
+M	FontRenderContext$FontRenderContextBuilder	ah	(Z)LFontRenderContext$FontRenderContextBuilder;	applyColorCodes
+M	FontRenderContext$FontRenderContextBuilder	an	(I)LFontRenderContext$FontRenderContextBuilder;	initialColor
+M	FontRenderContext$FontRenderContextBuilder	ao	(I)LFontRenderContext$FontRenderContextBuilder;	renderedColor
+M	FontRenderContext$FontRenderContextBuilder	wB	()LFontRenderContext;	build
+M	FormBody	bB	()Ljava/lang/String;	toFormUrlEncoded
+M	FrameLimiter	pA	()V	init
+M	FrameLimiter	pB	()J	currentTimeNanos
+M	FrameLimiter$Average	g	(J)V	fill
+M	FrameLimiter$Average	h	(J)V	add
+M	FrameLimiter$Average	pD	()J	average
+M	FrameLimiter$Average	pE	()V	decay
+M	FramebufferBlit	a	(IFFFF)V	blitToScreen
+M	FramebufferBlit	a	(IFFFFFFFF)V	blitRegion
+M	FramebufferBlit	a	(IFFFFFFFFFFFF)V	blit
+M	FramebufferBlit	b	(IFFFF)V	blitWithIdentity
+M	Friend	a	(Lnet/minecraft/entity/player/EntityPlayer;)Z	matches
+M	Friend	af	(Ljava/lang/String;)LFriend;	setAlias
+M	Friend	dS	()Ljava/lang/String;	getAlias
+M	FriendCommand	bS	()LCommandExecutionResult;	execute
+M	FriendStore	a	([LFriend;)LFriendStore;	friends
+M	FriendStore	b	(Ljava/lang/Object;)Z	canEqual
+M	FriendStore	dV	()[LFriend;	getFriends
+M	GameBlur	j	(FF)V	render
+M	GameGrayscale	bx	(F)V	render
+M	GeneralSection	zE	()LBooleanSetting;	getApplyConfigTheme
+M	GlobalSettings	a	(Lcom/google/gson/JsonObject;Lcom/google/gson/JsonArray;)V	applyAppearanceJson
+M	GlobalSettings	a	(Lcom/google/gson/JsonObject;Ljava/util/List;)V	applySections
+M	GlobalSettings	a	(Ljava/nio/file/Path;)V	load
+M	GlobalSettings	b	(Ljava/nio/file/Path;)V	migrateLegacySettings
+M	GlobalSettings	bI	(Ljava/lang/String;)LSettingsSection;	getSectionByName
+M	GlobalSettings	bJ	(Ljava/lang/String;)LGlobalSettings;	setActiveConfig
+M	GlobalSettings	cB	()Ljava/lang/String;	getActiveConfig
+M	GlobalSettings	i	(Ljava/util/List;)Lcom/google/gson/JsonObject;	sectionsToJson
+M	GlobalSettings	uD	()V	readSettings
+M	GlobalSettings	zk	()V	save
+M	GlobalSettings	zl	()Lcom/google/gson/JsonObject;	toAppearanceJson
+M	GlobalSettings	zm	()LThemeSection;	getTheme
+M	GlobalSettings	zn	()LEffectsSection;	getEffects
+M	GlobalSettings	zo	()LGeneralSection;	getGeneral
+M	GlobalSettings	zp	()LInventorySection;	getInventory
+M	GlobalSettings	zq	()Ljava/util/List;	getAppearanceSections
+M	GlobalSettings	zr	()Ljava/nio/file/Path;	getFile
+M	Glyph	a	(C)F	getKerning
+M	Glyph	a	(CF)V	setKerning
+M	Glyph	a	(FFFFFFZLFontRenderContext;)LGlyphQuad;	createQuad
+M	Glyph	a	(LFontMetrics;)LGlyph;	setMetrics
+M	Glyph	a	(LGlyphData;)LGlyph;	setGlyphData
+M	Glyph	aN	(F)LGlyph;	setAdvance
+M	Glyph	aO	(F)LGlyph;	setSize
+M	Glyph	aP	(F)LGlyph;	setAscent
+M	Glyph	aQ	(F)LGlyph;	setLineHeight
+M	Glyph	wH	()Ljava/util/Map;	getKerningMap
+M	Glyph	wI	()LGlyphData;	getGlyphData
+M	Glyph	wJ	()LFontMetrics;	getMetrics
+M	Glyph	wK	()F	getTexV0
+M	Glyph	wL	()F	getTexU0
+M	Glyph	wM	()F	getTexV1
+M	Glyph	wN	()F	getTexU1
+M	Glyph	wO	()F	getAdvance
+M	Glyph	wP	()F	getSize
+M	Glyph	wQ	()F	getAscent
+M	Glyph	wR	()F	getLineHeight
+M	GlyphData	a	(LBounds;)LGlyphData;	setPlaneBounds
+M	GlyphData	aZ	(F)LGlyphData;	setAdvance
+M	GlyphData	ap	(I)LGlyphData;	setUnicode
+M	GlyphData	b	(LBounds;)LGlyphData;	setAtlasBounds
+M	GlyphData	wO	()F	getAdvance
+M	GlyphData	xc	()I	getUnicode
+M	GlyphData	xd	()LBounds;	getPlaneBounds
+M	GlyphData	xe	()LBounds;	getAtlasBounds
+M	GlyphProvider	a	(CC)F	getKerning
+M	GlyphProvider	a	(LGlyph;)LGlyph;	randomVariant
+M	GlyphProvider	b	(C)LGlyph;	getGlyph
+M	GlyphProvider	bh	(F)V	buildFallbackIndex
+M	GlyphProvider	xq	()V	buildCache
+M	GlyphProvider	xr	()Ljava/util/Map;	getGlyphs
+M	GlyphProvider	xs	()LMsdfFontProvider;	getFontProvider
+M	GlyphProvider	xt	()Ljava/lang/String;	getName
+M	GlyphProvider	xu	()[[I	getFallbackTable
+M	GlyphQuad	a	(FFFFFFFFFFFI)LGlyphQuad;	create
+M	GradientRect	a	(FFFFIIZ)LGradientRect;	of
+M	GradientUniforms	a	(IIFFZ)LGradientUniforms;	create
+M	GradientUniforms	a	(LUniform;I)V	setColor
+M	GradientUniforms	j	(FF)V	apply
+M	GradientUniforms	xz	()V	reset
+M	GuiColors	a	(IF)I	withAlpha
+M	GuiColors	aE	(I)I	lighten
+M	GuiColors	d	(IIF)I	lerpColor
+M	GuiComponent	Dz	()Z	isBlurEnabled
+M	GuiComponent	a	(CI)V	keyTyped
+M	GuiComponent	a	(II)Z	isMouseOver
+M	GuiComponent	a	(IIFFFF)Z	isInside
+M	GuiComponent	aH	()LEffectsManager;	getEffectsManager
+M	GuiComponent	ao	(Z)V	renderBackground
+M	GuiComponent	as	(Z)LGuiComponent;	setInitialized
+M	GuiComponent	at	(Z)LGuiComponent;	setMoved
+M	GuiComponent	au	(Z)LGuiComponent;	setHovered
+M	GuiComponent	b	(III)V	mouseClicked
+M	GuiComponent	b	(LEffectsManager;)LGuiComponent;	setEffectsManager
+M	GuiComponent	cb	(F)LGuiComponent;	setX
+M	GuiComponent	cc	(F)LGuiComponent;	setY
+M	GuiComponent	cd	(F)LGuiComponent;	setWidth
+M	GuiComponent	ce	(F)LGuiComponent;	setHeight
+M	GuiComponent	cf	(F)LGuiComponent;	setCachedX
+M	GuiComponent	cg	(F)LGuiComponent;	setCachedY
+M	GuiComponent	ch	(F)LGuiComponent;	setCachedWidth
+M	GuiComponent	ci	(F)LGuiComponent;	setCachedHeight
+M	GuiComponent	eo	()V	initEffects
+M	GuiComponent	l	(III)V	mouseReleased
+M	GuiComponent	t	(II)V	render
+M	GuiComponent	u	(II)V	renderHighlight
+M	GuiComponent	v	(II)V	mouseDragged
+M	GuiUtil	a	(LFont;Ljava/lang/String;FFI)Ljava/util/List;	wrapText
+M	GuiUtil	a	(Ljava/lang/String;Ljava/lang/String;LNotificationType;)V	notify
+M	GuiUtil	c	(LFont;LRenderTask;Ljava/lang/String;FFFI)V	drawText
+M	GuiUtil	d	(LFont;LRenderTask;Ljava/lang/String;FFFI)V	drawTextCentered
+M	GuiUtil	k	(Ljava/io/File;)V	openFile
+M	GuiUtil	r	(J)Ljava/lang/String;	formatLastSeen
+M	GuiUtil	s	(J)Ljava/lang/String;	formatTimeAgoShort
+M	HClipCommand	bS	()LCommandExecutionResult;	execute
+M	HUD	a	(LHudDrawEvent;)V	onHudDraw
+M	HUD	a	(LHudModuleList;)V	clearComponents
+M	HUD	b	(LHudModuleList;)LHUD;	setModuleListComponent
+M	HUD	b	(LHudRenderEvent;)V	onHudRender
+M	HUD	kg	()LFloatSetting;	getScale
+M	HUD	lb	()LRenderTask;	getFontTask
+M	HUD	lc	()LRenderTask;	getRectTask
+M	HUD	ld	()LRenderTask;	getBackdropTask
+M	HUD	nA	()LEnumSetting;	getAlSidebarColor
+M	HUD	nB	()LColorSetting;	getAlColorOneSb
+M	HUD	nC	()LColorSetting;	getAlColorTwoSb
+M	HUD	nD	()LFloatSetting;	getAlFadeOffsetSb
+M	HUD	nE	()LSettingGroup;	getSidebarGroup
+M	HUD	nF	()LIntegerSetting;	getAlOffset
+M	HUD	nG	()LIntegerSetting;	getAlSpacing
+M	HUD	nH	()LFloatSetting;	getAlHorSpacing
+M	HUD	nI	()LSettingGroup;	getLayoutGroup
+M	HUD	nJ	()LSettingGroup;	getModuleListGroup
+M	HUD	nK	()LBooleanSetting;	getWmEnabled
+M	HUD	nL	()LEnumSetting;	getWmMode
+M	HUD	nM	()LStringSetting;	getWmClientname
+M	HUD	nN	()LBooleanSetting;	getWmCustomFont
+M	HUD	nO	()LEnumSetting;	getWmColor
+M	HUD	nP	()LColorSetting;	getWmColorOne
+M	HUD	nQ	()LColorSetting;	getWmColorTwo
+M	HUD	nR	()LSettingGroup;	getWatermarkGroup
+M	HUD	nS	()LBooleanSetting;	getInfoFpsEnabled
+M	HUD	nT	()LBooleanSetting;	getInfoBpsEnabled
+M	HUD	nU	()LBooleanSetting;	getInfoBuildEnabled
+M	HUD	nV	()LBooleanSetting;	getInfoCustomFont
+M	HUD	nW	()LEnumSetting;	getInfoPrefixColor
+M	HUD	nX	()LColorSetting;	getInfoPrefixColOne
+M	HUD	nY	()LColorSetting;	getInfoPrefixColTwo
+M	HUD	nZ	()LSettingGroup;	getInformationGroup
+M	HUD	na	()V	renderBackdrop
+M	HUD	nb	()LEnumSetting;	getCustomFontType
+M	HUD	nc	()LBooleanSetting;	getAlEnabled
+M	HUD	nd	()LMultiSelectSetting;	getShownCategories
+M	HUD	ne	()LBooleanSetting;	getAlCustomFont
+M	HUD	nf	()LFloatSetting;	getAlFontSize
+M	HUD	ng	()LBooleanSetting;	getAlTextShadow
+M	HUD	nh	()LEnumSetting;	getAlModuleNameFormatting
+M	HUD	ni	()LEnumSetting;	getAlSuffixType
+M	HUD	nj	()LSettingGroup;	getTextGroup
+M	HUD	nk	()LEnumSetting;	getAlTextColor
+M	HUD	nl	()LBooleanSetting;	getAlClickguiColor
+M	HUD	nm	()LColorSetting;	getAlColorOne
+M	HUD	nn	()LColorSetting;	getAlColorTwo
+M	HUD	no	()LFloatSetting;	getAlFadeOffset
+M	HUD	np	()LSettingGroup;	getColorsGroup
+M	HUD	nq	()LBooleanSetting;	getAlBackground
+M	HUD	nr	()LColorSetting;	getAlBackgroundColor
+M	HUD	ns	()LIntegerSetting;	getAlBackgroundOpacity
+M	HUD	nt	()LBooleanSetting;	getAlBackgroundColoredGlow
+M	HUD	nu	()LBooleanSetting;	getAlRounded
+M	HUD	nv	()LFloatSetting;	getAlRadius
+M	HUD	nw	()LSettingGroup;	getBackgroundGroup
+M	HUD	nx	()LBooleanSetting;	getAlSidebar
+M	HUD	ny	()LEnumSetting;	getAlSidebarType
+M	HUD	nz	()LFloatSetting;	getAlOutlineWidth
+M	HUD	oa	()LBooleanSetting;	getPotEnabled
+M	HUD	ob	()LBooleanSetting;	getPotShowIcons
+M	HUD	oc	()LBooleanSetting;	getPotCustomFont
+M	HUD	od	()LSettingGroup;	getPotionsGroup
+M	HUD	oe	()LBooleanSetting;	getPitEventTracker
+M	HUD	of	()LEnumSetting;	getPitEventTrackerStyle
+M	HUD	og	()LBooleanSetting;	getPitEventTrackerRunning
+M	HUD	oh	()LBooleanSetting;	getPitEventTrackerMajor
+M	HUD	oi	()LBooleanSetting;	getPitEventTrackerHideTitle
+M	HUD	oj	()LSettingGroup;	getPitEventTrackerGroup
+M	HUD	ok	()LRenderTask;	getBackdropSteppedTask
+M	HUD	ol	()LRenderTask;	getRoundedTask
+M	HUD	om	()LRenderTask;	getSteppedTask
+M	HUD	oo	()LRenderTask;	getPanelTask
+M	HUD	op	()LRenderTask;	getIconTask
+M	HUD	oq	()LRenderTask;	getOutlineTask
+M	HUD	or	()LEffectBackdrop;	getBackdrop
+M	HUD	os	()J	getRebuildCount
+M	HUD	ot	()Ljava/util/List;	getDraggableComponents
+M	HUD	ou	()Ljava/util/List;	getComponents
+M	HUD	ov	()LHudModuleList;	getModuleListComponent
+M	HUD	ow	()Z	isDirty
+M	HideCommand	bS	()LCommandExecutionResult;	execute
+M	HitBox	a	(LHitBoxEvent;)V	onHitBox
+M	HudColors	qM	()LHUD;	getHud
+M	HudColors	qV	()I	getPrimaryColor
+M	HudColors	qW	()I	getSecondaryColor
+M	HudColors	qX	()LHUD$TextColorMode;	getTextColorMode
+M	HudColors	qY	()F	getFadeOffset
+M	HudComponent	a	(FDLHUD;LHUD$ColorMode;II)I	getColor
+M	HudComponent	a	(FLHUD;LHUD$ColorMode;II)I	getColor
+M	HudComponent	e	(LRenderTask;)V	renderRect
+M	HudComponent	f	(LRenderTask;)V	renderRoundedRect
+M	HudComponent	g	(LRenderTask;)V	renderOverlay
+M	HudComponent	h	(LRenderTask;)V	renderContent
+M	HudComponent	qJ	()V	renderFallbackText
+M	HudElementDragger	a	(IIFFFF)Z	isInside
+M	HudElementDragger	b	(LOverlayRenderEvent;)V	onOverlayRender
+M	HudElementDragger	eo	()V	ensureEffectsManager
+M	HudElementDragger	iP	()Lnet/minecraft/util/Tuple;	getScaledMouse
+M	HudElementDragger	ou	()Ljava/util/List;	getComponents
+M	HudElementDragger	rt	()LHUD;	getHud
+M	HudElementDragger	ru	()LEffectsManager;	getEffectsManager
+M	HudElementDragger	rv	()LDraggableComponent;	getDraggedComponent
+M	HudElementDragger	rw	()F	getDragOffsetX
+M	HudElementDragger	rx	()F	getDragOffsetY
+M	HudInfo	b	(Ljava/lang/String;I)F	getTextWidth
+M	HudInfo	e	(LRenderTask;)V	renderRect
+M	HudInfo	eo	()V	ensureHud
+M	HudInfo	f	(LRenderTask;)V	renderRoundedRect
+M	HudInfo	g	(LRenderTask;)V	renderOverlay
+M	HudInfo	h	(LRenderTask;)V	renderContent
+M	HudInfo	qJ	()V	renderFallbackText
+M	HudInfo	ro	()[Ljava/lang/String;	buildLeftLines
+M	HudInfo	rp	()[Ljava/lang/String;	buildRightLines
+M	HudInfo	rq	()Z	shouldRender
+M	HudLayer	oH	()V	composite
+M	HudLayer	pF	()I	getTargetFps
+M	HudLayer	pG	()Z	isEnabled
+M	HudLayer	pH	()V	renderDirect
+M	HudLayer	pI	()V	renderIntoFramebuffer
+M	HudLayer	pt	()V	invalidate
+M	HudModuleList	a	(FD)I	getGradientColor
+M	HudModuleList	a	(FLHudModuleList$Entry;LHudModuleList$Entry;Z)F	cornerRadius
+M	HudModuleList	a	(LArraylistUpdateEvent;)V	onArraylistUpdate
+M	HudModuleList	a	(LHudModuleList$Entry;LHudModuleList$Entry;LHudModuleList$Entry;FFFFFFI)LSteppedShapeTemplate;	createSteppedShape
+M	HudModuleList	a	(LModuleHiddenEvent;)V	onModuleHidden
+M	HudModuleList	a	(LModuleListEvent;)V	onModuleList
+M	HudModuleList	a	(LModuleSuffixEvent;)V	onModuleSuffix
+M	HudModuleList	a	(LModuleToggleEvent;)V	onModuleToggle
+M	HudModuleList	a	(LRenderTask;FFFFFII)V	drawCorner
+M	HudModuleList	a	(LRenderTask;LHudModuleList$Entry;FFFFI)V	drawEntryCorners
+M	HudModuleList	a	(Ljava/lang/String;F)F	textWidth
+M	HudModuleList	b	(FD)I	getSidebarGradientColor
+M	HudModuleList	b	(LRenderTask;Z)V	renderEntries
+M	HudModuleList	e	(LModule;)Ljava/lang/String;	suffixText
+M	HudModuleList	e	(LRenderTask;)V	renderRect
+M	HudModuleList	eo	()V	ensureHud
+M	HudModuleList	f	(LModule;)Ljava/lang/String;	formattedName
+M	HudModuleList	f	(LRenderTask;)V	renderRoundedRect
+M	HudModuleList	g	(FF)F	snapToStep
+M	HudModuleList	g	(LRenderTask;)V	renderOverlay
+M	HudModuleList	h	(LRenderTask;)V	renderContent
+M	HudModuleList	qJ	()V	renderFallbackText
+M	HudModuleList	qM	()LHUD;	getHud
+M	HudModuleList	rj	()V	sortModules
+M	HudModuleList	rk	()Ljava/util/List;	getModules
+M	HudModuleList	rl	()Ljava/util/List;	getRemovedModules
+M	HudModuleList	rm	()Ljava/util/Map;	getModuleColors
+M	HudModuleList	rn	()J	getLastUpdate
+M	HudPotionEffects	a	(Lnet/minecraft/potion/Potion;Lnet/minecraft/potion/PotionEffect;)Ljava/lang/String;	getEffectText
+M	HudPotionEffects	b	(LTickEvent;)V	onTick
+M	HudPotionEffects	b	(Ljava/lang/String;I)F	getTextWidth
+M	HudPotionEffects	e	(LRenderTask;)V	renderRect
+M	HudPotionEffects	eo	()V	ensureHud
+M	HudPotionEffects	f	(LRenderTask;)V	renderRoundedRect
+M	HudPotionEffects	g	(LRenderTask;)V	renderOverlay
+M	HudPotionEffects	h	(LRenderTask;)V	renderContent
+M	HudPotionEffects	qJ	()V	renderFallbackText
+M	HudWatermark	c	(FD)I	getAnimatedColor
+M	HudWatermark	e	(LRenderTask;)V	renderRect
+M	HudWatermark	eo	()V	ensureHud
+M	HudWatermark	f	(LRenderTask;)V	renderRoundedRect
+M	HudWatermark	g	(LRenderTask;)V	renderOverlay
+M	HudWatermark	h	(LRenderTask;)V	renderContent
+M	HudWatermark	qJ	()V	renderFallbackText
+M	HudWatermark	rr	()[Ljava/lang/String;	buildInfoLines
+M	HudWatermark	rs	()[Ljava/lang/String;	buildIconLines
+M	IgnCommand	bS	()LCommandExecutionResult;	execute
+M	IntegerSetting	bs	(F)V	setFloatValue
+M	IntegerSetting	yP	()F	getFloatValue
+M	IntegerSettingWidget	Bk	()V	commitInput
+M	IntegerSettingWidget	qL	()Z	isVisible
+M	InventoryItemType	of	(Lnet/minecraft/item/ItemStack;)LInventoryItemType;	fromItemStack
+M	InventoryItemType$IconLayer	of	(Ljava/lang/String;)LInventoryItemType$IconLayer;	withSprite
+M	InventoryItemType$IconLayer$IconLayerBuilder	aD	(I)LInventoryItemType$IconLayer$IconLayerBuilder;	tint
+M	InventoryItemType$IconLayer$IconLayerBuilder	al	(Z)LInventoryItemType$IconLayer$IconLayerBuilder;	cube
+M	InventoryItemType$IconLayer$IconLayerBuilder	bK	(Ljava/lang/String;)LInventoryItemType$IconLayer$IconLayerBuilder;	sprite
+M	InventoryItemType$IconLayer$IconLayerBuilder	zt	()LInventoryItemType$IconLayer;	build
+M	InventoryLayoutOverlay	Cn	()I	getItemRowCount
+M	InventoryLayoutOverlay	Co	()F	getInventoryAreaHeight
+M	InventoryLayoutOverlay	Cp	()F	getItemsAreaHeight
+M	InventoryLayoutOverlay	Cq	()F	getInventoryLabelY
+M	InventoryLayoutOverlay	Cr	()F	getItemsSectionY
+M	InventoryLayoutOverlay	Cs	()F	getFooterY
+M	InventoryLayoutOverlay	a	(CI)V	keyTyped
+M	InventoryLayoutOverlay	a	(II)Z	isInsidePanel
+M	InventoryLayoutOverlay	a	(IIFF)Z	isInsideRect
+M	InventoryLayoutOverlay	a	(LFont;LRenderTask;Ljava/lang/String;F)V	renderSectionLabel
+M	InventoryLayoutOverlay	a	(LRenderTask;FFF)V	renderSlotGlow
+M	InventoryLayoutOverlay	aH	(I)I	toUnscaled
+M	InventoryLayoutOverlay	aI	(I)F	getSlotX
+M	InventoryLayoutOverlay	aJ	(I)F	getSlotY
+M	InventoryLayoutOverlay	aK	(I)F	getItemTypeX
+M	InventoryLayoutOverlay	aL	(I)F	getItemTypeY
+M	InventoryLayoutOverlay	b	(III)V	mouseClicked
+M	InventoryLayoutOverlay	b	(IIZ)V	applyDrop
+M	InventoryLayoutOverlay	l	(III)V	mouseReleased
+M	InventoryLayoutOverlay	pU	()V	clearDrag
+M	InventoryLayoutOverlay	si	()V	resetLayout
+M	InventoryLayoutSettingWidget	bI	(F)F	slotSize
+M	InventoryLayoutSettingWidget	bJ	(F)F	widgetHeight
+M	InventoryLayoutSettingWidget	qL	()Z	isVisible
+M	InventoryManager	a	(LAuraCheckEvent;)V	onAuraCheck
+M	InventorySection	zF	()LInventoryLayoutSetting;	getLayout
+M	ItemIconRenderer	a	(LRenderTask;LInventoryItemType;FFFF)V	renderIcon
+M	ItemIconRenderer	a	(LRenderTask;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IFFFF)V	renderCubeIcon
+M	ItemIconRenderer	b	(IFF)I	tintColor
+M	ItemIconRenderer	j	(LRenderTask;)V	render
+M	ItemIconRenderer	kH	()LRenderTask;	createTask
+M	KawaseBlur	a	(IIIFF)I	renderPyramid
+M	KawaseBlur	a	(IIILnet/minecraft/client/shader/Framebuffer;IF)V	render
+M	KawaseBlur	j	(III)Lnet/minecraft/client/shader/Framebuffer;	getFramebuffer
+M	KawaseBlur	k	(II)V	compositeMasked
+M	KawaseBlur	l	(II)I	getFramebufferTexture
+M	KawaseBlur	rV	()V	dispose
+M	KawaseBlur	xv	()V	resetBlendState
+M	KawaseDispatcher	vK	()LUniform;	getOffsetUniform
+M	KawaseDispatcher	vL	()LUniform;	getAlphaUniform
+M	KawaseDispatcher	vp	()LUniform;	getTexelSizeUniform
+M	KawaseDispatcher	vq	()LUniform;	getTextureUniform
+M	KawasePass	a	(LKawaseDispatcher;)V	applyStencil
+M	KawasePass	as	(I)LKawasePass;	withTexture
+M	KawasePass	b	(IZ)LKawasePass;	withStencil
+M	KawasePass	b	(Lnet/minecraft/client/shader/Framebuffer;)LKawasePass;	withFramebuffer
+M	KawasePass	bi	(F)LKawasePass;	withOffset
+M	KawasePass	bj	(F)LKawasePass;	withAlpha
+M	KawasePass	d	(LMoonFramebuffer;)LKawasePass;	withMoonFramebuffer
+M	KawasePass	d	(LShaderType;)LKawasePass;	create
+M	KawasePass	e	(LShaderType;)LRenderTask;	getTask
+M	KawasePass	i	(LRenderTask;)LKawasePass;	withTask
+M	KawasePass	m	(II)V	bindTexture
+M	KawasePass	xw	()V	bindFramebuffer
+M	KawasePass	xx	()I	getWidth
+M	KawasePass	xy	()I	getHeight
+M	KerningPair	aq	(I)LKerningPair;	setGlyphOne
+M	KerningPair	ar	(I)LKerningPair;	setGlyphTwo
+M	KerningPair	ba	(F)LKerningPair;	setAdvance
+M	KerningPair	wO	()F	getAdvance
+M	KerningPair	xf	()I	getGlyphOne
+M	KerningPair	xg	()I	getGlyphTwo
+M	KillAura	a	(LBlockingAttackEvent;)V	onBlockingAttack
+M	KillAura	a	(LInputMoveEvent;)V	onInputMove
+M	KillAura	a	(LItemUseRenderEvent;)V	onItemUseRender
+M	KillAura	a	(LKeyStateEvent;)V	onKeyState
+M	KillAura	a	(LMovementYawEvent;)V	onMovementYaw
+M	KillAura	a	(LReachEvent;)V	onReach
+M	KillAura	a	(LRotationEvent;)V	onRotation
+M	KillAura	a	(LStrafeEvent;)V	onStrafe
+M	KillAura	a	(LTickbaseEvent;)V	onTickbase
+M	KillAura	eA	()LBooleanSetting;	getCorrectMovement
+M	KillAura	eB	()LBooleanSetting;	getSilentlyCorrect
+M	KillAura	eC	()LFloatSetting;	getRotationSpeed
+M	KillAura	eD	()LBooleanSetting;	getOnlyRotateWhenNeeded
+M	KillAura	eE	()LBooleanSetting;	getDontRotateInHitbox
+M	KillAura	eF	()LBooleanSetting;	getPreventBackSnap
+M	KillAura	eG	()LMultiSelectSetting;	getRandomizationTypes
+M	KillAura	eH	()LFloatSetting;	getCircularSpeed
+M	KillAura	eI	()LFloatSetting;	getRandomizationAmount
+M	KillAura	eJ	()LSettingGroup;	getRotationSettings
+M	KillAura	eK	()LEnumSetting;	getClickPattern
+M	KillAura	eL	()LBooleanSetting;	getDoubleValue
+M	KillAura	eM	()LBooleanSetting;	getForceBalancedDeviation
+M	KillAura	eN	()LBooleanSetting;	getForceClickOnTickbase
+M	KillAura	eO	()LBooleanSetting;	getRealClick
+M	KillAura	eP	()LBooleanSetting;	getIgnoreBlocking
+M	KillAura	eQ	()LSettingGroup;	getAttackSettings
+M	KillAura	eR	()LBooleanSetting;	getAutoBlock
+M	KillAura	eS	()LBooleanSetting;	getClickAutoBlock
+M	KillAura	eT	()LBooleanSetting;	getUnblockOnAttack
+M	KillAura	eU	()LEnumSetting;	getAutoBlockMode
+M	KillAura	eV	()LEnumSetting;	getClickAutoBlockMode
+M	KillAura	eW	()LBooleanSetting;	getWatchdogAlternative
+M	KillAura	eX	()LSettingGroup;	getBlockSettings
+M	KillAura	eY	()LBooleanSetting;	getAllowWithScaffold
+M	KillAura	eZ	()LTargetSelector;	getTargetSelector
+M	KillAura	em	()Z	isAutoBlockEnabled
+M	KillAura	en	()LAutoBlockHandler;	getAutoBlockHandler
+M	KillAura	eo	()V	initScaffoldWalk
+M	KillAura	ep	()Z	isAuraCheckCancelled
+M	KillAura	eq	()LFloatSetting;	getAimReach
+M	KillAura	er	()LFloatSetting;	getReach
+M	KillAura	es	()LIntegerSetting;	getCps
+M	KillAura	et	()LBooleanSetting;	getVelocityAttackSync
+M	KillAura	eu	()LMultiSelectSetting;	getTargets
+M	KillAura	ev	()LEnumSetting;	getSelectionMode
+M	KillAura	ew	()LIntegerSetting;	getSwitchDelay
+M	KillAura	ex	()LEnumSetting;	getSortingType
+M	KillAura	ey	()LSettingGroup;	getTargetSettings
+M	KillAura	ez	()LBooleanSetting;	getRotate
+M	KillAura	fa	()LRotationManager;	getRotationManager
+M	KillAura	fb	()LClickScheduler;	getClickScheduler
+M	KillAura	fc	()LScaffoldWalk;	getScaffoldWalk
+M	KillAura	fd	()Z	isScaffoldWalkActive
+M	ListPage	Bn	()V	reset
+M	ListPage	Ca	()Z	hasPendingAction
+M	ListPage	Cb	()Ljava/lang/Object;	getSelectedItem
+M	ListPage	Cc	()V	refreshRows
+M	ListPage	a	(FIII)V	renderFooter
+M	ListPage	a	(IIILFont;)V	renderFooterBar
+M	ListPage	a	(LButton;FF)Z	isButtonInView
+M	ListPage	a	(LRenderTask;FFFF)V	drawTriangle
+M	ListPage	a	(Ljava/lang/Object;FF)V	onRowContentHover
+M	ListPage	a	(Ljava/lang/Object;FFFIIILStencilUniforms;)V	renderExpandedContent
+M	ListPage	a	(Ljava/lang/Object;I)LListPage$Badge;	resolveBadge
+M	ListPage	a	(Ljava/lang/Object;III)V	onRowContentClick
+M	ListPage	a	(Ljava/lang/Object;LListPage$Badge;LFont;)Ljava/lang/String;	getDisplayLabel
+M	ListPage	a	(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V	setPendingTooltip
+M	ListPage	aG	(I)Z	handleKey
+M	ListPage	b	(Lorg/lwjgl/util/vector/k;Lorg/lwjgl/util/vector/k;F)Lorg/lwjgl/util/vector/k;	rotatePoint
+M	ListPage	bL	(F)V	layoutChildren
+M	ListPage	c	(CI)Z	handleKeyTyped
+M	ListPage	d	(CI)V	onContentKeyTyped
+M	ListPage	e	(Ljava/lang/Object;)Ljava/lang/String;	getRowTooltipSubtext
+M	ListPage	f	(Ljava/lang/Object;)Ljava/lang/String;	getRowTooltip
+M	ListPage	g	(I)V	moveSelection
+M	ListPage	g	(Ljava/lang/Object;)V	onRowDeletePress
+M	ListPage	h	(Ljava/lang/Object;)V	onRowEnterPress
+M	ListPage	i	(Ljava/lang/Object;)V	onRowLeftClick
+M	ListPage	j	(Ljava/lang/Object;)F	getRowExpansionHeight
+M	ListPage	k	(Ljava/lang/Object;)LListPage$Badge;	getRowBadge
+M	ListPage	l	(Ljava/lang/Object;)LListPage$RowState;	getRowState
+M	ListPage	m	(III)Z	handleClick
+M	ListPage	m	(Ljava/lang/Object;)Ljava/lang/String;	getRowLabel
+M	ListPage	m	(Ljava/lang/String;Ljava/lang/String;)Z	isActionPending
+M	ListPage	n	(III)V	onContentClicked
+M	ListPage	n	(Ljava/lang/Object;)V	scrollToRow
+M	ListPage	n	(Ljava/lang/String;Ljava/lang/String;)V	setActionPending
+M	ListPage	o	(Ljava/lang/Object;)LListPage$Row;	getRow
+M	LongJump	ek	()LModeSetting;	getModeSetting
+M	LongJump	hf	()LFloatSetting;	getVanillaHeightSetting
+M	LongJump	hg	()LFloatSetting;	getVanillaSpeedSetting
+M	LuaTypeTranslator	c	(Ljava/lang/Object;)Ljava/lang/Object;	cast
+M	MacOSRelauncher	a	(Ljava/lang/Class;[Ljava/lang/String;)V	relaunchIfNeeded
+M	MacOSRelauncher	a	(Ljava/lang/Class;[Ljava/lang/String;Ljava/util/List;)I	relaunch
+M	MacOSRelauncher	sa	()Z	hasFirstThreadArg
+M	MicrosoftAccountData	aW	()Ljava/lang/String;	getRefreshToken
+M	MicrosoftAccountData	aX	()Ljava/lang/String;	getAccessToken
+M	MicrosoftAccountData	k	(Ljava/lang/String;)LMicrosoftAccountData;	setRefreshToken
+M	MicrosoftAccountData	l	(Ljava/lang/String;)LMicrosoftAccountData;	setAccessToken
+M	MicrosoftAuth	a	(LAccountTokens;)LMinecraftAccountProfile;	requestMinecraftProfile
+M	MicrosoftAuth	a	(LAccountTokens;Ljava/lang/String;)V	setProfileName
+M	MicrosoftAuth	a	(LCookieData;)V	loginWithCookie
+M	MicrosoftAuth	a	(LOAuthTokenResponse;Z)LXboxUserTokenResponse;	requestXboxUserToken
+M	MicrosoftAuth	a	(LXboxUserTokenResponse;)LXstsTokenResponse;	requestXstsToken
+M	MicrosoftAuth	a	(Ljava/lang/String;Ljava/lang/String;)LOAuthTokenResponse;	requestOAuthToken
+M	MicrosoftAuth	a	(Ljava/lang/String;Ljava/net/http/HttpResponse;Ljava/lang/String;)Lnet/minecraft/util/Tuple;	followRedirects
+M	MicrosoftAuth	b	(LCookieData;)V	browserCookieLogin
+M	MicrosoftAuth	b	(Ljava/lang/String;Ljava/lang/String;)LMinecraftAccessTokenResponse;	requestMinecraftAccessToken
+M	MicrosoftAuth	b	(Ljava/util/Map;)Ljava/lang/String;	encodeForm
+M	MicrosoftAuth	c	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	extractGroup
+M	MicrosoftAuth	d	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	extractParameter
+M	MicrosoftAuth	h	(I)Z	isErrorStatus
+M	MicrosoftAuth	o	(Ljava/lang/String;)V	requestLiveLogin
+M	MicrosoftAuth	p	(Ljava/lang/String;)LOAuthTokenResponse;	exchangeCode
+M	MicrosoftAuth	q	(Ljava/lang/String;)LOAuthTokenResponse;	refreshAccessToken
+M	MicrosoftAuth	r	(Ljava/lang/String;)Ljava/util/UUID;	parseUuid
+M	MicrosoftAuthGateway	a	(Ljava/util/function/Consumer;)V	loginSilently
+M	MicrosoftAuthGateway	a	(ZLjava/lang/String;Ljava/util/function/Consumer;)V	login
+M	MicrosoftAuthGateway	b	(LAccountTokens;)LMinecraftAccountProfile;	fetchProfile
+M	MicrosoftAuthGateway	b	(LAccountTokens;Ljava/lang/String;)V	setUsername
+M	MicrosoftAuthGateway	bm	()V	startGateway
+M	MicrosoftAuthGateway	bn	()V	registerHandler
+M	MicrosoftAuthGateway	s	(Ljava/lang/String;)LAccountTokens;	parseTokens
+M	MicrosoftAuthenticator	a	(LAccount;LMicrosoftAccountData;)Z	loginWithRefreshToken
+M	MicrosoftAuthenticator	a	(LAccount;Ljava/lang/String;)Z	loginWithAccessToken
+M	MicrosoftAuthenticator	c	(LAccount;)V	authenticate
+M	MinecraftAccessTokenResponse	aX	()Ljava/lang/String;	getAccessToken
+M	MinecraftAccountProfile	aD	()Ljava/lang/String;	getUsername
+M	MinecraftAccountProfile	bL	()Ljava/util/UUID;	getUuid
+M	MinecraftAccountProfile	bM	()LAccountTokens;	getTokens
+M	MinecraftLoginRequest	bq	()Ljava/lang/String;	getIdentityToken
+M	MinecraftLoginRequest	t	(Ljava/lang/String;)LMinecraftLoginRequest;	setIdentityToken
+M	MinecraftProfile	bG	()Ljava/lang/String;	getId
+M	ModAPIException	h	()Ljava/lang/String;	getIdentifier
+M	ModAPIException	i	()LErrorReason;	getReason
+M	ModeSettingWidget	qL	()Z	isVisible
+M	ModelModifier	a	(LArmorRenderEvent;)V	onArmorRender
+M	ModelModifier	a	(LLivingEntityRenderEvent;)V	onLivingEntityRender
+M	ModernOverlay	Ct	()V	updateLayout
+M	ModernOverlay	a	(CI)V	keyTyped
+M	ModernOverlay	b	(III)V	mouseClicked
+M	ModernOverlay	l	(III)V	mouseReleased
+M	ModernOverlayButton	a	(LRenderTask;LRenderTask;LClickGUI;)V	render
+M	ModernOverlayButton	bR	(F)LModernOverlayButton;	x
+M	ModernOverlayButton	bS	(F)LModernOverlayButton;	y
+M	ModernOverlayButton	bT	(F)LModernOverlayButton;	width
+M	ModernOverlayButton	bU	(F)LModernOverlayButton;	height
+M	ModernOverlayButton	q	(FF)Z	isHovered
+M	ModernOverlayButton	qN	()F	getWidth
+M	ModernOverlayButton	qO	()F	getHeight
+M	ModernOverlayConfiguration	Cu	()LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	builder
+M	ModernOverlayConfiguration	Cv	()Ljava/util/function/Supplier;	x
+M	ModernOverlayConfiguration	Cw	()Ljava/util/function/Supplier;	y
+M	ModernOverlayConfiguration	Cx	()LClickGuiScreen;	clickGuiScreen
+M	ModernOverlayConfiguration	Cy	()LModernOverlayContent;	content
+M	ModernOverlayConfiguration	Cz	()Ljava/util/List;	buttons
+M	ModernOverlayConfiguration	bV	()Ljava/lang/String;	description
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	a	(LModernOverlayContent;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setContent
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	b	(LClickGuiScreen;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setClickGuiScreen
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	bV	(Ljava/lang/String;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setTitle
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	bW	(Ljava/lang/String;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setDescription
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	j	(Ljava/util/List;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setButtons
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	q	(Ljava/util/function/Supplier;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setX
+M	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	r	(Ljava/util/function/Supplier;)LModernOverlayConfiguration$ModernOverlayConfigurationBuilder;	setY
+M	ModernOverlayContent	Cx	()LClickGuiScreen;	getScreen
+M	ModernOverlayContent	a	(CI)V	charTyped
+M	ModernOverlayContent	bN	(F)LModernOverlayContent;	setX
+M	ModernOverlayContent	bO	(F)LModernOverlayContent;	setY
+M	ModernOverlayContent	bP	(F)LModernOverlayContent;	setWidth
+M	ModernOverlayContent	bQ	(F)LModernOverlayContent;	setHeight
+M	ModernOverlayContent	c	(LClickGuiScreen;)LModernOverlayContent;	setScreen
+M	ModernOverlayContent	qN	()F	getWidth
+M	ModernOverlayContent	qO	()F	getHeight
+M	ModularListSetting	zf	()Ljava/util/function/Consumer;	getChangeConsumer
+M	ModularListSetting	zg	()Ljava/util/function/Consumer;	getModificationListener
+M	ModularListSetting$a	d	(Ljava/util/function/Consumer;)LModularListSetting$a;	onChange
+M	ModularListSetting$a	e	(Ljava/util/function/Consumer;)LModularListSetting$a;	onValueRequest
+M	ModularListSettingWidget	Be	()V	ensureOptionCount
+M	ModularListSettingWidget	Bf	()V	rebuildOptionAnimations
+M	ModularListSettingWidget	aF	(I)Z	isSelectAllKey
+M	ModularListSettingWidget	o	(FF)V	renderInputField
+M	ModularListSettingWidget	qL	()Z	isVisible
+M	ModuleArgument	cs	()LModuleArgumentBuilder;	builder
+M	ModuleButton	a	(Lorg/lwjgl/util/vector/k;Lorg/lwjgl/util/vector/k;F)Lorg/lwjgl/util/vector/k;	rotateAround
+M	ModuleButton	bD	(F)F	getTextX
+M	ModuleButton	bP	(Ljava/lang/String;)Z	matchesSearch
+M	ModuleButton	yB	()Ljava/util/List;	getSettingComponents
+M	ModuleReference	eb	()V	resolve
+M	ModuleSettingsPage	Bn	()V	reset
+M	ModuleSettingsPage	Bo	()V	refresh
+M	ModuleSettingsPage	Cf	()Z	isHeaderBadgeClickable
+M	ModuleSettingsPage	Cg	()Ljava/lang/String;	getBadgeTooltipTitle
+M	ModuleSettingsPage	Ch	()Ljava/lang/String;	getBadgeTooltipText
+M	ModuleSettingsPage	Ci	()V	updateFilter
+M	ModuleSettingsPage	Cj	()V	renderSections
+M	ModuleSettingsPage	Ck	()V	renderEmptyState
+M	ModuleSettingsPage	Cl	()I	countChangedSettings
+M	ModuleSettingsPage	Cm	()LSettingsSection;	getSection
+M	ModuleSettingsPage	a	(LModuleSettingsPage$Row;)Z	isRowVisible
+M	ModuleSettingsPage	bL	(F)V	layoutChildren
+M	ModuleSettingsPage	bM	(F)V	layoutRows
+M	ModuleSettingsPage	bQ	(Ljava/lang/String;)V	setSearchQuery
+M	ModuleSettingsPage	bR	(Ljava/lang/String;)LSearchResult;	search
+M	ModuleSettingsPage	d	(CI)V	onContentKeyTyped
+M	ModuleSettingsPage	g	(Ljava/util/function/Consumer;)V	forEachVisibleSetting
+M	ModuleSettingsPage	n	(III)V	onContentClicked
+M	ModuleSettingsPage	o	(III)V	onContentReleased
+M	ModuleStorage	a	(LModuleRegistry;)Z	load
+M	ModuleStorage	a	(Ljava/util/Collection;)V	save
+M	ModuleTooltip	Aw	()Ljava/lang/String;	getDescription
+M	ModuleTooltip	Ax	()Z	shouldShow
+M	MoonMinecraft	aL	()V	aL
+M	MoonMinecraft	aM	()V	aM
+M	MoonTargetHudRenderer	a	(FDLHUD;LHUD$ColorMode;II)I	getAnimatedHudColor
+M	MoonTargetHudRenderer	a	(FLHUD;LHUD$ColorMode;II)I	getHudColor
+M	MoonTargetHudRenderer	iO	()V	ensureModules
+M	MoonTargetHudRenderer	rD	()V	drawTargetCard
+M	MoonTargetHudRenderer	rE	()F	getCardWidth
+M	MoonTargetHudRenderer	ry	()V	onRender2D
+M	MsdfFont	a	(LRenderTask;Ljava/lang/String;FFFIZZF)V	renderText
+M	MsdfFont	a	(LRenderTask;Ljava/lang/String;FFFIZZFF)V	renderText
+M	MsdfFont	a	(Ljava/lang/String;F)F	getStringWidth
+M	MsdfFont	b	(Ljava/lang/String;F)F	getStringHeight
+M	MsdfFont	wC	()V	reloadTexture
+M	MsdfFont	wS	()LTextMetrics;	getMetrics
+M	MsdfFont	wT	()LMsdfFontProvider;	getProvider
+M	MsdfFont	wU	()F	getBoldModifier
+M	MsdfFont	wV	()Z	isReloadRequested
+M	MsdfFontProvider	aR	(Ljava/lang/String;)V	load
+M	MsdfFontProvider	xn	()LGlyphProvider;	getGlyphProvider
+M	MsdfFontProvider	xo	()Lnet/minecraft/util/ResourceLocation;	getTexture
+M	MsdfFontProvider	xp	()LFontData;	getFontData
+M	MultiSelectSettingWidget	qL	()Z	isVisible
+M	Nametags	a	(LPostBlurRenderEvent;)V	onPostBlurRender
+M	Nametags	c	(LEntityRenderEvent;)V	onEntityRender
+M	Nametags	eo	()V	ensureThePit
+M	Nametags	j	(Lnet/minecraft/entity/Entity;)Z	isValidTarget
+M	Nametags	oC	()V	updateNametags
+M	Nametags	oD	()I	getTargetFramerate
+M	NoRotate	a	(LTeleportEvent;)V	onTeleport
+M	NoSlowDown	a	(LNoSlowDownEvent;)V	onNoSlowDown
+M	Notification	a	(LRenderTask;LRenderTask;LRenderTask;LRenderTask;LRenderTask;LRenderTask;FZ)V	render
+M	Notification	cH	()Ljava/lang/String;	getMessage
+M	Notification	jX	()F	getVisibleHeight
+M	Notification	rF	()V	show
+M	Notification	rG	()I	getAccentColor
+M	Notification	rH	()F	getContentHeight
+M	Notification	rI	()V	updateWidth
+M	Notification	rJ	()V	updateHeight
+M	Notification	rK	()LNotification$a;	builder
+M	Notification	rL	()LNotificationType;	getType
+M	Notification	rM	()J	getDuration
+M	Notification	rN	()F	getScreenOffset
+M	Notification	rO	()J	getExpirationTime
+M	Notification	rP	()Z	isExpired
+M	Notification	rQ	()Z	isFinished
+M	Notification	rR	()LAnimation;	getAnimation
+M	Notification	rS	()LBlurState;	getBlurState
+M	Notification$a	a	(LNotificationType;)LNotification$a;	type
+M	Notification$a	ar	(Ljava/lang/String;)LNotification$a;	title
+M	Notification$a	as	(Ljava/lang/String;)LNotification$a;	message
+M	Notification$a	j	(J)LNotification$a;	duration
+M	Notification$a	k	(J)LNotification$a;	expirationTime
+M	Notification$a	rT	()LNotification;	build
+M	NotificationManager	a	(LNotification;)V	add
+M	NotificationManager	b	(LNotification;)V	remove
+M	NotificationManager	rW	()Ljava/util/List;	getNotifications
+M	NotificationRenderer	a	(LEffectRenderEvent;)V	onEffectRender
+M	NotificationRenderer	a	(LPostRenderEvent;)V	onPostRender
+M	NotificationRenderer	b	(LHudDrawEvent;)V	onHudDraw
+M	NotificationRenderer$Entry	rU	()V	render
+M	NotificationRenderer$Entry	rV	()V	dispose
+M	OAuthTokenRequest	aW	()Ljava/lang/String;	getRefreshToken
+M	OAuthTokenRequest	bB	()Ljava/lang/String;	toFormUrlEncoded
+M	OAuthTokenRequest	bC	()Ljava/lang/String;	getClientId
+M	OAuthTokenRequest	bD	()Ljava/lang/String;	getGrantType
+M	OAuthTokenRequest	bE	()Ljava/lang/String;	getRedirectUri
+M	OAuthTokenRequest	bF	()Ljava/lang/String;	getScope
+M	OAuthTokenResponse	aW	()Ljava/lang/String;	getRefreshToken
+M	OAuthTokenResponse	aX	()Ljava/lang/String;	getAccessToken
+M	OAuthTokenResponse	q	(Ljava/lang/String;)LOAuthTokenResponse;	setRefreshToken
+M	Overlay	a	(CI)V	keyTyped
+M	Overlay	b	(III)V	mouseClicked
+M	Overlay	l	(III)V	mouseReleased
+M	OverlayRenderEvent	dE	()LOverlayRenderEvent$Phase;	getPhase
+M	PacketErrorHandler	b	(LErrorReason;)V	onError
+M	PacketSniffer	a	(Lnet/minecraft/network/Packet;Ljava/lang/String;Z)V	logPacketWithDetails
+M	PacketSniffer	a	(Lnet/minecraft/network/Packet;Z)V	logPacket
+M	PacketSubscription	a	(LPacketErrorHandler;)V	onError
+M	PacketTranslatorRegistry	a	(Ljava/lang/Class;LPacketTranslator;)V	register
+M	PacketTranslatorRegistry	h	(Ljava/lang/Class;)LPacketTranslator;	getTranslator
+M	Page	Au	()LPageManager;	getPageManager
+M	Page	Bn	()V	reset
+M	Page	Bo	()V	refresh
+M	Page	Bu	()Ljava/lang/String;	getSearchQuery
+M	Page	aG	(I)Z	handleKey
+M	Page	bL	(Ljava/lang/String;)Z	matchesSearch
+M	Page	bQ	(Ljava/lang/String;)V	setSearchQuery
+M	Page	bR	(Ljava/lang/String;)LSearchResult;	search
+M	Page	bV	()Ljava/lang/String;	getDescription
+M	PageManager	Bl	()V	closeSearch
+M	PageManager	Bm	()Z	isAnimating
+M	PageManager	Bn	()V	hidePages
+M	PageManager	Bo	()V	updatePages
+M	PageManager	Bp	()Ljava/util/List;	getPages
+M	PageManager	Bq	()Ljava/util/List;	getSortedPages
+M	PageManager	Br	()LConfigsPage;	getConfigsPage
+M	PageManager	Bs	()LScriptsPage;	getScriptsPage
+M	PageManager	Bt	()Z	isSearchOpen
+M	PageManager	Bu	()Ljava/lang/String;	getSearchQuery
+M	PageManager	Bv	()LPage;	getSelectedPage
+M	PageManager	a	(LPage;)LPageManager;	setSelectedPage
+M	PageManager	a	(Ljava/util/List;F)[F	distributeWidths
+M	PageManager	b	(LSearchResult;)V	openSearchResult
+M	PageManager	bQ	(Ljava/lang/String;)V	setSearchQuery
+M	PageManager	bR	(Ljava/lang/String;)LSearchResult;	search
+M	PageManager	dX	()V	toggleSearch
+M	PageManager	i	(FFF)V	layoutColumns
+M	PageManager	si	()V	reset
+M	PageManager	zV	()V	refreshPageOrder
+M	Panel	Cf	()Z	isHeaderBadgeClickable
+M	Panel	Cg	()Ljava/lang/String;	getBadgeTooltipTitle
+M	Panel	Ch	()Ljava/lang/String;	getBadgeTooltipText
+M	Panel	Da	()LSmoothAnimation;	getHeaderHoverAnimation
+M	Panel	Db	()LSmoothAnimation;	getBadgeHoverAnimation
+M	Panel	Dc	()LAnimation;	getCollapseAnimation
+M	Panel	Dd	()LExpandAnimation;	getExpandAnimation
+M	Panel	De	()I	getScrollOffset
+M	Panel	Df	()Z	isExpanded
+M	Panel	Dg	()F	getDragOffsetX
+M	Panel	Dh	()F	getDragOffsetY
+M	Panel	Di	()F	getLastDragX
+M	Panel	Dj	()F	getLastDragY
+M	Panel	Dk	()J	getHoverStartTime
+M	Panel	Dl	()J	getBadgeHoverStartTime
+M	Panel	Dm	()Z	isTooltipVisible
+M	Panel	Dn	()Z	isBadgeHovered
+M	Panel	Do	()F	getBadgeX
+M	Panel	Dp	()F	getBadgeY
+M	Panel	Dq	()F	getBadgeWidth
+M	Panel	Dr	()F	getBadgeHeight
+M	Panel	Ds	()I	getHoveredX
+M	Panel	Dt	()I	getHoveredY
+M	Panel	Du	()J	getScrollTime
+M	Panel	Dv	()F	getCustomHeight
+M	Panel	Dw	()Z	isSelected
+M	Panel	Dx	()Z	isHovered
+M	Panel	Dy	()LTooltip;	getTooltip
+M	Panel	a	(CI)V	keyTyped
+M	Panel	a	(LTooltip;II)V	showTooltip
+M	Panel	a	(Ljava/lang/String;Ljava/lang/String;II)V	showTooltipText
+M	Panel	aM	(I)I	headerIconColor
+M	Panel	aN	(I)V	scroll
+M	Panel	ao	(Z)V	renderBackground
+M	Panel	ap	(Z)V	setExpanded
+M	Panel	aq	(Z)LPanel;	setSelected
+M	Panel	ar	(Z)LPanel;	setHovered
+M	Panel	b	(III)V	mouseClicked
+M	Panel	bL	(F)V	layoutChildren
+M	Panel	bY	(F)I	separatorColor
+M	Panel	bZ	(F)V	scrollBy
+M	Panel	bk	()I	getAccentColor
+M	Panel	ca	(F)LPanel;	setCustomHeight
+M	Panel	d	(CI)V	onContentKeyTyped
+M	Panel	l	(III)V	mouseReleased
+M	Panel	n	(III)V	onContentClicked
+M	Panel	o	(III)V	onContentReleased
+M	Panel	pi	()Z	isDragging
+M	Panel	r	(FF)V	ensureVisible
+M	Panel	t	(II)V	render
+M	Panel	u	(II)V	renderHighlight
+M	Panel	v	(II)V	mouseDragged
+M	Panel$1	Aw	()Ljava/lang/String;	getDescription
+M	Panel$1	Ax	()Z	shouldShow
+M	Panel$2	Aw	()Ljava/lang/String;	getDescription
+M	Panel$2	Ax	()Z	shouldShow
+M	Phase	fn	()LModeSetting;	getModeSetting
+M	Phase	gM	()LFloatSetting;	getDistanceSetting
+M	Phase	gN	()LBooleanSetting;	getRequireFloorSetting
+M	PingSpoof	a	(LRenderTickEvent;)V	onRenderTick
+M	PingSpoof	f	(J)V	flushDelayed
+M	PitEventTracker	a	(LClientboundPitEventsPacket$PitEvent;)C	getColorCode
+M	PitEventTracker	a	(LShaderType;LFont;)LRenderTask;	createRenderTask
+M	PitEventTracker	a	(Ljava/util/List;Ljava/util/List;)V	collectEvents
+M	PitEventTracker	aq	(Ljava/lang/String;)Ljava/lang/String;	normalizeKey
+M	PitEventTracker	b	(LClientboundPitEventsPacket$PitEvent;)I	getEventColor
+M	PitEventTracker	c	(LClientboundPitEventsPacket$PitEvent;)Ljava/lang/String;	formatEventName
+M	PitEventTracker	e	(LRenderTask;)V	prepare
+M	PitEventTracker	f	(LRenderTask;)V	renderBackground
+M	PitEventTracker	g	(LRenderTask;)V	renderShadow
+M	PitEventTracker	h	(LRenderTask;)V	renderContent
+M	PitEventTracker	i	(J)Ljava/lang/String;	formatDuration
+M	PitEventTracker	qJ	()V	render
+M	PitEventTracker	qK	()LDraggableComponentProperties;	getProperties
+M	PitEventTracker	qL	()Z	isEnabled
+M	PitEventTracker	qZ	()V	updateSize
+M	PitEventTracker	ra	()V	renderBackdrop
+M	PitEventTracker	rb	()V	renderLegacy
+M	PitEventTracker	rc	()Ljava/lang/String;	getStatusText
+M	PitEventTracker	rd	()LClientboundPitEventsPacket;	getPitEventsPacket
+M	PitEventTracker	re	()Z	isModernStyle
+M	PitEventTracker	rf	()V	clearRenderTasks
+M	PitEventTracker	rg	()LFont;	getBoldFont
+M	PitEventTracker	rh	()LFont;	getIconFont
+M	PitEventTracker	ri	()LFont;	getMediumFont
+M	Pointers	a	(Lorg/lwjgl/util/vector/k;Lorg/lwjgl/util/vector/k;F)Lorg/lwjgl/util/vector/k;	rotateAround
+M	Pointers	a	(Lorg/lwjgl/util/vector/l;)Lorg/lwjgl/util/vector/l;	projectToScreen
+M	Pointers	a	(Lorg/lwjgl/util/vector/l;Lorg/lwjgl/util/vector/l;)F	dot
+M	Pointers	b	(Lorg/lwjgl/util/vector/l;)Lorg/lwjgl/util/vector/l;	rotationToVector
+M	Pointers	b	(Lorg/lwjgl/util/vector/l;Lorg/lwjgl/util/vector/l;)Lorg/lwjgl/util/vector/l;	cross
+M	Pointers	c	(Lorg/lwjgl/util/vector/l;)Lorg/lwjgl/util/vector/l;	normalize
+M	Pointers	d	(Lnet/minecraft/entity/EntityLivingBase;)I	healthColor
+M	Pointers	d	(Lorg/lwjgl/util/vector/l;)F	length
+M	Pointers	e	(Lnet/minecraft/entity/EntityLivingBase;)F	smoothedHealth
+M	Pointers	f	(Lnet/minecraft/entity/EntityLivingBase;)I	distanceColor
+M	Pointers	g	(Lnet/minecraft/entity/EntityLivingBase;)F	angleTo
+M	Pointers	j	(Lnet/minecraft/entity/Entity;)Z	isValidTarget
+M	Pointers	oF	()I	getTargetFramerate
+M	ProfileNameRequest	br	()Ljava/lang/String;	getProfileName
+M	Profiler	a	(LDispatcherStats;JJ)V	recordDispatcher
+M	Profiler	a	(LProfilerNode;JIJILjava/util/List;)V	appendSection
+M	Profiler	a	(Ljava/lang/String;LProfilerCounter$Unit;)LProfilerCounter;	counter
+M	Profiler	a	([JJI)D	average
+M	Profiler	aK	()J	nanoTime
+M	Profiler	au	(Ljava/lang/String;)LProfilerSection;	section
+M	Profiler	av	(Ljava/lang/String;)LProfilerSection;	gpuSection
+M	Profiler	aw	(Ljava/lang/String;)LProfilerCounter;	counter
+M	Profiler	ax	(Ljava/lang/String;)LDispatcherStats;	dispatcherStats
+M	Profiler	b	([JJI)J	max
+M	Profiler	c	(LProfilerSection;)LRenderProfiler$Scope;	beginScope
+M	Profiler	o	(J)I	frameIndex
+M	Profiler	pG	()Z	isEnabled
+M	Profiler	si	()V	requestReset
+M	Profiler	su	()Z	isRecording
+M	Profiler	sv	()V	beginFrame
+M	Profiler	sw	()V	endFrame
+M	Profiler	sx	()V	endScope
+M	Profiler	sy	()V	reset
+M	ProfilerCommand	bS	()LCommandExecutionResult;	execute
+M	ProfilerCommand	cu	()LCommandExecutionResult;	dumpProfile
+M	ProfilerCommand	cv	()LCommandExecutionResult;	resetHistory
+M	ProfilerCounter	h	(J)V	add
+M	ProfilerCounter	ss	()V	increment
+M	ProfilerCounter	st	()[J	samples
+M	ProfilerSection	sq	()Z	isGpuEnabled
+M	ProfilerSection	sr	()LRenderProfiler$Scope;	scope
+M	QuadTextureTemplate	vl	()LQuadTextureTemplate$QuadTextureTemplateBuilder;	builder
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aB	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	topLeftX
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aC	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	topLeftY
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aD	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	topRightX
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aE	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	topRightY
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aF	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	bottomRightX
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aG	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	bottomRightY
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aH	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	bottomLeftX
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aI	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	bottomLeftY
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aJ	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	leftU
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aK	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	topV
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aL	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	rightU
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	aM	(F)LQuadTextureTemplate$QuadTextureTemplateBuilder;	bottomV
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	af	(I)LQuadTextureTemplate$QuadTextureTemplateBuilder;	color
+M	QuadTextureTemplate$QuadTextureTemplateBuilder	vm	()LQuadTextureTemplate;	build
+M	Reach	a	(LReachEvent;)V	onReach
+M	Rect	b	(FFFFI)LRect;	create
+M	Rect	qN	()F	width
+M	Rect	qO	()F	height
+M	RefreshRate	p	(J)J	findMonitorForWindow
+M	RefreshRate	ta	()I	getRefreshRate
+M	RefreshRate	tb	()I	getCachedRefreshRate
+M	RefreshRate	tc	()J	getFrameTimeNanos
+M	RefreshRate	td	()I	detectRefreshRate
+M	RenderLayer	pl	()V	prepareLayer
+M	RenderLayer	pn	()V	renderLayer
+M	RenderProfiler	a	(LPostRenderEvent;)V	onPostRender
+M	RenderProfiler	a	(LProfilerReport;)V	renderReport
+M	RenderProfiler	a	(Lnet/minecraft/client/gui/FontRenderer;LProfilerReportFormatter$Table;)I	tableHeight
+M	RenderProfiler	a	(Lnet/minecraft/client/gui/FontRenderer;LProfilerReportFormatter$Table;[I)I	measureTableWidth
+M	RenderProfiler	a	(Lnet/minecraft/client/gui/FontRenderer;LProfilerReportFormatter$Table;[III)I	drawTable
+M	RenderProfiler	a	(Lnet/minecraft/client/gui/FontRenderer;[Ljava/lang/String;[I[IIII)V	drawRow
+M	RenderProfiler	b	(LProfilerReport;)V	drawReport
+M	RenderProfiler	b	(Lnet/minecraft/client/gui/FontRenderer;LProfilerReportFormatter$Table;[I)[I	measureColumnWidths
+M	RenderProfiler	oH	()V	drawOverlay
+M	RenderProfiler	oI	()LBooleanSetting;	getGpuTiming
+M	RenderProfiler	oJ	()LIntegerSetting;	getWindowFrames
+M	RenderProfiler	oK	()LFloatSetting;	getHideBelow
+M	RenderProfiler	oL	()LBooleanSetting;	getShowDispatchers
+M	RenderProfiler	oM	()LBooleanSetting;	getShowCounters
+M	RenderProfiler	oN	()LFloatSetting;	getOverlayScale
+M	RenderProfiler	oO	()Lnet/minecraft/client/shader/Framebuffer;	getFramebuffer
+M	RenderProfiler	oP	()J	getLastUpdate
+M	RenderProfiler	oQ	()Z	hasReport
+M	RenderTask	a	(LDrawCommand;)V	addDrawCommand
+M	RenderTask	a	(LShaderDispatcher;)LRenderTask;	setDispatcher
+M	RenderTask	a	(LUniformBinder;)V	addUniformBinder
+M	RenderTask	te	()V	setup
+M	RenderTask	tf	()LRenderTaskBuilder;	builder
+M	RenderTask	tg	()LRenderTaskState;	getState
+M	RenderTask	th	()LShaderDispatcher;	getDispatcher
+M	RenderTask	ti	()Z	isRendering
+M	RenderTaskBuilder	a	(LBitmapFont;)LRenderTaskBuilder;	bitmapFont
+M	RenderTaskBuilder	b	(LFont;)LRenderTaskBuilder;	font
+M	RenderTaskBuilder	b	(LShaderType;)LRenderTaskBuilder;	shader
+M	RenderTaskBuilder	tj	()LRenderTaskBuilder;	vertexBuffer
+M	RenderTaskBuilder	tk	()LRenderTaskBuilder;	matrices
+M	RenderTaskBuilder	tl	()LRenderTaskBuilder;	pipelineOption
+M	RenderTaskBuilder	tm	()LRenderTask;	build
+M	RenderTaskState	a	(LDrawCommand;)V	addDrawCommand
+M	RenderTaskState	a	(LShaderProgram;)V	applyUniforms
+M	RenderTaskState	a	(LUniformBinder;)V	addUniformBinder
+M	RenderTaskState	a	(LVertexArrayObject;)LRenderTaskState;	setVertexArrayObject
+M	RenderTaskState	a	(LVertexBuffer;)LRenderTaskState;	setVertexBuffer
+M	RenderTaskState	a	(Lorg/lwjgl/util/vector/d;)LRenderTaskState;	setModelViewMatrix
+M	RenderTaskState	ai	(F)V	writeFloat
+M	RenderTaskState	aj	(F)LRenderTaskState;	setWidth
+M	RenderTaskState	ak	(F)LRenderTaskState;	setHeight
+M	RenderTaskState	b	(LBitmapFont;)LRenderTaskState;	setBitmapFont
+M	RenderTaskState	b	(LShaderDispatcher;)V	prepareShader
+M	RenderTaskState	b	(Lorg/lwjgl/util/vector/d;)LRenderTaskState;	setProjectionMatrix
+M	RenderTaskState	c	(LFont;)LRenderTaskState;	setFont
+M	RenderTaskState	c	(LShaderDispatcher;)Z	bindShader
+M	RenderTaskState	c	(Ljava/util/Map;)LRenderTaskState;	setShaderVertexArrays
+M	RenderTaskState	d	(LShaderDispatcher;)LRenderTaskState;	setShaderDispatcher
+M	RenderTaskState	rV	()V	release
+M	RenderTaskState	tA	()Ljava/util/List;	getDrawCommands
+M	RenderTaskState	tB	()Ljava/util/List;	getUniformBinders
+M	RenderTaskState	tC	()LBitmapFont;	getBitmapFont
+M	RenderTaskState	tD	()LFont;	getFont
+M	RenderTaskState	tE	()LVertexBuffer;	getVertexBuffer
+M	RenderTaskState	tF	()LVertexArrayObject;	getVertexArrayObject
+M	RenderTaskState	tG	()LShaderDispatcher;	getShaderDispatcher
+M	RenderTaskState	tH	()Ljava/util/Map;	getShaderVertexArrays
+M	RenderTaskState	tI	()Lorg/lwjgl/util/vector/d;	getModelViewMatrix
+M	RenderTaskState	tJ	()Lorg/lwjgl/util/vector/d;	getProjectionMatrix
+M	RenderTaskState	tK	()I	getVertexDataSize
+M	RenderTaskState	tL	()I	getVertexCount
+M	RenderTaskState	tM	()Z	isCompiled
+M	RenderTaskState	tN	()Z	hasWrittenVertices
+M	RenderTaskState	tO	()Z	isKeepAlive
+M	RenderTaskState	tP	()I	getPrimitiveMode
+M	RenderTaskState	tn	()V	unbindUniforms
+M	RenderTaskState	tp	()V	bindFontTexture
+M	RenderTaskState	tq	()V	endText
+M	RenderTaskState	tr	()V	writeVertices
+M	RenderTaskState	ts	()V	compile
+M	RenderTaskState	tt	()Z	hasBuffers
+M	RenderTaskState	tu	()Z	hasMatrices
+M	RenderTaskState	tv	()Z	hasBitmapFont
+M	RenderTaskState	tw	()Z	hasFont
+M	RenderTaskState	tx	()Z	hasUniformBinders
+M	RenderTaskState	ty	()LVertexWriter;	getVertexWriter
+M	RenderTaskState	tz	()Lorg/lwjgl/util/vector/d;	getTransform
+M	RenderTransform	a	(FFFF)V	setRotation
+M	RenderTransform	aa	(F)V	setScaleZ
+M	RenderTransform	ab	(F)V	setTranslationX
+M	RenderTransform	ac	(F)V	setTranslationY
+M	RenderTransform	ad	(F)V	setTranslationZ
+M	RenderTransform	ae	(F)V	setRotationX
+M	RenderTransform	af	(F)V	setRotationY
+M	RenderTransform	ag	(F)V	setRotationZ
+M	RenderTransform	ah	(F)V	setRotationW
+M	RenderTransform	e	(FFF)V	setScale
+M	RenderTransform	f	(FFF)V	setTranslate
+M	RenderTransform	sI	()V	resetScale
+M	RenderTransform	sJ	()V	resetTranslate
+M	RenderTransform	sK	()V	resetRotation
+M	RenderTransform	sL	()V	resetAlpha
+M	RenderTransform	sM	()Z	isScaled
+M	RenderTransform	sN	()Z	isTranslated
+M	RenderTransform	sO	()Z	isRotated
+M	RenderTransform	sP	()F	getScaleX
+M	RenderTransform	sQ	()F	getScaleY
+M	RenderTransform	sR	()F	getScaleZ
+M	RenderTransform	sS	()F	getTranslationX
+M	RenderTransform	sT	()F	getTranslationY
+M	RenderTransform	sU	()F	getTranslationZ
+M	RenderTransform	sV	()F	getRotationX
+M	RenderTransform	sW	()F	getRotationY
+M	RenderTransform	sX	()F	getRotationZ
+M	RenderTransform	sY	()F	getRotationW
+M	RenderTransform	sZ	()F	getAlpha
+M	RewoundAPI	a	()LRewoundAPI;	getInstance
+M	RewoundAPI	a	(LRewoundMod;)V	setModImplementation
+M	RewoundAPI	a	(LRewoundPacket;)Z	sendPacket
+M	RewoundAPI	a	(Ljava/lang/Class;)V	requirePacket
+M	RewoundAPI	a	(Ljava/lang/Class;LPacketHandler;)V	subscribeDeprecated
+M	RewoundAPI	a	(Ljava/lang/String;LErrorReason;)V	handleError
+M	RewoundAPI	a	(Ljava/lang/String;LRewoundPacketBuffer;)V	handleIncoming
+M	RewoundAPI	a	(Z)V	sendRegistration
+M	RewoundAPI	b	()V	registerDefaultPackets
+M	RewoundAPI	b	(Ljava/lang/Class;LPacketHandler;)LPacketSubscription;	subscribe
+M	RewoundAPI	c	()V	registerVersionedPackets
+M	RewoundAPI	d	()V	registerHelloHandler
+M	RewoundAPI	e	()LRewoundPacketRegistry;	getPacketRegistry
+M	RewoundAPI$a	a	(LErrorReason;)V	handleError
+M	RewoundAPI$a	a	(LPacketErrorHandler;)V	onError
+M	RewoundChannel	a	(LPacketEvent;)V	onPacketReceive
+M	RewoundChannel	a	(LRewoundPacket;)Z	send
+M	RewoundChannel	a	(Ljava/lang/String;Lio/netty/buffer/ByteBuf;)V	handlePacket
+M	RewoundChannel	b	(LTickEvent;)V	onTick
+M	RewoundChannel	f	()V	onRegistered
+M	RewoundChannel	g	()Z	isAvailable
+M	RewoundChannel	xQ	()Z	isRewoundServer
+M	RewoundChannel	xR	()LClientboundPitEventsPacket;	getPitEvents
+M	RewoundMod	a	(LRewoundPacket;)Z	send
+M	RewoundMod	f	()V	onRegistered
+M	RewoundMod	g	()Z	isAvailable
+M	RewoundPacket	a	(LRewoundPacketBuffer;)V	write
+M	RewoundPacket	h	()Ljava/lang/String;	getRegistryName
+M	RewoundPacketBuffer	a	(D)LRewoundPacketBuffer;	writeDouble
+M	RewoundPacketBuffer	a	(J)LRewoundPacketBuffer;	writeLong
+M	RewoundPacketBuffer	a	(Ljava/lang/Object;Ljava/util/function/BiConsumer;)LRewoundPacketBuffer;	writeNullable
+M	RewoundPacketBuffer	a	(Ljava/lang/String;I)LRewoundPacketBuffer;	writeString
+M	RewoundPacketBuffer	a	(Ljava/util/Optional;Ljava/util/function/BiConsumer;)LRewoundPacketBuffer;	writeOptional
+M	RewoundPacketBuffer	a	(Ljava/util/UUID;)LRewoundPacketBuffer;	writeUUID
+M	RewoundPacketBuffer	a	(Ljava/util/function/Function;)Ljava/util/Optional;	readOptional
+M	RewoundPacketBuffer	aa	()I	readVarInt
+M	RewoundPacketBuffer	ab	()Ljava/lang/String;	readString
+M	RewoundPacketBuffer	ac	()Ljava/util/UUID;	readUUID
+M	RewoundPacketBuffer	ad	()V	skipReadableBytes
+M	RewoundPacketBuffer	b	(I)LRewoundPacketBuffer;	writeVarInt
+M	RewoundPacketBuffer	b	(Ljava/util/function/Function;)Ljava/lang/Object;	readNullable
+M	RewoundPacketBuffer	c	(I)Ljava/lang/String;	readString
+M	RewoundPacketBuffer	c	(Z)LRewoundPacketBuffer;	writeBoolean
+M	RewoundPacketBuffer	g	(Ljava/lang/String;)LRewoundPacketBuffer;	writeString
+M	RewoundPacketRegistry	a	(Ljava/lang/String;ILjava/lang/Class;Ljava/util/function/Function;Ljava/lang/Class;Ljava/util/function/Function;)V	register
+M	RewoundPacketRegistry	a	(Ljava/util/Set;)Ljava/util/Map;	versionMapFor
+M	RewoundPacketRegistry	b	(Ljava/lang/Class;)Ljava/lang/String;	nameFor
+M	RewoundPacketRegistry	b	(Ljava/lang/String;)LRewoundPacketRegistry$RegistrationBuilder;	registrationBuilder
+M	RewoundPacketRegistry	b	(Ljava/lang/String;LRewoundPacketBuffer;)LClientboundRewoundPacket;	createClientbound
+M	RewoundPacketRegistry	c	(Ljava/lang/String;)LRewoundPacketRegistry$Registration;	registration
+M	RewoundPacketRegistry	c	(Ljava/lang/String;LRewoundPacketBuffer;)LRewoundPacket;	createServerbound
+M	RewoundPacketRegistry	d	(Ljava/lang/String;)Z	contains
+M	RewoundPacketRegistry	j	()Ljava/util/Collection;	allRegistrations
+M	RewoundPacketRegistry	k	()Ljava/util/Set;	packetNames
+M	RewoundPacketRegistry	l	()Ljava/util/Set;	clientboundPacketNames
+M	RewoundPacketRegistry	m	()Ljava/util/Set;	serverboundPacketNames
+M	RewoundPacketRegistry$Registration	n	()I	getVersion
+M	RewoundPacketRegistry$Registration	o	()Ljava/lang/Class;	getClientboundClass
+M	RewoundPacketRegistry$Registration	p	()Ljava/lang/Class;	getServerboundClass
+M	RewoundPacketRegistry$RegistrationBuilder	a	(ILjava/lang/Class;Ljava/util/function/Function;)LRewoundPacketRegistry$RegistrationBuilder;	versionedClientbound
+M	RewoundPacketRegistry$RegistrationBuilder	a	(Ljava/lang/Class;Ljava/util/function/Function;)LRewoundPacketRegistry$RegistrationBuilder;	clientbound
+M	RewoundPacketRegistry$RegistrationBuilder	b	(Ljava/lang/Class;Ljava/util/function/Function;)LRewoundPacketRegistry$RegistrationBuilder;	serverbound
+M	RewoundPacketRegistry$RegistrationBuilder	q	()V	register
+M	RoundedOutline	a	(FFFFFFI)LRoundedOutline;	create
+M	RoundedRect	a	(FFFFFI)LRoundedRect;	of
+M	SafeWalk	a	(LSafeWalkEvent;)V	onSafeWalk
+M	ScaffoldWalk	a	(LAuraCheckEvent;)V	onAuraCheck
+M	ScaffoldWalk	a	(LClientTickEvent;)V	onClientTick
+M	ScaffoldWalk	a	(LCurrentItemEvent;)V	onCurrentItem
+M	ScaffoldWalk	a	(LCurrentSlotEvent;)V	onCurrentSlot
+M	ScaffoldWalk	a	(LInputMoveEvent;)V	onInputMove
+M	ScaffoldWalk	a	(LRotationEvent;)V	onRotation
+M	ScaffoldWalk	a	(LSafeWalkEvent;)V	onSafeWalkX
+M	ScaffoldWalk	a	(LSlotChangeEvent;)V	onSlotChange
+M	ScaffoldWalk	a	(LStrafeEvent;)V	onStrafe
+M	ScaffoldWalk	eA	()LBooleanSetting;	getCorrectMovement
+M	ScaffoldWalk	eJ	()LSettingGroup;	getRotationSettings
+M	ScaffoldWalk	ez	()LBooleanSetting;	getRotate
+M	ScaffoldWalk	fL	()LKillAura;	getKillAura
+M	ScaffoldWalk	hK	()I	randomSneakDuration
+M	ScaffoldWalk	hL	()Z	isAuraActive
+M	ScaffoldWalk	hM	()Z	hasAuraTarget
+M	ScaffoldWalk	hN	()I	findSwordSlot
+M	ScaffoldWalk	hO	()V	switchToPlacementSlot
+M	ScaffoldWalk	hP	()Z	isPlacementRequired
+M	ScaffoldWalk	hQ	()Z	needsBlock
+M	ScaffoldWalk	hR	()Z	hasGroundBelow
+M	ScaffoldWalk	hS	()LEnumSetting;	getEdgeDetection
+M	ScaffoldWalk	hT	()LFloatSetting;	getEdgeBoxSize
+M	ScaffoldWalk	hU	()LFloatSetting;	getSearchRadius
+M	ScaffoldWalk	hV	()LBooleanSetting;	getSwitchToBlock
+M	ScaffoldWalk	hW	()LBooleanSetting;	getSwitchSilently
+M	ScaffoldWalk	hX	()LSettingGroup;	getGeneralSettings
+M	ScaffoldWalk	hY	()LBooleanSetting;	getTower
+M	ScaffoldWalk	hZ	()LEnumSetting;	getTowerMode
+M	ScaffoldWalk	iA	()LBooleanSetting;	getUseSensitivity
+M	ScaffoldWalk	iB	()LIntegerSetting;	getRotationSpeed
+M	ScaffoldWalk	iC	()LEnumSetting;	getRotationMode
+M	ScaffoldWalk	iD	()LScaffoldRotationController;	getRotationController
+M	ScaffoldWalk	iE	()LScaffoldBlockSearch;	getBlockSearch
+M	ScaffoldWalk	iF	()LScaffoldBlockInteractor;	getBlockInteractor
+M	ScaffoldWalk	iG	()Z	isRotationPending
+M	ScaffoldWalk	iH	()I	getPreviousSlot
+M	ScaffoldWalk	iI	()D	getPlacementY
+M	ScaffoldWalk	iJ	()Z	isBreezlyLeft
+M	ScaffoldWalk	iK	()I	getBreezlyTicks
+M	ScaffoldWalk	iL	()LScaffoldSneakController;	getSneakController
+M	ScaffoldWalk	iM	()Z	isPlacing
+M	ScaffoldWalk	ia	()LBooleanSetting;	getAllowSprinting
+M	ScaffoldWalk	ib	()LEnumSetting;	getSprintMode
+M	ScaffoldWalk	ic	()LBooleanSetting;	getHypixelSlowSprint
+M	ScaffoldWalk	ie	()LBooleanSetting;	getKeepY
+M	ScaffoldWalk	ig	()LIntegerSetting;	getBreezlyDelay
+M	ScaffoldWalk	ih	()LEnumSetting;	getSafeWalkMode
+M	ScaffoldWalk	ii	()LBooleanSetting;	getLimitMovementSpeed
+M	ScaffoldWalk	ij	()LFloatSetting;	getSpeedLimit
+M	ScaffoldWalk	ik	()LMultiSelectSetting;	getSneakFeatures
+M	ScaffoldWalk	il	()LIntegerSetting;	getMinSneakDuration
+M	ScaffoldWalk	im	()LIntegerSetting;	getMaxSneakDuration
+M	ScaffoldWalk	io	()LFloatSetting;	getSneakActivationDistance
+M	ScaffoldWalk	ip	()LBooleanSetting;	getSwingAfterPlace
+M	ScaffoldWalk	iq	()LBooleanSetting;	getRaytrace
+M	ScaffoldWalk	ir	()LIntegerSetting;	getMissClickChance
+M	ScaffoldWalk	it	()LSettingGroup;	getPlacementSettings
+M	ScaffoldWalk	iu	()LSettingGroup;	getMovementSettings
+M	ScaffoldWalk	iv	()LSettingGroup;	getSneakSettings
+M	ScaffoldWalk	iw	()LBooleanSetting;	getBackOnStart
+M	ScaffoldWalk	ix	()LBooleanSetting;	getKeepRotation
+M	ScaffoldWalk	iy	()LBooleanSetting;	getOnlyRotateIfRequired
+M	ScaffoldWalk	iz	()LBooleanSetting;	getMiddlePoint
+M	ScaffoldWalk	v	(Z)LScaffoldWalk;	setRotationPending
+M	Script	aW	(Ljava/lang/String;)LScript;	setSource
+M	Script	aX	(Ljava/lang/String;)LScript;	setError
+M	Script	aj	(Z)LScript;	setEnabled
+M	Script	pG	()Z	isEnabled
+M	Script	xS	()Ljava/util/List;	getModules
+M	Script	xT	()Ljava/lang/String;	getSource
+M	Script	xU	()Ljava/lang/String;	getError
+M	ScriptCommand	a	(LScript;)V	loadScript
+M	ScriptCommand	b	(LScript;)V	unloadScript
+M	ScriptCommand	bS	()LCommandExecutionResult;	execute
+M	ScriptEngine	a	(Lorg/luaj/vm2/Globals;)V	initGlobals
+M	ScriptEngine	c	(LScript;)V	runScript
+M	ScriptEngine	xV	()Lorg/luaj/vm2/LuaValue;	enumsTable
+M	ScriptEngine	xW	()Lorg/luaj/vm2/LuaValue;	typesTable
+M	ScriptEngine	xX	()Lorg/luaj/vm2/LuaTable;	templateTable
+M	ScriptEngine	xY	()Lorg/luaj/vm2/LuaTable;	outlinedRoundedRectTable
+M	ScriptEngine	xZ	()Lorg/luaj/vm2/LuaTable;	gradientTable
+M	ScriptEngine	ya	()Lorg/luaj/vm2/LuaTable;	rectTable
+M	ScriptEngine	yb	()Lorg/luaj/vm2/LuaTable;	roundedRectTable
+M	ScriptEngine	yc	()Lorg/luaj/vm2/LuaTable;	textTable
+M	ScriptEngine	yd	()Lorg/luaj/vm2/LuaTable;	triangleTable
+M	ScriptEngine	ye	()Lorg/luaj/vm2/LuaTable;	vec2fTable
+M	ScriptEngine	yf	()Lorg/luaj/vm2/LuaTable;	vec3dTable
+M	ScriptEngine	yg	()Lorg/luaj/vm2/LuaTable;	vec3fTable
+M	ScriptEngine	yh	()Lorg/luaj/vm2/LuaTable;	vec3iTable
+M	ScriptEntry	bb	(Ljava/lang/String;)LScriptEntry;	setName
+M	ScriptEntry	bc	(Ljava/lang/String;)LScriptEntry;	setScriptPath
+M	ScriptEntry	yp	()Ljava/lang/String;	getScriptPath
+M	ScriptManager	a	(Ljava/io/File;Z)V	init
+M	ScriptManager	aY	(Ljava/lang/String;)V	removeScript
+M	ScriptManager	aZ	(Ljava/lang/String;)LScript;	loadScript
+M	ScriptManager	ba	(Ljava/lang/String;)LScript;	getScript
+M	ScriptManager	cD	()Ljava/io/File;	getDirectory
+M	ScriptManager	cz	()V	reload
+M	ScriptManager	d	(LScript;)Ljava/io/File;	getScriptFile
+M	ScriptManager	e	(LScript;)V	enableScript
+M	ScriptManager	f	(LScript;)V	disableScript
+M	ScriptManager	g	(LScript;)V	reloadScript
+M	ScriptManager	h	(LScript;)V	loadScriptSource
+M	ScriptManager	yi	()V	saveEnabledScripts
+M	ScriptManager	yj	()Ljava/util/List;	getScripts
+M	ScriptManager	yk	()V	refreshClickGui
+M	ScriptManager	yl	()LScriptEngine;	getEngine
+M	ScriptManager	ym	()Ljava/util/Map;	getScriptMap
+M	ScriptManager	yn	()Ljava/io/File;	getStateFile
+M	ScriptModule	a	(LMoveEvent;)V	onMove
+M	ScriptModule	a	(LPacketEvent;)V	onPacket
+M	ScriptModule	a	(LUpdateEvent;)V	onUpdate
+M	ScriptModule	a	(LWorldRenderEvent;)V	onWorldRender
+M	ScriptModule	a	(Ljava/lang/String;Lorg/luaj/vm2/LuaTable;)V	runCallbackWithTable
+M	ScriptModule	b	(LOverlayRenderEvent;)V	onOverlayRender
+M	ScriptModule	b	(LTickEvent;)V	onTick
+M	ScriptModule	bd	(Ljava/lang/String;)V	runCallback
+M	ScriptModule	c	(LEffectRenderEvent;)V	onEffectRender
+M	ScriptModule	c	(Ljava/lang/Object;)Ljava/lang/Object;	cast
+M	ScriptModule	j	(LScript;)LScriptModule;	setScript
+M	ScriptModule	yq	()Ljava/util/Map;	getCallbacks
+M	ScriptModule	yr	()Lorg/luaj/vm2/LuaTable;	getGlobals
+M	ScriptModule	ys	()LScript;	getScript
+M	ScriptStore	g	(Ljava/util/List;)LScriptStore;	setScripts
+M	ScriptStore	yj	()Ljava/util/List;	getScripts
+M	ScriptsPage	Cd	()J	getLoadedCount
+M	ScriptsPage	Ce	()LScriptManager;	getScriptManager
+M	ScriptsPage	a	(LScript;FF)V	layoutButtons
+M	ScriptsPage	a	(LScript;FFFIIILStencilUniforms;)V	renderExpandedContent
+M	ScriptsPage	a	(LScript;III)V	onRowContentClick
+M	ScriptsPage	bR	(Ljava/lang/String;)LSearchResult;	search
+M	ScriptsPage	e	(LScript;)Ljava/lang/String;	getContextLabel
+M	ScriptsPage	f	(LScript;)Ljava/lang/String;	getActionLabel
+M	ScriptsPage	h	(LScript;)V	onRowEnterPress
+M	ScriptsPage	i	(LScript;)V	onRowLeftClick
+M	ScriptsPage	j	(LScript;)F	getRowExpansionHeight
+M	ScriptsPage	k	(LScript;)LListPage$Badge;	getRowBadge
+M	ScriptsPage	l	(LScript;)LListPage$RowState;	getRowState
+M	ScriptsPage	m	(LScript;)Ljava/lang/String;	getRowLabel
+M	ScriptsPage	s	(LScript;)V	toggleScript
+M	ScriptsPage	t	(LScript;)V	reloadScript
+M	ScriptsPage	u	(LScript;)Ljava/util/List;	getErrorLines
+M	ScriptsPage	v	(LScript;)[LButton;	getActionButtons
+M	SdfShadow	a	(LSdfShadow$Pass;LBlendState;LProfilerSection;Ljava/lang/Runnable;)V	renderPass
+M	SdfShadow	a	(Ljava/lang/Runnable;)V	runGuarded
+M	SdfShadow	a	(Lnet/minecraft/client/shader/Framebuffer;FFLjava/lang/Runnable;)V	render
+M	SdfShadow	b	(Lnet/minecraft/client/shader/Framebuffer;FFLjava/lang/Runnable;)V	renderInternal
+M	SdfShadow	bl	(F)F	computeRadius
+M	SdfShadow	bm	(F)F	computeSpread
+M	SdfShadow	e	(LShaderDispatcher;)LShaderDispatcher;	resolveDispatcher
+M	SdfShadow	xM	()F	getRadius
+M	SdfShadow	xN	()F	getSpread
+M	SdfShadow	xO	()V	restoreBlendState
+M	ServerboundRegisterPacket	a	(LRewoundPacketBuffer;)V	write
+M	ServerboundRegisterPacket	b	(LRewoundPacketBuffer;)Z	read
+M	SessionInformation	a	(FDLHUD;LHUD$ColorMode;II)I	getAnimatedHudColor
+M	SessionInformation	a	(FLHUD;LHUD$ColorMode;II)I	getHudColor
+M	SessionInformation	a	(IIFFFF)Z	isHovered
+M	SessionInformation	a	(LHudRenderEvent;)V	onHudRender
+M	SessionInformation	a	(LServerJoinEvent;)V	onServerJoin
+M	SessionInformation	ai	(Ljava/lang/String;)V	processChatMessage
+M	SessionInformation	iN	()Ljava/io/File;	getSessionDirectory
+M	SessionInformation	iO	()V	ensureModules
+M	SessionInformation	iP	()Lnet/minecraft/util/Tuple;	getMousePosition
+M	SettingComponent	Bg	()F	getExpandProgress
+M	SettingComponent	Bh	()Z	isExpanded
+M	SettingComponent	Bi	()F	getPreferredHeight
+M	SettingComponent	Bj	()LSettingTooltip;	getTooltip
+M	SettingComponent	a	(FFII)V	renderTooltipIcon
+M	SettingComponent	a	(IFF)I	getHighlightColor
+M	SettingComponent	a	(LRenderTask;FFFFFF)V	renderSelectionBackground
+M	SettingComponent	a	(LSettingTooltip;)LSettingComponent;	setTooltip
+M	SettingComponent	a	(Lorg/lwjgl/util/vector/k;Lorg/lwjgl/util/vector/k;F)Lorg/lwjgl/util/vector/k;	rotatePoint
+M	SettingComponent	b	(IIFFFF)F	animateHover
+M	SettingComponent	b	(LRenderTask;FFFI)V	renderTriangle
+M	SettingComponent	c	(Ljava/lang/Object;)Ljava/lang/Object;	castOrNull
+M	SettingComponent	jy	()V	updateHeight
+M	SettingComponent	p	(FF)I	getAccentBlendColor
+M	SettingComponent	qL	()Z	isVisible
+M	SettingGroupWidget	qL	()Z	isVisible
+M	SettingTooltip	Ax	()Z	shouldShow
+M	SettingWidgetFactory	a	(LExpandable;LSetting;FFF)LSettingComponent;	create
+M	Settings	zm	()LThemeSection;	getTheme
+M	Settings	zn	()LEffectsSection;	getEffects
+M	Settings	zo	()LGeneralSection;	getGeneral
+M	Settings	zp	()LInventorySection;	getInventory
+M	Settings	zs	()LGlobalSettings;	getGlobalSettings
+M	SettingsMigrator	a	(LGlobalSettings;Lcom/google/gson/JsonArray;Z)V	migrate
+M	SettingsMigrator	a	(LGlobalSettings;Ljava/lang/String;Lcom/google/gson/JsonObject;Z)V	migrateSetting
+M	SettingsMigrator	b	(Lcom/google/gson/JsonElement;)Z	isString
+M	SettingsMigrator	c	(Lcom/google/gson/JsonElement;)Z	isBoolean
+M	SettingsSection	a	(LSetting;)Ljava/lang/String;	getHeading
+M	SettingsSection	a	(LSetting;Ljava/lang/String;)V	setHeading
+M	SettingsSection	b	(Lcom/google/gson/JsonArray;)V	loadJsonArray
+M	SettingsSection	bG	()Ljava/lang/String;	getId
+M	SettingsSection	bL	(Ljava/lang/String;)Z	matchesSearch
+M	SettingsSection	bV	()Ljava/lang/String;	getDescription
+M	SettingsSection	si	()V	resetDefaults
+M	SettingsSection	zG	()Z	isModified
+M	SettingsSection	zH	()Lcom/google/gson/JsonArray;	getSettingsJson
+M	SettingsSection	zI	()Ljava/util/Map;	getDefaults
+M	SettingsSection	zJ	()Ljava/util/Map;	getHeadings
+M	ShaderDefinition	uZ	()LShaderDefinition$Builder;	builder
+M	ShaderDefinition	va	()Ljava/lang/Class;	getCommandClass
+M	ShaderDefinition	vb	()Ljava/lang/String;	getAttributes
+M	ShaderDefinition	vc	()Ljava/lang/String;	getFragment
+M	ShaderDefinition	vd	()Ljava/lang/String;	getVertex
+M	ShaderDefinition	ve	()I	getMode
+M	ShaderDefinition	vf	()Z	isOptionalBuffer
+M	ShaderDefinition$Builder	aI	(Ljava/lang/String;)LShaderDefinition$Builder;	setAttributes
+M	ShaderDefinition$Builder	aJ	(Ljava/lang/String;)LShaderDefinition$Builder;	setFragment
+M	ShaderDefinition$Builder	aK	(Ljava/lang/String;)LShaderDefinition$Builder;	setVertex
+M	ShaderDefinition$Builder	ad	(I)LShaderDefinition$Builder;	setMode
+M	ShaderDefinition$Builder	g	(Ljava/lang/Class;)LShaderDefinition$Builder;	setCommandClass
+M	ShaderDefinition$Builder	vg	()LShaderDefinition;	build
+M	ShaderDispatcher	a	(LRenderTaskState;)V	writeQuadVertices
+M	ShaderDispatcher	tX	()LShaderProgram;	getShaderProgram
+M	ShaderDispatcher	te	()V	initialize
+M	ShaderDispatcher	uO	()V	createBuffers
+M	ShaderDispatcher	uP	()Ljava/nio/FloatBuffer;	getModelViewBuffer
+M	ShaderDispatcher	uQ	()Ljava/nio/FloatBuffer;	getProjectionBuffer
+M	ShaderDispatcher	uR	()LVertexArrayObject;	getVertexArrayObject
+M	ShaderDispatcher	uS	()LVertexBuffer;	getVertexBuffer
+M	ShaderDispatcher	uT	()LAttributeSet;	getAttributeSet
+M	ShaderDispatcher	uU	()LDispatcherStats;	getStats
+M	ShaderDispatcher	uV	()LUniform;	getModelViewUniform
+M	ShaderDispatcher	uW	()LUniform;	getProjectionUniform
+M	ShaderProgram	a	(Ljava/lang/String;ILjava/lang/String;)I	compileShader
+M	ShaderProgram	aS	(Ljava/lang/String;)Ljava/lang/String;	loadShaderSource
+M	ShaderProgram	aT	(Ljava/lang/String;)Ljava/lang/String;	resolveIncludes
+M	ShaderProgram	aU	(Ljava/lang/String;)Ljava/lang/String;	resolveInclude
+M	ShaderProgram	xH	()V	use
+M	ShaderProgram	xI	()I	getProgramId
+M	ShaderRegistry	c	(LShaderType;)LShaderDispatcher;	getDispatcher
+M	ShaderRegistry	vh	()V	registerDefaults
+M	ShadowRenderer	b	(Ljava/util/function/Consumer;)LShadowRenderer;	callback
+M	ShadowRenderer	pJ	()V	invalidate
+M	ShadowRenderer	pK	()V	onShadowRendered
+M	ShadowRenderer	pL	()Ljava/util/function/Consumer;	getCallback
+M	ShadowRenderer	pM	()Z	isDirty
+M	ShadowRenderer	pN	()J	getRenderCount
+M	ShadowRenderer	pn	()V	renderLayer
+M	SmoothAnimation	Ex	()F	getFrameScale
+M	SmoothAnimation	Ey	()F	getValue
+M	SmoothAnimation	a	(FFD)D	lerp
+M	SmoothAnimation	bK	(F)V	setValue
+M	SmoothAnimation	d	(FD)V	update
+M	Speed	fn	()LModeSetting;	getModeSetting
+M	Speed	hg	()LFloatSetting;	getVanillaSpeedSetting
+M	Speed	hh	()LBooleanSetting;	getLowerJumpMotionSetting
+M	Speed	hi	()LBooleanSetting;	getWdDamageBoostSetting
+M	Speed	hj	()LFloatSetting;	getWdDamageBoostAmountSetting
+M	Speed	hk	()LEnumSetting;	getVerusModeSetting
+M	Speed	hl	()LBooleanSetting;	getStrafeFastSetting
+M	Speed	hm	()LBooleanSetting;	getHurtTimeBoostSetting
+M	Speed	hn	()LFloatSetting;	getHurtTimeBoostAmountSetting
+M	Speed	ho	()LBooleanSetting;	getUniversoDamageBoostSetting
+M	Speed	hp	()LFloatSetting;	getUniversoDamageBoostAmountSetting
+M	Speed	hq	()LBooleanSetting;	getVanillaJumpSetting
+M	Speed	hr	()LBooleanSetting;	getOldNcpDamageBoostSetting
+M	Speed	hs	()LFloatSetting;	getOldNcpDamageBoostStrengthSetting
+M	Sprint	ht	()LBooleanSetting;	getOmni
+M	Sprint	hu	()LBooleanSetting;	getNoPackets
+M	Start	a	([Ljava/lang/Object;[Ljava/lang/Object;)[Ljava/lang/Object;	concatArrays
+M	StencilUniforms	d	(FFFF)LStencilUniforms;	of
+M	StencilUniforms	j	(FF)V	apply
+M	StencilUniforms	xz	()V	reset
+M	StencilUtil	Ev	()V	clear
+M	StencilUtil	aB	(Z)V	beginMask
+M	StencilUtil	aC	(Z)V	endMask
+M	SteppedShapeTemplate	a	(LVertexWriter;FFFF)V	writeVertex
+M	SteppedShapeTemplate	vj	()LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	builder
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	aA	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setSpread
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	aa	(Z)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setHasNext
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ae	(I)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setColor
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	an	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setLeft
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ao	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setTop
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ap	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setRight
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	aq	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setBottom
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ar	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setPrevLeft
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	as	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setPrevRight
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	at	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setNextLeft
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	au	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setNextRight
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	av	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setTopLeftRadius
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	aw	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setTopRightRadius
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ax	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setBottomLeftRadius
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	ay	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setBottomRightRadius
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	az	(F)LSteppedShapeTemplate$SteppedShapeTemplateBuilder;	setThickness
+M	SteppedShapeTemplate$SteppedShapeTemplateBuilder	vk	()LSteppedShapeTemplate;	build
+M	StorageEsp	lQ	()LBooleanSetting;	getGlow
+M	StorageEsp	ll	()LBooleanSetting;	getTwoD
+M	StorageEsp	lm	()LBooleanSetting;	getTwoDBoxEnabled
+M	StorageEsp	lo	()LBooleanSetting;	getTwoDBoxInfill
+M	StorageEsp	lp	()LBooleanSetting;	getTwoDBoxCornered
+M	StorageEsp	lq	()LFloatSetting;	getTwoDBoxCorneredCornerFactor
+M	StorageEsp	lr	()LBooleanSetting;	getTwoDBoxCorneredRelative
+M	StorageEsp	ls	()LSettingGroup;	getBoxSettings
+M	StorageEsp	mA	()LSettingGroup;	getBoxSettings2
+M	StorageEsp	mg	()LBooleanSetting;	getOutline
+M	StorageEsp	mr	()LSettingGroup;	getColorSettings
+M	StorageEsp	ms	()LBooleanSetting;	getBox
+M	StorageEsp	mt	()LColorSetting;	getBoxNormColor
+M	StorageEsp	mw	()LFloatSetting;	getBoxOpacity
+M	StorageEsp	mx	()LBooleanSetting;	getBoxOutline
+M	StorageEsp	oR	()LColorSetting;	getTwoDBoxNormColor
+M	StorageEsp	oS	()LColorSetting;	getTwoDBoxRedColor
+M	StorageEsp	oT	()LColorSetting;	getTwoDBoxEndColor
+M	StorageEsp	oU	()LColorSetting;	getGlowNormColor
+M	StorageEsp	oV	()LColorSetting;	getGlowRedColor
+M	StorageEsp	oW	()LColorSetting;	getGlowEndColor
+M	StorageEsp	oX	()LColorSetting;	getBoxRedColor
+M	StorageEsp	oY	()LColorSetting;	getBoxEndColor
+M	StorageEsp	oZ	()LSettingGroup;	getColorSettings2
+M	StringArgument	ct	()LStringArgumentBuilder;	builder
+M	StringSettingWidget	aF	(I)Z	isSelectAllShortcut
+M	StringSettingWidget	qL	()Z	isVisible
+M	Target	a	(Lnet/minecraft/entity/player/EntityPlayer;)Z	matches
+M	TargetCommand	bS	()LCommandExecutionResult;	execute
+M	TargetHud	a	(IIFFFF)Z	isMouseOver
+M	TargetHud	a	(LHudRenderEvent;)V	onHudRender
+M	TargetHud	a	(LRender2DEvent;)V	onRender2D
+M	TargetHud	aH	()LEffectsManager;	getEffectsManager
+M	TargetHud	eo	()V	ensureEffectsManager
+M	TargetHud	iP	()Lnet/minecraft/util/Tuple;	getMousePosition
+M	TargetHud	ke	()LFloatSetting;	getXSetting
+M	TargetHud	kf	()LFloatSetting;	getYSetting
+M	TargetHud	pa	()LTargetHudRenderer;	getRenderer
+M	TargetHud	pb	()LEnumSetting;	getDesignSetting
+M	TargetHud	pc	()LBooleanSetting;	getSyncWithModuleListSetting
+M	TargetHud	pd	()LColorSetting;	getMoonColorSetting
+M	TargetHud	pe	()LBooleanSetting;	getBlurAnimationSetting
+M	TargetHud	pf	()F	getDragOffsetX
+M	TargetHud	pg	()F	getDragOffsetY
+M	TargetHud	ph	()Z	isHovered
+M	TargetHud	pi	()Z	isDragging
+M	TargetHudRenderer	a	(FFIFFLnet/minecraft/entity/EntityLivingBase;)V	renderEntity
+M	TargetHudRenderer	a	(LTargetHud;)LTargetHudRenderer;	setTargetHud
+M	TargetHudRenderer	b	(LKillAura;)LTargetHudRenderer;	setKillAura
+M	TargetHudRenderer	eo	()V	initKillAura
+M	TargetHudRenderer	fL	()LKillAura;	getKillAura
+M	TargetHudRenderer	rA	()Z	isVisible
+M	TargetHudRenderer	rB	()LTargetHud;	getTargetHud
+M	TargetHudRenderer	rC	()LBlurTransition$a;	getBlurTransition
+M	TargetHudRenderer	ry	()V	onRender2D
+M	TargetHudRenderer	rz	()Lnet/minecraft/entity/player/EntityPlayer;	getTargetPlayer
+M	TargetStore	a	([LTarget;)LTargetStore;	setTargets
+M	TargetStore	b	(Ljava/lang/Object;)Z	canEqual
+M	TargetStore	zN	()[LTarget;	getTargets
+M	TargetStrafe	a	(FILnet/minecraft/entity/EntityLivingBase;)V	generatePoints
+M	TargetStrafe	a	(LMovementInputEvent;)V	onMovementInput
+M	TargetStrafe	a	(Lnet/minecraft/util/Vec3;)Z	isPointValid
+M	TargetStrafe	b	(Lnet/minecraft/util/Vec3;)Z	isObstructed
+M	TargetStrafe	c	(Ljava/util/List;)LTargetStrafePoint;	findNextPoint
+M	TargetStrafe	c	(Lnet/minecraft/util/Vec3;)F	getYawTo
+M	TargetStrafe	d	(Ljava/util/List;)LTargetStrafePoint;	findClosestPoint
+M	TargetStrafe	eo	()V	ensureKillAura
+M	Teams	d	(Lnet/minecraft/entity/player/EntityPlayer;)Z	isSameTeam
+M	Teams	e	(Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/util/EnumChatFormatting;	getChatColor
+M	TextField	a	(III)V	render
+M	TextField	aO	(I)LTextField;	maxLength
+M	TextField	aw	(Z)V	setFocused
+M	TextField	ax	(Z)LTextField;	focused
+M	TextField	ay	(Z)LTextField;	invalid
+M	TextField	az	(Z)LTextField;	clearable
+M	TextField	bZ	(Ljava/lang/String;)V	appendText
+M	TextField	ca	(Ljava/lang/String;)LTextField;	text
+M	TextField	cb	(Ljava/lang/String;)LTextField;	placeholder
+M	TextField	cc	(Ljava/lang/String;)LTextField;	icon
+M	TextField	cn	(F)LTextField;	x
+M	TextField	co	(F)LTextField;	y
+M	TextField	cp	(F)LTextField;	width
+M	TextField	cq	(F)LTextField;	height
+M	TextField	e	(CI)Z	keyTyped
+M	TextField	g	(FFFF)LTextField;	setBounds
+M	TextField	q	(III)Z	mouseClicked
+M	TextMetrics	aN	(Ljava/lang/String;)F	width
+M	TextMetrics	aO	(Ljava/lang/String;)F	height
+M	TextMetrics	wp	()F	lineHeight
+M	TextUtil	a	(LFont;F)F	getHeight
+M	TextUtil	a	(LFont;FF)F	centerY
+M	TextUtil	a	(LFont;Ljava/lang/String;FF)F	centerYForText
+M	TextUtil	a	(LMsdfFont;C)LBounds;	glyphBounds
+M	TextUtil	a	(LMsdfFont;FFFF)F	computeCenterY
+M	ThePit	a	(LCurrentItemEvent;)V	onCurrentItem
+M	ThePit	a	(LPitItemContext;)V	selectItem
+M	ThePit	b	(LPitItemContext;)V	useItem
+M	ThePit	iV	()V	resetState
+M	ThePit	iW	()Z	isUseKeyDown
+M	ThePit	iX	()Ljava/util/Set;	findUsableItems
+M	ThePit	iY	()LBooleanSetting;	getHideRewoundBots
+M	ThePit	q	(D)Ljava/lang/String;	formatNumber
+M	ThePit	w	(Z)V	setUseKeyPressed
+M	ThePit$ExpressionParser	iZ	()V	advance
+M	ThePit$ExpressionParser	ja	()D	parse
+M	ThePit$ExpressionParser	jb	()D	parseAdditive
+M	ThePit$ExpressionParser	jc	()D	parseMultiplicative
+M	ThePit$ExpressionParser	jd	()D	parsePower
+M	ThePit$ExpressionParser	je	()D	parseUnary
+M	ThePit$ExpressionParser	jf	()D	parsePrimary
+M	ThePit$ExpressionParser	u	(I)Z	match
+M	ThemeSection	zK	()I	getAccentColor
+M	ThemeSection	zL	()LColorSetting;	getAccent
+M	Tickbase	ek	()LModeSetting;	getMode
+M	Tickbase	el	()LIntegerSetting;	getDelayTicks
+M	Tickbase	gz	()LIntegerSetting;	getMaxTicks
+M	Timer	ek	()LModeSetting;	getMode
+M	Timer	jg	()LFloatSetting;	getSpeed
+M	Timer	jh	()LFloatSetting;	getChargeSpeed
+M	Timer	ji	()LBooleanSetting;	getTickDelay
+M	Timer	jj	()LFloatSetting;	getTicks
+M	Timer	jk	()LBooleanSetting;	getBalanceOverlay
+M	Timer	jl	()LBooleanSetting;	getColorfulBackground
+M	ToggleCommand	bS	()LCommandExecutionResult;	execute
+M	Tooltip	Aw	()Ljava/lang/String;	getDescription
+M	Tooltip	Ax	()Z	shouldShow
+M	Tooltip	a	(Ljava/lang/String;Ljava/lang/String;IIF)V	drawTooltip
+M	TooltipRequest	zO	()V	show
+M	Trajectories	a	(LPostBlurRenderEvent;)V	onPostBlurRender
+M	Trajectories	a	(Lnet/minecraft/item/Item;)D	getGravity
+M	Trajectories	a	(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;)F	getProjectileVelocity
+M	Trajectories	a	(Lnet/minecraft/util/Vector3d;Lnet/minecraft/util/Vector3d;FLnet/minecraft/util/Vector3d;)Lnet/minecraft/util/Vector3d;	rotateAroundAxis
+M	Trajectories	b	(Lnet/minecraft/item/Item;)Z	isProjectile
+M	Uniform	a	(ZLjava/nio/FloatBuffer;)V	setMatrix4
+M	Uniform	a	([F)V	setFloatArray
+M	Uniform	ai	(Z)V	setBoolean
+M	Uniform	at	(I)V	setInt
+M	Uniform	au	(I)LUniform;	withLocation
+M	Uniform	bk	(F)V	set1f
+M	Uniform	e	(FFFF)V	set4f
+M	Uniform	k	(FF)V	set2f
+M	Uniform	tU	()V	link
+M	Uniform	uc	()I	getLocation
+M	Uniform	xJ	()LUniform$UniformBuilder;	builder
+M	Uniform	xK	()Ljava/util/function/Supplier;	getShaderSupplier
+M	Uniform$UniformBuilder	aV	(Ljava/lang/String;)LUniform$UniformBuilder;	name
+M	Uniform$UniformBuilder	av	(I)LUniform$UniformBuilder;	location
+M	Uniform$UniformBuilder	b	(Ljava/util/function/Supplier;)LUniform$UniformBuilder;	shader
+M	Uniform$UniformBuilder	xL	()LUniform;	build
+M	UniformBinder	e	(LShaderProgram;)LUniformBinder;	setShader
+M	UniformBinder	j	(FF)V	apply
+M	UniformBinder	xz	()V	reset
+M	VClipCommand	bS	()LCommandExecutionResult;	execute
+M	VersionedClientboundPacket	a	(LRewoundPacketBuffer;)V	write
+M	VersionedClientboundPacket	b	(LRewoundPacketBuffer;)Z	read
+M	VersionedClientboundPacket	t	()I	getProtocolVersion
+M	VersionedPacket	a	(LRewoundPacketBuffer;)V	write
+M	VersionedPacket	b	(LRewoundPacketBuffer;)Z	read
+M	VersionedPacket	n	()I	getVersion
+M	VersionedServerboundPacket	a	(LRewoundPacketBuffer;)V	write
+M	VersionedServerboundPacket	b	(LRewoundPacketBuffer;)Z	read
+M	VertexBuffer	a	(IJI)V	allocate
+M	VertexBuffer	a	(IJLVertexWriter;)V	upload
+M	VertexBuffer	aw	(I)V	bind
+M	VertexBuffer	rV	()V	dispose
+M	VertexBuffer	sH	()I	getBufferId
+M	VertexWriter	a	(DDD)LVertexWriter;	position3d
+M	VertexWriter	aa	(I)LVertexWriter;	pushColor
+M	VertexWriter	ab	(I)LVertexWriter;	setOffset
+M	VertexWriter	ac	(I)LVertexWriter;	setCapacity
+M	VertexWriter	al	(F)LVertexWriter;	pushFloat
+M	VertexWriter	am	(F)LVertexWriter;	writeFloat
+M	VertexWriter	b	(FFFF)LVertexWriter;	position2Scaled
+M	VertexWriter	c	(FFFF)LVertexWriter;	vec4
+M	VertexWriter	h	(FF)LVertexWriter;	position2
+M	VertexWriter	h	(FFF)LVertexWriter;	position3
+M	VertexWriter	i	(FF)LVertexWriter;	vec2
+M	VertexWriter	q	(J)LVertexWriter;	setPointer
+M	VertexWriter	uF	()V	grow
+M	VertexWriter	uG	()V	free
+M	VertexWriter	uH	()J	getPointer
+M	VertexWriter	uI	()I	getOffset
+M	WTap	fn	()LModeSetting;	getMode
+M	WTap	fo	()LBooleanSetting;	getDoublePacket
+M	WTap	fp	()LEnumSetting;	getTapTiming
+M	WTap	fq	()LIntegerSetting;	getTickDelay
+M	WTap	fr	()LBooleanSetting;	getRandomizeDelay
+M	WTap	fs	()LIntegerSetting;	getRandomizeAmount
+M	WTapBlatant	a	(LPacketEvent;)V	onPacket
+M	XboxAuthRequest	a	(LXboxAuthRequest$Properties;)LXboxAuthRequest;	setProperties
+M	XboxAuthRequest	bs	()LXboxAuthRequest$Properties;	getProperties
+M	XboxAuthRequest	bt	()Ljava/lang/String;	getRelyingParty
+M	XboxAuthRequest	bu	()Ljava/lang/String;	getTokenType
+M	XboxAuthRequest	u	(Ljava/lang/String;)LXboxAuthRequest;	setRelyingParty
+M	XboxAuthRequest	v	(Ljava/lang/String;)LXboxAuthRequest;	setTokenType
+M	XboxAuthRequest$Properties	bv	()Ljava/lang/String;	getAuthMethod
+M	XboxAuthRequest$Properties	bw	()Ljava/lang/String;	getSiteName
+M	XboxAuthRequest$Properties	bx	()Ljava/lang/String;	getRpsTicket
+M	XboxAuthRequest$Properties	w	(Ljava/lang/String;)LXboxAuthRequest$Properties;	setAuthMethod
+M	XboxUserTokenResponse	bH	()Ljava/lang/String;	getToken
+M	XstsAuthRequest	a	(LXstsAuthRequest$Properties;)LXstsAuthRequest;	setProperties
+M	XstsAuthRequest	bt	()Ljava/lang/String;	getRelyingParty
+M	XstsAuthRequest	bu	()Ljava/lang/String;	getTokenType
+M	XstsAuthRequest	by	()LXstsAuthRequest$Properties;	getProperties
+M	XstsAuthRequest$Properties	a	([Ljava/lang/String;)LXstsAuthRequest$Properties;	userTokens
+M	XstsAuthRequest$Properties	bA	()Ljava/lang/String;	getSandboxId
+M	XstsAuthRequest$Properties	bz	()[Ljava/lang/String;	getUserTokens
+M	XstsTokenResponse	a	(LXstsTokenResponse$DisplayClaims;)LXstsTokenResponse;	setDisplayClaims
+M	XstsTokenResponse	bH	()Ljava/lang/String;	getToken
+M	XstsTokenResponse	bI	()LXstsTokenResponse$DisplayClaims;	getDisplayClaims
+M	XstsTokenResponse$DisplayClaims	a	([LXstsTokenResponse$DisplayClaims$Xui;)LXstsTokenResponse$DisplayClaims;	xui
+M	XstsTokenResponse$DisplayClaims	bJ	()[LXstsTokenResponse$DisplayClaims$Xui;	getXui
+M	XstsTokenResponse$DisplayClaims$Xui	bK	()Ljava/lang/String;	getUhs
+F	Account	bi	gson
+F	Account	bj	logger
+F	AccountDialog	bo	dialogWidth
+F	AccountDialog	bp	padding
+F	AccountDialog	bq	fieldHeight
+F	AccountDialog	br	buttonHeight
+F	AccountDialog	bs	buttonGap
+F	AccountDialog	bt	sectionGap
+F	AccountLoginManager	bl	microsoftAuthGateway
+F	AccountLoginManager	bm	minecraft
+F	AccountLoginManager	bn	profileUrl
+F	AccountManagerScreen	bA	rowHeight
+F	AccountManagerScreen	bB	buttonHeight
+F	AccountManagerScreen	bC	doubleClickDelay
+F	AccountManagerScreen	bD	clearConfirmDelay
+F	AccountManagerScreen	bE	listGap
+F	AccountManagerScreen	bu	outerPadding
+F	AccountManagerScreen	bv	maxPanelWidth
+F	AccountManagerScreen	bw	cornerRadius
+F	AccountManagerScreen	bx	headerHeight
+F	AccountManagerScreen	by	searchRowHeight
+F	AccountManagerScreen	bz	controlHeight
+F	AccountStorage	bk	fileName
+F	AntiBot	eu	maxAgeMillis
+F	AntiBot	ev	checks
+F	AntiBot	ew	entityIds
+F	AntiBot	ex	stopwatch
+F	AntiFireball	gz	degreesPerRadian
+F	AntiFireball	kY	hitEntities
+F	AutoClicker	eE	clickInterval
+F	AutoClicker	eF	lastDelay
+F	AutoClicker	eG	clickDelay
+F	AutoClicker	eH	previousDelay
+F	AutoClicker	eI	resampleStopwatch
+F	AutoClicker	eJ	resampleInterval
+F	AutoClicker	eK	baseCps
+F	AutoClicker	eL	lastCps
+F	AutoClicker	eM	targetEntity
+F	AutoPlay	kZ	chatQueue
+F	AutoTool	la	hotbarStartSlot
+F	AutoTool	lb	hotbarEndSlot
+F	AutoTool	ld	minedBlockPos
+F	AutoTool	le	restorePending
+F	AutoTool	lf	noSlot
+F	AutoTool	lg	previousSlot
+F	Backtrack	hA	lastQueuePosition
+F	Backtrack	hB	fakePlayer
+F	Backtrack	hC	currentDelay
+F	Backtrack	hD	pendingFlush
+F	Backtrack	hE	lastAttackTime
+F	Backtrack	hF	ignoredPackets
+F	Backtrack	hj	fakeEntityId
+F	Backtrack	hk	packetTypeOther
+F	Backtrack	hl	packetTypeRelativeMove
+F	Backtrack	hm	packetTypeTeleport
+F	Backtrack	hv	lock
+F	Backtrack	hw	queue
+F	Backtrack	hx	serverPosition
+F	Backtrack	hy	lastFlush
+F	Backtrack	hz	attackPosition
+F	Backtrack$QueuedPacket	hG	timestamp
+F	Backtrack$QueuedPacket	hH	type
+F	Backtrack$QueuedPacket	hI	packet
+F	Backtrack$QueuedPacket	hJ	position
+F	BasicTargetHudRenderer	Ah	fadeAnimation
+F	BasicTargetHudRenderer	Ai	healthAnimation
+F	BasicTargetHudRenderer	Aj	previousTarget
+F	BasicTargetHudRenderer	Ak	target
+F	BasicTargetHudRenderer	Al	transitionDelay
+F	BasicTargetHudRenderer	Am	lastTargetChange
+F	BasicTargetHudRenderer	An	blurActive
+F	BasicTargetHudRenderer	bg	effectsManager
+F	BasicTargetHudRenderer	pr	hud
+F	BedBreaker	jS	digTicks
+F	BedBreaker	lA	packetTicks
+F	BedBreaker	lB	barAnimation
+F	BedBreaker	lC	progressAnimation
+F	BedBreaker	lq	bedPos
+F	BedBreaker	lr	blockAbovePos
+F	BedBreaker	ls	hasBlockAbove
+F	BedBreaker	lt	breakingAbove
+F	BedBreaker	lu	breakProgress
+F	BedBreaker	lv	breakingPos
+F	BedBreaker	lw	rotatePending
+F	BedBreaker	lx	rotationTarget
+F	BedBreaker	ly	startedDigging
+F	BedBreaker	lz	packetBreaking
+F	BezierSetting	ch	curveStart
+F	BezierSetting	ci	curveEnd
+F	BezierSettingWidget	Sz	animation
+F	BindCommand	cr	moduleArgument
+F	BindCommand	cs	keyArgument
+F	BindCommand	ct	actionArgument
+F	BindableManager	bT	bindables
+F	Blink	hQ	serverState
+F	Blink	hR	targetPlayer
+F	Blink	hS	rangeTracker
+F	Blink	hT	packetQueue
+F	Blink	hU	currentDelay
+F	Blink	hy	lastFlushTime
+F	BlockPosM$1$1	aOn	currentPos
+F	BlurRenderer	bg	effectsManager
+F	BlurRenderer	ua	pendingRedraw
+F	BlurRenderer	vA	fps
+F	BlurRenderer	vB	lastFpsUpdate
+F	BlurRenderer	vC	esp
+F	BlurRenderer	vk	blurSection
+F	BlurRenderer	vl	depthCopySection
+F	BlurRenderer	vm	maskSection
+F	BlurRenderer	vn	fogBlurSection
+F	BlurRenderer	vo	espSection
+F	BlurRenderer	vp	compositeSection
+F	BlurRenderer	vq	redrawCounter
+F	BlurRenderer	vr	maskFramebuffer
+F	BlurRenderer	vs	kawaseBlur
+F	BlurRenderer	vt	radius
+F	BlurRenderer	vu	iterations
+F	BlurRenderer	vv	frameLimiter
+F	BlurRenderer	vw	effectThread
+F	BlurRenderer	vx	outputFramebuffer
+F	BlurRenderer	vy	depthFramebuffer
+F	BlurRenderer	vz	framesThisSecond
+F	BlurTransition	wA	minProgress
+F	BlurTransition	wB	maxProgress
+F	BlurTransition	wC	blurRadius
+F	BlurTransition	wD	basePadding
+F	BlurTransition	wE	paddingAlignment
+F	BlurTransition	wF	blurOffset
+F	BlurTransition	wG	blendState
+F	BlurTransition	wH	profiler
+F	BlurTransition	wI	captureProfiler
+F	BlurTransition	wJ	compositeProfiler
+F	BlurTransition	wK	captureCounter
+F	BlurTransition	wL	cacheHitCounter
+F	BlurTransition	wM	capturing
+F	BlurTransition	wx	durationMs
+F	BlurTransition	wy	minecraft
+F	BlurTransition	wz	maxScale
+F	BlurTransition$a	oC	active
+F	BlurTransition$a	wN	state
+F	BlurTransition$a	wO	progress
+F	BlurTransition$a	wP	lastUpdate
+F	BlurTransition$a	wQ	changed
+F	BooleanSettingWidget	Ss	lastValue
+F	Button	pp	icon
+F	Camera	pJ	widgetsTexture
+F	Camera	pK	textureScale
+F	Camera	qh	hudFramebuffer
+F	Camera	qi	hudFramePending
+F	Camera	qj	hudDirty
+F	Camera	qk	hudTextureTask
+F	Camera	ql	hotbarTask
+F	Camera	qm	lastHotbarSlot
+F	ClickGUI	qn	clickGuiScreen
+F	ClickGuiBlur	Rt	maxRadius
+F	ClickGuiBlur	Ru	blendState
+F	ClickGuiBlur	Rv	radiusScale
+F	ClickGuiBlur	Rw	sceneFramebuffer
+F	ClickGuiBlur	Rx	captureFramebuffer
+F	ClickGuiBlur	Ry	kawaseBlur
+F	ClickGuiBlur	Rz	previousFramebuffer
+F	ClickGuiLayer	vW	nextRenderTime
+F	ClickGuiLayer	wm	dirty
+F	ClickGuiScreen	Qq	profilerSection
+F	ClickGuiScreen	Qr	shadowRadius
+F	ClickGuiScreen	Qs	shadowRenderer
+F	ClickGuiScreen	Qt	effectShadowRenderer
+F	ClickGuiScreen	Qu	shortAnimationDuration
+F	ClickGuiScreen	Qv	longAnimationDuration
+F	ClickGuiScreen	Qw	openAnimation
+F	ClickGuiScreen	Qx	blurAnimation
+F	ClickGuiScreen	Qy	clickGuiBlur
+F	ClickGuiScreen	Qz	gameGrayscale
+F	ClickGuiScreen	Ra	closing
+F	ClickGuiScreen	Rb	renderingEffects
+F	ClickGuiScreen	Rc	initialized
+F	ClickGuiScreen	Rd	tooltipRequest
+F	ClickGuiScreen	Re	overlay
+F	ClickGuiScreen	Rf	typing
+F	ClickGuiScreen	Rg	searchInput
+F	ClickGuiScreen	Rh	moduleSearchText
+F	ClickGuiScreen	Ri	pageSearchText
+F	ClickGuiScreen	Rj	lastSearchBarX
+F	ClickGuiScreen	Rk	lastSearchBarY
+F	ClickGuiScreen	Rl	pageManager
+F	ClickGuiScreen	Rm	searchResult
+F	ClickGuiScreen	Rn	settingsButtonHoverStart
+F	ClickGuiScreen	Ro	middleMouseDown
+F	ClickGuiScreen	Rp	lastEffectsUpdate
+F	ClickGuiScreen	bg	effectsManager
+F	ClientInitializer	aG	logger
+F	ClientboundGameFinishPacket	aa	packetId
+F	ClientboundGameFinishPacket	ab	outcome
+F	ClientboundGameFinishPacket	ac	secondsPlayed
+F	ClientboundGameRejoinPacket	ad	protocolVersion
+F	ClientboundGameStartPacket	ae	packetVersion
+F	ClientboundLocationPacket	af	protocolVersion
+F	ClientboundLocationPacket	ag	serverType
+F	ClientboundLocationPacket	ah	lobbyName
+F	ClientboundPitEventsPacket	ai	packetVersion
+F	ClientboundPitEventsPacket	aj	currentEvent
+F	ClientboundPitEventsPacket	ak	upcomingEvents
+F	ClientboundPitEventsPacket$PitEvent	al	major
+F	ColorSetting$a	Pa	setting
+F	ColorSettingWidget	St	expanded
+F	ColorSettingWidget	Ta	defaultAlpha
+F	ColorSettingWidget	Tb	texture
+F	ColorSettingWidget	Tc	setting
+F	ColorSettingWidget	Td	expandAnimation
+F	ColorSettingWidget	Te	copyAnimation
+F	ColorSettingWidget	Tf	pasteAnimation
+F	ColorSettingWidget	Tg	draggingSaturation
+F	ColorSettingWidget	Th	draggingHue
+F	ColorSettingWidget	Ti	brightness
+F	ColorSettingWidget	Tj	lastColor
+F	ColorSettingWidget	Tk	hue
+F	ColorSettingWidget	Tl	lastCopyTime
+F	Command	mc	minecraft
+F	CommandArgument	ce	type
+F	CommandArgument	cf	required
+F	CommandArgumentBuilder	cb	argument
+F	CommandCompleter	cd	commands
+F	CommandCompleter	cn	commandPrefix
+F	CommandCompleter	co	lastSuggestion
+F	CommandCompleter	cp	suggestionFound
+F	CommandCompleter	cq	lastMessage
+F	CommandExecutionResult	ca	success
+F	CommandExecutionResult	cb	argument
+F	CommandExecutionResult	cc	info
+F	CommandExecutionResult$a	ca	success
+F	CommandExecutionResult$a	cb	argument
+F	CommandExecutionResult$a	cc	info
+F	CommandHandler	cl	commandPrefix
+F	CommandHandler	cm	commands
+F	ConfigCommand	cu	actionArgument
+F	ConfigCommand	cv	nameArgument
+F	ConfigsPage	Vp	headerHeight
+F	ConfigsPage	Vq	rowHeight
+F	ConfigsPage	Vr	nameField
+F	ConfigsPage	Vs	saveButton
+F	ConfigsPage	Vt	rowActionsCache
+F	ConfigsPage$RowActions	Vu	loadButton
+F	ConfigsPage$RowActions	Vv	overwriteButton
+F	ConfigsPage$RowActions	Vw	deleteButton
+F	CookieFileParser	bS	logger
+F	CustomMinecraft	bg	effectsManager
+F	CustomMinecraft	dx	scoreObjective
+F	CustomMinecraft	qA	chatRenderTask
+F	CustomMinecraft	qB	chatBackgroundTask
+F	CustomMinecraft	qC	chatOverlayTask
+F	CustomMinecraft	qD	lastVisibleChatLines
+F	CustomMinecraft	qE	visibleChatLines
+F	CustomMinecraft	qF	lastScoreboardX
+F	CustomMinecraft	qG	lastScoreboardY
+F	CustomMinecraft	qH	scoreboardX
+F	CustomMinecraft	qI	scoreboardY
+F	CustomMinecraft	qz	needsUpdate
+F	DraggableComponent	yC	mc
+F	DraggableComponent	yD	gson
+F	DraggableComponent	yE	name
+F	DraggableComponent	yF	hud
+F	DraggableComponent	yG	width
+F	DraggableComponent	yH	height
+F	DraggableComponent	yI	contentX
+F	DraggableComponent	yJ	contentY
+F	DraggableComponentProperties	yK	disableBackground
+F	DraggableComponentProperties	yL	disableTitle
+F	DraggableComponentProperties$DraggableComponentPropertiesBuilder	yK	disableBackground
+F	DraggableComponentProperties$DraggableComponentPropertiesBuilder	yL	disableTitle
+F	DrawCommand	Ew	VERTEX_COUNT
+F	ESP	qJ	bitmapFont
+F	ESP	sb	thePit
+F	EffectBackdrop	vE	minecraft
+F	EffectBackdrop	vF	profilerSection
+F	EffectBackdrop	vG	blurFramebuffer
+F	EffectBackdrop	vH	shadowFramebuffer
+F	EffectBackdrop	vI	blurFrame
+F	EffectBackdrop	vJ	shadowFrame
+F	EffectBackdrop	vK	shadowRadius
+F	EffectBackdrop	vL	shadowStrength
+F	EffectRenderEvent	cQ	darkBackground
+F	EffectsManager	vM	mc
+F	EffectsManager	vN	effectsProfiler
+F	EffectsManager	vO	preBlurProfiler
+F	EffectsManager	vP	espProfiler
+F	EffectsManager	vQ	effectsSection
+F	EffectsManager	vR	blurRenderer
+F	EffectsManager	vS	shadowRenderer
+F	EffectsManager	vT	hudLayer
+F	EffectsManager	vU	secretFogging
+F	EnumArgument	cg	aliases
+F	EnumSetting$a	Pc	setting
+F	EnumSettingWidget	St	expanded
+F	EnumSettingWidget	Uh	rowHeight
+F	EnumSettingWidget	Ui	headerHeight
+F	EnumSettingWidget	Uj	expandAnimation
+F	EnumSettingWidget	Uk	valueAnimations
+F	EnumSettingWidget	Ul	hoverAnimation
+F	EnumSettingWidget	Um	hoverFadeAnimation
+F	EnumSettingWidget	Un	setting
+F	ExpandAnimation	Ve	expandOvershoot
+F	ExpandAnimation	Vf	collapseOvershoot
+F	ExpandAnimation	Vg	from
+F	ExpandAnimation	Vh	target
+F	ExpandAnimation	Vi	delay
+F	ExpandAnimation	Vj	velocity
+F	FloatArgument	ch	min
+F	FloatArgument	ci	max
+F	FloatSetting	Pd	rawValue
+F	FloatSetting	Pf	minBound
+F	FloatSetting$a	Pg	setting
+F	FontLibrary	Lj	fontFunctions
+F	FrameLimiter	vV	nanosPerSecond
+F	FrameLimiter	vW	nextFrameTime
+F	FrameLimiter	vX	initialized
+F	FrameLimiter	vY	sleepAverage
+F	FrameLimiter	vZ	yieldAverage
+F	FrameLimiter$Average	vu	index
+F	FrameLimiter$Average	wa	samples
+F	FrameLimiter$Average	wb	maxAverageNanos
+F	FrameLimiter$Average	wc	decayFactor
+F	FriendCommand	cw	action
+F	FriendCommand	cx	name
+F	FriendCommand	cy	alias
+F	GameBlur	Qn	iterations
+F	GameBlur	Qo	kawaseBlur
+F	GameBlur	Qp	framebuffer
+F	GameGrayscale	Rs	framebuffer
+F	GlobalSettings	Px	settingsFileName
+F	GlobalSettings	Py	modulesFileName
+F	GlobalSettings	Pz	gson
+F	Glyph	Ja	kerning
+F	Glyph	Jb	glyphData
+F	Glyph	Jc	texV0
+F	Glyph	Jd	texU0
+F	Glyph	Je	texV1
+F	Glyph	Jf	texU1
+F	Glyph	Jg	glyphWidth
+F	Glyph	Jh	glyphHeight
+F	Glyph	Ji	ascent
+F	GlyphProvider	Jv	logger
+F	GlyphProvider	Jw	random
+F	GlyphProvider	Jx	glyphs
+F	GlyphProvider	Jy	fontProvider
+F	GlyphProvider	Jz	name
+F	GradientUniforms	Ka	requiredUniforms
+F	GradientUniforms	Kb	color1
+F	GradientUniforms	Kc	color2
+F	GradientUniforms	Kd	alpha
+F	GradientUniforms	Ke	timeOffset
+F	GradientUniforms	Kf	rainbow
+F	GrayscaleShader	Hh	shaderDefinition
+F	GuiColors	Sa	dangerColor
+F	GuiColors	Sb	lightTextColor
+F	GuiColors	Sc	mutedTextColor
+F	GuiColors	Sd	darkTextColor
+F	GuiColors	Se	dangerBackground
+F	GuiColors	Sf	highlightAlpha
+F	GuiColors	Sg	baseAlpha
+F	GuiComponent	Yv	mc
+F	GuiComponent	Yw	cachedX
+F	GuiComponent	Yx	cachedY
+F	GuiComponent	Yy	cachedWidth
+F	GuiComponent	Yz	cachedHeight
+F	GuiComponent	bg	effectsManager
+F	GuiMove	lX	movementKeys
+F	HClipCommand	cA	distanceArgument
+F	HUD	pA	moduleListComponent
+F	HUD	qA	fontTask
+F	HUD	qB	rectTask
+F	HUD	qC	backdropTask
+F	HUD	sd	rebuildProfiler
+F	HUD	se	componentsProfiler
+F	HUD	sf	dirty
+F	HUD	tA	components
+F	HUD	tq	backdropSteppedTask
+F	HUD	tr	roundedTask
+F	HUD	ts	steppedTask
+F	HUD	tt	textTask
+F	HUD	tu	panelTask
+F	HUD	tv	iconTask
+F	HUD	tw	outlineTask
+F	HUD	tx	backdrop
+F	HUD	ty	rebuildCount
+F	HUD	tz	draggableComponents
+F	HideCommand	cz	moduleArgument
+F	HudColors	pr	hud
+F	HudComponent	yM	minecraft
+F	HudElementDragger	Aa	hud
+F	HudElementDragger	Ab	draggedComponent
+F	HudElementDragger	Ac	dragOffsetX
+F	HudElementDragger	Ad	dragOffsetY
+F	HudElementDragger	nP	effectsManager
+F	HudElementDragger	zZ	components
+F	HudInfo	pr	hud
+F	HudInfo	zK	lineHeight
+F	HudLayer	vA	currentFps
+F	HudLayer	vB	lastFpsReset
+F	HudLayer	vW	nextFrameNanos
+F	HudLayer	vz	redrawsThisSecond
+F	HudLayer	wd	layerProfiler
+F	HudLayer	we	redrawProfiler
+F	HudLayer	wf	compositeProfiler
+F	HudLayer	wg	directProfiler
+F	HudLayer	wh	redrawCounter
+F	HudLayer	wi	mc
+F	HudLayer	wk	effectsSection
+F	HudLayer	wl	framebuffer
+F	HudLayer	wm	redrawRequested
+F	HudModuleList	pr	hud
+F	HudModuleList	zB	lineGap
+F	HudModuleList	zC	modules
+F	HudModuleList	zD	removedModules
+F	HudModuleList	zE	moduleColors
+F	HudModuleList	zF	lastUpdate
+F	HudPotionEffects	pr	hud
+F	HudPotionEffects	tv	textureTask
+F	HudPotionEffects	zL	iconTexture
+F	HudPotionEffects	zM	textureScale
+F	HudPotionEffects	zN	iconSize
+F	HudPotionEffects	zO	activeEffects
+F	HudPotionEffects	zP	sortedPotions
+F	HudWatermark	bg	effectsManager
+F	HudWatermark	pr	hud
+F	HudWatermark	zQ	shadowOffsetX
+F	HudWatermark	zR	shadowOffsetY
+F	HudWatermark	zS	smallTextSize
+F	HudWatermark	zT	textSize
+F	HudWatermark	zU	logoTexture
+F	HudWatermark	zV	textureInitialized
+F	ImmediateRenderLibrary	Lo	functions
+F	IndividualModuleColorPredicate	pB	hud
+F	IndividualModuleColorResetListener	pA	moduleList
+F	IndividualModuleColorResetListener	pz	hud
+F	IntegerSetting	Pd	floatValue
+F	IntegerSetting$a	Pj	setting
+F	InventoryLayoutOverlay	Ra	closing
+F	InventoryLayoutOverlay	Wm	resetConfirmUntil
+F	InventoryLayoutOverlay	Wx	gridColumns
+F	InventoryLayoutOverlay	Wy	gridRows
+F	InventoryLayoutOverlay	Wz	panelPadding
+F	InventoryLayoutOverlay	Xa	dragStartY
+F	InventoryLayoutOverlay	Xb	lastMouseY
+F	InventoryLayoutSetting$a	Pm	slotKeys
+F	InventoryLayoutSetting$a	Pn	slotValues
+F	InventoryLayoutSetting$a	Po	changeListener
+F	InventoryLayoutSettingWidget	Tm	slotCount
+F	InventoryLayoutSettingWidget	Tn	slotGap
+F	InventoryLayoutSettingWidget	To	cornerRadius
+F	InventoryLayoutSettingWidget	Tp	textOffset
+F	InventoryLayoutSettingWidget	Tq	buttonHeight
+F	InventoryLayoutSettingWidget	Tr	hoverAnimation
+F	InventoryLayoutSettingWidget	Ts	editButton
+F	InventoryLayoutSettingWidget	Tt	setting
+F	InventoryLibrary	Lw	functions
+F	ItemIconRenderer	Wt	iconInset
+F	ItemIconRenderer	Wu	frontShade
+F	ItemIconRenderer	Wv	sideShade
+F	ItemIconRenderer	Ww	bottomShade
+F	KawaseDispatcher	Hq	textureUniform
+F	KawaseDispatcher	Hr	offsetUniform
+F	KawaseDispatcher	Hs	texelSizeUniform
+F	KawaseDispatcher	Ht	alphaUniform
+F	KawasePass	pq	offset
+F	KawasePass	qk	task
+F	KillAura	fB	targetSelector
+F	KillAura	fC	rotationManager
+F	KillAura	fD	clickScheduler
+F	KillAura	fE	scaffoldWalk
+F	KillAura	fF	scaffoldWalkActive
+F	ListPage	Vx	rowHeight
+F	ListPage	Vy	footerHeight
+F	ListPage	Vz	emptyStateHeight
+F	ListPage$Row	St	expanded
+F	LuaTypeTranslator	Ow	translators
+F	MicrosoftAuth	bF	clientId
+F	MicrosoftAuth	bG	redirectUri
+F	MicrosoftAuth	bH	gson
+F	MicrosoftAuth	bI	cookieManager
+F	MicrosoftAuth	bJ	httpClient
+F	MicrosoftAuth	bK	userAgent
+F	MicrosoftAuth	bL	liveAuthorizeUrl
+F	MicrosoftAuth	bM	microsoftAuthorizeUrl
+F	MicrosoftAuth	bN	liveDesktopUrl
+F	MicrosoftAuth	bO	liveClientId
+F	MicrosoftAuth	bP	liveScope
+F	MicrosoftAuthGateway	bQ	authUrl
+F	MicrosoftAuthGateway	bR	accessDeniedError
+F	ModAPIException	l	identifier
+F	ModAPIException	m	reason
+F	ModeSetting$a	Pq	setting
+F	ModeSettingWidget	St	expanded
+F	ModeSettingWidget	Uo	optionHeight
+F	ModeSettingWidget	Up	expandedHeight
+F	ModeSettingWidget	Uq	expandAnimation
+F	ModeSettingWidget	Ur	optionAnimations
+F	ModeSettingWidget	Us	selectionAnimation
+F	ModeSettingWidget	Ut	hoverAnimation
+F	ModeSettingWidget	Uu	setting
+F	ModernOverlay	Xc	horizontalPadding
+F	ModernOverlay	Xd	verticalPadding
+F	ModernOverlay	Xe	openAnimation
+F	ModernOverlay	Xf	configuration
+F	ModernOverlay	nO	clickGui
+F	ModernOverlay	yG	width
+F	ModernOverlay	yH	height
+F	ModernOverlayButton	Xn	closeButton
+F	ModernOverlayButton	Xo	font
+F	ModernOverlayButton	Xp	text
+F	ModernOverlayButton	Xq	style
+F	ModernOverlayButton	Xr	action
+F	ModernOverlayButton	yG	width
+F	ModernOverlayButton	yH	height
+F	ModernOverlayConfiguration	Xg	titleText
+F	ModernOverlayConfiguration	Xh	descriptionText
+F	ModernOverlayConfiguration	Xi	x
+F	ModernOverlayConfiguration	Xj	y
+F	ModernOverlayConfiguration	Xk	clickGuiScreen
+F	ModernOverlayConfiguration	Xl	content
+F	ModernOverlayConfiguration	Xm	buttons
+F	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	Xi	x
+F	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	Xj	y
+F	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	Xk	clickGuiScreen
+F	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	Xl	content
+F	ModernOverlayConfiguration$ModernOverlayConfigurationBuilder	Xm	buttons
+F	ModernOverlayContent	Xk	screen
+F	ModernOverlayContent	yG	width
+F	ModernOverlayContent	yH	height
+F	ModularListSetting	Ps	changeListener
+F	ModularListSetting	Pt	modificationListener
+F	ModularListSetting$a	Pu	setting
+F	ModularListSettingWidget	St	expanded
+F	ModularListSettingWidget	Tu	optionHeight
+F	ModularListSettingWidget	Tv	collapsedHeight
+F	ModularListSettingWidget	Tw	expandAnimation
+F	ModularListSettingWidget	Tx	addHoverAnimation
+F	ModularListSettingWidget	Ty	cancelHoverAnimation
+F	ModularListSettingWidget	Tz	confirmHoverAnimation
+F	Module	mc	minecraft
+F	ModuleButton	An	arrowExpanded
+F	ModuleButton	Si	headerHeight
+F	ModuleButton	Sj	nameFontSize
+F	ModuleButton	Sk	keyFontSize
+F	ModuleButton	Sl	tooltipDelay
+F	ModuleButton	Sm	toggleAnimation
+F	ModuleButton	Sn	expandAnimation
+F	ModuleButton	So	hoverAnimation
+F	ModuleButton	Sp	settingComponents
+F	ModuleButton	Sq	categoryPanel
+F	ModuleButton	Sr	boundModule
+F	ModuleButton	Ss	enabled
+F	ModuleButton	St	expanded
+F	ModuleButton	Su	tooltipVisible
+F	ModuleButton	Sv	tooltip
+F	ModuleButton	Sw	hoverStart
+F	ModuleButton	Sx	capturingKey
+F	ModuleButton	Sy	filteredOut
+F	ModuleReference	cV	instance
+F	ModuleReference	ek	minecraft
+F	ModuleReference	el	moduleClass
+F	ModuleSettingsPage	Wa	contentOffset
+F	ModuleSettingsPage	Wb	bottomPadding
+F	ModuleSettingsPage	Wc	labelHeight
+F	ModuleSettingsPage	Wd	hairlineOffset
+F	ModuleSettingsPage	We	hairlineGap
+F	ModuleSettingsPage	Wf	accentPreviewHeight
+F	ModuleSettingsPage	Wg	accentPreviewSpacing
+F	ModuleSettingsPage	Wh	resetConfirmDuration
+F	ModuleSettingsPage	Wi	badgeRefreshInterval
+F	ModuleSettingsPage	Wj	section
+F	ModuleSettingsPage	Wk	rows
+F	ModuleSettingsPage	Wl	sections
+F	ModuleSettingsPage	Wm	resetConfirmUntil
+F	ModuleSettingsPage	Wn	changedCount
+F	ModuleSettingsPage	Wo	lastBadgeUpdate
+F	ModuleSettingsPage$Row	Wp	component
+F	ModuleSettingsPage$Row	Wq	label
+F	ModuleSettingsPage$Row	Wr	description
+F	ModuleSettingsPage$Row	Ws	visible
+F	ModuleStorage	ep	fileName
+F	ModuleStorage	eq	gson
+F	ModuleStorage	er	storagePath
+F	MoonTargetHudRenderer	Aj	lastTarget
+F	MoonTargetHudRenderer	Ak	target
+F	MoonTargetHudRenderer	Al	switchCooldown
+F	MoonTargetHudRenderer	Am	lastSwitchTime
+F	MoonTargetHudRenderer	An	lastVisible
+F	MoonTargetHudRenderer	Ao	fadeAnimation
+F	MoonTargetHudRenderer	Ap	healthAnimation
+F	MoonTargetHudRenderer	bg	effectsManager
+F	MoonTargetHudRenderer	pr	hudModule
+F	MsdfFont	Jj	metrics
+F	MsdfFont	Jk	provider
+F	MsdfFont	Jl	smoothness
+F	MsdfFont	Jm	boldModifier
+F	MsdfFont	Jn	baseWeight
+F	MsdfFont	Jo	reloadRequested
+F	MsdfFontProvider	Jp	logger
+F	MsdfFontProvider	Jq	gson
+F	MsdfFontProvider	Jr	pathFormat
+F	MsdfFontProvider	Js	glyphProvider
+F	MsdfFontProvider	Jt	texture
+F	MsdfFontProvider	Ju	fontData
+F	MultiSelectSetting$a	Pv	setting
+F	MultiSelectSettingWidget	St	expanded
+F	MultiSelectSettingWidget	Uv	optionHeight
+F	MultiSelectSettingWidget	Uw	collapsedHeight
+F	MultiSelectSettingWidget	Ux	expandAnimation
+F	MultiSelectSettingWidget	Uy	optionAnimations
+F	MultiSelectSettingWidget	Uz	selectionStates
+F	Nametags	qA	textTask
+F	Nametags	qB	backgroundTask
+F	Nametags	qz	dirty
+F	Nametags	sb	thePit
+F	Nametags	tK	teams
+F	Nametags	tL	frameLimiter
+F	Notification	Aq	titleFontSize
+F	Notification	Ar	messageFontSize
+F	Notification	As	iconFontSize
+F	Notification	At	padding
+F	Notification	Au	iconBoxSize
+F	Notification	Av	contentGap
+F	Notification	Aw	lineGap
+F	Notification	Ax	minWidth
+F	Notification	Ay	cornerRadius
+F	Notification	Az	verticalMargin
+F	NotificationManager	Be	notifications
+F	NotificationRenderer	nX	dirty
+F	NotificationRenderer	zF	lastActivityTime
+F	NotificationRenderer$Entry	Ba	iconTask
+F	NotificationRenderer$Entry	Bb	titleTask
+F	NotificationRenderer$Entry	Bc	bodyTask
+F	NotificationRenderer$Entry	Bd	blurTask
+F	OverlayRenderEvent	dH	phase
+F	PacketSniffer	ia	packetNames
+F	PacketSniffer	ie	packetFilter
+F	Page	Va	searchQuery
+F	Page	Vk	pageWidth
+F	Page	Vl	pageManager
+F	Page	Vm	pageTitle
+F	Page	Vn	pageIcon
+F	Page	Vo	pageDescription
+F	PageManager	Va	searchQuery
+F	PageManager	Vb	selectedPage
+F	PageManager	Vc	layoutPending
+F	PageManager	Vd	searchResultPage
+F	Panel	Ya	dragOffsetX
+F	Panel	Yb	dragOffsetY
+F	Panel	Yc	lastDragX
+F	Panel	Yd	lastDragY
+F	Panel	Ye	hoverStartTime
+F	Panel	Yf	badgeHoverStartTime
+F	Panel	Yg	tooltipVisible
+F	Panel	Yh	badgeHovered
+F	Panel	Yi	badgeX
+F	Panel	Yj	badgeY
+F	Panel	Yk	badgeWidth
+F	Panel	Yl	badgeHeight
+F	Panel	Ym	hoveredX
+F	Panel	Yn	hoveredY
+F	Panel	Yo	scrollTime
+F	Panel	Yp	customHeight
+F	Panel	Yq	selected
+F	Panel	Yr	hovered
+F	Panel	Ys	tooltip
+F	PingSpoof	ih	delayFilter
+F	PingSpoof	ii	queue
+F	PitEventTracker	tw	outlineTask
+F	PitEventTracker	yO	titleText
+F	PitEventTracker	yP	iconGlyph
+F	PitEventTracker	yQ	majorLabel
+F	PitEventTracker	yR	liveLabel
+F	PitEventTracker	yS	colorPalette
+F	PitEventTracker	yT	eventIcons
+F	PitEventTracker	yU	lowercaseWords
+F	PitEventTracker	yV	uppercaseWords
+F	PitEventTracker	yW	paddingX
+F	PitEventTracker	yX	paddingY
+F	PitEventTracker	yY	headerHeight
+F	PitEventTracker	yZ	titleFontSize
+F	PitEventTracker	yl	gradientTask
+F	PitEventTracker	zA	contentTop
+F	PitEventTracker	za	iconFontSize
+F	PitEventTracker	zb	iconGap
+F	PitEventTracker	zc	badgePadding
+F	PitEventTracker	zd	rowHeight
+F	PitEventTracker	ze	nameFontSize
+F	PitEventTracker	zf	labelFontSize
+F	PitEventTracker	zg	badgeHeight
+F	PitEventTracker	zh	badgeTextOffset
+F	PitEventTracker	zi	badgeRadius
+F	PitEventTracker	zj	nameExtraWidth
+F	PitEventTracker	zk	compactHeight
+F	PitEventTracker	zl	smallFontSize
+F	PitEventTracker	zm	minWidth
+F	PitEventTracker	zn	labelColor
+F	PitEventTracker	zo	maxRows
+F	PitEventTracker	zp	legacyHeaderHeight
+F	PitEventTracker	zq	legacyRowHeight
+F	PitEventTracker	zr	rightColumnOffset
+F	PitEventTracker	zs	legacyMinWidth
+F	PitEventTracker	zt	headerBackground
+F	PitEventTracker	zu	bodyBackground
+F	PitEventTracker	zv	properties
+F	PitEventTracker	zw	rows
+F	PitEventTracker	zx	renderTasks
+F	PitEventTracker	zy	statusText
+F	PitEventTracker	zz	showHeader
+F	Pointers	qA	textTask
+F	Pointers	tZ	frameLimiter
+F	Pointers	ua	dirty
+F	Pointers	ub	rectTask
+F	Pointers	uc	triangleTask
+F	Pointers	ud	healthCache
+F	ProfilerCommand	cB	commandName
+F	ProfilerCommand	cC	actionArgument
+F	ProfilerSection	Ct	sectionName
+F	ProfilerSection	Cu	gpuEnabled
+F	QuadTextureTemplate	Ga	topRightX
+F	QuadTextureTemplate	Gb	topRightY
+F	QuadTextureTemplate	Gc	bottomRightX
+F	QuadTextureTemplate	Gd	bottomRightY
+F	QuadTextureTemplate	Ge	bottomLeftX
+F	QuadTextureTemplate	Gf	bottomLeftY
+F	QuadTextureTemplate	Gg	leftU
+F	QuadTextureTemplate	Gh	topV
+F	QuadTextureTemplate	Gi	rightU
+F	QuadTextureTemplate	Gj	bottomV
+F	QuadTextureTemplate	Gk	color
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Ga	topRightX
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Gb	topRightY
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Gc	bottomRightX
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Gd	bottomRightY
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Ge	bottomLeftX
+F	QuadTextureTemplate$QuadTextureTemplateBuilder	Gf	bottomLeftY
+F	Rect	Fc	left
+F	Rect	Fd	top
+F	Rect	Fe	rectWidth
+F	Rect	Ff	rectHeight
+F	Rect	Fg	fillColor
+F	RefreshRate	Dl	nanosPerSecond
+F	RefreshRate	Dm	defaultRefreshRate
+F	RefreshRate	Dn	lastUpdateNanos
+F	RefreshRate	Do	initialized
+F	RenderLayer	vD	mc
+F	RenderProfiler	uA	hasReported
+F	RenderProfiler	ue	overlaySection
+F	RenderProfiler	uf	refreshIntervalMs
+F	RenderProfiler	ug	sectionColumns
+F	RenderProfiler	uh	dispatcherColumns
+F	RenderProfiler	ui	counterColumns
+F	RenderProfiler	uj	panelX
+F	RenderProfiler	uk	panelY
+F	RenderProfiler	ul	columnGap
+F	RenderProfiler	um	rowGap
+F	RenderProfiler	un	backgroundColor
+F	RenderProfiler	uo	titleColor
+F	RenderProfiler	uq	rowColor
+F	RenderProfiler	ur	heavyRowColor
+F	RenderProfiler	uy	framebuffer
+F	RenderProfiler	uz	lastUpdate
+F	RenderStateLibrary	Nu	statesRenderFunctions
+F	RenderTask	Dp	logger
+F	RenderTask	Dq	state
+F	RenderTask	Dr	dispatcher
+F	RenderTask	wj	rendering
+F	RenderTaskBuilder	Ds	buildCounter
+F	RenderTaskBuilder	Dt	task
+F	RenderTaskState	Du	logger
+F	RenderTaskState	Dv	vertexWriter
+F	RenderTaskState	Dw	transform
+F	RenderTaskState	Dx	drawCommands
+F	RenderTaskState	Dy	uniformBinders
+F	RenderTaskState	Dz	bitmapFont
+F	RenderTransform	De	translationX
+F	RenderTransform	Df	translationY
+F	RenderTransform	Dg	translationZ
+F	RenderTransform	Dh	rotationX
+F	RenderTransform	Di	rotationY
+F	RenderTransform	Dj	rotationZ
+F	RenderTransform	Dk	rotationW
+F	RewoundAPI	c	instance
+F	RewoundAPI	d	packetRegistry
+F	RewoundAPI	e	packetHandlers
+F	RewoundAPI	f	requiredPackets
+F	RewoundAPI	g	registeredPackets
+F	RewoundAPI	i	modImplementation
+F	RewoundAPI$a	j	handler
+F	RewoundAPI$a	k	errorHandler
+F	RewoundPacketBuffer	at	maxBytesPerChar
+F	RewoundPacketBuffer	au	maxStringLength
+F	RewoundPacketBuffer	av	buffer
+F	RewoundPacketRegistry	o	registrations
+F	RewoundPacketRegistry	p	namesByClass
+F	RewoundPacketRegistry$Registration	u	clientboundClass
+F	RewoundPacketRegistry$Registration	v	clientboundFactory
+F	RewoundPacketRegistry$RegistrationBuilder	u	clientboundClass
+F	RewoundPacketRegistry$RegistrationBuilder	v	clientboundFactory
+F	RoundedOutline	Fa	thickness
+F	RoundedOutline	Fb	color
+F	RoundedRect	Fh	left
+F	RoundedRect	Fi	top
+F	RoundedRect	Fj	width
+F	RoundedRect	Fk	height
+F	RoundedRect	Fl	radius
+F	RoundedRect	Fm	color
+F	RoundedRect	Fn	cornerTopLeft
+F	RoundedRect	Fo	cornerTopRight
+F	RoundedRect	Fp	cornerBottomLeft
+F	RoundedRect	Fq	cornerBottomRight
+F	RoundedRect	Fr	antialias
+F	ScaffoldWalk	gq	killAuraX
+F	ScaffoldWalk	ng	rotationController
+F	ScaffoldWalk	nh	blockSearch
+F	ScaffoldWalk	ni	blockInteractor
+F	ScaffoldWalk	nj	rotationPending
+F	ScaffoldWalk	nk	previousSlot
+F	ScaffoldWalk	nl	placementY
+F	ScaffoldWalk	nm	breezlyLeft
+F	ScaffoldWalk	nn	breezlyTicks
+F	ScaffoldWalk	no	sneakController
+F	ScaffoldWalk	np	placing
+F	ScriptCommand	cD	actionArgument
+F	ScriptCommand	cE	nameArgument
+F	ScriptModule	Oz	callbacks
+F	SdfShadow	Ks	radiusScale
+F	SdfShadow	Kt	spreadMultiplier
+F	SdfShadow	Ku	accumulateBlend
+F	SdfShadow	Kv	cutoutBlend
+F	SdfShadow	Kw	shadowProfiler
+F	SdfShadow	Kx	accumulateProfiler
+F	SdfShadow	Ky	cutoutProfiler
+F	SdfShadow	Kz	redrawCounter
+F	SdfShadow	wu	radius
+F	ServerboundPartyInfoPacket	am	packetVersion
+F	ServerboundPingPacket	an	packetVersion
+F	ServerboundPlayerInfoPacket	ao	packetId
+F	ServerboundRegisterPacket	ap	maxIdentifierLength
+F	ServerboundRegisterPacket	aq	maxWantedPackets
+F	ServerboundRegisterPacket	ar	protocolVersion
+F	ServerboundRegisterPacket	as	wantedPackets
+F	SessionInformation	nD	ioExecutor
+F	SessionInformation	nE	serverIcons
+F	SessionInformation	nF	backgroundTask
+F	SessionInformation	nG	textTask
+F	SessionInformation	nH	iconGlyphTask
+F	SessionInformation	nI	iconTextureTask
+F	SessionInformation	nJ	glowTask
+F	SessionInformation	nK	frameLimiter
+F	SessionInformation	nL	titleFontSize
+F	SessionInformation	nM	textFontSize
+F	SessionInformation	nN	horizontalPadding
+F	SessionInformation	nO	clickGui
+F	SessionInformation	nP	effectsManager
+F	SessionInformation	nQ	dragOffsetX
+F	SessionInformation	nR	dragOffsetY
+F	SessionInformation	nS	sessionKills
+F	SessionInformation	nT	sessionDeaths
+F	SessionInformation	nU	lastUpdateTime
+F	SessionInformation	nV	sessionPlayTime
+F	SessionInformation	nW	playTimeText
+F	SessionInformation	nX	needsRebuild
+F	SessionInformation	nY	sessionMetas
+F	SessionInformation	nq	profilerSection
+F	SessionInformation	nr	messageTemplates
+F	SettingComponent	Su	hovered
+F	SettingGroup$a	Ph	setting
+F	SettingGroupWidget	St	expanded
+F	SettingGroupWidget	Uc	headerHeight
+F	SettingGroupWidget	Ud	indentWidth
+F	SettingGroupWidget	Ue	expandAnimation
+F	SettingGroupWidget	Uf	children
+F	SettingGroupWidget	Ug	group
+F	ShaderDefinition	Eq	commandClass
+F	ShaderDefinition	Er	attributes
+F	ShaderDefinition	Es	fragment
+F	ShaderDefinition	Et	vertex
+F	ShaderDefinition	Eu	optionalBuffer
+F	ShaderDefinition$Builder	Eq	commandClass
+F	ShaderDefinition$Builder	Er	attributes
+F	ShaderDefinition$Builder	Es	fragment
+F	ShaderDefinition$Builder	Et	vertex
+F	ShaderDefinition$Builder	Eu	optionalBuffer
+F	ShaderDispatcher	Eg	logger
+F	ShaderDispatcher	Eh	maxVertices
+F	ShaderDispatcher	Ei	modelViewBuffer
+F	ShaderDispatcher	Ej	projectionBuffer
+F	ShaderDispatcher	Ek	vertexArray
+F	ShaderDispatcher	El	vertexBuffer
+F	ShaderDispatcher	Em	attributeSet
+F	ShaderDispatcher	En	stats
+F	ShaderDispatcher	Eo	modelViewUniform
+F	ShaderDispatcher	Ep	projectionUniform
+F	ShaderProgram	Km	includePattern
+F	ShaderProgram	Kn	logger
+F	ShaderProgram	Ko	programId
+F	ShaderRegistry	Ev	dispatchers
+F	ShadowRenderer	vA	measuredFps
+F	ShadowRenderer	vB	lastFpsUpdate
+F	ShadowRenderer	vz	frameCounter
+F	ShadowRenderer	wm	dirty
+F	ShadowRenderer	wr	shadowSection
+F	ShadowRenderer	ws	compositeSection
+F	ShadowRenderer	wt	framebuffer
+F	ShadowRenderer	wu	shadowRadius
+F	ShadowRenderer	wv	callback
+F	ShadowRenderer	ww	renderCount
+F	StencilUniforms	Kg	areaUniforms
+F	StencilUniforms	Kh	requiredUniforms
+F	StencilUniforms	Ki	x
+F	StencilUniforms	Kj	y
+F	StencilUniforms	Kk	width
+F	StencilUniforms	Kl	height
+F	SteppedShapeTemplate	Fs	vertexFloats
+F	SteppedShapeTemplate	Ft	left
+F	SteppedShapeTemplate	Fu	top
+F	SteppedShapeTemplate	Fv	right
+F	SteppedShapeTemplate	Fw	bottom
+F	SteppedShapeTemplate	Fx	prevLeft
+F	SteppedShapeTemplate	Fy	prevRight
+F	SteppedShapeTemplate	Fz	nextLeft
+F	SteppedShapeTemplate$SteppedShapeTemplateBuilder	Fa	thickness
+F	SteppedShapeTemplate$SteppedShapeTemplateBuilder	Fx	prevLeft
+F	SteppedShapeTemplate$SteppedShapeTemplateBuilder	Fy	prevRight
+F	SteppedShapeTemplate$SteppedShapeTemplateBuilder	Fz	nextLeft
+F	StringSetting$a	Pw	setting
+F	StringSettingWidget	Ua	setting
+F	StringSettingWidget	Ub	focused
+F	TargetCommand	cF	actionArgument
+F	TargetCommand	cG	nameArgument
+F	TargetHud	bg	effectsManager
+F	TargetHud	nQ	dragOffsetX
+F	TargetHud	nR	dragOffsetY
+F	TargetHud	uZ	profilerSection
+F	TargetHud	vg	hovered
+F	TargetHudRenderer	Ae	mc
+F	TargetHudRenderer	Af	targetHud
+F	TargetHudRenderer	Ag	blurTransition
+F	TargetHudRenderer	gq	killAura
+F	TargetStrafe	gq	killAura
+F	TargetStrafe	jD	radiansToDegrees
+F	TargetStrafe	jE	fullCircle
+F	TargetStrafe	jJ	strafePoints
+F	TargetStrafe	jK	currentPoint
+F	TargetStrafe	jL	direction
+F	TextField	Za	clearable
+F	TextField	pp	icon
+F	ThePit	of	hotbarSlotStart
+F	ThePit	og	noSlot
+F	ThePit	oh	solvePrefix
+F	ThePit	oi	quickMathsText
+F	ThePit	oj	expressionPattern
+F	ThePit	ok	pendingMessages
+F	ThePit	ol	cooldownTimer
+F	ThePit	om	previousSlot
+F	ThePit	oo	usingItem
+F	ThePit$ExpressionParser	op	expression
+F	ThePit$ExpressionParser	oq	position
+F	ThePit$ExpressionParser	or	currentChar
+F	ToggleCommand	cH	moduleArgument
+F	Uniform	Kp	logger
+F	Uniform	Kq	uniformName
+F	Uniform	Kr	shaderSupplier
+F	Uniform$UniformBuilder	Kr	shader
+F	UnknownErrorReason	n	id
+F	VClipCommand	cI	distance
+F	VertexWriter	Ef	pointer
+F	VertexWriter	oq	offset

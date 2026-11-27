@@ -13,13 +13,13 @@ public class GuiMove extends Module {
       .visibility(this.allowInInventories::getValue)
       .build();
    private final BooleanSetting watchdog = BooleanSetting.builder("watchdog").defaultValue("Watchdog", false).build();
-   private final KeyBinding[] lX = new KeyBinding[]{
-      mc.gameSettings.keyBindForward,
-      mc.gameSettings.keyBindLeft,
-      mc.gameSettings.keyBindForward,
-      mc.gameSettings.keyBindBack,
-      mc.gameSettings.keyBindRight,
-      mc.gameSettings.keyBindJump
+   private final KeyBinding[] movementKeys = new KeyBinding[]{
+      minecraft.gameSettings.keyBindForward,
+      minecraft.gameSettings.keyBindLeft,
+      minecraft.gameSettings.keyBindForward,
+      minecraft.gameSettings.keyBindBack,
+      minecraft.gameSettings.keyBindRight,
+      minecraft.gameSettings.keyBindJump
    };
 
    public GuiMove(String text, String text2, String text3, ModuleCategory moduleCategory) {
@@ -28,7 +28,7 @@ public class GuiMove extends Module {
 
    @Override
    public void onDisable() {
-      Arrays.stream(this.lX).forEach(keyBinding -> KeyBinding.setKeyBindState(keyBinding.getKeyCode(), false));
+      Arrays.stream(this.movementKeys).forEach(keyBinding -> KeyBinding.setKeyBindState(keyBinding.getKeyCode(), false));
    }
 
    @Subscribe
@@ -45,14 +45,14 @@ public class GuiMove extends Module {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.BEFORE
-         && !(mc.currentScreen instanceof GuiChat)
+         && !(minecraft.currentScreen instanceof GuiChat)
          && !ClickGuiState.RH
-         && (!(mc.currentScreen instanceof GuiContainer) || this.allowInInventories.getValue())
-         && mc.currentScreen != null) {
-         Arrays.stream(this.lX).forEach(keyBinding -> KeyBinding.setKeyBindState(keyBinding.getKeyCode(), d.kR(keyBinding.getKeyCode())));
-         if (this.watchdog.getValue() && mc.currentScreen instanceof GuiContainer) {
-            mc.thePlayer.motionX *= 0.55;
-            mc.thePlayer.motionZ *= 0.55;
+         && (!(minecraft.currentScreen instanceof GuiContainer) || this.allowInInventories.getValue())
+         && minecraft.currentScreen != null) {
+         Arrays.stream(this.movementKeys).forEach(keyBinding -> KeyBinding.setKeyBindState(keyBinding.getKeyCode(), d.kR(keyBinding.getKeyCode())));
+         if (this.watchdog.getValue() && minecraft.currentScreen instanceof GuiContainer) {
+            minecraft.thePlayer.motionX *= 0.55;
+            minecraft.thePlayer.motionZ *= 0.55;
          }
       }
    }

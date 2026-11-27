@@ -28,23 +28,23 @@ public class Trajectories extends Module {
    }
 
    @Subscribe
-   public void a(PostBlurRenderEvent postBlurRenderEvent) {
-      EntityPlayerSP entityPlayerSP = mc.thePlayer;
-      if (mc.thePlayer.getCurrentEquippedItem() != null && this.b(mc.thePlayer.getCurrentEquippedItem().getItem())) {
-         double doubleValue = mc.getRenderManager().Vu();
-         double doubleValue2 = mc.getRenderManager().Vv();
-         double doubleValue3 = mc.getRenderManager().Vw();
+   public void onPostBlurRender(PostBlurRenderEvent postBlurRenderEvent) {
+      EntityPlayerSP entityPlayerSP = minecraft.thePlayer;
+      if (minecraft.thePlayer.getCurrentEquippedItem() != null && this.isProjectile(minecraft.thePlayer.getCurrentEquippedItem().getItem())) {
+         double doubleValue = minecraft.getRenderManager().Vu();
+         double doubleValue2 = minecraft.getRenderManager().Vv();
+         double doubleValue3 = minecraft.getRenderManager().Vw();
          GL11.glEnable(2848);
-         RenderTask task = RenderTask.tf().b(ShaderType.WORLD).tk().J(3).tm();
-         RenderTask task2 = RenderTask.tf().b(ShaderType.WORLD).tk().J(3).tm();
-         ItemStack stack = mc.thePlayer.getCurrentEquippedItem();
-         float floatValue = mc.thePlayer.rotationYaw;
-         float floatValue2 = mc.thePlayer.rotationPitch;
+         RenderTask task = RenderTask.builder().shader(ShaderType.WORLD).matrices().J(3).build();
+         RenderTask task2 = RenderTask.builder().shader(ShaderType.WORLD).matrices().J(3).build();
+         ItemStack stack = minecraft.thePlayer.getCurrentEquippedItem();
+         float floatValue = minecraft.thePlayer.rotationYaw;
+         float floatValue2 = minecraft.thePlayer.rotationPitch;
          double doubleValue4 = entityPlayerSP.lastTickPosX
-            + (entityPlayerSP.posX - entityPlayerSP.lastTickPosX) * mc.timer.renderPartialTicks
+            + (entityPlayerSP.posX - entityPlayerSP.lastTickPosX) * minecraft.timer.renderPartialTicks
             - MathHelper.cos((float)Math.toRadians(floatValue)) * 0.16F;
-         double doubleValue5 = entityPlayerSP.lastTickPosY + (entityPlayerSP.posY - entityPlayerSP.lastTickPosY) * mc.timer.renderPartialTicks + entityPlayerSP.getEyeHeight() - 0.100149011612;
-         double doubleValue6 = entityPlayerSP.lastTickPosZ + (entityPlayerSP.posZ - entityPlayerSP.lastTickPosZ) * mc.timer.renderPartialTicks - MathHelper.eS((float)Math.toRadians(floatValue)) * 0.16F;
+         double doubleValue5 = entityPlayerSP.lastTickPosY + (entityPlayerSP.posY - entityPlayerSP.lastTickPosY) * minecraft.timer.renderPartialTicks + entityPlayerSP.getEyeHeight() - 0.100149011612;
+         double doubleValue6 = entityPlayerSP.lastTickPosZ + (entityPlayerSP.posZ - entityPlayerSP.lastTickPosZ) * minecraft.timer.renderPartialTicks - MathHelper.eS((float)Math.toRadians(floatValue)) * 0.16F;
          float floatValue3 = 1.0F;
          if (!(entityPlayerSP.inventory.getCurrentItem().getItem() instanceof ItemBow)) {
             floatValue3 = 0.4F;
@@ -57,23 +57,23 @@ public class Trajectories extends Module {
          doubleValue7 /= doubleValue10;
          doubleValue9 /= doubleValue10;
          doubleValue8 /= doubleValue10;
-         float floatValue4 = this.a(stack, mc.thePlayer);
+         float floatValue4 = this.getProjectileVelocity(stack, minecraft.thePlayer);
          doubleValue7 *= floatValue4;
          doubleValue9 *= floatValue4;
          doubleValue8 *= floatValue4;
-         double doubleValue11 = this.a(entityPlayerSP.inventory.getCurrentItem().getItem());
+         double doubleValue11 = this.getGravity(entityPlayerSP.inventory.getCurrentItem().getItem());
          Vec3 vec = new Vec3(entityPlayerSP.posX, entityPlayerSP.posY + entityPlayerSP.getEyeHeight(), entityPlayerSP.posZ);
          float floatValue5 = 0.3F;
          Vector3d vector3d = null;
          MovingObjectPosition movingObjectPosition = null;
          boolean flag = false;
          boolean flag2 = false;
-         VertexWriter vertexWriter = task.tg().ty();
+         VertexWriter vertexWriter = task.getState().getVertexWriter();
          int value = this.color.getValue();
 
          for (int value2 = 0; value2 < 1000; value2++) {
-            vertexWriter.a(doubleValue4 - doubleValue, doubleValue5 - doubleValue2, doubleValue6 - doubleValue3).aa(value);
-            task.tg().L(task.tg().tL() + 1);
+            vertexWriter.position3d(doubleValue4 - doubleValue, doubleValue5 - doubleValue2, doubleValue6 - doubleValue3).pushColor(value);
+            task.getState().L(task.getState().getVertexCount() + 1);
             Vec3 vec2 = new Vec3(doubleValue4, doubleValue5, doubleValue6);
             movingObjectPosition = Minecraft.getMinecraft().theWorld.rayTraceBlocks(vec, vec2);
             if (movingObjectPosition != null) {
@@ -92,15 +92,15 @@ public class Trajectories extends Module {
 
             for (int value7 = value3; value7 <= value4; value7++) {
                for (int value8 = value5; value8 <= value6; value8++) {
-                  mc.theWorld.getChunkFromChunkCoords(value7, value8).getEntitiesWithinAABBForEntity(mc.thePlayer, box, list, null);
+                  minecraft.theWorld.getChunkFromChunkCoords(value7, value8).getEntitiesWithinAABBForEntity(minecraft.thePlayer, box, list, null);
                }
             }
 
             for (Entity entity : (Iterable<Entity>)list) {
-               if (entity.canBeCollidedWith() && entity != mc.thePlayer) {
+               if (entity.canBeCollidedWith() && entity != minecraft.thePlayer) {
                   AxisAlignedBB box2 = entity.getEntityBoundingBox().expand(floatValue5, floatValue5, floatValue5);
                   MovingObjectPosition movingObjectPosition2 = box2.calculateIntercept(new Vec3(doubleValue4, doubleValue5, doubleValue6), new Vec3(doubleValue4 + doubleValue7, doubleValue5 + doubleValue9, doubleValue6 + doubleValue8));
-                  if (movingObjectPosition2 != null && !(mc.thePlayer.getDistance(doubleValue4, doubleValue5, doubleValue6) < 3.0)) {
+                  if (movingObjectPosition2 != null && !(minecraft.thePlayer.getDistance(doubleValue4, doubleValue5, doubleValue6) < 3.0)) {
                      movingObjectPosition = movingObjectPosition2;
                      flag = true;
                      flag2 = true;
@@ -123,7 +123,7 @@ public class Trajectories extends Module {
          }
 
          if (vector3d != null) {
-            vertexWriter = task2.tg().ty();
+            vertexWriter = task2.getState().getVertexWriter();
             float floatValue6 = (float)(vector3d.x - doubleValue);
             float floatValue7 = (float)(vector3d.y - doubleValue2);
             float floatValue8 = (float)(vector3d.z - doubleValue3);
@@ -141,45 +141,45 @@ public class Trajectories extends Module {
                Vector3d vector3d10 = new Vector3d(floatValue6, floatValue7, floatValue8);
                switch (movingObjectPosition.sideHit.getAxis()) {
                   case X:
-                     vector3d2 = this.a(vector3d2, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d3 = this.a(vector3d3, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d4 = this.a(vector3d4, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d5 = this.a(vector3d5, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d6 = this.a(vector3d6, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d7 = this.a(vector3d7, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d8 = this.a(vector3d8, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
-                     vector3d9 = this.a(vector3d9, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d2 = this.rotateAroundAxis(vector3d2, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d3 = this.rotateAroundAxis(vector3d3, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d4 = this.rotateAroundAxis(vector3d4, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d5 = this.rotateAroundAxis(vector3d5, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d6 = this.rotateAroundAxis(vector3d6, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d7 = this.rotateAroundAxis(vector3d7, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d8 = this.rotateAroundAxis(vector3d8, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
+                     vector3d9 = this.rotateAroundAxis(vector3d9, vector3d10, 90.0F, new Vector3d(0.0, 0.0, 1.0));
                      break;
                   case Z:
-                     vector3d2 = this.a(vector3d2, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d3 = this.a(vector3d3, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d4 = this.a(vector3d4, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d5 = this.a(vector3d5, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d6 = this.a(vector3d6, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d7 = this.a(vector3d7, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d8 = this.a(vector3d8, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
-                     vector3d9 = this.a(vector3d9, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d2 = this.rotateAroundAxis(vector3d2, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d3 = this.rotateAroundAxis(vector3d3, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d4 = this.rotateAroundAxis(vector3d4, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d5 = this.rotateAroundAxis(vector3d5, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d6 = this.rotateAroundAxis(vector3d6, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d7 = this.rotateAroundAxis(vector3d7, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d8 = this.rotateAroundAxis(vector3d8, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
+                     vector3d9 = this.rotateAroundAxis(vector3d9, vector3d10, 90.0F, new Vector3d(1.0, 0.0, 0.0));
                }
             }
 
-            vertexWriter.a(vector3d2.x, vector3d2.y, vector3d2.z).aa(value);
-            vertexWriter.a(vector3d3.x, vector3d3.y, vector3d3.z).aa(value);
-            vertexWriter.a(vector3d4.x, vector3d4.y, vector3d4.z).aa(value);
-            vertexWriter.a(vector3d5.x, vector3d5.y, vector3d5.z).aa(value);
-            vertexWriter.a(vector3d2.x, vector3d2.y, vector3d2.z).aa(value);
-            vertexWriter.a(vector3d6.x, vector3d6.y, vector3d6.z).aa(value);
-            vertexWriter.a(vector3d7.x, vector3d7.y, vector3d7.z).aa(value);
-            vertexWriter.a(vector3d8.x, vector3d8.y, vector3d8.z).aa(value);
-            vertexWriter.a(vector3d9.x, vector3d9.y, vector3d9.z).aa(value);
-            vertexWriter.a(vector3d6.x, vector3d6.y, vector3d6.z).aa(value);
-            vertexWriter.a(vector3d2.x, vector3d2.y, vector3d2.z).aa(value);
-            vertexWriter.a(vector3d3.x, vector3d3.y, vector3d3.z).aa(value);
-            vertexWriter.a(vector3d7.x, vector3d7.y, vector3d7.z).aa(value);
-            vertexWriter.a(vector3d8.x, vector3d8.y, vector3d8.z).aa(value);
-            vertexWriter.a(vector3d4.x, vector3d4.y, vector3d4.z).aa(value);
-            vertexWriter.a(vector3d5.x, vector3d5.y, vector3d5.z).aa(value);
-            vertexWriter.a(vector3d9.x, vector3d9.y, vector3d9.z).aa(value);
-            task2.tg().L(task2.tg().tL() + 17);
+            vertexWriter.position3d(vector3d2.x, vector3d2.y, vector3d2.z).pushColor(value);
+            vertexWriter.position3d(vector3d3.x, vector3d3.y, vector3d3.z).pushColor(value);
+            vertexWriter.position3d(vector3d4.x, vector3d4.y, vector3d4.z).pushColor(value);
+            vertexWriter.position3d(vector3d5.x, vector3d5.y, vector3d5.z).pushColor(value);
+            vertexWriter.position3d(vector3d2.x, vector3d2.y, vector3d2.z).pushColor(value);
+            vertexWriter.position3d(vector3d6.x, vector3d6.y, vector3d6.z).pushColor(value);
+            vertexWriter.position3d(vector3d7.x, vector3d7.y, vector3d7.z).pushColor(value);
+            vertexWriter.position3d(vector3d8.x, vector3d8.y, vector3d8.z).pushColor(value);
+            vertexWriter.position3d(vector3d9.x, vector3d9.y, vector3d9.z).pushColor(value);
+            vertexWriter.position3d(vector3d6.x, vector3d6.y, vector3d6.z).pushColor(value);
+            vertexWriter.position3d(vector3d2.x, vector3d2.y, vector3d2.z).pushColor(value);
+            vertexWriter.position3d(vector3d3.x, vector3d3.y, vector3d3.z).pushColor(value);
+            vertexWriter.position3d(vector3d7.x, vector3d7.y, vector3d7.z).pushColor(value);
+            vertexWriter.position3d(vector3d8.x, vector3d8.y, vector3d8.z).pushColor(value);
+            vertexWriter.position3d(vector3d4.x, vector3d4.y, vector3d4.z).pushColor(value);
+            vertexWriter.position3d(vector3d5.x, vector3d5.y, vector3d5.z).pushColor(value);
+            vertexWriter.position3d(vector3d9.x, vector3d9.y, vector3d9.z).pushColor(value);
+            task2.getState().L(task2.getState().getVertexCount() + 17);
          }
 
          task.render();
@@ -188,7 +188,7 @@ public class Trajectories extends Module {
       }
    }
 
-   private float a(ItemStack stack, EntityPlayer player) {
+   private float getProjectileVelocity(ItemStack stack, EntityPlayer player) {
       if (stack.getItem() instanceof ItemBow) {
          int value = player.getItemInUseCount();
          int value2 = Items.bow.getMaxItemUseDuration(stack) - value;
@@ -203,17 +203,17 @@ public class Trajectories extends Module {
       }
    }
 
-   private double a(Item item) {
+   private double getGravity(Item item) {
       return item instanceof ItemBow ? 0.05F : 0.03;
    }
 
-   private boolean b(Item item) {
-      if (item instanceof ItemBow && mc.thePlayer.getItemInUseCount() == 0) {
+   private boolean isProjectile(Item item) {
+      if (item instanceof ItemBow && minecraft.thePlayer.getItemInUseCount() == 0) {
          return false;
-      } else if (item instanceof ItemPotion && !ItemPotion.isSplash(mc.thePlayer.getCurrentEquippedItem().alz())) {
+      } else if (item instanceof ItemPotion && !ItemPotion.isSplash(minecraft.thePlayer.getCurrentEquippedItem().alz())) {
          return false;
       } else {
-         return item instanceof ItemBow && !mc.thePlayer.inventory.hasItem(Items.arrow)
+         return item instanceof ItemBow && !minecraft.thePlayer.inventory.hasItem(Items.arrow)
             ? false
             : item instanceof ItemBow
                || item instanceof ItemSnowball
@@ -224,7 +224,7 @@ public class Trajectories extends Module {
       }
    }
 
-   private Vector3d a(Vector3d vector3d, Vector3d vector3d2, float floatValue, Vector3d vector3d3) {
+   private Vector3d rotateAroundAxis(Vector3d vector3d, Vector3d vector3d2, float floatValue, Vector3d vector3d3) {
       double doubleValue = Math.toRadians(floatValue);
       double doubleValue2 = vector3d.x - vector3d2.x;
       double doubleValue3 = vector3d.y - vector3d2.y;

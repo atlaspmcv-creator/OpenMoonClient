@@ -1,21 +1,21 @@
 public final class ProfilerSection {
-   private final String Ct;
-   private final boolean Cu;
+   private final String sectionName;
+   private final boolean gpuEnabled;
 
    ProfilerSection(String text, boolean flag) {
-      this.Ct = text;
-      this.Cu = flag;
+      this.sectionName = text;
+      this.gpuEnabled = flag;
    }
 
    public String name() {
-      return this.Ct;
+      return this.sectionName;
    }
 
-   public boolean sq() {
-      return this.Cu;
+   public boolean isGpuEnabled() {
+      return this.gpuEnabled;
    }
 
-   public RenderProfiler$Scope sr() {
-      return Profiler.c(this);
+   public RenderProfiler$Scope scope() {
+      return Profiler.beginScope(this);
    }
 }

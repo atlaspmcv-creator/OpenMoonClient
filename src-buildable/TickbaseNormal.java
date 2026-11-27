@@ -26,7 +26,7 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
    @Subscribe
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
-         if (ek.timer.timerSpeed != 1.0) {
+         if (minecraft.timer.timerSpeed != 1.0) {
             return;
          }
 
@@ -36,14 +36,14 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
 
    @Subscribe
    public void onTimer(TimerEvent timerEvent) {
-      if (ek.thePlayer == null || ek.thePlayer.ticksExisted <= 1) {
+      if (minecraft.thePlayer == null || minecraft.thePlayer.ticksExisted <= 1) {
          this.lagMillis = 0L;
       } else if (this.target != null) {
-         if (ek.timer.timerSpeed == 1.0) {
-            RotationEvent rotationEvent = new RotationEvent(ek.thePlayer.lastReportedYaw, ek.thePlayer.lastReportedPitch);
+         if (minecraft.timer.timerSpeed == 1.0) {
+            RotationEvent rotationEvent = new RotationEvent(minecraft.thePlayer.lastReportedYaw, minecraft.thePlayer.lastReportedPitch);
             MoonClient.getInstance().getEventBus().publish(rotationEvent);
             Vector2f vector2f = new Vector2f(rotationEvent.getYaw(), rotationEvent.getPitch());
-            Vec3 vec = ek.thePlayer.getPositionEyes(1.0F);
+            Vec3 vec = minecraft.thePlayer.getPositionEyes(1.0F);
             MovingObjectPosition movingObjectPosition = RayTraceUtils.rayTraceFromEyes(vector2f.x(), vector2f.y(), 20.0F, 1.0F);
             if (movingObjectPosition != null && movingObjectPosition.entityHit != null && movingObjectPosition.entityHit.getEntityId() != -84 && !(movingObjectPosition.entityHit instanceof EntityArmorStand)) {
                double doubleValue = movingObjectPosition.hitVec.distanceTo(vec);
@@ -51,12 +51,12 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
                   if (!this.lagActive) {
                      this.plannedTicks = -1;
                   }
-               } else if (!this.lagActive && this.stopwatch.hasElapsed(this.module().el().getValue().intValue())) {
-                  int value = this.module().gz().getValue();
+               } else if (!this.lagActive && this.stopwatch.hasElapsed(this.module().getDelayTicks().getValue().intValue())) {
+                  int value = this.module().getMaxTicks().getValue();
                   this.plannedTicks = -1;
 
                   for (int value2 = 1; value2 < value + 1; value2++) {
-                     MovementPredictor movementPredictor = new MovementPredictor(ek.thePlayer, ek.thePlayer.moveForward, ek.thePlayer.moveStrafing);
+                     MovementPredictor movementPredictor = new MovementPredictor(minecraft.thePlayer, minecraft.thePlayer.moveForward, minecraft.thePlayer.moveStrafing);
                      Vec3 vec2 = movementPredictor.predictPosition(value2 - 1);
                      float floatValue = this.target.width;
                      float floatValue2 = this.target.height;
@@ -66,7 +66,7 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
                            vec3.xCoord - floatValue3, vec3.yCoord, vec3.zCoord - floatValue3, vec3.xCoord + floatValue3, vec3.yCoord + floatValue2, vec3.zCoord + floatValue3
                         )
                         .expand(0.1, 0.1, 0.1);
-                     Vec3 vec4 = vec2.addVector(0.0, ek.thePlayer.getEyeHeight(), 0.0);
+                     Vec3 vec4 = vec2.addVector(0.0, minecraft.thePlayer.getEyeHeight(), 0.0);
                      Vec3 vec5 = this.getLookVector(rotationEvent.getPitch(), rotationEvent.getYaw());
                      Vec3 vec6 = vec4.addVector(vec5.xCoord * 20.0, vec5.yCoord * 20.0, vec5.zCoord * 20.0);
                      MovingObjectPosition movingObjectPosition2 = box.calculateIntercept(vec4, vec6);
@@ -82,7 +82,7 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
                   this.ticksRemaining = this.plannedTicks;
                }
 
-               if (this.ticksRemaining > 0 && this.stopwatch.hasElapsed(this.module().el().getValue().intValue())) {
+               if (this.ticksRemaining > 0 && this.stopwatch.hasElapsed(this.module().getDelayTicks().getValue().intValue())) {
                   timerEvent.setExtraTicks(1);
                   this.lagActive = true;
                   if (this.ticksRemaining == 1) {
@@ -142,12 +142,12 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
 
    private void updateTarget(C02PacketUseEntity c02PacketUseEntity) {
       if (this.target == null || this.target.getEntityId() != c02PacketUseEntity.fx()) {
-         this.target = c02PacketUseEntity.getEntityFromWorld(ek.theWorld);
+         this.target = c02PacketUseEntity.getEntityFromWorld(minecraft.theWorld);
       }
    }
 
    private long getMaxLagMillis() {
-      return this.module().gz().getValue().intValue() * 50L;
+      return this.module().getMaxTicks().getValue().intValue() * 50L;
    }
 
    @Override
@@ -166,8 +166,8 @@ public class TickbaseNormal extends ModuleReference<Tickbase> {
 
    @Override
    public void onDisable() {
-      if (ek.thePlayer != null) {
-         ek.timer.timerSpeed = 1.0F;
+      if (minecraft.thePlayer != null) {
+         minecraft.timer.timerSpeed = 1.0F;
       }
    }
 }

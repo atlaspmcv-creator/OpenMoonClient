@@ -122,21 +122,21 @@ public class BlockPosM extends BlockPos {
          @Override
          public Iterator iterator() {
             return new AbstractIterator() {
-               private BlockPosM aOn = null;
+               private BlockPosM currentPos = null;
 
-               private BlockPosM aIk() {
-                  if (this.aOn == null) {
-                     this.aOn = new BlockPosM(pos3.getX(), pos3.getY(), pos3.getZ(), 3);
-                     return this.aOn;
+               private BlockPosM nextBlockPos() {
+                  if (this.currentPos == null) {
+                     this.currentPos = new BlockPosM(pos3.getX(), pos3.getY(), pos3.getZ(), 3);
+                     return this.currentPos;
                   }
 
-                  if (this.aOn.equals(pos4)) {
+                  if (this.currentPos.equals(pos4)) {
                      return (BlockPosM)this.endOfData();
                   }
 
-                  int value = this.aOn.getPosX();
-                  int value2 = this.aOn.getPosY();
-                  int value3 = this.aOn.getPosZ();
+                  int value = this.currentPos.getPosX();
+                  int value2 = this.currentPos.getPosY();
+                  int value3 = this.currentPos.getPosZ();
                   if (value < pos4.getX()) {
                      value++;
                   } else if (value2 < pos4.getY()) {
@@ -148,12 +148,12 @@ public class BlockPosM extends BlockPos {
                      value3++;
                   }
 
-                  this.aOn.setXyz(value, value2, value3);
-                  return this.aOn;
+                  this.currentPos.setXyz(value, value2, value3);
+                  return this.currentPos;
                }
 
                protected Object computeNext() {
-                  return this.aIk();
+                  return this.nextBlockPos();
                }
             };
          }

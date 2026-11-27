@@ -47,16 +47,16 @@ public class MoonClient {
       this.msdfFonts = new FontManager();
       this.eventBus = new EventBusImpl<>();
       this.eventBus.subscribe(new ScaledResolutionManager());
-      new ClientInitializer().ae();
+      new ClientInitializer().init();
    }
 
    public void shutdown() {
-      this.accountStorage.a(this.accountList.aR());
-      this.moduleStorage.a(this.moduleManager.getRegistry().getNameMap().values());
+      this.accountStorage.save(this.accountList.getAccounts());
+      this.moduleStorage.save(this.moduleManager.getRegistry().getNameMap().values());
       this.friendManager.save(this.dataFolder);
       this.targetManager.save(this.dataFolder);
-      this.scriptManager.yi();
-      this.globalSettings.zk();
+      this.scriptManager.saveEnabledScripts();
+      this.globalSettings.save();
       File file = new File(this.getDataFolder(), "hud");
       if (!file.exists()) {
          file.mkdirs();
@@ -64,8 +64,8 @@ public class MoonClient {
 
       HUD hUD = this.moduleManager.getByClass(HUD.class);
 
-      for (DraggableComponent draggableComponent : hUD.tz) {
-         draggableComponent.g(file);
+      for (DraggableComponent draggableComponent : hUD.draggableComponents) {
+         draggableComponent.save(file);
       }
    }
 

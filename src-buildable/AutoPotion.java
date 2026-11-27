@@ -111,12 +111,12 @@ public final class AutoPotion extends Module {
 
     @Override
     public void onDisable() {
-       EntityPlayerSP player = mc.thePlayer;
+       EntityPlayerSP player = minecraft.thePlayer;
        this.phase = 0;
        if (this.drinkRestore >= 0 && player != null) {
           player.inventory.currentItem = this.drinkRestore;
-          if (mc.playerController != null) {
-             mc.playerController.syncCurrentPlayItem();
+          if (minecraft.playerController != null) {
+             minecraft.playerController.syncCurrentPlayItem();
           } else {
              this.send(new C09PacketHeldItemChange(this.drinkRestore));
           }
@@ -135,14 +135,14 @@ public final class AutoPotion extends Module {
 
        this.setSuffix(this.phase != 0 ? "Throwing" : this.drinkRestore >= 0 ? "Drinking" : "");
 
-       EntityPlayerSP player = mc.thePlayer;
-       if (!this.isEnabled() || player == null || mc.theWorld == null || mc.getNetHandler() == null || player.isDead || player.getHealth() <= 0.0F) {
+       EntityPlayerSP player = minecraft.thePlayer;
+       if (!this.isEnabled() || player == null || minecraft.theWorld == null || minecraft.getNetHandler() == null || player.isDead || player.getHealth() <= 0.0F) {
           this.phase = 0;
           this.drinkRestore = -1;
           return;
        }
-       if (mc.theWorld != this.world) {
-          this.world = mc.theWorld;
+       if (minecraft.theWorld != this.world) {
+          this.world = minecraft.theWorld;
           this.phase = 0;
           this.drinkRestore = -1;
           this.clearSwap();
@@ -156,8 +156,8 @@ public final class AutoPotion extends Module {
           int restore = this.drinkRestore;
           this.drinkRestore = -1;
           player.inventory.currentItem = restore;
-          if (mc.playerController != null) {
-             mc.playerController.syncCurrentPlayItem();
+          if (minecraft.playerController != null) {
+             minecraft.playerController.syncCurrentPlayItem();
           } else {
              this.send(new C09PacketHeldItemChange(restore));
           }
@@ -206,7 +206,7 @@ public final class AutoPotion extends Module {
        }
 
        // 2) A splash potion only in the inventory: swap it into a spare hotbar slot, throw, swap back.
-       if (this.inventory.getValue() && (mc.currentScreen == null || mc.currentScreen instanceof GuiInventory)) {
+       if (this.inventory.getValue() && (minecraft.currentScreen == null || minecraft.currentScreen instanceof GuiInventory)) {
           for (int slot = 9; slot <= 35; slot++) {
              if (this.isPotion(player.inventory.mainInventory[slot], true)) {
                 if (this.startInventoryThrow(player, slot)) {
@@ -236,7 +236,7 @@ public final class AutoPotion extends Module {
      */
     @Subscribe(priority = Priority.LOWEST)
     public void onUpdate(UpdateEvent event) {
-       if (!this.isEnabled() || mc.thePlayer == null) {
+       if (!this.isEnabled() || minecraft.thePlayer == null) {
           return;
        }
        if (event.getPhase() == UpdateEvent.Phase.PRE) {
@@ -253,7 +253,7 @@ public final class AutoPotion extends Module {
           this.phase = 2;
        } else if (event.getPhase() == UpdateEvent.Phase.POST && this.phase == 2) {
           this.phase = 0;
-          EntityPlayerSP player = mc.thePlayer;
+          EntityPlayerSP player = minecraft.thePlayer;
           if (player != null && player.inventory.currentItem == this.restoreSlot) {
              this.throwFrom(this.throwSlot);
              this.lastThrow = System.currentTimeMillis();
@@ -266,7 +266,7 @@ public final class AutoPotion extends Module {
        if (!this.combatOnly.getValue()) {
           return true;
        }
-       EntityPlayerSP player = mc.thePlayer;
+       EntityPlayerSP player = minecraft.thePlayer;
        if (player == null) {
           return false;
        }
@@ -286,7 +286,7 @@ public final class AutoPotion extends Module {
     /** Moon's KillAura does not expose its target, so approximate "has a target" with a nearby visible living entity. */
     private boolean hasNearbyTarget(EntityPlayerSP player) {
        AxisAlignedBB box = player.getEntityBoundingBox().expand(6.0, 3.0, 6.0);
-       for (EntityLivingBase entity : mc.theWorld.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
+       for (EntityLivingBase entity : minecraft.theWorld.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
           if (entity != player && !(entity instanceof EntityArmorStand) && entity.isEntityAlive() && entity.canEntityBeSeen(player)) {
              return true;
           }
@@ -309,7 +309,7 @@ public final class AutoPotion extends Module {
        if (this.recentlyThrown(id)) {
           return false;
        }
-       EntityPlayerSP player = mc.thePlayer;
+       EntityPlayerSP player = minecraft.thePlayer;
        if (id == Potion.heal.getId()) {
           return this.heal.getValue() && player.getHealth() < player.getMaxHealth();
        }
@@ -369,7 +369,7 @@ public final class AutoPotion extends Module {
 
     private boolean solidBelow(EntityPlayerSP player, int depth) {
        Vec3 from = new Vec3(player.posX, player.posY + 0.1, player.posZ);
-       MovingObjectPosition hit = mc.theWorld.rayTraceBlocks(from, from.addVector(0.0, -depth, 0.0), false, true, false);
+       MovingObjectPosition hit = minecraft.theWorld.rayTraceBlocks(from, from.addVector(0.0, -depth, 0.0), false, true, false);
        return hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK;
     }
 
@@ -393,7 +393,7 @@ public final class AutoPotion extends Module {
      * PlayerControllerMP so its tracked slot stays in sync with the server.
      */
     private void throwFrom(int slot) {
-       EntityPlayerSP player = mc.thePlayer;
+       EntityPlayerSP player = minecraft.thePlayer;
        if (player == null || slot < 0 || slot > 8) {
           return;
        }
@@ -414,8 +414,8 @@ public final class AutoPotion extends Module {
        boolean changed = slot != heldSlot;
        if (changed) {
           player.inventory.currentItem = slot;
-          if (mc.playerController != null) {
-             mc.playerController.syncCurrentPlayItem();
+          if (minecraft.playerController != null) {
+             minecraft.playerController.syncCurrentPlayItem();
           } else {
              this.send(new C09PacketHeldItemChange(slot));
           }
@@ -425,8 +425,8 @@ public final class AutoPotion extends Module {
 
        if (changed) {
           player.inventory.currentItem = heldSlot;
-          if (mc.playerController != null) {
-             mc.playerController.syncCurrentPlayItem();
+          if (minecraft.playerController != null) {
+             minecraft.playerController.syncCurrentPlayItem();
           } else {
              this.send(new C09PacketHeldItemChange(heldSlot));
           }
@@ -438,7 +438,7 @@ public final class AutoPotion extends Module {
      * the fallback. A sword is never used, so a failed swap-back cannot move the player's weapon.
      */
     private boolean startInventoryThrow(EntityPlayerSP player, int inventorySlot) {
-       if (mc.playerController == null) {
+       if (minecraft.playerController == null) {
           return false;
        }
        int target = this.swapTarget(player);
@@ -449,7 +449,7 @@ public final class AutoPotion extends Module {
        ItemStack potion = player.inventory.mainInventory[inventorySlot];
        ItemStack displaced = player.inventory.mainInventory[target];
        int window = player.inventoryContainer.windowId;
-       mc.playerController.windowClick(window, inventorySlot, target, 2, player);
+       minecraft.playerController.windowClick(window, inventorySlot, target, 2, player);
 
        ItemStack now = player.inventory.mainInventory[target];
        if (now == null || !sameItem(now, potion)) {
@@ -486,7 +486,7 @@ public final class AutoPotion extends Module {
     }
 
     private void startDrink(EntityPlayerSP player, int slot) {
-       if (mc.playerController == null) {
+       if (minecraft.playerController == null) {
           return;
        }
        ItemStack stack = player.inventory.mainInventory[slot];
@@ -496,13 +496,13 @@ public final class AutoPotion extends Module {
        this.drinkRestore = player.inventory.currentItem;
        player.inventory.currentItem = slot;
        // Vanilla path: syncs C09 if needed, sends C08 and starts the client-side use animation.
-       mc.playerController.sendUseItem(player, mc.theWorld, stack);
+       minecraft.playerController.sendUseItem(player, minecraft.theWorld, stack);
     }
 
     /** Puts the inventory potion's slot back the way it was. */
     private void swapBack() {
-       EntityPlayerSP player = mc.thePlayer;
-       if (this.swapInv < 0 || player == null || mc.playerController == null) {
+       EntityPlayerSP player = minecraft.thePlayer;
+       if (this.swapInv < 0 || player == null || minecraft.playerController == null) {
           this.clearSwap();
           return;
        }
@@ -512,12 +512,12 @@ public final class AutoPotion extends Module {
        // An item that arrived during the switch (a pickup) must not be carried back into the hotbar.
        if (here != null && !sameItem(here, this.swapDisplaced) && !sameItem(here, this.swapPotion)) {
           ChatUtils.sendMessage("<gray>[AutoPotion] Dropped an item that arrived during the inventory switch.");
-          mc.playerController.windowClick(window, this.swapInv, 1, 4, player);
+          minecraft.playerController.windowClick(window, this.swapInv, 1, 4, player);
           this.clearSwap();
           return;
        }
 
-       mc.playerController.windowClick(window, this.swapInv, this.swapHotbar, 2, player);
+       minecraft.playerController.windowClick(window, this.swapInv, this.swapHotbar, 2, player);
        this.clearSwap();
     }
 
@@ -542,8 +542,8 @@ public final class AutoPotion extends Module {
     }
 
     private void send(Packet<?> packet) {
-       if (mc.getNetHandler() != null) {
-          mc.getNetHandler().addToSendQueue(packet);
+       if (minecraft.getNetHandler() != null) {
+          minecraft.getNetHandler().addToSendQueue(packet);
        }
     }
 }

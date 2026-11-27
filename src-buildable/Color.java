@@ -29,50 +29,50 @@ public class Color extends java.awt.Color {
       super(colorSpace, floatValueArray, floatValue);
    }
 
-   public static Color u(double doubleValue) {
+   public static Color fromHue(double doubleValue) {
       float floatValue = (float)(1.0 - doubleValue / 360.0);
       int value = java.awt.Color.HSBtoRGB(floatValue, 1.0F, 1.0F);
       return new Color(new java.awt.Color(value).getRGB());
    }
 
-   public Color Ea() {
+   public Color brighterCopy() {
       return new Color(super.brighter().getRGB());
    }
 
-   public Color Eb() {
+   public Color darkerCopy() {
       return new Color(super.darker().getRGB());
    }
 
-   public Color aU(int value) {
-      value = (int)this.b(value, 0.0, 255.0);
+   public Color withAlpha(int value) {
+      value = (int)this.clamp(value, 0.0, 255.0);
       return new Color(this.getRed(), this.getGreen(), this.getBlue(), value);
    }
 
-   public Color cs(float floatValue) {
-      int value = (int)this.b(floatValue * 255.0F, 0.0, 255.0);
+   public Color withAlphaFloat(float floatValue) {
+      int value = (int)this.clamp(floatValue * 255.0F, 0.0, 255.0);
       return new Color(this.getRed(), this.getGreen(), this.getBlue(), value);
    }
 
-   public Color ct(float floatValue) {
+   public Color withSaturation(float floatValue) {
       float[] floatValueArray = new float[3];
       java.awt.Color.RGBtoHSB(this.getRed(), this.getGreen(), this.getBlue(), floatValueArray);
       return new Color(new java.awt.Color(java.awt.Color.HSBtoRGB(floatValueArray[0], floatValue, floatValueArray[2])).getRGB());
    }
 
-   public Color cu(float floatValue) {
+   public Color withBrightness(float floatValue) {
       float[] floatValueArray = new float[3];
       java.awt.Color.RGBtoHSB(this.getRed(), this.getGreen(), this.getBlue(), floatValueArray);
       return new Color(new java.awt.Color(java.awt.Color.HSBtoRGB(floatValueArray[0], floatValueArray[1], floatValue)).getRGB());
    }
 
-   public int aV(int value) {
+   public int withBrightnessPercent(int value) {
       float floatValue = value / 100.0F;
       float[] floatValueArray = new float[3];
       java.awt.Color.RGBtoHSB(this.getRed(), this.getGreen(), this.getBlue(), floatValueArray);
       return new java.awt.Color(java.awt.Color.HSBtoRGB(floatValueArray[0], floatValueArray[1], floatValue)).getRGB();
    }
 
-   private double b(double doubleValue, double doubleValue2, double doubleValue3) {
+   private double clamp(double doubleValue, double doubleValue2, double doubleValue3) {
       return doubleValue > doubleValue3 ? doubleValue3 : Math.max(doubleValue, doubleValue2);
    }
 }

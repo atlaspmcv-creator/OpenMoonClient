@@ -6,7 +6,7 @@ public class MinecraftAccessTokenResponse {
    private String accessToken;
 
    @Generated
-   public String aX() {
+   public String getAccessToken() {
       return this.accessToken;
    }
 

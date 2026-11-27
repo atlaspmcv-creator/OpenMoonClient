@@ -6,7 +6,7 @@ public class ProfileNameRequest {
    private String profileName;
 
    @Generated
-   public String br() {
+   public String getProfileName() {
       return this.profileName;
    }
 

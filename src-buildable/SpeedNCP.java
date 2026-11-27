@@ -27,23 +27,23 @@ public class SpeedNCP extends ModuleReference<Speed> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      boolean flag = ek.thePlayer.isPotionActive(Potion.moveSpeed);
-      float floatValue = ek.thePlayer.moveForward;
-      float floatValue2 = ek.thePlayer.moveStrafing;
-      float floatValue3 = ek.thePlayer.rotationYaw;
-      double doubleValue = ek.thePlayer.previousHorizontalSpeed;
-      if (ek.thePlayer.Lx()) {
+      boolean flag = minecraft.thePlayer.isPotionActive(Potion.moveSpeed);
+      float floatValue = minecraft.thePlayer.moveForward;
+      float floatValue2 = minecraft.thePlayer.moveStrafing;
+      float floatValue3 = minecraft.thePlayer.rotationYaw;
+      double doubleValue = minecraft.thePlayer.previousHorizontalSpeed;
+      if (minecraft.thePlayer.Lx()) {
          double doubleValue2 = this.getBaseSpeed();
-         if (ek.thePlayer.onGround && !this.wasOnGround) {
-            this.jumpTick = ek.thePlayer.ticksExisted;
+         if (minecraft.thePlayer.onGround && !this.wasOnGround) {
+            this.jumpTick = minecraft.thePlayer.ticksExisted;
             double doubleValue3 = flag ? 2.08 : 2.14;
             this.moveSpeed = doubleValue2 * doubleValue3;
-            double doubleValue4 = !this.module().hh().getValue() ? 0.42F : 0.4F;
-            if (ek.thePlayer.isPotionActive(Potion.jump)) {
-               doubleValue4 += (ek.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.101F;
+            double doubleValue4 = !this.module().getLowerJumpMotionSetting().getValue() ? 0.42F : 0.4F;
+            if (minecraft.thePlayer.isPotionActive(Potion.jump)) {
+               doubleValue4 += (minecraft.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.101F;
             }
 
-            moveEvent.setY(ek.thePlayer.motionY = doubleValue4);
+            moveEvent.setY(minecraft.thePlayer.motionY = doubleValue4);
             this.wasOnGround = true;
          } else if (this.wasOnGround) {
             this.wasOnGround = false;
@@ -74,9 +74,9 @@ public class SpeedNCP extends ModuleReference<Speed> {
    }
 
    private double getBaseSpeed() {
-      double doubleValue = ek.thePlayer.isSprinting() ? 0.2873 : 0.216;
-      if (ek.thePlayer.isPotionActive(Potion.moveSpeed)) {
-         doubleValue *= 1.0 + 0.2 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+      double doubleValue = minecraft.thePlayer.isSprinting() ? 0.2873 : 0.216;
+      if (minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
+         doubleValue *= 1.0 + 0.2 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
       }
 
       return doubleValue;

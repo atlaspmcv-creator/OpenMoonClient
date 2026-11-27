@@ -16,9 +16,9 @@ public class EspGlowMaskPass {
 
    public void render(MoonFramebuffer moonFramebuffer, FloatBuffer floatBuffer) {
       if (this.jumpFloodBaseTask == null) {
-         this.entityOutlineTask = RenderTask.tf().b(ShaderType.ENTITY_OUTLINE).tl().tj().tm();
-         this.jumpFloodTask = RenderTask.tf().b(ShaderType.JUMP_FLOOD_OUTLINE).tl().tj().tm();
-         this.jumpFloodBaseTask = RenderTask.tf().b(ShaderType.JUMP_FLOOD_OUTLINE_BASE).tl().tj().tm();
+         this.entityOutlineTask = RenderTask.builder().shader(ShaderType.ENTITY_OUTLINE).pipelineOption().vertexBuffer().build();
+         this.jumpFloodTask = RenderTask.builder().shader(ShaderType.JUMP_FLOOD_OUTLINE).pipelineOption().vertexBuffer().build();
+         this.jumpFloodBaseTask = RenderTask.builder().shader(ShaderType.JUMP_FLOOD_OUTLINE_BASE).pipelineOption().vertexBuffer().build();
       }
 
       if (this.pingFramebuffer.resize(minecraft.displayWidth, minecraft.displayHeight)) {
@@ -33,7 +33,7 @@ public class EspGlowMaskPass {
          this.outputFramebuffer.setFramebufferFilter(9728);
       }
 
-      int value = this.esp.lR().getValue();
+      int value = this.esp.getGlowOutlineIntensity().getValue();
       if (value <= 0) {
          this.outputFramebuffer.bindFramebuffer(false);
          this.outputFramebuffer.clear();
@@ -55,26 +55,26 @@ public class EspGlowMaskPass {
       moonFramebuffer.bindFramebufferTexture();
       this.pingFramebuffer.bindFramebuffer(false);
       this.pingFramebuffer.clear();
-      if (this.jumpFloodBaseTask.th() instanceof JumpFloodOutlineBaseDispatcher jumpFloodOutlineBaseDispatcher) {
-         jumpFloodOutlineBaseDispatcher.tX().xH();
-         jumpFloodOutlineBaseDispatcher.getTextureUniform().at(0);
+      if (this.jumpFloodBaseTask.getDispatcher() instanceof JumpFloodOutlineBaseDispatcher jumpFloodOutlineBaseDispatcher) {
+         jumpFloodOutlineBaseDispatcher.getShaderProgram().use();
+         jumpFloodOutlineBaseDispatcher.getTextureUniform().setInt(0);
       }
 
       this.jumpFloodBaseTask.render();
    }
 
    public void renderOutline(MoonFramebuffer moonFramebuffer, FloatBuffer floatBuffer) {
-      int value = this.esp.lR().getValue();
+      int value = this.esp.getGlowOutlineIntensity().getValue();
 
       for (int value2 = Integer.highestOneBit(value); value2 > 0; value2 >>= 1) {
          this.pongFramebuffer.bindFramebuffer(false);
-         if (this.jumpFloodTask.th() instanceof JumpFloodOutlineDispatcher jumpFloodOutlineDispatcher) {
-            jumpFloodOutlineDispatcher.tX().xH();
+         if (this.jumpFloodTask.getDispatcher() instanceof JumpFloodOutlineDispatcher jumpFloodOutlineDispatcher) {
+            jumpFloodOutlineDispatcher.getShaderProgram().use();
             GL13.glActiveTexture(33984);
             GlStateManager.bindTexture(this.pingFramebuffer.framebufferTexture);
-            jumpFloodOutlineDispatcher.getTexUniform().at(0);
-            jumpFloodOutlineDispatcher.getJumpDistanceUniform().e(value2, 0.0F, 0.0F, 0.0F);
-            jumpFloodOutlineDispatcher.getTexelSizeUniform().k(minecraft.displayWidth, minecraft.displayHeight);
+            jumpFloodOutlineDispatcher.getTexUniform().setInt(0);
+            jumpFloodOutlineDispatcher.getJumpDistanceUniform().set4f(value2, 0.0F, 0.0F, 0.0F);
+            jumpFloodOutlineDispatcher.getTexelSizeUniform().set2f(minecraft.displayWidth, minecraft.displayHeight);
          }
 
          MoonFramebuffer moonFramebuffer2 = this.pingFramebuffer;
@@ -86,32 +86,32 @@ public class EspGlowMaskPass {
       GlStateManager.tryBlendFuncSeparate(1, 0, 1, 0);
       this.outputFramebuffer.bindFramebuffer(false);
       this.outputFramebuffer.clear();
-      if (this.entityOutlineTask.th() instanceof EntityOutlineDispatcher entityOutlineDispatcher) {
-         entityOutlineDispatcher.tX().xH();
+      if (this.entityOutlineTask.getDispatcher() instanceof EntityOutlineDispatcher entityOutlineDispatcher) {
+         entityOutlineDispatcher.getShaderProgram().use();
          GL13.glActiveTexture(TextureUnits.getGlTextureUnit1());
-         entityOutlineDispatcher.getStencilTexUniform().at(TextureUnits.getTextureUnit1());
+         entityOutlineDispatcher.getStencilTexUniform().setInt(TextureUnits.getTextureUnit1());
          GlStateManager.bindTexture(this.pingFramebuffer.framebufferTexture);
          GL13.glActiveTexture(33984);
-         entityOutlineDispatcher.getTexUniform().at(0);
+         entityOutlineDispatcher.getTexUniform().setInt(0);
          GlStateManager.bindTexture(moonFramebuffer.framebufferTexture);
-         entityOutlineDispatcher.getOutlineTexelSizeUniform().k(1.0F / minecraft.displayWidth, 1.0F / minecraft.displayHeight);
-         entityOutlineDispatcher.getOutlineRadiusUniform().bk(value);
-         entityOutlineDispatcher.getBezierSamplesUniform().a(this.esp.lS().getLookupTable());
-         boolean flag = this.esp.mc().getValue();
-         entityOutlineDispatcher.getDistanceScaleEnabledUniform().ai(flag);
+         entityOutlineDispatcher.getOutlineTexelSizeUniform().set2f(1.0F / minecraft.displayWidth, 1.0F / minecraft.displayHeight);
+         entityOutlineDispatcher.getOutlineRadiusUniform().set1f(value);
+         entityOutlineDispatcher.getBezierSamplesUniform().setFloatArray(this.esp.getGlowAlphaBezier().getLookupTable());
+         boolean flag = this.esp.getGlowDistanceScale().getValue();
+         entityOutlineDispatcher.getDistanceScaleEnabledUniform().setBoolean(flag);
          if (flag) {
             GL13.glActiveTexture(TextureUnits.getGlTextureUnit2());
-            entityOutlineDispatcher.getDepthTexUniform().at(TextureUnits.getTextureUnit2());
+            entityOutlineDispatcher.getDepthTexUniform().setInt(TextureUnits.getTextureUnit2());
             GlStateManager.bindTexture(moonFramebuffer.depthBuffer);
             GL13.glActiveTexture(33984);
-            entityOutlineDispatcher.getDistanceScaleReferenceUniform().bk(this.esp.md().getValue());
-            entityOutlineDispatcher.getDistanceScaleMinRadiusUniform().bk(this.esp.me().getValue().intValue());
-            entityOutlineDispatcher.getDistanceScaleProjectionUniform().e(floatBuffer.get(0), floatBuffer.get(5), floatBuffer.get(10), floatBuffer.get(14));
+            entityOutlineDispatcher.getDistanceScaleReferenceUniform().set1f(this.esp.getGlowScaleDistance().getValue());
+            entityOutlineDispatcher.getDistanceScaleMinRadiusUniform().set1f(this.esp.getGlowMinRadius().getValue().intValue());
+            entityOutlineDispatcher.getDistanceScaleProjectionUniform().set4f(floatBuffer.get(0), floatBuffer.get(5), floatBuffer.get(10), floatBuffer.get(14));
          }
 
-         entityOutlineDispatcher.getBrightnessUniform().bk(0.0F);
-         entityOutlineDispatcher.getContrastUniform().bk(1.0F);
-         entityOutlineDispatcher.getSaturationUniform().bk(1.0F);
+         entityOutlineDispatcher.getBrightnessUniform().set1f(0.0F);
+         entityOutlineDispatcher.getContrastUniform().set1f(1.0F);
+         entityOutlineDispatcher.getSaturationUniform().set1f(1.0F);
       }
 
       this.entityOutlineTask.render();

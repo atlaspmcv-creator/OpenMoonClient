@@ -13,7 +13,7 @@ public class AttributeSet {
    private final List<Attribute> attributes = new ArrayList<>();
    private final String path;
 
-   public void uh() {
+   public void load() {
       String text = "/engine/attributes/" + this.data + ".attr";
       InputStream inputStream = this.getClass().getResourceAsStream(text);
       if (inputStream == null) {
@@ -23,21 +23,21 @@ public class AttributeSet {
          if (attributeData == null) {
             ATTRIBUTE_LOGGER.error("Unable to parse attribute file {}", new Object[]{text});
          } else {
-            for (AttributeDataPart attributeDataPart : attributeData.ue()) {
-               this.attributes.add(Attribute.tV().az(attributeDataPart.name()).R(attributeDataPart.size()).a(attributeDataPart.ug()).ud());
+            for (AttributeDataPart attributeDataPart : attributeData.getData()) {
+               this.attributes.add(Attribute.builder().setPath(attributeDataPart.name()).R(attributeDataPart.size()).setType(attributeDataPart.getDataType()).build());
             }
 
-            int value = this.uk();
+            int value = this.stride();
             int value2 = 0;
 
             for (Attribute attribute : this.attributes) {
-               attribute.a(this);
-               attribute.ay(attribute.path());
-               attribute.b(this.shader);
+               attribute.group(this);
+               attribute.path(attribute.path());
+               attribute.shader(this.shader);
                attribute.O(value);
                attribute.P(value2);
-               attribute.tU();
-               value2 += attribute.size() * attribute.tW().bytes();
+               attribute.link();
+               value2 += attribute.size() * attribute.getType().bytes();
             }
          }
       }
@@ -49,23 +49,23 @@ public class AttributeSet {
       }
    }
 
-   public void ui() {
+   public void enable() {
       for (Attribute attribute : this.attributes) {
-         attribute.dW();
+         attribute.enable();
       }
    }
 
-   public void uj() {
+   public void disable() {
       for (Attribute attribute : this.attributes) {
          attribute.disable();
       }
    }
 
-   private int uk() {
+   private int stride() {
       int value = 0;
 
       for (Attribute attribute : this.attributes) {
-         value += attribute.size() * attribute.tW().bytes();
+         value += attribute.size() * attribute.getType().bytes();
       }
 
       return value;
@@ -79,22 +79,22 @@ public class AttributeSet {
    }
 
    @Generated
-   public static AttributeSet.AttributeSetBuilder ul() {
+   public static AttributeSet.AttributeSetBuilder builder() {
       return new AttributeSet.AttributeSetBuilder();
    }
 
    @Generated
-   public String um() {
+   public String getData() {
       return this.data;
    }
 
    @Generated
-   public ShaderProgram tX() {
+   public ShaderProgram getShader() {
       return this.shader;
    }
 
    @Generated
-   public List<Attribute> un() {
+   public List<Attribute> getAttributes() {
       return this.attributes;
    }
 
@@ -117,25 +117,25 @@ public class AttributeSet {
       }
 
       @Generated
-      public AttributeSet.AttributeSetBuilder aC(String text) {
+      public AttributeSet.AttributeSetBuilder setData(String text) {
          this.data = text;
          return this;
       }
 
       @Generated
-      public AttributeSet.AttributeSetBuilder d(ShaderProgram shaderProgram) {
+      public AttributeSet.AttributeSetBuilder setShader(ShaderProgram shaderProgram) {
          this.shader = shaderProgram;
          return this;
       }
 
       @Generated
-      public AttributeSet.AttributeSetBuilder aD(String text) {
+      public AttributeSet.AttributeSetBuilder setPath(String text) {
          this.path = text;
          return this;
       }
 
       @Generated
-      public AttributeSet uo() {
+      public AttributeSet build() {
          return new AttributeSet(this.data, this.shader, this.path);
       }
 

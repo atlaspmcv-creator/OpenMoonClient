@@ -14,16 +14,16 @@ public class NoSlowDownNCP extends ModuleReference<NoSlowDown> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       this.resolveKillAura();
-      EntityLivingBase entity = this.killAura.eZ().getTarget();
-      if (ek.thePlayer.Lx() && ek.thePlayer.isUsingItem() && (entity == null || !this.killAura.isEnabled())) {
+      EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
+      if (minecraft.thePlayer.Lx() && minecraft.thePlayer.isUsingItem() && (entity == null || !this.killAura.isEnabled())) {
          if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-            ek.thePlayer
+            minecraft.thePlayer
                .sendQueue
                .addToSendQueue(
                   new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, C08PacketPlayerBlockPlacement.field_179726_a, EnumFacing.DOWN)
                );
          } else if (updateEvent.getPhase() == UpdateEvent.Phase.POST) {
-            ek.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(ek.thePlayer.getCurrentEquippedItem()));
+            minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(minecraft.thePlayer.getCurrentEquippedItem()));
          }
       }
    }

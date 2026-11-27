@@ -63,7 +63,7 @@ public class Phase extends Module {
       this.exiting = false;
       this.corrected = false;
       this.status = "Ready";
-      this.lastWorld = mc.theWorld;
+      this.lastWorld = minecraft.theWorld;
       this.pendingSpeedRestore = false;
       this.updateSuffix();
    }
@@ -96,11 +96,11 @@ public class Phase extends Module {
 
    /** True when no block intersects the player's bounding box, i.e. the player is not embedded in a wall. */
    private boolean isFullyOutOfBlocks() {
-      if (mc.thePlayer == null || mc.theWorld == null) {
+      if (minecraft.thePlayer == null || minecraft.theWorld == null) {
          return true;
       }
 
-      return mc.theWorld.getCollidingBoundingBoxes(mc.thePlayer, mc.thePlayer.getEntityBoundingBox()).isEmpty();
+      return minecraft.theWorld.getCollidingBoundingBoxes(minecraft.thePlayer, minecraft.thePlayer.getEntityBoundingBox()).isEmpty();
    }
 
    private void resetInteraction() {
@@ -116,11 +116,11 @@ public class Phase extends Module {
       }
 
       if (event.getPhase() == TickEvent.a.PRE && this.isEnabled()) {
-         EntityPlayerSP player = mc.thePlayer;
-         if (player != null && mc.theWorld != null && !this.corrected) {
-            if (this.lastWorld != mc.theWorld) {
+         EntityPlayerSP player = minecraft.thePlayer;
+         if (player != null && minecraft.theWorld != null && !this.corrected) {
+            if (this.lastWorld != minecraft.theWorld) {
                // World change behaves like Adapt's WorldLoadEvent handler.
-               this.lastWorld = mc.theWorld;
+               this.lastWorld = minecraft.theWorld;
                this.setEnabled(false);
             } else {
                // Adapt disables Phase while Fly is active; Moon's Flight is the equivalent.
@@ -131,7 +131,7 @@ public class Phase extends Module {
                   // Second update of the escape: the update AFTER the entry clip,
                   // so the server accepts both positions one tick apart.
                   this.finishEscape();
-               } else if (mc.currentScreen != null) {
+               } else if (minecraft.currentScreen != null) {
                   this.status = "Close menu";
                } else if (!player.onGround) {
                   this.status = "Stand on ground";
@@ -160,7 +160,7 @@ public class Phase extends Module {
 
       // Test the intended path directly instead of relying on a collision flag
       // from the previous move, which can be false while standing at the wall.
-      if (mc.theWorld.getCollidingBoundingBoxes(player, box.offset(dx * 0.1, 0.0, dz * 0.1)).isEmpty()) {
+      if (minecraft.theWorld.getCollidingBoundingBoxes(player, box.offset(dx * 0.1, 0.0, dz * 0.1)).isEmpty()) {
          this.status = "Move against wall";
          return;
       }
@@ -169,7 +169,7 @@ public class Phase extends Module {
 
       for (double step = 0.05; step <= this.distance.getValue() + 1.0E-6; step += 0.05) {
          AxisAlignedBB moved = box.offset(dx * step, 0.0, dz * step);
-         if (!mc.theWorld.getCollidingBoundingBoxes(player, moved).isEmpty()) {
+         if (!minecraft.theWorld.getCollidingBoundingBoxes(player, moved).isEmpty()) {
             crossedWall = true;
             continue;
          }
@@ -179,7 +179,7 @@ public class Phase extends Module {
          }
 
          if (this.requireFloor.getValue()
-            && mc.theWorld.getCollidingBoundingBoxes(player, moved.offset(0.0, -0.1, 0.0)).isEmpty()) {
+            && minecraft.theWorld.getCollidingBoundingBoxes(player, moved.offset(0.0, -0.1, 0.0)).isEmpty()) {
             this.status = "Floor required";
             return;
          }
@@ -198,7 +198,7 @@ public class Phase extends Module {
 
    /** Physical state of the sneak bind; mouse binds are read through the mouse helper, not KeyBinding.pressed. */
    private boolean isSneakKeyDown() {
-      int value = mc.gameSettings.keyBindSneak.getKeyCode();
+      int value = minecraft.gameSettings.keyBindSneak.getKeyCode();
       return value < 0 ? e.kU(value + 100) : d.kR(value);
    }
 
@@ -209,8 +209,8 @@ public class Phase extends Module {
    private void finishEscape() {
       this.exiting = false;
 
-      EntityPlayerSP player = mc.thePlayer;
-      if (player == null || mc.theWorld == null) {
+      EntityPlayerSP player = minecraft.thePlayer;
+      if (player == null || minecraft.theWorld == null) {
          this.setEnabled(false);
          return;
       }
@@ -218,9 +218,9 @@ public class Phase extends Module {
       AxisAlignedBB destination = player.getEntityBoundingBox()
          .offset(this.targetX - player.posX, this.targetY - player.posY, this.targetZ - player.posZ);
 
-      boolean destinationClear = mc.theWorld.getCollidingBoundingBoxes(player, destination).isEmpty();
+      boolean destinationClear = minecraft.theWorld.getCollidingBoundingBoxes(player, destination).isEmpty();
       boolean floorPresent = !this.requireFloor.getValue()
-         || !mc.theWorld.getCollidingBoundingBoxes(player, destination.offset(0.0, -0.1, 0.0)).isEmpty();
+         || !minecraft.theWorld.getCollidingBoundingBoxes(player, destination.offset(0.0, -0.1, 0.0)).isEmpty();
       boolean withinRange = player.getDistance(this.targetX, this.targetY, this.targetZ)
          <= this.distance.getValue() + 0.1;
 
@@ -232,7 +232,7 @@ public class Phase extends Module {
    }
 
    private void clip(double x, double y, double z) {
-      EntityPlayerSP player = mc.thePlayer;
+      EntityPlayerSP player = minecraft.thePlayer;
       if (player == null || player.sendQueue == null) {
          return;
       }
@@ -264,17 +264,17 @@ public class Phase extends Module {
    }
 
    @Generated
-   public ModeSetting<Phase.Mode> fn() {
+   public ModeSetting<Phase.Mode> getModeSetting() {
       return this.mode;
    }
 
    @Generated
-   public FloatSetting gM() {
+   public FloatSetting getDistanceSetting() {
       return this.distance;
    }
 
    @Generated
-   public BooleanSetting gN() {
+   public BooleanSetting getRequireFloorSetting() {
       return this.requireFloor;
    }
 

@@ -4,79 +4,79 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 public class HudWatermark implements HudComponent {
-   private static final float zQ = 7.25F;
-   private static final float zR = 8.25F;
-   private static final float zS = 5.5F;
-   private static final float zT = 5.85F;
-   private final ResourceLocation zU = new ResourceLocation("logo.png");
-   private HUD pr = null;
-   private EffectsManager bg;
-   private boolean zV = false;
+   private static final float shadowOffsetX = 7.25F;
+   private static final float shadowOffsetY = 8.25F;
+   private static final float smallTextSize = 5.5F;
+   private static final float textSize = 5.85F;
+   private final ResourceLocation logoTexture = new ResourceLocation("logo.png");
+   private HUD hud = null;
+   private EffectsManager effectsManager;
+   private boolean textureInitialized = false;
 
    @Override
-   public void e(RenderTask task) {
+   public void renderRect(RenderTask task) {
    }
 
    @Override
-   public void f(RenderTask task) {
-      if (this.bg == null) {
-         this.bg = MoonClient.getInstance().getEffectsManager();
+   public void renderRoundedRect(RenderTask task) {
+      if (this.effectsManager == null) {
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
 
-      this.eo();
-      Font font = this.pr.nb().getValue().supplier().get();
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      if (this.pr.nK().getValue() && this.pr.nL().getValue() == HUD.WatermarkMode.INFORMATIVE) {
-         String[] textArray = this.rr();
-         String[] textArray2 = this.rs();
+      this.ensureHud();
+      Font font = this.hud.getCustomFontType().getValue().supplier().get();
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      if (this.hud.getWmEnabled().getValue() && this.hud.getWmMode().getValue() == HUD.WatermarkMode.INFORMATIVE) {
+         String[] textArray = this.buildInfoLines();
+         String[] textArray2 = this.buildIconLines();
          String text = String.join("    §7·  §r", textArray);
          String text2 = String.join("", textArray2);
-         float floatValue = font.a(text, 5.85F) + font2.a(text2, 5.85F) + 11.0F;
+         float floatValue = font.getStringWidth(text, 5.85F) + font2.getStringWidth(text2, 5.85F) + 11.0F;
          float floatValue2 = font.M(5.85F) + 11.0F;
-         int value = this.a(0.0F, this.pr, this.pr.nO().getValue(), this.pr.nP().getValue(), this.pr.nQ().getValue());
-         task.a(RoundedRect.a(7.25F, 8.25F, floatValue, floatValue2, 6.5F, new Color(java.awt.Color.BLACK.getRGB()).cs(this.bg.pr() ? 0.275F : 0.4F).getRGB()));
+         int value = this.getColor(0.0F, this.hud, this.hud.getWmColor().getValue(), this.hud.getWmColorOne().getValue(), this.hud.getWmColorTwo().getValue());
+         task.addDrawCommand(RoundedRect.of(7.25F, 8.25F, floatValue, floatValue2, 6.5F, new Color(java.awt.Color.BLACK.getRGB()).withAlphaFloat(this.effectsManager.isBlurEnabled() ? 0.275F : 0.4F).getRGB()));
       }
    }
 
    @Override
-   public void g(RenderTask task) {
-      this.eo();
-      Font font = this.pr.nb().getValue().supplier().get();
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      if (this.pr.nK().getValue() && this.pr.nL().getValue() == HUD.WatermarkMode.INFORMATIVE) {
-         String[] textArray = this.rr();
-         String[] textArray2 = this.rs();
+   public void renderOverlay(RenderTask task) {
+      this.ensureHud();
+      Font font = this.hud.getCustomFontType().getValue().supplier().get();
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      if (this.hud.getWmEnabled().getValue() && this.hud.getWmMode().getValue() == HUD.WatermarkMode.INFORMATIVE) {
+         String[] textArray = this.buildInfoLines();
+         String[] textArray2 = this.buildIconLines();
          String text = String.join("    §7·  §r", textArray);
          String text2 = String.join("", textArray2);
-         float floatValue = font.a(text, 5.85F) + font2.a(text2, 5.85F) + 11.0F;
+         float floatValue = font.getStringWidth(text, 5.85F) + font2.getStringWidth(text2, 5.85F) + 11.0F;
          float floatValue2 = font.M(5.85F) + 11.0F;
-         int value = this.a(0.0F, this.pr, this.pr.nO().getValue(), this.pr.nP().getValue(), this.pr.nQ().getValue());
-         task.a(RoundedRect.a(7.0F, 8.0F, floatValue + 0.5F, floatValue2 + 0.5F, 6.5F, java.awt.Color.BLACK.getRGB()));
+         int value = this.getColor(0.0F, this.hud, this.hud.getWmColor().getValue(), this.hud.getWmColorOne().getValue(), this.hud.getWmColorTwo().getValue());
+         task.addDrawCommand(RoundedRect.of(7.0F, 8.0F, floatValue + 0.5F, floatValue2 + 0.5F, 6.5F, java.awt.Color.BLACK.getRGB()));
       }
    }
 
    @Override
-   public void h(RenderTask task) {
-      this.eo();
-      MsdfFont msdfFont = (MsdfFont)this.pr.nb().getValue().supplier().get();
-      MsdfFont msdfFont2 = (MsdfFont)MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      if (this.pr.on() != null && this.pr.nK().getValue()) {
-         switch ((HUD.WatermarkMode)this.pr.nL().getValue()) {
+   public void renderContent(RenderTask task) {
+      this.ensureHud();
+      MsdfFont msdfFont = (MsdfFont)this.hud.getCustomFontType().getValue().supplier().get();
+      MsdfFont msdfFont2 = (MsdfFont)MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      if (this.hud.on() != null && this.hud.getWmEnabled().getValue()) {
+         switch ((HUD.WatermarkMode)this.hud.getWmMode().getValue()) {
             case TEXT:
-               if (this.pr.nN().getValue()) {
-                  msdfFont.b(
-                     this.pr.on(),
-                     this.pr.nM().getValue().replace("&", "§"),
+               if (this.hud.getWmCustomFont().getValue()) {
+                  msdfFont.drawTextShadowed(
+                     this.hud.on(),
+                     this.hud.getWmClientname().getValue().replace("&", "§"),
                      9.0F,
                      2.0F,
                      2.0F,
-                     this.a(0.0F, this.pr, this.pr.nO().getValue(), this.pr.nP().getValue(), this.pr.nQ().getValue())
+                     this.getColor(0.0F, this.hud, this.hud.getWmColor().getValue(), this.hud.getWmColorOne().getValue(), this.hud.getWmColorTwo().getValue())
                   );
                }
                break;
             case INFORMATIVE:
-               String[] textArray = this.rr();
-               String[] textArray2 = this.rs();
+               String[] textArray = this.buildInfoLines();
+               String[] textArray2 = this.buildIconLines();
                float floatValue = 0.0F;
                float floatValue2 = msdfFont.M(5.85F) + 11.0F;
 
@@ -85,86 +85,86 @@ public class HudWatermark implements HudComponent {
                   boolean flag = value > 0;
                   boolean flag2 = value < textArray.length - 1;
                   int value2 = value - 1;
-                  float floatValue3 = flag ? msdfFont2.a(textArray2[value2], 5.85F) : 0.0F;
-                  float floatValue4 = flag2 ? msdfFont.a("  §7§l·§r  ", 5.85F) : 0.0F;
+                  float floatValue3 = flag ? msdfFont2.getStringWidth(textArray2[value2], 5.85F) : 0.0F;
+                  float floatValue4 = flag2 ? msdfFont.getStringWidth("  §7§l·§r  ", 5.85F) : 0.0F;
                   String text2 = flag2 ? "  §7§l·§r  " : "";
                   String text3 = flag ? "  " + text : text;
-                  msdfFont.a(
-                     this.pr.on(),
+                  msdfFont.renderText(
+                     this.hud.on(),
                      text3 + text2,
                      5.85F,
                      12.75F + floatValue + floatValue3,
                      8.25F + floatValue2 / 2.0F - msdfFont.M(5.85F) / 2.0F + 0.5F,
-                     flag ? -1 : this.a(0.0F, this.pr, this.pr.nO().getValue(), this.pr.nP().getValue(), this.pr.nQ().getValue()),
+                     flag ? -1 : this.getColor(0.0F, this.hud, this.hud.getWmColor().getValue(), this.hud.getWmColorOne().getValue(), this.hud.getWmColorTwo().getValue()),
                      true,
                      false,
                      0.0F,
                      -0.02F
                   );
                   if (flag) {
-                     msdfFont2.a(
-                        this.pr.op(), textArray2[value2], 5.85F, 12.75F + floatValue, 8.25F + floatValue2 / 2.0F - msdfFont2.b(textArray2[value2], 5.85F) / 4.0F, -3355444, true, false, 0.0F
+                     msdfFont2.renderText(
+                        this.hud.getIconTask(), textArray2[value2], 5.85F, 12.75F + floatValue, 8.25F + floatValue2 / 2.0F - msdfFont2.getStringHeight(textArray2[value2], 5.85F) / 4.0F, -3355444, true, false, 0.0F
                      );
                   }
 
-                  floatValue += msdfFont.a(text3, 5.85F) + floatValue4 + floatValue3;
+                  floatValue += msdfFont.getStringWidth(text3, 5.85F) + floatValue4 + floatValue3;
                }
          }
       }
    }
 
    @Override
-   public void qJ() {
-      this.eo();
-      if (this.pr.nK().getValue()) {
-         switch ((HUD.WatermarkMode)this.pr.nL().getValue()) {
+   public void renderFallbackText() {
+      this.ensureHud();
+      if (this.hud.getWmEnabled().getValue()) {
+         switch ((HUD.WatermarkMode)this.hud.getWmMode().getValue()) {
             case TEXT:
-               if (!this.pr.nN().getValue()) {
-                  yM.fontRendererObj
+               if (!this.hud.getWmCustomFont().getValue()) {
+                  minecraft.fontRendererObj
                      .drawStringWithShadow(
-                        this.pr.nM().getValue().replace("&", "§"),
+                        this.hud.getWmClientname().getValue().replace("&", "§"),
                         2.0F,
                         2.0F,
-                        this.a(0.0F, this.pr, this.pr.nO().getValue(), this.pr.nP().getValue(), this.pr.nQ().getValue())
+                        this.getColor(0.0F, this.hud, this.hud.getWmColor().getValue(), this.hud.getWmColorOne().getValue(), this.hud.getWmColorTwo().getValue())
                      );
                }
                break;
             case LOGO:
                GlStateManager.enableTexture2D();
-               Minecraft.getMinecraft().getTextureManager().f(this.zU);
-               if (!this.zV) {
+               Minecraft.getMinecraft().getTextureManager().f(this.logoTexture);
+               if (!this.textureInitialized) {
                   GL11.glTexParameteri(3553, 10241, 9729);
                   GL11.glTexParameteri(3553, 10240, 9729);
-                  this.zV = true;
+                  this.textureInitialized = true;
                }
 
-               RenderTask task = RenderTask.tf().b(ShaderType.TEXTURE).tm();
-               task.a(TintedTextureRect.create(4.0F, 4.0F, 68.0F, 68.0F, 0.0F, 0.0F, 1.0F, 1.0F, this.pr.nP().getValue()));
+               RenderTask task = RenderTask.builder().shader(ShaderType.TEXTURE).build();
+               task.addDrawCommand(TintedTextureRect.create(4.0F, 4.0F, 68.0F, 68.0F, 0.0F, 0.0F, 1.0F, 1.0F, this.hud.getWmColorOne().getValue()));
                int value = -1;
                int value2 = -1;
-               if (this.pr.nO().getValue() != HUD.ColorMode.STATIC) {
-                  switch ((HUD.ColorMode)this.pr.nO().getValue()) {
+               if (this.hud.getWmColor().getValue() != HUD.ColorMode.STATIC) {
+                  switch ((HUD.ColorMode)this.hud.getWmColor().getValue()) {
                      case GRADIENT:
-                        value = this.pr.nP().getValue();
-                        value2 = this.pr.nQ().getValue();
+                        value = this.hud.getWmColorOne().getValue();
+                        value2 = this.hud.getWmColorTwo().getValue();
                         break;
                      case PULSING:
-                        value = this.pr.nP().getValue();
-                        value2 = new java.awt.Color(this.pr.nP().getValue()).darker().darker().getRGB();
+                        value = this.hud.getWmColorOne().getValue();
+                        value2 = new java.awt.Color(this.hud.getWmColorOne().getValue()).darker().darker().getRGB();
                   }
 
-                  task.a(GradientUniforms.a(value, value2, 1.0F, 0.0F, false));
+                  task.addUniformBinder(GradientUniforms.create(value, value2, 1.0F, 0.0F, false));
                }
 
-               if (this.pr.nO().getValue() == HUD.ColorMode.SYNC) {
-                  switch (HudColors.qX()) {
+               if (this.hud.getWmColor().getValue() == HUD.ColorMode.SYNC) {
+                  switch (HudColors.getTextColorMode()) {
                      case GRADIENT:
-                        value = HudColors.qV();
-                        value2 = HudColors.qW();
+                        value = HudColors.getPrimaryColor();
+                        value2 = HudColors.getSecondaryColor();
                         break;
                      case PULSING:
-                        value = HudColors.qV();
-                        value2 = new java.awt.Color(HudColors.qV()).darker().darker().getRGB();
+                        value = HudColors.getPrimaryColor();
+                        value2 = new java.awt.Color(HudColors.getPrimaryColor()).darker().darker().getRGB();
                         break;
                      case MOON:
                      case ASTOLFO:
@@ -172,25 +172,25 @@ public class HudWatermark implements HudComponent {
                         value2 = this.P(10.0F);
                   }
 
-                  task.a(GradientUniforms.a(value, value2, 1.0F, 0.0F, false));
+                  task.addUniformBinder(GradientUniforms.create(value, value2, 1.0F, 0.0F, false));
                }
 
-               RenderTransform.e(this.pr.kg().getValue(), this.pr.kg().getValue(), 1.0F);
+               RenderTransform.setScale(this.hud.getScale().getValue(), this.hud.getScale().getValue(), 1.0F);
                task.render();
-               RenderTransform.sI();
+               RenderTransform.resetScale();
                GlStateManager.bindTexture(0);
          }
       }
    }
 
    public int P(float floatValue) {
-      return this.c(floatValue, 4500.0);
+      return this.getAnimatedColor(floatValue, 4500.0);
    }
 
-   public int c(float floatValue, double doubleValue) {
+   public int getAnimatedColor(float floatValue, double doubleValue) {
       int value = -1;
       long longValue = System.currentTimeMillis();
-      switch (HudColors.qX()) {
+      switch (HudColors.getTextColorMode()) {
          case MOON:
             long longValue2 = (long)(1.5 * doubleValue);
             int[] valueArray = new int[]{-7196417, -50248, -14423809, -7196417, -50248, -14423809};
@@ -202,16 +202,16 @@ public class HudWatermark implements HudComponent {
             value = ColorUtils.getGradientColor(valueArray2, (float)((longValue + (int)floatValue * -100L) % longValue3) / ((float)longValue3 / 2.0F));
             break;
          default:
-            return HudColors.qV();
+            return HudColors.getPrimaryColor();
       }
 
       return value;
    }
 
-   private String[] rr() {
+   private String[] buildInfoLines() {
       String text = "Singleplayer";
-      if (yM.getCurrentServerData() != null) {
-         text = yM.getCurrentServerData().serverIP;
+      if (minecraft.getCurrentServerData() != null) {
+         text = minecraft.getCurrentServerData().serverIP;
       }
 
       return new String[]{
@@ -219,13 +219,13 @@ public class HudWatermark implements HudComponent {
       };
    }
 
-   private String[] rs() {
+   private String[] buildIconLines() {
       return new String[]{"\ue86f", "\ue7fd", "\ue157", "\ue8e5"};
    }
 
-   private void eo() {
-      if (this.pr == null) {
-         this.pr = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
+   private void ensureHud() {
+      if (this.hud == null) {
+         this.hud = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
       }
    }
 }

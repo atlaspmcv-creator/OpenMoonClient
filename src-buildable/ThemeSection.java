@@ -11,12 +11,12 @@ public class ThemeSection extends SettingsSection {
       super("theme", "Theme", "Accent color used by menus, buttons and notifications", "\ue40a");
    }
 
-   public int zK() {
+   public int getAccentColor() {
       return this.accent.getValue() | 0xFF000000;
    }
 
    @Generated
-   public ColorSetting zL() {
+   public ColorSetting getAccent() {
       return this.accent;
    }
 }

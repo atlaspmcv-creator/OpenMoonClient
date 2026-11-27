@@ -22,8 +22,8 @@ public abstract class EspElementRenderer {
    public abstract boolean isVisible();
 
    public boolean isTarget(Entity entity) {
-      MultiSelectSetting multiSelectSetting = this.getEsp().eu();
-      this.esp.eo();
+      MultiSelectSetting multiSelectSetting = this.getEsp().getTargets();
+      this.esp.ensureThePit();
       if (entity == minecraft.thePlayer) {
          return multiSelectSetting.isSelected(ESP.TargetType.SELF) && minecraft.gameSettings.thirdPersonView != 0;
       }
@@ -49,7 +49,7 @@ public abstract class EspElementRenderer {
       }
 
       if (entity instanceof EntityPlayer player && multiSelectSetting.isSelected(ESP.TargetType.PLAYER)) {
-         boolean flag = this.esp.mB().isEnabled() && this.esp.mB().iY().getValue();
+         boolean flag = this.esp.getThePit().isEnabled() && this.esp.getThePit().getHideRewoundBots().getValue();
          NetworkPlayerInfo networkPlayerInfo = minecraft.getNetHandler().getPlayerInfo(player.getUniqueID());
          if (networkPlayerInfo == null) {
             return true;

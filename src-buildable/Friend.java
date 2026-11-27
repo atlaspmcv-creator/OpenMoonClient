@@ -8,12 +8,12 @@ public class Friend {
    @SerializedName("alias")
    private String alias = "";
 
-   public boolean a(EntityPlayer player) {
+   public boolean matches(EntityPlayer player) {
       return player.getName().equals(this.name);
    }
 
    @Generated
-   public Friend af(String text) {
+   public Friend setAlias(String text) {
       this.alias = text;
       return this;
    }
@@ -24,7 +24,7 @@ public class Friend {
    }
 
    @Generated
-   public String dS() {
+   public String getAlias() {
       return this.alias;
    }
 

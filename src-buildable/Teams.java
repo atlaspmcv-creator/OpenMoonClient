@@ -13,15 +13,15 @@ public class Teams extends Module {
       super(text, text2, text3, moduleCategory);
    }
 
-   public boolean d(EntityPlayer player) {
-      EnumChatFormatting enumChatFormatting = this.e(mc.thePlayer);
-      EnumChatFormatting enumChatFormatting2 = this.e(player);
+   public boolean isSameTeam(EntityPlayer player) {
+      EnumChatFormatting enumChatFormatting = this.getChatColor(minecraft.thePlayer);
+      EnumChatFormatting enumChatFormatting2 = this.getChatColor(player);
       if (enumChatFormatting != null && enumChatFormatting == enumChatFormatting2 && this.name.getValue()) {
          return true;
-      } else if (mc.thePlayer.getTeam() != null && this.team.getValue() && player.isOnSameTeam(mc.thePlayer)) {
+      } else if (minecraft.thePlayer.getTeam() != null && this.team.getValue() && player.isOnSameTeam(minecraft.thePlayer)) {
          return true;
       } else {
-         ItemStack stack = mc.thePlayer.inventory.armorInventory[3];
+         ItemStack stack = minecraft.thePlayer.inventory.armorInventory[3];
          if (stack != null && this.wool.getValue()) {
             Item item = stack.getItem();
             return item instanceof ItemBlock && ItemStack.areItemStacksEqual(stack, player.inventory.armorInventory[3]);
@@ -31,7 +31,7 @@ public class Teams extends Module {
       }
    }
 
-   private EnumChatFormatting e(EntityPlayer player) {
+   private EnumChatFormatting getChatColor(EntityPlayer player) {
       if (player.getDisplayName() == null) {
          return null;
       }

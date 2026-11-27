@@ -1,22 +1,22 @@
 import lombok.Generated;
 
 public class RoundedRectShader extends ShaderDispatcher {
-   private final ShaderDefinition definition = ShaderDefinition.uZ().g(RoundedRect.class).aI("rounded_rectangle").aK("rounded_rectangle").aJ("rounded_rectangle").vg();
-   protected final Uniform smoothnessUniform = Uniform.xJ().aV("smoothness").b(() -> this.shader).xL();
+   private final ShaderDefinition definition = ShaderDefinition.builder().setCommandClass(RoundedRect.class).setAttributes("rounded_rectangle").setVertex("rounded_rectangle").setFragment("rounded_rectangle").build();
+   protected final Uniform smoothnessUniform = Uniform.builder().name("smoothness").shader(() -> this.shader).build();
 
    @Override
    public ShaderDispatcher getFallbackDispatcher() {
-      return ShaderRegistry.c(ShaderType.SDF_SHADOW);
+      return ShaderRegistry.getDispatcher(ShaderType.SDF_SHADOW);
    }
 
    @Override
    protected void setupUniforms() {
-      this.smoothnessUniform.tU();
+      this.smoothnessUniform.link();
    }
 
    @Override
    protected void updateUniforms() {
-      this.smoothnessUniform.bk(0.7F / ScaledResolutionManager.getScaledResolution().getScaleFactor());
+      this.smoothnessUniform.set1f(0.7F / ScaledResolutionManager.getScaledResolution().getScaleFactor());
    }
 
    @Generated

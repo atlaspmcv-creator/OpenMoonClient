@@ -1,21 +1,21 @@
 public final class Settings {
-   public static GlobalSettings zs() {
+   public static GlobalSettings getGlobalSettings() {
       return MoonClient.getInstance().getGlobalSettings();
    }
 
-   public static ThemeSection zm() {
-      return zs().zm();
+   public static ThemeSection getTheme() {
+      return getGlobalSettings().getTheme();
    }
 
-   public static EffectsSection zn() {
-      return zs().zn();
+   public static EffectsSection getEffects() {
+      return getGlobalSettings().getEffects();
    }
 
-   public static GeneralSection zo() {
-      return zs().zo();
+   public static GeneralSection getGeneral() {
+      return getGlobalSettings().getGeneral();
    }
 
-   public static InventorySection zp() {
-      return zs().zp();
+   public static InventorySection getInventory() {
+      return getGlobalSettings().getInventory();
    }
 }

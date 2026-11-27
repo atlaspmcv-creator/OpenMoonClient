@@ -1,17 +1,17 @@
 public class UnknownErrorReason implements ErrorReason {
-   private final int n;
+   private final int id;
 
    UnknownErrorReason(int value) {
-      this.n = value;
+      this.id = value;
    }
 
    @Override
    public int getId() {
-      return this.n;
+      return this.id;
    }
 
    @Override
    public String toString() {
-      return "UnknownErrorReason{id=" + this.n + "}";
+      return "UnknownErrorReason{id=" + this.id + "}";
    }
 }

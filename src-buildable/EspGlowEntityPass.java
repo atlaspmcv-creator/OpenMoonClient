@@ -72,7 +72,7 @@ public class EspGlowEntityPass extends EspElementRenderer {
       this.glowFramebuffer.clear();
       java.awt.Color color = null;
       GlColorUtil.resetColor();
-      if (this.storageEsp.isEnabled() && (this.storageEsp.lQ().getValue() || this.storageEsp.mg().getValue())) {
+      if (this.storageEsp.isEnabled() && (this.storageEsp.getGlow().getValue() || this.storageEsp.getOutline().getValue())) {
          for (TileEntity tileEntity : minecraft.theWorld.loadedTileEntityList) {
             if ((tileEntity instanceof TileEntityChest || tileEntity instanceof TileEntityEnderChest) && FrustumUtils.isBoundingBoxVisible(tileEntity.getRenderBoundingBox())) {
                java.awt.Color color2 = new java.awt.Color(this.getTileEntityColor(tileEntity));
@@ -86,7 +86,7 @@ public class EspGlowEntityPass extends EspElementRenderer {
          }
       }
 
-      if (this.getEsp().isEnabled() && (this.getEsp().lQ().getValue() || this.getEsp().mg().getValue())) {
+      if (this.getEsp().isEnabled() && (this.getEsp().getGlow().getValue() || this.getEsp().getOutline().getValue())) {
          for (Entity entity : minecraft.theWorld.loadedEntityList) {
             if (this.entityFilter.test(entity) && FrustumUtils.isEntityVisible(entity)) {
                int value = this.getEntityColor(entity) | 0xFF000000;
@@ -118,8 +118,8 @@ public class EspGlowEntityPass extends EspElementRenderer {
    public int getEntityColor(Entity entity) {
       int value = this.getEntityBaseColor(entity);
       if (entity instanceof EntityLivingBase entity2 && entity2.hurtTime > 0) {
-         int value2 = this.getEsp().mp().getValue();
-         if (!this.getEsp().mq().getValue()) {
+         int value2 = this.getEsp().getGlowHurttimeColor().getValue();
+         if (!this.getEsp().getGlowHurttimeFade().getValue()) {
             return value2;
          }
 
@@ -134,19 +134,19 @@ public class EspGlowEntityPass extends EspElementRenderer {
 
    private int getEntityBaseColor(Entity entity) {
       if (entity instanceof EntityMob) {
-         return this.getEsp().mo().getValue();
+         return this.getEsp().getGlowMobsColor().getValue();
       } else if (entity instanceof EntityAnimal) {
-         return this.getEsp().mn().getValue();
+         return this.getEsp().getGlowAnimalColor().getValue();
       } else {
-         return entity instanceof EntityPlayer ? this.getEsp().mm().getValue() : -1;
+         return entity instanceof EntityPlayer ? this.getEsp().getGlowPlayerColor().getValue() : -1;
       }
    }
 
    public int getTileEntityColor(TileEntity tileEntity) {
       if (tileEntity instanceof TileEntityChest tileEntityChest) {
-         return tileEntityChest.getChestType() == 1 ? this.storageEsp.oV().getValue() : this.storageEsp.oU().getValue();
+         return tileEntityChest.getChestType() == 1 ? this.storageEsp.getGlowRedColor().getValue() : this.storageEsp.getGlowNormColor().getValue();
       } else {
-         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.oW().getValue() : -1;
+         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.getGlowEndColor().getValue() : -1;
       }
    }
 

@@ -15,11 +15,11 @@ public class FontFunctionsImpl implements FontFunctions {
 
    public float width(CustomFontType customFontType, float floatValue, String text) {
       FontType fontType = FontTypeConverter.convert(customFontType);
-      return MoonClient.getInstance().getMsdfFonts().a(fontType).a(text, floatValue);
+      return MoonClient.getInstance().getMsdfFonts().getFont(fontType).getStringWidth(text, floatValue);
    }
 
    public float height(CustomFontType customFontType, float floatValue, String text) {
       FontType fontType = FontTypeConverter.convert(customFontType);
-      return MoonClient.getInstance().getMsdfFonts().a(fontType).b(text, floatValue);
+      return MoonClient.getInstance().getMsdfFonts().getFont(fontType).getStringHeight(text, floatValue);
    }
 }

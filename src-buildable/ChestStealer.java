@@ -172,16 +172,16 @@ public class ChestStealer extends Module {
    }
 
    private boolean isSupportedGameMode() {
-      if (mc.playerController == null) {
+      if (minecraft.playerController == null) {
          return false;
       }
 
-      WorldSettings.GameType gameType = mc.playerController.getCurrentGameType();
+      WorldSettings.GameType gameType = minecraft.playerController.getCurrentGameType();
       return gameType == WorldSettings.GameType.SURVIVAL || gameType == WorldSettings.GameType.ADVENTURE;
    }
 
    private void shiftClickSlot(int value, int value2) {
-      mc.playerController.windowClick(value, value2, 0, 1, mc.thePlayer);
+      minecraft.playerController.windowClick(value, value2, 0, 1, minecraft.thePlayer);
    }
 
    // --- NCP FastClick rate gate (INSTANT mode) ---------------------------------------------------------------
@@ -217,7 +217,7 @@ public class ChestStealer extends Module {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (tickEvent.getPhase() != TickEvent.a.PRE || mc.thePlayer == null) {
+      if (tickEvent.getPhase() != TickEvent.a.PRE || minecraft.thePlayer == null) {
          return;
       }
 
@@ -229,12 +229,12 @@ public class ChestStealer extends Module {
          this.openDelayTicks--;
       }
 
-      if (!(mc.currentScreen instanceof GuiChest)) {
+      if (!(minecraft.currentScreen instanceof GuiChest)) {
          this.chestOpen = false;
          return;
       }
 
-      GuiChest guiChest = (GuiChest)mc.currentScreen;
+      GuiChest guiChest = (GuiChest)minecraft.currentScreen;
       Container container = guiChest.inventorySlots;
       if (!(container instanceof ContainerChest)) {
          this.chestOpen = false;
@@ -266,25 +266,25 @@ public class ChestStealer extends Module {
          }
       }
 
-      if (mc.thePlayer.inventory.getFirstEmptyStack() == -1) {
+      if (minecraft.thePlayer.inventory.getFirstEmptyStack() == -1) {
          if (!this.inventoryFullWarningShown) {
             if (MoonClient.getInstance().getNotifications() != null) {
                MoonClient.getInstance()
                   .getNotifications()
-                  .a(
-                     Notification.rK()
-                        .ar("Chest Stealer")
-                        .as("Your inventory is full!")
-                        .a(NotificationType.ERROR)
-                        .j(3000L)
-                        .rT()
+                  .add(
+                     Notification.builder()
+                        .title("Chest Stealer")
+                        .message("Your inventory is full!")
+                        .type(NotificationType.ERROR)
+                        .duration(3000L)
+                        .build()
                   );
             }
             this.inventoryFullWarningShown = true;
          }
 
          if (this.autoClose.getValue()) {
-            mc.thePlayer.closeScreen();
+            minecraft.thePlayer.closeScreen();
          }
          return;
       }
@@ -299,13 +299,13 @@ public class ChestStealer extends Module {
          }
 
          if (!flag && this.autoClose.getValue()) {
-            mc.thePlayer.closeScreen();
+            minecraft.thePlayer.closeScreen();
          }
          return;
       }
 
       if (!this.stealStep(container, iInventory) && this.autoClose.getValue()) {
-         mc.thePlayer.closeScreen();
+         minecraft.thePlayer.closeScreen();
       }
    }
 
@@ -408,7 +408,7 @@ public class ChestStealer extends Module {
       }
 
       int value7 = findBestWeaponSlot(0, true);
-      double doubleValue4 = value7 != -1 ? weaponScore(mc.thePlayer.inventory.getStackInSlot(value7)) : 0.0;
+      double doubleValue4 = value7 != -1 ? weaponScore(minecraft.thePlayer.inventory.getStackInSlot(value7)) : 0.0;
       if (value != -1 && doubleValue > doubleValue4) {
          this.shiftClickSlot(container.windowId, value);
          return true;
@@ -416,7 +416,7 @@ public class ChestStealer extends Module {
 
       for (int value8 = 0; value8 < 4; value8++) {
          int value9 = findBestArmorSlot(value8, true);
-         double doubleValue5 = value9 != -1 ? armorScore(mc.thePlayer.inventory.getStackInSlot(value9)) : 0.0;
+         double doubleValue5 = value9 != -1 ? armorScore(minecraft.thePlayer.inventory.getStackInSlot(value9)) : 0.0;
          if (valueArray[value8] != -1 && doubleValueArray[value8] > doubleValue5) {
             this.shiftClickSlot(container.windowId, valueArray[value8]);
             return true;
@@ -447,7 +447,7 @@ public class ChestStealer extends Module {
       }
 
       int value2 = findBestToolSlot(text, 0, true);
-      float floatValue2 = value2 != -1 ? toolEfficiencyScore(mc.thePlayer.inventory.getStackInSlot(value2)) : 1.0F;
+      float floatValue2 = value2 != -1 ? toolEfficiencyScore(minecraft.thePlayer.inventory.getStackInSlot(value2)) : 1.0F;
       return floatValue > floatValue2;
    }
 
@@ -515,7 +515,7 @@ public class ChestStealer extends Module {
 
       for (int value3 = 0; value3 < 36; value3++) {
          int value4 = wrapInventorySlot(value + value3);
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(value4);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(value4);
          if (stack == null || !(stack.getItem() instanceof ItemSword)) {
             continue;
          }
@@ -540,7 +540,7 @@ public class ChestStealer extends Module {
 
       for (int value3 = 0; value3 < 36; value3++) {
          int value4 = wrapInventorySlot(value + value3);
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(value4);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(value4);
          if (stack == null || !(stack.getItem() instanceof ItemTool)) {
             continue;
          }
@@ -568,7 +568,7 @@ public class ChestStealer extends Module {
       double doubleValue = 0.0;
 
       for (int value3 = 0; value3 < 40; value3++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(value3);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(value3);
          if (stack == null || !(stack.getItem() instanceof ItemArmor)) {
             continue;
          }

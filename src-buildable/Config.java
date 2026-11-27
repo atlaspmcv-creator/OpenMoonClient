@@ -35,7 +35,7 @@ public class Config {
       }
 
       this.modules = jsonArray;
-      this.globals = MoonClient.getInstance().getGlobalSettings().zl();
+      this.globals = MoonClient.getInstance().getGlobalSettings().toAppearanceJson();
       String text = gson.toJson(this);
 
       try {
@@ -89,7 +89,7 @@ public class Config {
             }
          }
 
-         MoonClient.getInstance().getGlobalSettings().a(this.globals, this.modules);
+         MoonClient.getInstance().getGlobalSettings().applyAppearanceJson(this.globals, this.modules);
          return true;
       } else {
          ChatUtils.sendMessage("<red>The configuration file " + this.name + " is empty or corrupted");

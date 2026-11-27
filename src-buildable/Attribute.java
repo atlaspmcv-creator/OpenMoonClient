@@ -17,11 +17,11 @@ public class Attribute {
    private AttributeSet group;
    private int location;
 
-   public void tU() {
+   public void link() {
       if (this.shader == null) {
          ATTRIBUTE_LINK_LOGGER.error("Failed to link attribute location, Shader is null! (Did the shader compile successfully?)");
       } else {
-         this.location = GL20.glGetAttribLocation(this.shader.xI(), this.path);
+         this.location = GL20.glGetAttribLocation(this.shader.getProgramId(), this.path);
          if (this.location < 0) {
             ATTRIBUTE_LINK_LOGGER.info("Attribute {} is inactive in this shader program, skipping it", new Object[]{this.path});
          } else {
@@ -38,7 +38,7 @@ public class Attribute {
       }
    }
 
-   public void dW() {
+   public void enable() {
       if (this.location >= 0) {
          GL20.glEnableVertexAttribArray(this.location);
       }
@@ -94,7 +94,7 @@ public class Attribute {
    }
 
    @Generated
-   public static Attribute.AttributeBuilder tV() {
+   public static Attribute.AttributeBuilder builder() {
       return new Attribute.AttributeBuilder();
    }
 
@@ -104,7 +104,7 @@ public class Attribute {
    }
 
    @Generated
-   public AttributeType tW() {
+   public AttributeType getType() {
       return this.type;
    }
 
@@ -114,43 +114,43 @@ public class Attribute {
    }
 
    @Generated
-   public ShaderProgram tX() {
+   public ShaderProgram getShader() {
       return this.shader;
    }
 
    @Generated
-   public int tY() {
+   public int getCachedLocation() {
       return this.cachedLocation;
    }
 
    @Generated
-   public int tZ() {
+   public int getStride() {
       return this.stride;
    }
 
    @Generated
-   public int ua() {
+   public int getPointer() {
       return this.pointer;
    }
 
    @Generated
-   public AttributeSet ub() {
+   public AttributeSet getGroup() {
       return this.group;
    }
 
    @Generated
-   public int uc() {
+   public int getLocation() {
       return this.location;
    }
 
    @Generated
-   public Attribute ay(String text) {
+   public Attribute path(String text) {
       this.path = text;
       return this;
    }
 
    @Generated
-   public Attribute b(ShaderProgram shaderProgram) {
+   public Attribute shader(ShaderProgram shaderProgram) {
       this.shader = shaderProgram;
       return this;
    }
@@ -174,7 +174,7 @@ public class Attribute {
    }
 
    @Generated
-   public Attribute a(AttributeSet attributeSet) {
+   public Attribute group(AttributeSet attributeSet) {
       this.group = attributeSet;
       return this;
    }
@@ -217,19 +217,19 @@ public class Attribute {
       }
 
       @Generated
-      public Attribute.AttributeBuilder a(AttributeType attributeType) {
+      public Attribute.AttributeBuilder setType(AttributeType attributeType) {
          this.type = attributeType;
          return this;
       }
 
       @Generated
-      public Attribute.AttributeBuilder az(String text) {
+      public Attribute.AttributeBuilder setPath(String text) {
          this.path = text;
          return this;
       }
 
       @Generated
-      public Attribute.AttributeBuilder c(ShaderProgram shaderProgram) {
+      public Attribute.AttributeBuilder setShader(ShaderProgram shaderProgram) {
          this.shader = shaderProgram;
          return this;
       }
@@ -253,7 +253,7 @@ public class Attribute {
       }
 
       @Generated
-      public Attribute.AttributeBuilder b(AttributeSet attributeSet) {
+      public Attribute.AttributeBuilder setGroup(AttributeSet attributeSet) {
          this.group = attributeSet;
          return this;
       }
@@ -265,7 +265,7 @@ public class Attribute {
       }
 
       @Generated
-      public Attribute ud() {
+      public Attribute build() {
          return new Attribute(this.size, this.type, this.path, this.shader, this.cachedLocation, this.stride, this.pointer, this.group, this.location);
       }
 

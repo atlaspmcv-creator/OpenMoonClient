@@ -16,10 +16,10 @@ public class IntegerSettingWidget extends SettingComponent {
       float floatValue = this.x() + 8.0F;
       float floatValue2 = this.y() + 4.5F;
       float floatValue3 = this.width() - 16.0F;
-      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      float floatValue4 = (this.UG.getFloatValue() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
       float floatValue5 = MathHelper.clamp_float(floatValue + (floatValue3 + 1.0F) * floatValue4 - 4.0F, floatValue - 0.5F, floatValue + floatValue3 - 7.5F);
-      task.a(RoundedRect.a(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, new Color(java.awt.Color.BLACK.getRGB()).cs(0.75F).getRGB()));
+      task.addDrawCommand(RoundedRect.of(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, new Color(java.awt.Color.BLACK.getRGB()).withAlphaFloat(0.75F).getRGB()));
       task.render();
       super.renderShadow(value, value2);
    }
@@ -29,10 +29,10 @@ public class IntegerSettingWidget extends SettingComponent {
       float floatValue = this.x() + 8.0F;
       float floatValue2 = this.y() + 4.5F;
       float floatValue3 = this.width() - 16.0F;
-      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
+      float floatValue4 = (this.UG.getFloatValue() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
       float floatValue5 = MathHelper.clamp_float(floatValue + (floatValue3 + 1.0F) * floatValue4 - 4.0F, floatValue - 0.5F, floatValue + floatValue3 - 7.5F);
-      task.a(RoundedRect.a(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, this.getAccentColor()));
+      task.addDrawCommand(RoundedRect.of(floatValue5, floatValue2 + 9.5F, 8.0F, 8.0F, 3.0F, this.getAccentColor()));
       task.render();
       super.renderHighlight(value, value2);
    }
@@ -42,21 +42,21 @@ public class IntegerSettingWidget extends SettingComponent {
       float floatValue = this.x() + 8.0F;
       float floatValue2 = this.y() + 4.5F;
       float floatValue3 = this.width() - 16.0F;
-      float floatValue4 = (this.UG.yP() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      task.a(RoundedRect.a(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), floatValue3 + 1.0F, 3.0F, 0.75F, 1342177280));
-      task.a(RoundedRect.a(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), (floatValue3 + 1.0F) * floatValue4, 3.0F, 0.75F, this.getAccentColor()));
-      font.c(task2, this.UG.displayName(), 7.0F, floatValue, floatValue2, -1);
+      float floatValue4 = (this.UG.getFloatValue() - this.UG.getMin()) / (this.UG.getMax() - this.UG.getMin());
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      task.addDrawCommand(RoundedRect.of(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), floatValue3 + 1.0F, 3.0F, 0.75F, 1342177280));
+      task.addDrawCommand(RoundedRect.of(floatValue - 0.5F, floatValue2 + 3.5F + font.M(7.0F), (floatValue3 + 1.0F) * floatValue4, 3.0F, 0.75F, this.getAccentColor()));
+      font.drawText(task2, this.UG.displayName(), 7.0F, floatValue, floatValue2, -1);
       String text = this.UF ? this.UE + "_" : this.UG.getValue().toString();
-      float floatValue5 = font.a(text, 7.0F);
-      task.a(
-         RoundedRect.a(floatValue + floatValue3 - floatValue5 - 3.0F, floatValue2 - 1.5F, floatValue5 + 6.0F, font.M(7.0F) + 3.0F, 2.5F, this.UF ? GuiColors.a(this.getAccentColor(), 0.35F) : 805306368)
+      float floatValue5 = font.getStringWidth(text, 7.0F);
+      task.addDrawCommand(
+         RoundedRect.of(floatValue + floatValue3 - floatValue5 - 3.0F, floatValue2 - 1.5F, floatValue5 + 6.0F, font.M(7.0F) + 3.0F, 2.5F, this.UF ? GuiColors.withAlpha(this.getAccentColor(), 0.35F) : 805306368)
       );
-      this.a(floatValue + font.a(this.UG.displayName(), 7.0F) + 4.0F, floatValue2 + 0.5F, value, value2);
+      this.renderTooltipIcon(floatValue + font.getStringWidth(this.UG.displayName(), 7.0F) + 4.0F, floatValue2 + 0.5F, value, value2);
       String text2 = this.UF ? this.UE + "_" : this.UG.getValue().toString();
-      font.c(task2, text2, 7.0F, floatValue + floatValue3 - font.a(text2, 7.0F), floatValue2, -1);
+      font.drawText(task2, text2, 7.0F, floatValue + floatValue3 - font.getStringWidth(text2, 7.0F), floatValue2, -1);
       task.render();
       task2.render();
       if (this.dragging) {
@@ -72,9 +72,9 @@ public class IntegerSettingWidget extends SettingComponent {
       float floatValue = this.x() + 8.0F;
       float floatValue2 = this.y() + 4.5F;
       float floatValue3 = this.width() - 16.0F;
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
       String text = this.UG.getValue().toString();
-      float floatValue4 = font.a(text, 7.0F);
+      float floatValue4 = font.getStringWidth(text, 7.0F);
       boolean flag = this.isInside(value, value2, floatValue + floatValue3 - floatValue4 - 3.0F, floatValue2 - 1.5F, floatValue4 + 6.0F, font.M(7.0F) + 3.0F);
       if (!flag && this.isInside(value, value2, floatValue - 2.0F, this.y(), floatValue3 + 4.0F, this.TW) && value3 == 0) {
          this.dragging = true;
@@ -84,7 +84,7 @@ public class IntegerSettingWidget extends SettingComponent {
          this.UE = this.UG.getValue().toString();
          this.UF = true;
       } else {
-         this.Bk();
+         this.commitInput();
          this.UF = false;
       }
 
@@ -100,7 +100,7 @@ public class IntegerSettingWidget extends SettingComponent {
    @Override
    public void keyTyped(char character, int value) {
       if (value == 28) {
-         this.Bk();
+         this.commitInput();
          this.UF = false;
       } else if (this.UF) {
          if (value == 14) {
@@ -119,7 +119,7 @@ public class IntegerSettingWidget extends SettingComponent {
    }
 
    @Override
-   public boolean qL() {
+   public boolean isVisible() {
       return this.UG.isVisible();
    }
 
@@ -128,7 +128,7 @@ public class IntegerSettingWidget extends SettingComponent {
       return this.UG;
    }
 
-   private void Bk() {
+   private void commitInput() {
       if (this.UF) {
          try {
             int value = Integer.parseInt(this.UE);

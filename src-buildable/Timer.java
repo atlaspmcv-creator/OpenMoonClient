@@ -23,37 +23,37 @@ public class Timer extends Module {
    }
 
    @Generated
-   public ModeSetting<Timer.Mode> ek() {
+   public ModeSetting<Timer.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public FloatSetting jg() {
+   public FloatSetting getSpeed() {
       return this.speed;
    }
 
    @Generated
-   public FloatSetting jh() {
+   public FloatSetting getChargeSpeed() {
       return this.chargeSpeed;
    }
 
    @Generated
-   public BooleanSetting ji() {
+   public BooleanSetting getTickDelay() {
       return this.tickDelay;
    }
 
    @Generated
-   public FloatSetting jj() {
+   public FloatSetting getTicks() {
       return this.ticks;
    }
 
    @Generated
-   public BooleanSetting jk() {
+   public BooleanSetting getBalanceOverlay() {
       return this.balanceOverlay;
    }
 
    @Generated
-   public BooleanSetting jl() {
+   public BooleanSetting getColorfulBackground() {
       return this.colorfulBackground;
    }
 

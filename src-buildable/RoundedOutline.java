@@ -6,8 +6,8 @@ public class RoundedOutline implements DrawCommand {
    private final float EX;
    private final float EY;
    private final float EZ;
-   private final float Fa;
-   private final int Fb;
+   private final float thickness;
+   private final int color;
 
    @Override
    public int writeVertices(VertexWriter vertexWriter, float floatValue, float floatValue2) {
@@ -15,10 +15,10 @@ public class RoundedOutline implements DrawCommand {
       float floatValue4 = (this.EV + this.EX) / floatValue;
       float floatValue5 = this.EW / floatValue2;
       float floatValue6 = (this.EW + this.EY) / floatValue2;
-      vertexWriter.h(floatValue4, floatValue5).i(this.EX, this.EY).i(floatValue, floatValue2).h(this.EV, this.EW).al(this.EZ).al(this.Fa).aa(this.Fb);
-      vertexWriter.h(floatValue3, floatValue5).i(this.EX, this.EY).i(floatValue, floatValue2).h(this.EV, this.EW).al(this.EZ).al(this.Fa).aa(this.Fb);
-      vertexWriter.h(floatValue3, floatValue6).i(this.EX, this.EY).i(floatValue, floatValue2).h(this.EV, this.EW).al(this.EZ).al(this.Fa).aa(this.Fb);
-      vertexWriter.h(floatValue4, floatValue6).i(this.EX, this.EY).i(floatValue, floatValue2).h(this.EV, this.EW).al(this.EZ).al(this.Fa).aa(this.Fb);
+      vertexWriter.position2(floatValue4, floatValue5).vec2(this.EX, this.EY).vec2(floatValue, floatValue2).position2(this.EV, this.EW).pushFloat(this.EZ).pushFloat(this.thickness).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue5).vec2(this.EX, this.EY).vec2(floatValue, floatValue2).position2(this.EV, this.EW).pushFloat(this.EZ).pushFloat(this.thickness).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue6).vec2(this.EX, this.EY).vec2(floatValue, floatValue2).position2(this.EV, this.EW).pushFloat(this.EZ).pushFloat(this.thickness).pushColor(this.color);
+      vertexWriter.position2(floatValue4, floatValue6).vec2(this.EX, this.EY).vec2(floatValue, floatValue2).position2(this.EV, this.EW).pushFloat(this.EZ).pushFloat(this.thickness).pushColor(this.color);
       return 4;
    }
 
@@ -34,12 +34,12 @@ public class RoundedOutline implements DrawCommand {
       this.EX = floatValue3;
       this.EY = floatValue4;
       this.EZ = floatValue5;
-      this.Fa = floatValue6;
-      this.Fb = value;
+      this.thickness = floatValue6;
+      this.color = value;
    }
 
    @Generated
-   public static RoundedOutline a(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, int value) {
+   public static RoundedOutline create(float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, int value) {
       return new RoundedOutline(floatValue, floatValue2, floatValue3, floatValue4, floatValue5, floatValue6, value);
    }
 }

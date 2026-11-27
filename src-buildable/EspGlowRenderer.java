@@ -75,7 +75,7 @@ public class EspGlowRenderer extends EspElementRenderer {
    }
 
    private boolean isBloom() {
-      return this.getEsp().lT().getValue() == ESP.GlowBlurType.BLOOM;
+      return this.getEsp().getGlowBlurType().getValue() == ESP.GlowBlurType.BLOOM;
    }
 
    @Override

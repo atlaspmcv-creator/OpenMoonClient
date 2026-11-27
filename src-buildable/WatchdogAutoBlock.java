@@ -20,8 +20,8 @@ public class WatchdogAutoBlock extends AutoBlockHandler {
    public void onUpdate(UpdateEvent updateEvent) {
       int value = minecraft.thePlayer.inventory.currentItem;
       if (updateEvent.getPhase() == UpdateEvent.Phase.BEFORE) {
-         if (this.isHoldingSword() && this.killAura.eZ().getTarget() != null) {
-            if (this.killAura.eW().getValue()) {
+         if (this.isHoldingSword() && this.killAura.getTargetSelector().getTarget() != null) {
+            if (this.killAura.getWatchdogAlternative().getValue()) {
                minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(null));
                this.blocking = true;
             } else if (MoonProtocolManager.getInstance().getProtocolVersion() != GameVersion.R1_12_2.version().getVersion()) {
@@ -34,7 +34,7 @@ public class WatchdogAutoBlock extends AutoBlockHandler {
                minecraft.thePlayer.sendQueue.m(new RawVarIntPacket(32, 1));
                this.blockCooldown = 3;
             }
-         } else if ((!this.isHoldingSword() || this.killAura.eZ().getTarget() == null) && this.blocking) {
+         } else if ((!this.isHoldingSword() || this.killAura.getTargetSelector().getTarget() == null) && this.blocking) {
             minecraft.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.DOWN));
             this.blocking = false;
             this.blockCooldown = 0;

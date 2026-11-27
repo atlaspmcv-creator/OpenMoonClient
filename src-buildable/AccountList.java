@@ -5,12 +5,12 @@ import lombok.Generated;
 public class AccountList {
    private final List<Account> accounts = new ArrayList<>();
 
-   public void b(Account account) {
+   public void add(Account account) {
       this.accounts.add(account);
    }
 
    @Generated
-   public List<Account> aR() {
+   public List<Account> getAccounts() {
       return this.accounts;
    }
 }

@@ -16,10 +16,10 @@ public class TexturedRect implements DrawCommand {
       float floatValue4 = this.maxX / floatValue;
       float floatValue5 = this.minY / floatValue2;
       float floatValue6 = this.maxY / floatValue2;
-      vertexWriter.h(floatValue4, floatValue5).i(this.texU2, this.texV1);
-      vertexWriter.h(floatValue3, floatValue5).i(this.texU1, this.texV1);
-      vertexWriter.h(floatValue3, floatValue6).i(this.texU1, this.texV2);
-      vertexWriter.h(floatValue4, floatValue6).i(this.texU2, this.texV2);
+      vertexWriter.position2(floatValue4, floatValue5).vec2(this.texU2, this.texV1);
+      vertexWriter.position2(floatValue3, floatValue5).vec2(this.texU1, this.texV1);
+      vertexWriter.position2(floatValue3, floatValue6).vec2(this.texU1, this.texV2);
+      vertexWriter.position2(floatValue4, floatValue6).vec2(this.texU2, this.texV2);
       return 4;
    }
 

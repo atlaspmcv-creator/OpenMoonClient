@@ -28,29 +28,29 @@ public class ClientboundPlayerInfoPacket extends VersionedClientboundPacket {
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.N = PlayerRank.getById(rewoundPacketBuffer.aa()).orElse(PlayerRank.NORMAL);
-      this.O = PackageRank.getById(rewoundPacketBuffer.aa()).orElse(PackageRank.NONE);
-      this.P = MonthlyPackageRank.getById(rewoundPacketBuffer.aa()).orElse(MonthlyPackageRank.NONE);
-      this.prefix = rewoundPacketBuffer.b(RewoundPacketBuffer::ab);
+      this.N = PlayerRank.getById(rewoundPacketBuffer.readVarInt()).orElse(PlayerRank.NORMAL);
+      this.O = PackageRank.getById(rewoundPacketBuffer.readVarInt()).orElse(PackageRank.NONE);
+      this.P = MonthlyPackageRank.getById(rewoundPacketBuffer.readVarInt()).orElse(MonthlyPackageRank.NONE);
+      this.prefix = rewoundPacketBuffer.readNullable(RewoundPacketBuffer::readString);
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.b(this.N.getId());
-      rewoundPacketBuffer.b(this.O.getId());
-      rewoundPacketBuffer.b(this.P.getId());
-      rewoundPacketBuffer.a(this.prefix, RewoundPacketBuffer::g);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeVarInt(this.N.getId());
+      rewoundPacketBuffer.writeVarInt(this.O.getId());
+      rewoundPacketBuffer.writeVarInt(this.P.getId());
+      rewoundPacketBuffer.writeNullable(this.prefix, RewoundPacketBuffer::writeString);
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 

@@ -16,7 +16,7 @@ public class ScaffoldBlockInteractor {
    public void placeBlock(BlockPos pos, EnumFacing facing) {
       ItemStack stack = minecraft.thePlayer.inventory.getCurrentItem();
       if (minecraft.thePlayer.itemSearch.isBlockStack(stack)) {
-         Vec3 vec = this.findHitVec(pos, this.scaffold.iD().getRotationState().getRotation());
+         Vec3 vec = this.findHitVec(pos, this.scaffold.getRotationController().getRotationState().getRotation());
          if (this.rightClickBlock(stack, pos, facing, vec)) {
             this.swing();
          }
@@ -41,7 +41,7 @@ public class ScaffoldBlockInteractor {
                   int value = minecraft.thePlayer.inventory.currentItem;
                   BlockPos pos = minecraft.objectMouseOver.getBlockPos();
                   IBlockState state = minecraft.theWorld.getBlockState(pos);
-                  if (state.getBlock().getMaterial() != Material.air && pos.equals(this.scaffold.iE().getBlockPos())) {
+                  if (state.getBlock().getMaterial() != Material.air && pos.equals(this.scaffold.getBlockSearch().getBlockPos())) {
                      int value2 = stack != null ? stack.stackSize : 0;
                      if (minecraft.playerController.onPlayerRightClick(minecraft.thePlayer, minecraft.theWorld, stack, pos, minecraft.objectMouseOver.sideHit, minecraft.objectMouseOver.hitVec)) {
                         flag = false;
@@ -54,7 +54,7 @@ public class ScaffoldBlockInteractor {
 
                      if (stack.stackSize == 0) {
                         minecraft.thePlayer.inventory.mainInventory[value] = null;
-                     } else if ((stack.stackSize != value2 || minecraft.playerController.isInCreativeMode()) && this.scaffold.ip().getValue()) {
+                     } else if ((stack.stackSize != value2 || minecraft.playerController.isInCreativeMode()) && this.scaffold.getSwingAfterPlace().getValue()) {
                         minecraft.entityRenderer.itemRenderer.resetEquippedProgress();
                      }
                   }
@@ -93,8 +93,8 @@ public class ScaffoldBlockInteractor {
    }
 
    private void swing() {
-      this.scaffold.v(true);
-      if (this.scaffold.ip().getValue()) {
+      this.scaffold.setRotationPending(true);
+      if (this.scaffold.getSwingAfterPlace().getValue()) {
          minecraft.thePlayer.swingItem();
       } else {
          minecraft.thePlayer.sendQueue.m(new C0APacketAnimation());

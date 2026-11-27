@@ -2,9 +2,9 @@ import com.google.gson.JsonObject;
 import java.util.Locale;
 
 public class InventoryLayoutOverlay implements Overlay {
-   private static final int Wx = 9;
-   private static final int Wy = 3;
-   private static final float Wz = 14.0F;
+   private static final int gridColumns = 9;
+   private static final int gridRows = 3;
+   private static final float panelPadding = 14.0F;
    private static final float WA = 22.0F;
    private static final float WB = 2.0F;
    private static final float WC = 6.0F;
@@ -31,16 +31,16 @@ public class InventoryLayoutOverlay implements Overlay {
    private int WX = -1;
    private boolean WY;
    private float WZ;
-   private float Xa;
+   private float dragStartY;
    private int QW;
-   private int Xb;
-   private boolean Ra;
-   private long Wm;
+   private int lastMouseY;
+   private boolean closing;
+   private long resetConfirmUntil;
    private float x;
    private float y;
 
    public InventoryLayoutOverlay() {
-      this.WV = Settings.zp().zF();
+      this.WV = Settings.getInventory().getLayout();
 
       for (int value = 0; value < this.WR.length; value++) {
          this.WR[value] = new SmoothAnimation();
@@ -53,155 +53,155 @@ public class InventoryLayoutOverlay implements Overlay {
 
    @Override
    public void init() {
-      this.WQ.cw(0.0F);
-      this.Ra = false;
+      this.WQ.setValue(0.0F);
+      this.closing = false;
    }
 
    @Override
    public void C(int value, int value2) {
       this.QW = value;
-      this.Xb = value2;
-      this.WQ.a(0.0F, 1.0F, !this.Ra);
+      this.lastMouseY = value2;
+      this.WQ.animateTo(0.0F, 1.0F, !this.closing);
       float floatValue = this.WQ.EE();
-      if (!this.Ra || !(floatValue <= 0.01F) && !this.WQ.EB()) {
+      if (!this.closing || !(floatValue <= 0.01F) && !this.WQ.EB()) {
          float floatValue2 = ClickGuiState.RF <= 0.0F ? 1.0F : ClickGuiState.RF;
-         float floatValue3 = ClickGuiState.Az();
+         float floatValue3 = ClickGuiState.getGuiWidth();
          float floatValue4 = ClickGuiState.AA();
          this.x = floatValue3 / 2.0F - 121.0F;
          this.y = floatValue4 / 2.0F - height() / 2.0F;
-         RenderTransform.e(floatValue2, floatValue2, 1.0F);
+         RenderTransform.setScale(floatValue2, floatValue2, 1.0F);
          RenderTransform.X(floatValue);
-         RenderTask task = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-         task.a(Rect.b(-1.0F, -1.0F, floatValue3 + 2.0F, floatValue4 + 2.0F, -1610612736));
+         RenderTask task = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+         task.addDrawCommand(Rect.create(-1.0F, -1.0F, floatValue3 + 2.0F, floatValue4 + 2.0F, -1610612736));
          task.render();
          float floatValue5 = 0.94F + 0.06F * floatValue;
          float floatValue6 = (1.0F - floatValue5) / (2.0F * floatValue5 * floatValue2);
-         RenderTransform.e(floatValue5 * floatValue2, floatValue5 * floatValue2, 1.0F);
-         RenderTransform.f(floatValue6, floatValue6, 0.0F);
+         RenderTransform.setScale(floatValue5 * floatValue2, floatValue5 * floatValue2, 1.0F);
+         RenderTransform.setTranslate(floatValue6, floatValue6, 0.0F);
 
          try {
             this.D(value, value2);
          } finally {
-            RenderTransform.sL();
-            RenderTransform.sI();
-            RenderTransform.sJ();
+            RenderTransform.resetAlpha();
+            RenderTransform.resetScale();
+            RenderTransform.resetTranslate();
          }
       } else {
          ClickGUI clickGUI = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
-         clickGUI.kL().a((Overlay)null);
+         clickGUI.getClickGuiScreen().setOverlay((Overlay)null);
       }
    }
 
    private void D(int value, int value2) {
-      int value3 = Settings.zm().zL().getValue() | 0xFF000000;
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_SEMI_BOLD);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.OUTLINE_ROUNDED_RECTANGLE).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-      RenderTask task4 = ItemIconRenderer.kH();
-      RenderTask task5 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      RenderTask task6 = RenderTask.tf().b(ShaderType.MSDF).b(font2).tm();
+      int value3 = Settings.getTheme().getAccent().getValue() | 0xFF000000;
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_SEMI_BOLD);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.OUTLINE_ROUNDED_RECTANGLE).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+      RenderTask task4 = ItemIconRenderer.createTask();
+      RenderTask task5 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      RenderTask task6 = RenderTask.builder().shader(ShaderType.MSDF).font(font2).build();
       float floatValue = height();
       float floatValue2 = this.x + 14.0F;
       float floatValue3 = 214.0F;
-      task.a(RoundedRect.a(this.x, this.y, 242.0F, floatValue, 10.0F, -15066598));
-      task2.a(RoundedOutline.a(this.x - 0.5F, this.y - 0.5F, 243.0F, floatValue + 1.0F, 10.0F, 0.25F, -12763843));
-      GuiUtil.c(font, task5, "Inventory layout", 11.0F, floatValue2, this.y + 14.0F + 6.0F, -1);
-      GuiUtil.c(font2, task6, "Where items get sorted to and picked from", 6.75F, floatValue2, this.y + 14.0F + 20.0F, -6052957);
-      this.a(font, task5, "Inventory", this.Cq() - 14.0F);
-      this.a(font, task5, "Items", this.Cr() - 14.0F);
-      task3.a(Rect.b(floatValue2, this.Cr() - 14.0F - 4.0F, floatValue3, 0.5F, 419430399));
+      task.addDrawCommand(RoundedRect.of(this.x, this.y, 242.0F, floatValue, 10.0F, -15066598));
+      task2.addDrawCommand(RoundedOutline.create(this.x - 0.5F, this.y - 0.5F, 243.0F, floatValue + 1.0F, 10.0F, 0.25F, -12763843));
+      GuiUtil.drawText(font, task5, "Inventory layout", 11.0F, floatValue2, this.y + 14.0F + 6.0F, -1);
+      GuiUtil.drawText(font2, task6, "Where items get sorted to and picked from", 6.75F, floatValue2, this.y + 14.0F + 20.0F, -6052957);
+      this.renderSectionLabel(font, task5, "Inventory", this.getInventoryLabelY() - 14.0F);
+      this.renderSectionLabel(font, task5, "Items", this.getItemsSectionY() - 14.0F);
+      task3.addDrawCommand(Rect.create(floatValue2, this.getItemsSectionY() - 14.0F - 4.0F, floatValue3, 0.5F, 419430399));
       int value4 = this.G(value, value2);
       int value5 = this.H(value, value2);
 
       for (int value6 = 0; value6 < 36; value6++) {
-         float floatValue4 = this.aI(value6);
-         float floatValue5 = this.aJ(value6);
+         float floatValue4 = this.getSlotX(value6);
+         float floatValue5 = this.getSlotY(value6);
          InventoryItemType inventoryItemType = this.WV.getSlot(value6);
          boolean flag = value6 == this.WX;
          SmoothAnimation smoothAnimation = this.WR[value6];
-         smoothAnimation.d(value6 == value4 ? 1.0F : 0.0F, 0.4F);
-         task.a(RoundedRect.a(floatValue4, floatValue5, 22.0F, 22.0F, 4.0F, 1342177280));
+         smoothAnimation.update(value6 == value4 ? 1.0F : 0.0F, 0.4F);
+         task.addDrawCommand(RoundedRect.of(floatValue4, floatValue5, 22.0F, 22.0F, 4.0F, 1342177280));
          if (inventoryItemType != null && !flag) {
-            task.a(RoundedRect.a(floatValue4, floatValue5, 22.0F, 22.0F, 4.0F, GuiColors.a(value3, 0.16F)));
+            task.addDrawCommand(RoundedRect.of(floatValue4, floatValue5, 22.0F, 22.0F, 4.0F, GuiColors.withAlpha(value3, 0.16F)));
          }
 
-         this.a(task, floatValue4, floatValue5, smoothAnimation.Ey());
-         if (this.WW != null && smoothAnimation.Ey() > 0.01F) {
-            task2.a(RoundedOutline.a(floatValue4 - 0.5F, floatValue5 - 0.5F, 23.0F, 23.0F, 4.5F, 0.5F, GuiColors.a(value3, smoothAnimation.Ey())));
+         this.renderSlotGlow(task, floatValue4, floatValue5, smoothAnimation.getValue());
+         if (this.WW != null && smoothAnimation.getValue() > 0.01F) {
+            task2.addDrawCommand(RoundedOutline.create(floatValue4 - 0.5F, floatValue5 - 0.5F, 23.0F, 23.0F, 4.5F, 0.5F, GuiColors.withAlpha(value3, smoothAnimation.getValue())));
          }
 
          if (inventoryItemType != null) {
-            ItemIconRenderer.a(task4, inventoryItemType, floatValue4, floatValue5, 22.0F, flag ? 0.3F : 1.0F);
+            ItemIconRenderer.renderIcon(task4, inventoryItemType, floatValue4, floatValue5, 22.0F, flag ? 0.3F : 1.0F);
          }
 
          if (value6 < 9) {
             String text = String.valueOf(value6 + 1);
-            GuiUtil.c(font2, task6, text, 6.0F, floatValue4 + 11.0F - font2.a(text, 6.0F) / 2.0F, floatValue5 + 22.0F + 4.5F + 1.0F, -9539986);
+            GuiUtil.drawText(font2, task6, text, 6.0F, floatValue4 + 11.0F - font2.getStringWidth(text, 6.0F) / 2.0F, floatValue5 + 22.0F + 4.5F + 1.0F, -9539986);
          }
       }
 
       for (int value7 = 0; value7 < WP.length; value7++) {
          InventoryItemType inventoryItemType2 = WP[value7];
-         float floatValue6 = this.aK(value7);
-         float floatValue7 = this.aL(value7);
+         float floatValue6 = this.getItemTypeX(value7);
+         float floatValue7 = this.getItemTypeY(value7);
          boolean flag2 = this.WW == inventoryItemType2 && this.WX == -1;
          SmoothAnimation smoothAnimation2 = this.WS[value7];
-         smoothAnimation2.d(value7 == value5 ? 1.0F : 0.0F, 0.4F);
-         task.a(RoundedRect.a(floatValue6, floatValue7, 22.0F, 22.0F, 4.0F, flag2 ? GuiColors.a(value3, 0.3F) : 1342177280));
-         this.a(task, floatValue6, floatValue7, smoothAnimation2.Ey());
+         smoothAnimation2.update(value7 == value5 ? 1.0F : 0.0F, 0.4F);
+         task.addDrawCommand(RoundedRect.of(floatValue6, floatValue7, 22.0F, 22.0F, 4.0F, flag2 ? GuiColors.withAlpha(value3, 0.3F) : 1342177280));
+         this.renderSlotGlow(task, floatValue6, floatValue7, smoothAnimation2.getValue());
          if (flag2) {
-            task2.a(RoundedOutline.a(floatValue6 - 0.5F, floatValue7 - 0.5F, 23.0F, 23.0F, 4.5F, 0.5F, value3));
+            task2.addDrawCommand(RoundedOutline.create(floatValue6 - 0.5F, floatValue7 - 0.5F, 23.0F, 23.0F, 4.5F, 0.5F, value3));
          }
 
          boolean flag3 = inventoryItemType2.unique() && this.WV.contains(inventoryItemType2);
-         ItemIconRenderer.a(task4, inventoryItemType2, floatValue6, floatValue7, 22.0F, flag3 && !flag2 ? 0.4F : 1.0F);
+         ItemIconRenderer.renderIcon(task4, inventoryItemType2, floatValue6, floatValue7, 22.0F, flag3 && !flag2 ? 0.4F : 1.0F);
       }
 
       if (this.WW != null) {
          float floatValue8 = 24.0F;
-         ItemIconRenderer.a(task4, this.WW, value - floatValue8 / 2.0F, value2 - floatValue8 / 2.0F, floatValue8, 0.9F);
+         ItemIconRenderer.renderIcon(task4, this.WW, value - floatValue8 / 2.0F, value2 - floatValue8 / 2.0F, floatValue8, 0.9F);
       }
 
       String text2 = this.F(value4, value5);
-      if (font2.a(text2, 6.75F) > floatValue3) {
-         text2 = font2.a(text2, (int)(floatValue3 - font2.a("...", 6.75F)), 6.75F, false) + "...";
+      if (font2.getStringWidth(text2, 6.75F) > floatValue3) {
+         text2 = font2.trimToWidth(text2, (int)(floatValue3 - font2.getStringWidth("...", 6.75F)), 6.75F, false) + "...";
       }
 
-      GuiUtil.c(font2, task6, text2, 6.75F, floatValue2, this.Cs() + 8.0F, -7566190);
-      boolean flag4 = System.currentTimeMillis() < this.Wm;
-      this.WT.bX(flag4 ? "Click again to reset" : "Reset");
+      GuiUtil.drawText(font2, task6, text2, 6.75F, floatValue2, this.getFooterY() + 8.0F, -7566190);
+      boolean flag4 = System.currentTimeMillis() < this.resetConfirmUntil;
+      this.WT.setText(flag4 ? "Click again to reset" : "Reset");
       float floatValue9 = this.y + floatValue - 14.0F - 20.0F;
       float floatValue10 = Math.max(56.0F, this.WU.DG());
-      this.WU.f(this.x + 242.0F - 14.0F - floatValue10, floatValue9, floatValue10, 20.0F);
-      this.WT.f(floatValue2, floatValue9, this.WT.DG(), 20.0F);
+      this.WU.setBounds(this.x + 242.0F - 14.0F - floatValue10, floatValue9, floatValue10, 20.0F);
+      this.WT.setBounds(floatValue2, floatValue9, this.WT.DG(), 20.0F);
       task.render();
       task2.render();
       task3.render();
       task5.render();
       task6.render();
-      this.WT.a(value, value2, value3);
-      this.WU.a(value, value2, value3);
-      ItemIconRenderer.j(task4);
+      this.WT.render(value, value2, value3);
+      this.WU.render(value, value2, value3);
+      ItemIconRenderer.render(task4);
    }
 
-   private void a(Font font, RenderTask task, String text, float floatValue) {
-      GuiUtil.c(font, task, text.toUpperCase(Locale.ROOT), 6.5F, this.x + 14.0F, floatValue + 7.0F, -4934472);
+   private void renderSectionLabel(Font font, RenderTask task, String text, float floatValue) {
+      GuiUtil.drawText(font, task, text.toUpperCase(Locale.ROOT), 6.5F, this.x + 14.0F, floatValue + 7.0F, -4934472);
    }
 
-   private void a(RenderTask task, float floatValue, float floatValue2, float floatValue3) {
-      task.a(RoundedRect.a(floatValue, floatValue2, 22.0F, 22.0F, 4.0F, GuiColors.a(318767103, 0.07058824F * floatValue3)));
+   private void renderSlotGlow(RenderTask task, float floatValue, float floatValue2, float floatValue3) {
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, 22.0F, 22.0F, 4.0F, GuiColors.withAlpha(318767103, 0.07058824F * floatValue3)));
    }
 
    @Override
-   public void b(int value, int value2, int value3) {
-      int value4 = this.aH(value);
-      int value5 = this.aH(value2);
-      if (!this.Ra) {
-         if (!this.a(value4, value5)) {
+   public void mouseClicked(int value, int value2, int value3) {
+      int value4 = this.toUnscaled(value);
+      int value5 = this.toUnscaled(value2);
+      if (!this.closing) {
+         if (!this.isInsidePanel(value4, value5)) {
             if (this.WW != null) {
-               this.pU();
+               this.clearDrag();
             } else {
                this.close();
             }
@@ -210,17 +210,17 @@ public class InventoryLayoutOverlay implements Overlay {
             int value7 = this.H(value4, value5);
             if (value3 == 1) {
                if (this.WW != null) {
-                  this.pU();
+                  this.clearDrag();
                } else if (value6 != -1) {
                   this.WV.clearSlot(value6);
                }
             } else if (value3 == 0) {
-               if (this.WU.p(value4, value5, value3)) {
+               if (this.WU.isClicked(value4, value5, value3)) {
                   this.close();
-               } else if (this.WT.p(value4, value5, value3)) {
-                  this.si();
+               } else if (this.WT.isClicked(value4, value5, value3)) {
+                  this.resetLayout();
                } else if (this.WW != null) {
-                  this.b(value6, value7, false);
+                  this.applyDrop(value6, value7, false);
                } else {
                   if (value6 != -1 && this.WV.getSlot(value6) != null) {
                      this.WW = this.WV.getSlot(value6);
@@ -238,42 +238,42 @@ public class InventoryLayoutOverlay implements Overlay {
    }
 
    @Override
-   public void l(int value, int value2, int value3) {
+   public void mouseReleased(int value, int value2, int value3) {
       if (value3 == 0 && this.WY) {
          this.WY = false;
-         int value4 = this.aH(value);
-         int value5 = this.aH(value2);
-         if (!(Math.abs(value4 - this.WZ) < 3.0F) || !(Math.abs(value5 - this.Xa) < 3.0F)) {
-            this.b(this.G(value4, value5), this.H(value4, value5), true);
+         int value4 = this.toUnscaled(value);
+         int value5 = this.toUnscaled(value2);
+         if (!(Math.abs(value4 - this.WZ) < 3.0F) || !(Math.abs(value5 - this.dragStartY) < 3.0F)) {
+            this.applyDrop(this.G(value4, value5), this.H(value4, value5), true);
          }
       }
    }
 
    @Override
-   public void a(char character, int value) {
+   public void keyTyped(char character, int value) {
    }
 
-   private void b(int value, int value2, boolean flag) {
+   private void applyDrop(int value, int value2, boolean flag) {
       if (value != -1) {
          if (this.WX != -1) {
             this.WV.swap(this.WX, value);
-            this.pU();
+            this.clearDrag();
          } else {
             this.WV.setSlot(value, this.WW);
             if (this.WW.unique() || flag) {
-               this.pU();
+               this.clearDrag();
             }
          }
       } else if (value2 == -1) {
-         this.pU();
+         this.clearDrag();
       } else {
          if (this.WX != -1) {
             this.WV.clearSlot(this.WX);
-            this.pU();
+            this.clearDrag();
          } else if (!flag && this.WW != WP[value2]) {
             this.WW = WP[value2];
          } else {
-            this.pU();
+            this.clearDrag();
          }
       }
    }
@@ -281,31 +281,31 @@ public class InventoryLayoutOverlay implements Overlay {
    private void E(int value, int value2) {
       this.WY = true;
       this.WZ = value;
-      this.Xa = value2;
+      this.dragStartY = value2;
    }
 
-   private void pU() {
+   private void clearDrag() {
       this.WW = null;
       this.WX = -1;
       this.WY = false;
    }
 
    private void close() {
-      this.pU();
-      if (!this.Ra) {
-         this.Ra = true;
-         this.WQ.cw(this.WQ.EE());
+      this.clearDrag();
+      if (!this.closing) {
+         this.closing = true;
+         this.WQ.setValue(this.WQ.EE());
       }
    }
 
-   private void si() {
+   private void resetLayout() {
       long longValue = System.currentTimeMillis();
-      if (longValue >= this.Wm) {
-         this.Wm = longValue + 3000L;
+      if (longValue >= this.resetConfirmUntil) {
+         this.resetConfirmUntil = longValue + 3000L;
       } else {
-         this.Wm = 0L;
-         this.pU();
-         JsonObject jsonObject = Settings.zp().zI().get(this.WV.getId());
+         this.resetConfirmUntil = 0L;
+         this.clearDrag();
+         JsonObject jsonObject = Settings.getInventory().getDefaults().get(this.WV.getId());
          if (jsonObject != null) {
             this.WV.fromJson(jsonObject.deepCopy());
          }
@@ -340,18 +340,18 @@ public class InventoryLayoutOverlay implements Overlay {
       }
    }
 
-   private boolean a(int value, int value2) {
+   private boolean isInsidePanel(int value, int value2) {
       return value >= this.x && value <= this.x + 242.0F && value2 >= this.y && value2 <= this.y + height();
    }
 
-   private int aH(int value) {
+   private int toUnscaled(int value) {
       float floatValue = ClickGuiState.RF <= 0.0F ? 1.0F : ClickGuiState.RF;
       return (int)(value / floatValue);
    }
 
    private int G(int value, int value2) {
       for (int value3 = 0; value3 < 36; value3++) {
-         if (a(value, value2, this.aI(value3), this.aJ(value3))) {
+         if (isInsideRect(value, value2, this.getSlotX(value3), this.getSlotY(value3))) {
             return value3;
          }
       }
@@ -361,7 +361,7 @@ public class InventoryLayoutOverlay implements Overlay {
 
    private int H(int value, int value2) {
       for (int value3 = 0; value3 < WP.length; value3++) {
-         if (a(value, value2, this.aK(value3), this.aL(value3))) {
+         if (isInsideRect(value, value2, this.getItemTypeX(value3), this.getItemTypeY(value3))) {
             return value3;
          }
       }
@@ -369,58 +369,58 @@ public class InventoryLayoutOverlay implements Overlay {
       return -1;
    }
 
-   private static boolean a(int value, int value2, float floatValue, float floatValue2) {
+   private static boolean isInsideRect(int value, int value2, float floatValue, float floatValue2) {
       return value >= floatValue && value <= floatValue + 22.0F && value2 >= floatValue2 && value2 <= floatValue2 + 22.0F;
    }
 
-   private static int Cn() {
+   private static int getItemRowCount() {
       return (WP.length + 9 - 1) / 9;
    }
 
-   private static float Co() {
+   private static float getInventoryAreaHeight() {
       return 107.0F;
    }
 
-   private static float Cp() {
-      int value = Cn();
+   private static float getItemsAreaHeight() {
+      int value = getItemRowCount();
       return value * 22.0F + (value - 1) * 2.0F;
    }
 
    private static float height() {
-      return 58.0F + Co() + 8.0F + 14.0F + Cp() + 16.0F + 20.0F + 14.0F;
+      return 58.0F + getInventoryAreaHeight() + 8.0F + 14.0F + getItemsAreaHeight() + 16.0F + 20.0F + 14.0F;
    }
 
-   private float Cq() {
+   private float getInventoryLabelY() {
       return this.y + 14.0F + 30.0F + 14.0F;
    }
 
-   private float Cr() {
-      return this.Cq() + Co() + 8.0F + 14.0F;
+   private float getItemsSectionY() {
+      return this.getInventoryLabelY() + getInventoryAreaHeight() + 8.0F + 14.0F;
    }
 
-   private float Cs() {
-      return this.Cr() + Cp();
+   private float getFooterY() {
+      return this.getItemsSectionY() + getItemsAreaHeight();
    }
 
-   private float aI(int value) {
+   private float getSlotX(int value) {
       int value2 = value < 9 ? value : (value - 9) % 9;
       return this.x + 14.0F + value2 * 24.0F;
    }
 
-   private float aJ(int value) {
+   private float getSlotY(int value) {
       if (value < 9) {
-         return this.Cq() + 72.0F - 2.0F + 6.0F;
+         return this.getInventoryLabelY() + 72.0F - 2.0F + 6.0F;
       }
 
       int value2 = (value - 9) / 9;
-      return this.Cq() + value2 * 24.0F;
+      return this.getInventoryLabelY() + value2 * 24.0F;
    }
 
-   private float aK(int value) {
+   private float getItemTypeX(int value) {
       return this.x + 14.0F + value % 9 * 24.0F;
    }
 
-   private float aL(int value) {
-      return this.Cr() + value / 9 * 24.0F;
+   private float getItemTypeY(int value) {
+      return this.getItemsSectionY() + value / 9 * 24.0F;
    }
 }

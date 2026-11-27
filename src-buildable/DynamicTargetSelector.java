@@ -19,7 +19,7 @@ public class DynamicTargetSelector extends TargetSelectionStrategy {
    public EntityLivingBase selectTarget(List<EntityLivingBase> list) {
       List<EntityLivingBase> list2 = list.stream().filter(entity -> entity.hurtResistantTime <= 16).toList();
       boolean flag = this.target == null || this.target.isDead || this.target.hurtResistantTime > 16;
-      if (this.target != null && (this.target.isDead || this.target.getDistanceToEntity(minecraft.thePlayer) > this.killAura.eq().getValue())) {
+      if (this.target != null && (this.target.isDead || this.target.getDistanceToEntity(minecraft.thePlayer) > this.killAura.getAimReach().getValue())) {
          this.target = null;
       }
 

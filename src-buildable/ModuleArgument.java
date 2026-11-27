@@ -4,7 +4,7 @@ import me.xdrop.fuzzywuzzy.FuzzySearch;
 import net.minecraft.util.Tuple;
 
 public class ModuleArgument extends CommandArgument<Module> {
-   public static ModuleArgumentBuilder cs() {
+   public static ModuleArgumentBuilder builder() {
       return new ModuleArgumentBuilder();
    }
 

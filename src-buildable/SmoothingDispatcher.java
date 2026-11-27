@@ -1,14 +1,14 @@
 import lombok.Generated;
 
 public class SmoothingDispatcher extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().aI("smoothing").aK("smoothing").aJ("smoothing").vg();
-   private final Uniform texUniform = Uniform.xJ().aV("tex").b(() -> this.shader).xL();
-   private final Uniform texelSizeUniform = Uniform.xJ().aV("texelSize").b(() -> this.shader).xL();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("smoothing").setVertex("smoothing").setFragment("smoothing").build();
+   private final Uniform texUniform = Uniform.builder().name("tex").shader(() -> this.shader).build();
+   private final Uniform texelSizeUniform = Uniform.builder().name("texelSize").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.texUniform.tU();
-      this.texelSizeUniform.tU();
+      this.texUniform.link();
+      this.texelSizeUniform.link();
    }
 
    @Override
@@ -17,7 +17,7 @@ public class SmoothingDispatcher extends ShaderDispatcher {
 
    @Override
    public void render(RenderTaskState renderTaskState) {
-      this.a(renderTaskState);
+      this.writeQuadVertices(renderTaskState);
       super.render(renderTaskState);
    }
 

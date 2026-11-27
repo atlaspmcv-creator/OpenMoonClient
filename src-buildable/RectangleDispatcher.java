@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class RectangleDispatcher extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(Rect.class).aI("rectangle").aK("rectangle").aJ("rectangle").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(Rect.class).setAttributes("rectangle").setVertex("rectangle").setFragment("rectangle").build();
 
    @Override
    protected void setupUniforms() {

@@ -13,12 +13,12 @@ public class NoFallVerus extends ModuleReference<NoFall> {
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && ek.thePlayer.fallDistance >= 2.0F) {
+      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && minecraft.thePlayer.fallDistance >= 2.0F) {
          double doubleValue = Math.round(updateEvent.getY() / 0.25) * 0.25;
-         BlockPos pos = new BlockPos(ek.thePlayer.posX, ek.thePlayer.posY, ek.thePlayer.posZ);
+         BlockPos pos = new BlockPos(minecraft.thePlayer.posX, minecraft.thePlayer.posY, minecraft.thePlayer.posZ);
          ItemStack stack = new ItemStack(Item.getItemFromBlock(Blocks.stone));
-         ek.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(pos, 1, stack, 0.5F, 0.5F, 0.5F));
-         ek.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer.C04PacketPlayerPosition(updateEvent.getX(), doubleValue, updateEvent.getZ(), true));
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(pos, 1, stack, 0.5F, 0.5F, 0.5F));
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer.C04PacketPlayerPosition(updateEvent.getX(), doubleValue, updateEvent.getZ(), true));
          updateEvent.setCancelled(true);
       }
    }

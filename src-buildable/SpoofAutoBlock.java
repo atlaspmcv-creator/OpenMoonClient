@@ -18,7 +18,7 @@ public class SpoofAutoBlock extends AutoBlockHandler {
             this.spoofed = false;
          }
 
-         if (this.isHoldingSword() && this.killAura.eZ().getTarget() != null) {
+         if (this.isHoldingSword() && this.killAura.getTargetSelector().getTarget() != null) {
             minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(minecraft.thePlayer.getCurrentEquippedItem()));
             this.spoofed = true;
          }

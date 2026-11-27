@@ -8,8 +8,8 @@ public class NoFallCollision extends ModuleReference<NoFall> {
 
    @Subscribe
    public void onCollisionBox(CollisionBoxEvent collisionBoxEvent) {
-      if (ek.thePlayer.fallDistance > 2.5) {
-         collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(ek.thePlayer.posX, Math.floor(ek.thePlayer.posY / 0.25) * 0.25, ek.thePlayer.posZ));
+      if (minecraft.thePlayer.fallDistance > 2.5) {
+         collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(minecraft.thePlayer.posX, Math.floor(minecraft.thePlayer.posY / 0.25) * 0.25, minecraft.thePlayer.posZ));
       }
    }
 }

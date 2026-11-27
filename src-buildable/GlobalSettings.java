@@ -12,9 +12,9 @@ import java.util.List;
 import lombok.Generated;
 
 public class GlobalSettings {
-   private static final String Px = "settings.json";
-   private static final String Py = "modules.json";
-   private static final Gson Pz = new GsonBuilder().setPrettyPrinting().create();
+   private static final String settingsFileName = "settings.json";
+   private static final String modulesFileName = "modules.json";
+   private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
    private final ThemeSection theme = new ThemeSection();
    private final EffectsSection effects = new EffectsSection();
    private final GeneralSection general = new GeneralSection();
@@ -30,16 +30,16 @@ public class GlobalSettings {
       }
    }
 
-   public void a(Path path) {
+   public void load(Path path) {
       this.file = path.resolve("settings.json");
       if (Files.exists(this.file)) {
-         this.uD();
+         this.readSettings();
       } else {
-         this.b(path.resolve("modules.json"));
+         this.migrateLegacySettings(path.resolve("modules.json"));
       }
    }
 
-   private void uD() {
+   private void readSettings() {
       try {
          JsonElement jsonElement = JsonParser.parseString(Files.readString(this.file));
          if (!jsonElement.isJsonObject()) {
@@ -48,7 +48,7 @@ public class GlobalSettings {
 
          JsonObject jsonObject = jsonElement.getAsJsonObject();
          if (jsonObject.has("sections") && jsonObject.get("sections").isJsonObject()) {
-            a(jsonObject.getAsJsonObject("sections"), this.sections);
+            applySections(jsonObject.getAsJsonObject("sections"), this.sections);
          }
 
          if (jsonObject.has("active-config") && jsonObject.get("active-config").isJsonPrimitive()) {
@@ -59,39 +59,39 @@ public class GlobalSettings {
       }
    }
 
-   public void zk() {
+   public void save() {
       if (this.file != null) {
          JsonObject jsonObject = new JsonObject();
-         jsonObject.add("sections", i(this.sections));
+         jsonObject.add("sections", sectionsToJson(this.sections));
          if (this.activeConfig != null) {
             jsonObject.addProperty("active-config", this.activeConfig);
          }
 
          try {
-            Files.writeString(this.file, Pz.toJson(jsonObject), StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
+            Files.writeString(this.file, gson.toJson(jsonObject), StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
          } catch (IOException iOException) {
             MoonClient.getInstance().getLogger().error("Unable to save global settings", new Object[]{iOException});
          }
       }
    }
 
-   public JsonObject zl() {
-      return i(this.appearanceSections);
+   public JsonObject toAppearanceJson() {
+      return sectionsToJson(this.appearanceSections);
    }
 
-   public void a(JsonObject jsonObject, JsonArray jsonArray) {
-      if (this.general.zE().getValue()) {
+   public void applyAppearanceJson(JsonObject jsonObject, JsonArray jsonArray) {
+      if (this.general.getApplyConfigTheme().getValue()) {
          if (jsonObject != null) {
-            a(jsonObject, this.appearanceSections);
+            applySections(jsonObject, this.appearanceSections);
          } else if (jsonArray != null) {
-            SettingsMigrator.a(this, jsonArray, false);
+            SettingsMigrator.migrate(this, jsonArray, false);
          }
       }
    }
 
-   public SettingsSection bI(String text) {
+   public SettingsSection getSectionByName(String text) {
       for (SettingsSection settingsSection : this.sections) {
-         if (settingsSection.bL(text)) {
+         if (settingsSection.matchesSearch(text)) {
             return settingsSection;
          }
       }
@@ -99,12 +99,12 @@ public class GlobalSettings {
       return null;
    }
 
-   private void b(Path path) {
+   private void migrateLegacySettings(Path path) {
       if (Files.exists(path)) {
          try {
             JsonElement jsonElement = JsonParser.parseString(Files.readString(path));
             if (jsonElement.isJsonArray()) {
-               SettingsMigrator.a(this, jsonElement.getAsJsonArray(), true);
+               SettingsMigrator.migrate(this, jsonElement.getAsJsonArray(), true);
                MoonClient.getInstance().getLogger().info("Migrated global settings from the module storage");
             }
          } catch (Exception exception) {
@@ -113,42 +113,42 @@ public class GlobalSettings {
       }
    }
 
-   private static JsonObject i(List<SettingsSection> list) {
+   private static JsonObject sectionsToJson(List<SettingsSection> list) {
       JsonObject jsonObject = new JsonObject();
 
       for (SettingsSection settingsSection : list) {
-         jsonObject.add(settingsSection.bG(), settingsSection.zH());
+         jsonObject.add(settingsSection.getId(), settingsSection.getSettingsJson());
       }
 
       return jsonObject;
    }
 
-   private static void a(JsonObject jsonObject, List<SettingsSection> list) {
+   private static void applySections(JsonObject jsonObject, List<SettingsSection> list) {
       for (SettingsSection settingsSection : list) {
-         JsonElement jsonElement = jsonObject.get(settingsSection.bG());
+         JsonElement jsonElement = jsonObject.get(settingsSection.getId());
          if (jsonElement != null && jsonElement.isJsonArray()) {
-            settingsSection.b(jsonElement.getAsJsonArray());
+            settingsSection.loadJsonArray(jsonElement.getAsJsonArray());
          }
       }
    }
 
    @Generated
-   public ThemeSection zm() {
+   public ThemeSection getTheme() {
       return this.theme;
    }
 
    @Generated
-   public EffectsSection zn() {
+   public EffectsSection getEffects() {
       return this.effects;
    }
 
    @Generated
-   public GeneralSection zo() {
+   public GeneralSection getGeneral() {
       return this.general;
    }
 
    @Generated
-   public InventorySection zp() {
+   public InventorySection getInventory() {
       return this.inventory;
    }
 
@@ -158,22 +158,22 @@ public class GlobalSettings {
    }
 
    @Generated
-   public List<SettingsSection> zq() {
+   public List<SettingsSection> getAppearanceSections() {
       return this.appearanceSections;
    }
 
    @Generated
-   public Path zr() {
+   public Path getFile() {
       return this.file;
    }
 
    @Generated
-   public String cB() {
+   public String getActiveConfig() {
       return this.activeConfig;
    }
 
    @Generated
-   public GlobalSettings bJ(String text) {
+   public GlobalSettings setActiveConfig(String text) {
       this.activeConfig = text;
       return this;
    }

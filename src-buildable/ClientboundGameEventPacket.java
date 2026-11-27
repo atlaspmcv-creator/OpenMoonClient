@@ -23,25 +23,25 @@ public abstract class ClientboundGameEventPacket extends VersionedClientboundPac
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.serverName = rewoundPacketBuffer.ab();
-      this.U = rewoundPacketBuffer.ab();
-      this.V = rewoundPacketBuffer.ab();
-      this.W = rewoundPacketBuffer.ab();
+      this.serverName = rewoundPacketBuffer.readString();
+      this.U = rewoundPacketBuffer.readString();
+      this.V = rewoundPacketBuffer.readString();
+      this.W = rewoundPacketBuffer.readString();
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.g(this.serverName);
-      rewoundPacketBuffer.g(this.U);
-      rewoundPacketBuffer.g(this.V);
-      rewoundPacketBuffer.g(this.W);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeString(this.serverName);
+      rewoundPacketBuffer.writeString(this.U);
+      rewoundPacketBuffer.writeString(this.V);
+      rewoundPacketBuffer.writeString(this.W);
    }
 
    public String J() {

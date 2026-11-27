@@ -1,14 +1,14 @@
 import lombok.Generated;
 
 public class SteppedShapeTemplate implements DrawCommand {
-   private static final int Fs = 24;
-   private final float Ft;
-   private final float Fu;
-   private final float Fv;
-   private final float Fw;
-   private final float Fx;
-   private final float Fy;
-   private final float Fz;
+   private static final int vertexFloats = 24;
+   private final float left;
+   private final float top;
+   private final float right;
+   private final float bottom;
+   private final float prevLeft;
+   private final float prevRight;
+   private final float nextLeft;
    private final float FA;
    private final boolean FB;
    private final boolean FC;
@@ -23,41 +23,41 @@ public class SteppedShapeTemplate implements DrawCommand {
    @Override
    public int writeVertices(VertexWriter vertexWriter, float floatValue, float floatValue2) {
       float floatValue3 = this.FH + this.FI + 2.0F;
-      float floatValue4 = Math.min(this.Ft, Math.min(this.FB ? this.Fx : this.Ft, this.FC ? this.Fz : this.Ft)) - floatValue3;
-      float floatValue5 = Math.max(this.Fv, Math.max(this.FB ? this.Fy : this.Fv, this.FC ? this.FA : this.Fv)) + floatValue3;
-      float floatValue6 = this.FB ? this.Fu : this.Fu - floatValue3;
-      float floatValue7 = this.FC ? this.Fw : this.Fw + floatValue3;
+      float floatValue4 = Math.min(this.left, Math.min(this.FB ? this.prevLeft : this.left, this.FC ? this.nextLeft : this.left)) - floatValue3;
+      float floatValue5 = Math.max(this.right, Math.max(this.FB ? this.prevRight : this.right, this.FC ? this.FA : this.right)) + floatValue3;
+      float floatValue6 = this.FB ? this.top : this.top - floatValue3;
+      float floatValue7 = this.FC ? this.bottom : this.bottom + floatValue3;
       float floatValue8 = floatValue4 / floatValue;
       float floatValue9 = floatValue5 / floatValue;
       float floatValue10 = floatValue6 / floatValue2;
       float floatValue11 = floatValue7 / floatValue2;
-      this.a(vertexWriter, floatValue9, floatValue10, floatValue, floatValue2);
-      this.a(vertexWriter, floatValue8, floatValue10, floatValue, floatValue2);
-      this.a(vertexWriter, floatValue8, floatValue11, floatValue, floatValue2);
-      this.a(vertexWriter, floatValue9, floatValue11, floatValue, floatValue2);
+      this.writeVertex(vertexWriter, floatValue9, floatValue10, floatValue, floatValue2);
+      this.writeVertex(vertexWriter, floatValue8, floatValue10, floatValue, floatValue2);
+      this.writeVertex(vertexWriter, floatValue8, floatValue11, floatValue, floatValue2);
+      this.writeVertex(vertexWriter, floatValue9, floatValue11, floatValue, floatValue2);
       return 4;
    }
 
-   private void a(VertexWriter vertexWriter, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
-      vertexWriter.h(floatValue, floatValue2)
-         .i(floatValue3, floatValue4)
-         .al(this.Ft)
-         .al(this.Fu)
-         .al(this.Fv)
-         .al(this.Fw)
-         .al(this.Fx)
-         .al(this.Fy)
-         .al(this.Fz)
-         .al(this.FA)
-         .al(this.FD)
-         .al(this.FE)
-         .al(this.FF)
-         .al(this.FG)
-         .al(this.FB ? 1.0F : 0.0F)
-         .al(this.FC ? 1.0F : 0.0F)
-         .al(this.FH)
-         .al(this.FI)
-         .aa(this.FJ);
+   private void writeVertex(VertexWriter vertexWriter, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+      vertexWriter.position2(floatValue, floatValue2)
+         .vec2(floatValue3, floatValue4)
+         .pushFloat(this.left)
+         .pushFloat(this.top)
+         .pushFloat(this.right)
+         .pushFloat(this.bottom)
+         .pushFloat(this.prevLeft)
+         .pushFloat(this.prevRight)
+         .pushFloat(this.nextLeft)
+         .pushFloat(this.FA)
+         .pushFloat(this.FD)
+         .pushFloat(this.FE)
+         .pushFloat(this.FF)
+         .pushFloat(this.FG)
+         .pushFloat(this.FB ? 1.0F : 0.0F)
+         .pushFloat(this.FC ? 1.0F : 0.0F)
+         .pushFloat(this.FH)
+         .pushFloat(this.FI)
+         .pushColor(this.FJ);
    }
 
    @Override
@@ -85,13 +85,13 @@ public class SteppedShapeTemplate implements DrawCommand {
       float floatValue14,
       int value
    ) {
-      this.Ft = floatValue;
-      this.Fu = floatValue2;
-      this.Fv = floatValue3;
-      this.Fw = floatValue4;
-      this.Fx = floatValue5;
-      this.Fy = floatValue6;
-      this.Fz = floatValue7;
+      this.left = floatValue;
+      this.top = floatValue2;
+      this.right = floatValue3;
+      this.bottom = floatValue4;
+      this.prevLeft = floatValue5;
+      this.prevRight = floatValue6;
+      this.nextLeft = floatValue7;
       this.FA = floatValue8;
       this.FB = flag;
       this.FC = flag2;
@@ -105,7 +105,7 @@ public class SteppedShapeTemplate implements DrawCommand {
    }
 
    @Generated
-   public static SteppedShapeTemplate.SteppedShapeTemplateBuilder vj() {
+   public static SteppedShapeTemplate.SteppedShapeTemplateBuilder builder() {
       return new SteppedShapeTemplate.SteppedShapeTemplateBuilder();
    }
 
@@ -120,11 +120,11 @@ public class SteppedShapeTemplate implements DrawCommand {
       @Generated
       private float bottom;
       @Generated
-      private float Fx;
+      private float prevLeft;
       @Generated
-      private float Fy;
+      private float prevRight;
       @Generated
-      private float Fz;
+      private float nextLeft;
       @Generated
       private float FA;
       @Generated
@@ -140,7 +140,7 @@ public class SteppedShapeTemplate implements DrawCommand {
       @Generated
       private float FG;
       @Generated
-      private float Fa;
+      private float thickness;
       @Generated
       private float FI;
       @Generated
@@ -151,49 +151,49 @@ public class SteppedShapeTemplate implements DrawCommand {
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder an(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setLeft(float floatValue) {
          this.left = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ao(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setTop(float floatValue) {
          this.top = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ap(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setRight(float floatValue) {
          this.right = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder aq(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setBottom(float floatValue) {
          this.bottom = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ar(float floatValue) {
-         this.Fx = floatValue;
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setPrevLeft(float floatValue) {
+         this.prevLeft = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder as(float floatValue) {
-         this.Fy = floatValue;
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setPrevRight(float floatValue) {
+         this.prevRight = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder at(float floatValue) {
-         this.Fz = floatValue;
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setNextLeft(float floatValue) {
+         this.nextLeft = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder au(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setNextRight(float floatValue) {
          this.FA = floatValue;
          return this;
       }
@@ -205,63 +205,63 @@ public class SteppedShapeTemplate implements DrawCommand {
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder aa(boolean flag) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setHasNext(boolean flag) {
          this.FC = flag;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder av(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setTopLeftRadius(float floatValue) {
          this.FD = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder aw(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setTopRightRadius(float floatValue) {
          this.FE = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ax(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setBottomLeftRadius(float floatValue) {
          this.FF = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ay(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setBottomRightRadius(float floatValue) {
          this.FG = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder az(float floatValue) {
-         this.Fa = floatValue;
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setThickness(float floatValue) {
+         this.thickness = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder aA(float floatValue) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setSpread(float floatValue) {
          this.FI = floatValue;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate.SteppedShapeTemplateBuilder ae(int value) {
+      public SteppedShapeTemplate.SteppedShapeTemplateBuilder setColor(int value) {
          this.color = value;
          return this;
       }
 
       @Generated
-      public SteppedShapeTemplate vk() {
+      public SteppedShapeTemplate build() {
          return new SteppedShapeTemplate(
             this.left,
             this.top,
             this.right,
             this.bottom,
-            this.Fx,
-            this.Fy,
-            this.Fz,
+            this.prevLeft,
+            this.prevRight,
+            this.nextLeft,
             this.FA,
             this.FB,
             this.FC,
@@ -269,7 +269,7 @@ public class SteppedShapeTemplate implements DrawCommand {
             this.FE,
             this.FF,
             this.FG,
-            this.Fa,
+            this.thickness,
             this.FI,
             this.color
          );
@@ -287,11 +287,11 @@ public class SteppedShapeTemplate implements DrawCommand {
             + ", bottom="
             + this.bottom
             + ", prevLeft="
-            + this.Fx
+            + this.prevLeft
             + ", prevRight="
-            + this.Fy
+            + this.prevRight
             + ", nextLeft="
-            + this.Fz
+            + this.nextLeft
             + ", nextRight="
             + this.FA
             + ", hasPrev="
@@ -307,7 +307,7 @@ public class SteppedShapeTemplate implements DrawCommand {
             + ", bottomRightRadius="
             + this.FG
             + ", thickness="
-            + this.Fa
+            + this.thickness
             + ", spread="
             + this.FI
             + ", color="

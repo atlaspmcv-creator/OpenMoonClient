@@ -7,20 +7,20 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.shader.Framebuffer;
 
 public class RenderProfiler extends Module {
-   private static final ProfilerSection ue = Profiler.av("Profiler overlay");
-   private static final long uf = 250L;
-   private static final int[] ug = new int[]{0, 1, 2, 4, 7};
-   private static final int[] uh = new int[]{0, 1, 2, 3};
-   private static final int[] ui = new int[]{0, 1, 2};
-   private static final int uj = 4;
-   private static final int uk = 4;
-   private static final int ul = 10;
-   private static final int um = 6;
-   private static final int un = -1341124588;
-   private static final int uo = -11141121;
+   private static final ProfilerSection overlaySection = Profiler.gpuSection("Profiler overlay");
+   private static final long refreshIntervalMs = 250L;
+   private static final int[] sectionColumns = new int[]{0, 1, 2, 4, 7};
+   private static final int[] dispatcherColumns = new int[]{0, 1, 2, 3};
+   private static final int[] counterColumns = new int[]{0, 1, 2};
+   private static final int panelX = 4;
+   private static final int panelY = 4;
+   private static final int columnGap = 10;
+   private static final int rowGap = 6;
+   private static final int backgroundColor = -1341124588;
+   private static final int titleColor = -11141121;
    private static final int up = -6645082;
-   private static final int uq = -1644821;
-   private static final int ur = -20400;
+   private static final int rowColor = -1644821;
+   private static final int heavyRowColor = -20400;
    private final BooleanSetting gpuTiming = BooleanSetting.builder("gpu-timing")
       .defaultValue("GPU Timing", true)
       .tooltip("Measures GPU time with timer queries, results arrive a few frames late")
@@ -31,9 +31,9 @@ public class RenderProfiler extends Module {
    private final BooleanSetting showDispatchers = BooleanSetting.builder("show-dispatchers").defaultValue("Show Dispatchers", true).build();
    private final BooleanSetting showCounters = BooleanSetting.builder("show-counters").defaultValue("Show Counters", true).build();
    private final FloatSetting overlayScale = FloatSetting.builder("overlay-scale").range("Overlay Scale", 0.75F, 0.5F, 1.0F, 0.05F).build();
-   private final Framebuffer uy = new Framebuffer(1, 1, false);
-   private long uz;
-   private boolean uA;
+   private final Framebuffer framebuffer = new Framebuffer(1, 1, false);
+   private long lastUpdate;
+   private boolean hasReported;
 
    public RenderProfiler(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -42,65 +42,65 @@ public class RenderProfiler extends Module {
    @Override
    public void onEnable() {
       Profiler.K(this.gpuTiming.getValue());
-      this.uA = false;
+      this.hasReported = false;
    }
 
    @Override
    public void onDisable() {
       Profiler.disable();
-      this.uA = false;
+      this.hasReported = false;
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void a(PostRenderEvent postRenderEvent) {
-      try (RenderProfiler$Scope renderProfiler$Scope = ue.sr()) {
-         if (this.uy.framebufferWidth != mc.displayWidth || this.uy.framebufferHeight != mc.displayHeight) {
-            FramebufferUtils.resize(this.uy, mc.displayWidth, mc.displayHeight);
-            this.uA = false;
+   public void onPostRender(PostRenderEvent postRenderEvent) {
+      try (RenderProfiler$Scope renderProfiler$Scope = overlaySection.scope()) {
+         if (this.framebuffer.framebufferWidth != minecraft.displayWidth || this.framebuffer.framebufferHeight != minecraft.displayHeight) {
+            FramebufferUtils.resize(this.framebuffer, minecraft.displayWidth, minecraft.displayHeight);
+            this.hasReported = false;
          }
 
          long longValue = System.currentTimeMillis();
-         if (!this.uA || longValue - this.uz >= 250L) {
-            this.a(Profiler.H(this.windowFrames.getValue()));
-            this.uz = longValue;
-            this.uA = true;
+         if (!this.hasReported || longValue - this.lastUpdate >= 250L) {
+            this.renderReport(Profiler.H(this.windowFrames.getValue()));
+            this.lastUpdate = longValue;
+            this.hasReported = true;
          }
 
-         this.oH();
+         this.drawOverlay();
       }
    }
 
-   private void a(ProfilerReport profilerReport) {
-      Framebuffer framebuffer = mc.getFramebuffer();
-      this.uy.bindFramebuffer(true);
+   private void renderReport(ProfilerReport profilerReport) {
+      Framebuffer framebuffer = minecraft.getFramebuffer();
+      this.framebuffer.bindFramebuffer(true);
       FramebufferUtils.clear();
       GlStateManager.bq(true);
 
       try {
          GlStateManager.RH();
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-         this.b(profilerReport);
+         this.drawReport(profilerReport);
       } finally {
          GlStateManager.bq(false);
          framebuffer.bindFramebuffer(true);
       }
    }
 
-   private void oH() {
+   private void drawOverlay() {
       GlStateManager.disableDepth();
       GlStateManager.Rz();
       GlStateManager.RH();
       GlStateManager.enableTexture2D();
       GlStateManager.tryBlendFuncSeparate(1, 771, 1, 771);
-      FramebufferBlit.a(this.uy.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
+      FramebufferBlit.blitToScreen(this.framebuffer.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
       GlStateManager.bindTexture(0);
       GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
       GlStateManager.LH();
       GlStateManager.enableDepth();
    }
 
-   private void b(ProfilerReport profilerReport) {
-      FontRenderer fontRenderer = mc.fontRendererObj;
+   private void drawReport(ProfilerReport profilerReport) {
+      FontRenderer fontRenderer = minecraft.fontRendererObj;
       float floatValue = this.overlayScale.getValue();
       GlStateManager.pushMatrix();
       GlStateManager.scale(floatValue, floatValue, 1.0F);
@@ -112,16 +112,16 @@ public class RenderProfiler extends Module {
       ProfilerReportFormatter.Table table3 = ProfilerReportFormatter.formatCounters(profilerReport);
       int value = fontRenderer.getStringWidth(text);
       int value2 = fontRenderer.FONT_HEIGHT;
-      value = Math.max(value, this.a(fontRenderer, table, ug));
-      value2 += 6 + this.a(fontRenderer, table);
+      value = Math.max(value, this.measureTableWidth(fontRenderer, table, sectionColumns));
+      value2 += 6 + this.tableHeight(fontRenderer, table);
       if (this.showDispatchers.getValue() && !table2.rows().isEmpty()) {
-         value = Math.max(value, this.a(fontRenderer, table2, uh));
-         value2 += 6 + this.a(fontRenderer, table2);
+         value = Math.max(value, this.measureTableWidth(fontRenderer, table2, dispatcherColumns));
+         value2 += 6 + this.tableHeight(fontRenderer, table2);
       }
 
       if (this.showCounters.getValue() && !table3.rows().isEmpty()) {
-         value = Math.max(value, this.a(fontRenderer, table3, ui));
-         value2 += 6 + this.a(fontRenderer, table3);
+         value = Math.max(value, this.measureTableWidth(fontRenderer, table3, counterColumns));
+         value2 += 6 + this.tableHeight(fontRenderer, table3);
       }
 
       Gui.drawRect(4, 4, 4 + value + 8, 4 + value2 + 8, -1341124588);
@@ -129,33 +129,33 @@ public class RenderProfiler extends Module {
       int value3 = 8;
       fontRenderer.drawStringWithShadow(text, byteValue, value3, -11141121);
       value3 += fontRenderer.FONT_HEIGHT + 6;
-      value3 = this.a(fontRenderer, table, ug, byteValue, value3);
+      value3 = this.drawTable(fontRenderer, table, sectionColumns, byteValue, value3);
       if (this.showDispatchers.getValue() && !table2.rows().isEmpty()) {
-         value3 = this.a(fontRenderer, table2, uh, byteValue, value3 + 6);
+         value3 = this.drawTable(fontRenderer, table2, dispatcherColumns, byteValue, value3 + 6);
       }
 
       if (this.showCounters.getValue() && !table3.rows().isEmpty()) {
-         this.a(fontRenderer, table3, ui, byteValue, value3 + 6);
+         this.drawTable(fontRenderer, table3, counterColumns, byteValue, value3 + 6);
       }
 
       GlStateManager.enableDepth();
       GlStateManager.popMatrix();
    }
 
-   private int a(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray, int value, int value2) {
-      int[] valueArray2 = this.b(fontRenderer, table, valueArray);
-      this.a(fontRenderer, table.header(), valueArray, valueArray2, value, value2, -6645082);
+   private int drawTable(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray, int value, int value2) {
+      int[] valueArray2 = this.measureColumnWidths(fontRenderer, table, valueArray);
+      this.drawRow(fontRenderer, table.header(), valueArray, valueArray2, value, value2, -6645082);
       value2 += fontRenderer.FONT_HEIGHT + 1;
 
       for (ProfilerReportFormatter.TableRow tableRow : table.rows()) {
-         this.a(fontRenderer, tableRow.cells(), valueArray, valueArray2, value, value2, tableRow.heavy() ? -20400 : -1644821);
+         this.drawRow(fontRenderer, tableRow.cells(), valueArray, valueArray2, value, value2, tableRow.heavy() ? -20400 : -1644821);
          value2 += fontRenderer.FONT_HEIGHT + 1;
       }
 
       return value2;
    }
 
-   private void a(FontRenderer fontRenderer, String[] textArray, int[] valueArray, int[] valueArray2, int value, int value2, int value3) {
+   private void drawRow(FontRenderer fontRenderer, String[] textArray, int[] valueArray, int[] valueArray2, int value, int value2, int value3) {
       int value4 = value;
 
       for (int value5 = 0; value5 < valueArray.length; value5++) {
@@ -166,21 +166,21 @@ public class RenderProfiler extends Module {
       }
    }
 
-   private int a(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray) {
+   private int measureTableWidth(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray) {
       int value = 0;
 
-      for (int value2 : this.b(fontRenderer, table, valueArray)) {
+      for (int value2 : this.measureColumnWidths(fontRenderer, table, valueArray)) {
          value += value2;
       }
 
       return value + 10 * (valueArray.length - 1);
    }
 
-   private int a(FontRenderer fontRenderer, ProfilerReportFormatter.Table table) {
+   private int tableHeight(FontRenderer fontRenderer, ProfilerReportFormatter.Table table) {
       return (table.rows().size() + 1) * (fontRenderer.FONT_HEIGHT + 1);
    }
 
-   private int[] b(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray) {
+   private int[] measureColumnWidths(FontRenderer fontRenderer, ProfilerReportFormatter.Table table, int[] valueArray) {
       int[] valueArray2 = new int[valueArray.length];
 
       for (int value = 0; value < valueArray.length; value++) {
@@ -195,47 +195,47 @@ public class RenderProfiler extends Module {
    }
 
    @Generated
-   public BooleanSetting oI() {
+   public BooleanSetting getGpuTiming() {
       return this.gpuTiming;
    }
 
    @Generated
-   public IntegerSetting oJ() {
+   public IntegerSetting getWindowFrames() {
       return this.windowFrames;
    }
 
    @Generated
-   public FloatSetting oK() {
+   public FloatSetting getHideBelow() {
       return this.hideBelow;
    }
 
    @Generated
-   public BooleanSetting oL() {
+   public BooleanSetting getShowDispatchers() {
       return this.showDispatchers;
    }
 
    @Generated
-   public BooleanSetting oM() {
+   public BooleanSetting getShowCounters() {
       return this.showCounters;
    }
 
    @Generated
-   public FloatSetting oN() {
+   public FloatSetting getOverlayScale() {
       return this.overlayScale;
    }
 
    @Generated
-   public Framebuffer oO() {
-      return this.uy;
+   public Framebuffer getFramebuffer() {
+      return this.framebuffer;
    }
 
    @Generated
-   public long oP() {
-      return this.uz;
+   public long getLastUpdate() {
+      return this.lastUpdate;
    }
 
    @Generated
-   public boolean oQ() {
-      return this.uA;
+   public boolean hasReport() {
+      return this.hasReported;
    }
 }

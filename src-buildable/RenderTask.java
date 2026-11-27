@@ -3,80 +3,80 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class RenderTask {
-   private static final TaggedLogger Dp = Logger.tag("engine/task");
-   private final RenderTaskState Dq = new RenderTaskState();
-   private ShaderDispatcher Dr;
-   private boolean wj;
+   private static final TaggedLogger logger = Logger.tag("engine/task");
+   private final RenderTaskState state = new RenderTaskState();
+   private ShaderDispatcher dispatcher;
+   private boolean rendering;
 
-   public void te() {
-      if (this.Dr == null) {
-         Dp.error("Illegal task setup call (dispatcher == NULL)");
+   public void setup() {
+      if (this.dispatcher == null) {
+         logger.error("Illegal task setup call (dispatcher == NULL)");
       } else {
-         if (this.Dr.getDefinition().ve() != 0) {
-            this.Dq.M(this.Dr.getDefinition().ve());
+         if (this.dispatcher.getDefinition().getMode() != 0) {
+            this.state.M(this.dispatcher.getDefinition().getMode());
          }
 
-         if (this.Dq.tt()) {
-            this.Dq.b(this.Dr);
+         if (this.state.hasBuffers()) {
+            this.state.prepareShader(this.dispatcher);
          }
       }
    }
 
-   public void a(DrawCommand drawCommand) {
-      this.Dq.a(drawCommand);
+   public void addDrawCommand(DrawCommand drawCommand) {
+      this.state.addDrawCommand(drawCommand);
    }
 
-   public void a(UniformBinder uniformBinder) {
-      this.Dq.a(uniformBinder);
+   public void addUniformBinder(UniformBinder uniformBinder) {
+      this.state.addUniformBinder(uniformBinder);
    }
 
    public void render() {
-      if (this.wj) {
-         Dp.error("Cannot render a task twice at once!");
-      } else if (this.Dr == null) {
-         Dp.error("Cannot render a task (dispatcher == NULL)");
+      if (this.rendering) {
+         logger.error("Cannot render a task twice at once!");
+      } else if (this.dispatcher == null) {
+         logger.error("Cannot render a task (dispatcher == NULL)");
       } else {
-         ShaderDispatcher shaderDispatcher = SdfShadow.e(this.Dr);
+         ShaderDispatcher shaderDispatcher = SdfShadow.resolveDispatcher(this.dispatcher);
          if (shaderDispatcher == null) {
-            if (!this.Dq.tO()) {
-               this.Dq.rV();
+            if (!this.state.isKeepAlive()) {
+               this.state.release();
             }
          } else {
-            this.wj = true;
-            shaderDispatcher.render(this.Dq);
-            this.wj = false;
+            this.rendering = true;
+            shaderDispatcher.render(this.state);
+            this.rendering = false;
          }
       }
    }
 
-   public static RenderTaskBuilder tf() {
+   public static RenderTaskBuilder builder() {
       return new RenderTaskBuilder();
    }
 
    @Generated
-   public RenderTaskState tg() {
-      return this.Dq;
+   public RenderTaskState getState() {
+      return this.state;
    }
 
    @Generated
-   public ShaderDispatcher th() {
-      return this.Dr;
+   public ShaderDispatcher getDispatcher() {
+      return this.dispatcher;
    }
 
    @Generated
-   public boolean ti() {
-      return this.wj;
+   public boolean isRendering() {
+      return this.rendering;
    }
 
    @Generated
-   public RenderTask a(ShaderDispatcher shaderDispatcher) {
-      this.Dr = shaderDispatcher;
+   public RenderTask setDispatcher(ShaderDispatcher shaderDispatcher) {
+      this.dispatcher = shaderDispatcher;
       return this;
    }
 
    @Generated
    public RenderTask M(boolean flag) {
-      this.wj = flag;
+      this.rendering = flag;
       return this;
    }
 }

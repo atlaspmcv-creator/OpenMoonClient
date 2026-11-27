@@ -16,17 +16,17 @@ public class FontAtlas {
    private String yOrigin;
 
    @Generated
-   public String wW() {
+   public String getType() {
       return this.type;
    }
 
    @Generated
-   public float wX() {
+   public float getDistanceRange() {
       return this.distanceRange;
    }
 
    @Generated
-   public float wP() {
+   public float getSize() {
       return this.size;
    }
 
@@ -41,42 +41,42 @@ public class FontAtlas {
    }
 
    @Generated
-   public String wY() {
+   public String getYOrigin() {
       return this.yOrigin;
    }
 
    @Generated
-   public FontAtlas aP(String text) {
+   public FontAtlas setType(String text) {
       this.type = text;
       return this;
    }
 
    @Generated
-   public FontAtlas aR(float floatValue) {
+   public FontAtlas setDistanceRange(float floatValue) {
       this.distanceRange = floatValue;
       return this;
    }
 
    @Generated
-   public FontAtlas aS(float floatValue) {
+   public FontAtlas setSize(float floatValue) {
       this.size = floatValue;
       return this;
    }
 
    @Generated
-   public FontAtlas aT(float floatValue) {
+   public FontAtlas setWidth(float floatValue) {
       this.width = floatValue;
       return this;
    }
 
    @Generated
-   public FontAtlas aU(float floatValue) {
+   public FontAtlas setHeight(float floatValue) {
       this.height = floatValue;
       return this;
    }
 
    @Generated
-   public FontAtlas aQ(String text) {
+   public FontAtlas setYOrigin(String text) {
       this.yOrigin = text;
       return this;
    }

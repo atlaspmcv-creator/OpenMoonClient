@@ -6,42 +6,42 @@ import net.minecraft.client.shader.Framebuffer;
 import org.lwjgl.opengl.g;
 
 public class HudLayer {
-   private static final ProfilerSection wd = Profiler.av("HUD layer");
-   private static final ProfilerSection we = Profiler.av("HUD layer redraw");
-   private static final ProfilerSection wf = Profiler.av("HUD layer composite");
-   private static final ProfilerSection wg = Profiler.av("HUD direct draw");
-   private static final ProfilerCounter wh = Profiler.aw("HUD layer redraws");
-   private static final Minecraft wi = Minecraft.getMinecraft();
+   private static final ProfilerSection layerProfiler = Profiler.gpuSection("HUD layer");
+   private static final ProfilerSection redrawProfiler = Profiler.gpuSection("HUD layer redraw");
+   private static final ProfilerSection compositeProfiler = Profiler.gpuSection("HUD layer composite");
+   private static final ProfilerSection directProfiler = Profiler.gpuSection("HUD direct draw");
+   private static final ProfilerCounter redrawCounter = Profiler.counter("HUD layer redraws");
+   private static final Minecraft mc = Minecraft.getMinecraft();
    private static volatile boolean wj;
-   private final EffectsSection wk;
-   private final Framebuffer wl = new Framebuffer(1, 1, true);
-   private long vW;
-   private boolean wm = true;
-   private int vz;
-   private int vA;
-   private long vB = System.currentTimeMillis();
+   private final EffectsSection effectsSection;
+   private final Framebuffer framebuffer = new Framebuffer(1, 1, true);
+   private long nextFrameNanos;
+   private boolean redrawRequested = true;
+   private int redrawsThisSecond;
+   private int currentFps;
+   private long lastFpsReset = System.currentTimeMillis();
 
    public HudLayer(EffectsSection effectsSection) {
-      this.wk = effectsSection;
+      this.effectsSection = effectsSection;
    }
 
-   public static int pF() {
+   public static int getTargetFps() {
       int value = Minecraft.IC();
-      return !wj && !ClickGuiLayer.ti() ? value : Math.min(value, RefreshRate.tb());
+      return !wj && !ClickGuiLayer.isRendering() ? value : Math.min(value, RefreshRate.getCachedRefreshRate());
    }
 
-   public boolean pG() {
-      return this.wk.zC().getValue() && OpenGlHelper.isFramebufferEnabled();
+   public boolean isEnabled() {
+      return this.effectsSection.getHudLayer().getValue() && OpenGlHelper.isFramebufferEnabled();
    }
 
-   public void pt() {
-      this.wm = true;
+   public void invalidate() {
+      this.redrawRequested = true;
    }
 
    public void render() {
-      try (RenderProfiler$Scope renderProfiler$Scope = wd.sr()) {
-         if (!this.pG()) {
-            this.pH();
+      try (RenderProfiler$Scope renderProfiler$Scope = layerProfiler.scope()) {
+         if (!this.isEnabled()) {
+            this.renderDirect();
             return;
          }
 
@@ -49,56 +49,56 @@ public class HudLayer {
             return;
          }
 
-         if (this.wl.aH(wi.displayWidth, wi.displayHeight)) {
-            this.wl.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
-            this.wl.setFramebufferFilter(9728);
-            this.wm = true;
+         if (this.framebuffer.aH(mc.displayWidth, mc.displayHeight)) {
+            this.framebuffer.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
+            this.framebuffer.setFramebufferFilter(9728);
+            this.redrawRequested = true;
          }
 
-         if (this.wl.framebufferWidth == wi.displayWidth && this.wl.framebufferHeight == wi.displayHeight) {
-            if (System.currentTimeMillis() - this.vB >= 1000L) {
-               this.vA = this.vz;
-               this.vz = 0;
-               this.vB = System.currentTimeMillis();
+         if (this.framebuffer.framebufferWidth == mc.displayWidth && this.framebuffer.framebufferHeight == mc.displayHeight) {
+            if (System.currentTimeMillis() - this.lastFpsReset >= 1000L) {
+               this.currentFps = this.redrawsThisSecond;
+               this.redrawsThisSecond = 0;
+               this.lastFpsReset = System.currentTimeMillis();
             }
 
             long longValue = System.nanoTime();
-            long longValue2 = RefreshRate.tc();
-            if (this.wm || longValue >= this.vW) {
-               if (longValue - this.vW > longValue2) {
-                  this.vW = longValue;
+            long longValue2 = RefreshRate.getFrameTimeNanos();
+            if (this.redrawRequested || longValue >= this.nextFrameNanos) {
+               if (longValue - this.nextFrameNanos > longValue2) {
+                  this.nextFrameNanos = longValue;
                }
 
-               this.vW += longValue2;
-               this.wm = false;
-               this.vz++;
-               this.pI();
+               this.nextFrameNanos += longValue2;
+               this.redrawRequested = false;
+               this.redrawsThisSecond++;
+               this.renderIntoFramebuffer();
             }
 
-            this.oH();
+            this.composite();
             return;
          }
 
-         this.pH();
+         this.renderDirect();
       }
    }
 
-   private void pH() {
-      try (RenderProfiler$Scope renderProfiler$Scope = wg.sr()) {
-         wi.getFramebuffer().bindFramebuffer(true);
+   private void renderDirect() {
+      try (RenderProfiler$Scope renderProfiler$Scope = directProfiler.scope()) {
+         mc.getFramebuffer().bindFramebuffer(true);
          MoonClient.getInstance().getEventBus().publish(new HudRenderEvent());
       }
    }
 
-   private void pI() {
-      try (RenderProfiler$Scope renderProfiler$Scope = we.sr()) {
-         wh.ss();
-         Framebuffer framebuffer = wi.getFramebuffer();
-         this.wl.bindFramebuffer(true);
+   private void renderIntoFramebuffer() {
+      try (RenderProfiler$Scope renderProfiler$Scope = redrawProfiler.scope()) {
+         redrawCounter.increment();
+         Framebuffer framebuffer = mc.getFramebuffer();
+         this.framebuffer.bindFramebuffer(true);
          GlStateManager.depthMask(true);
-         this.wl.Zi();
+         this.framebuffer.Zi();
          wj = true;
-         wi.c(this.wl);
+         mc.c(this.framebuffer);
          GlStateManager.bq(true);
 
          try {
@@ -107,22 +107,22 @@ public class HudLayer {
             MoonClient.getInstance().getEventBus().publish(new HudRenderEvent());
          } finally {
             GlStateManager.bq(false);
-            wi.c(framebuffer);
+            mc.c(framebuffer);
             wj = false;
             framebuffer.bindFramebuffer(true);
          }
       }
    }
 
-   private void oH() {
-      try (RenderProfiler$Scope renderProfiler$Scope = wf.sr()) {
+   private void composite() {
+      try (RenderProfiler$Scope renderProfiler$Scope = compositeProfiler.scope()) {
          GlStateManager.disableDepth();
          GlStateManager.Rz();
          GlStateManager.disableLighting();
          GlStateManager.enableTexture2D();
          GlStateManager.RH();
          GlStateManager.tryBlendFuncSeparate(1, 771, 1, 771);
-         FramebufferBlit.a(this.wl.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
+         FramebufferBlit.blitToScreen(this.framebuffer.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
          GlStateManager.bindTexture(0);
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
          GlStateManager.LH();
@@ -132,6 +132,6 @@ public class HudLayer {
 
    @Generated
    public int fps() {
-      return this.vA;
+      return this.currentFps;
    }
 }

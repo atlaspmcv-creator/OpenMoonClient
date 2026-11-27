@@ -26,35 +26,35 @@ public class StringSetting extends Setting<String> {
    }
 
    public static class a {
-      private final StringSetting Pw;
+      private final StringSetting setting;
 
       public a(String text) {
-         this.Pw = new StringSetting(text);
+         this.setting = new StringSetting(text);
       }
 
       public StringSetting.a defaultValue(String text, String text2) {
-         this.Pw.displayName(text);
-         this.Pw.setValue(text2);
+         this.setting.displayName(text);
+         this.setting.setValue(text2);
          return this;
       }
 
       public StringSetting.a onChange(SettingChangeListener<String> settingChangeListener) {
-         this.Pw.onChange(settingChangeListener);
+         this.setting.onChange(settingChangeListener);
          return this;
       }
 
       public StringSetting.a visibility(Supplier<Boolean> supplier) {
-         this.Pw.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public StringSetting.a tooltip(String text) {
-         this.Pw.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public StringSetting build() {
-         return this.Pw;
+         return this.setting;
       }
    }
 }

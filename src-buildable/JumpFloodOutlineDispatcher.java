@@ -1,20 +1,20 @@
 import lombok.Generated;
 
 public class JumpFloodOutlineDispatcher extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(TexturedRect.class).aI("flood").aK("flood").aJ("flood").vg();
-   protected final Uniform texUniform = Uniform.xJ().aV("tex").b(() -> this.shader).xL();
-   protected final Uniform magicTexUniform = Uniform.xJ().aV("magicTex").b(() -> this.shader).xL();
-   protected final Uniform jumpDistanceUniform = Uniform.xJ().aV("u_jumpDistance").b(() -> this.shader).xL();
-   protected final Uniform paramsUniform = Uniform.xJ().aV("fuck").b(() -> this.shader).xL();
-   protected final Uniform texelSizeUniform = Uniform.xJ().aV("texelSize").b(() -> this.shader).xL();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(TexturedRect.class).setAttributes("flood").setVertex("flood").setFragment("flood").build();
+   protected final Uniform texUniform = Uniform.builder().name("tex").shader(() -> this.shader).build();
+   protected final Uniform magicTexUniform = Uniform.builder().name("magicTex").shader(() -> this.shader).build();
+   protected final Uniform jumpDistanceUniform = Uniform.builder().name("u_jumpDistance").shader(() -> this.shader).build();
+   protected final Uniform paramsUniform = Uniform.builder().name("fuck").shader(() -> this.shader).build();
+   protected final Uniform texelSizeUniform = Uniform.builder().name("texelSize").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.texUniform.tU();
-      this.jumpDistanceUniform.tU();
-      this.paramsUniform.tU();
-      this.magicTexUniform.tU();
-      this.texelSizeUniform.tU();
+      this.texUniform.link();
+      this.jumpDistanceUniform.link();
+      this.paramsUniform.link();
+      this.magicTexUniform.link();
+      this.texelSizeUniform.link();
    }
 
    @Override
@@ -23,7 +23,7 @@ public class JumpFloodOutlineDispatcher extends ShaderDispatcher {
 
    @Override
    public void render(RenderTaskState renderTaskState) {
-      this.a(renderTaskState);
+      this.writeQuadVertices(renderTaskState);
       super.render(renderTaskState);
    }
 

@@ -13,15 +13,15 @@ public class NoSlowDownSpoof extends ModuleReference<NoSlowDown> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       this.resolveModules();
-      EntityLivingBase entity = this.killAura.eZ().getTarget();
+      EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
       boolean flag = entity == null || !this.killAura.isEnabled();
-      boolean flag2 = ek.thePlayer.isUsingItem() || ek.thePlayer.isBlocking();
-      if (ek.thePlayer.Lx() && flag2 && flag && updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         int value = ek.thePlayer.inventory.currentItem;
-         ek.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(value % 8 + 1));
-         ek.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(value));
+      boolean flag2 = minecraft.thePlayer.isUsingItem() || minecraft.thePlayer.isBlocking();
+      if (minecraft.thePlayer.Lx() && flag2 && flag && updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
+         int value = minecraft.thePlayer.inventory.currentItem;
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(value % 8 + 1));
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(value));
          if (this.module().reBlock.getValue()) {
-            ek.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(ek.thePlayer.getCurrentEquippedItem()));
+            minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(minecraft.thePlayer.getCurrentEquippedItem()));
          }
       }
    }

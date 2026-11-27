@@ -9,12 +9,12 @@ public class FlightNegativity extends ModuleReference<Flight> {
    public void onUpdate(UpdateEvent updateEvent) {
       float floatValue = this.module().vanillaVerticalSpeed.getValue();
       updateEvent.setY(updateEvent.getY() - 2.9430145066276694E-4);
-      ek.thePlayer.motionY = ek.gameSettings.keyBindSneak.isKeyDown() ? -floatValue : (ek.gameSettings.keyBindJump.isKeyDown() ? floatValue : 0.0);
+      minecraft.thePlayer.motionY = minecraft.gameSettings.keyBindSneak.isKeyDown() ? -floatValue : (minecraft.gameSettings.keyBindJump.isKeyDown() ? floatValue : 0.0);
    }
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.Lx()) {
+      if (minecraft.thePlayer.Lx()) {
          moveEvent.setDirection(0.82F);
       }
    }

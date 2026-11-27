@@ -4,12 +4,12 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class ClientboundLocationPacket extends VersionedClientboundPacket implements RequiredRewoundPacket {
-   public static final int af = 1;
+   public static final int protocolVersion = 1;
    private String serverName;
    @Nullable
-   private ServerType ag;
+   private ServerType serverType;
    @Nullable
-   private String ah;
+   private String lobbyName;
    @Nullable
    private String V;
    @Nullable
@@ -19,8 +19,8 @@ public class ClientboundLocationPacket extends VersionedClientboundPacket implem
    public ClientboundLocationPacket(String text, @Nullable ServerType serverType, @Nullable String text2, @Nullable String text3, @Nullable String text4) {
       super(1);
       this.serverName = text;
-      this.ag = serverType;
-      this.ah = text2;
+      this.serverType = serverType;
+      this.lobbyName = text2;
       this.V = text3;
       this.W = text4;
    }
@@ -31,31 +31,31 @@ public class ClientboundLocationPacket extends VersionedClientboundPacket implem
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.serverName = rewoundPacketBuffer.ab();
-      this.ag = rewoundPacketBuffer.a(RewoundPacketBuffer::ab).<ServerType>flatMap(ServerType::valueOf).orElse(null);
-      this.ah = rewoundPacketBuffer.b(RewoundPacketBuffer::ab);
-      this.V = rewoundPacketBuffer.b(RewoundPacketBuffer::ab);
-      this.W = rewoundPacketBuffer.b(RewoundPacketBuffer::ab);
+      this.serverName = rewoundPacketBuffer.readString();
+      this.serverType = rewoundPacketBuffer.readOptional(RewoundPacketBuffer::readString).<ServerType>flatMap(ServerType::valueOf).orElse(null);
+      this.lobbyName = rewoundPacketBuffer.readNullable(RewoundPacketBuffer::readString);
+      this.V = rewoundPacketBuffer.readNullable(RewoundPacketBuffer::readString);
+      this.W = rewoundPacketBuffer.readNullable(RewoundPacketBuffer::readString);
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.g(this.serverName);
-      rewoundPacketBuffer.a(this.ag, (rewoundPacketBuffer2, serverType) -> rewoundPacketBuffer2.g(serverType.name()));
-      rewoundPacketBuffer.a(this.ah, RewoundPacketBuffer::g);
-      rewoundPacketBuffer.a(this.V, RewoundPacketBuffer::g);
-      rewoundPacketBuffer.a(this.W, RewoundPacketBuffer::g);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeString(this.serverName);
+      rewoundPacketBuffer.writeNullable(this.serverType, (rewoundPacketBuffer2, serverType) -> rewoundPacketBuffer2.writeString(serverType.name()));
+      rewoundPacketBuffer.writeNullable(this.lobbyName, RewoundPacketBuffer::writeString);
+      rewoundPacketBuffer.writeNullable(this.V, RewoundPacketBuffer::writeString);
+      rewoundPacketBuffer.writeNullable(this.W, RewoundPacketBuffer::writeString);
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 
@@ -64,11 +64,11 @@ public class ClientboundLocationPacket extends VersionedClientboundPacket implem
    }
 
    public Optional<ServerType> L() {
-      return Optional.ofNullable(this.ag);
+      return Optional.ofNullable(this.serverType);
    }
 
    public Optional<String> Q() {
-      return Optional.ofNullable(this.ah);
+      return Optional.ofNullable(this.lobbyName);
    }
 
    public Optional<String> R() {
@@ -84,9 +84,9 @@ public class ClientboundLocationPacket extends VersionedClientboundPacket implem
       return "ClientboundLocationPacket{serverName='"
          + this.serverName
          + "', serverType='"
-         + this.ag
+         + this.serverType
          + "', lobbyName='"
-         + this.ah
+         + this.lobbyName
          + "', mode='"
          + this.V
          + "', map='"

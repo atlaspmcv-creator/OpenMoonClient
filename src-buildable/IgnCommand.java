@@ -6,10 +6,10 @@ public class IgnCommand extends Command {
    }
 
    @Override
-   public CommandExecutionResult bS() {
-      String text = mc.thePlayer.getName();
+   public CommandExecutionResult execute() {
+      String text = minecraft.thePlayer.getName();
       GuiScreen.cR(text);
-      MoonClient.getInstance().getNotifications().a(Notification.rK().ar("IGN").as("Copied IGN to your clipboard!").a(NotificationType.SUCCESS).j(3000L).rT());
-      return CommandExecutionResult.bY().d(true).cc();
+      MoonClient.getInstance().getNotifications().add(Notification.builder().title("IGN").message("Copied IGN to your clipboard!").type(NotificationType.SUCCESS).duration(3000L).build());
+      return CommandExecutionResult.builder().setSuccess(true).build();
    }
 }

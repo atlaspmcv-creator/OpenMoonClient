@@ -10,7 +10,7 @@ public class FontRenderContext {
    private int IR;
    private boolean IS;
 
-   public boolean am(int value) {
+   public boolean isColorCode(int value) {
       if (this.IR == 0) {
          this.IR = this.IQ;
       }
@@ -19,11 +19,11 @@ public class FontRenderContext {
       if (character == 167 && value + 1 < this.IP.length) {
          int value2 = "0123456789abcdefklmnor".indexOf(this.IP[value + 1]);
          if (value2 < 16) {
-            this.IO.ad(false);
-            this.IO.ab(false);
-            this.IO.ae(false);
-            this.IO.af(false);
-            this.IO.ac(false);
+            this.IO.setObfuscated(false);
+            this.IO.setBold(false);
+            this.IO.setStrikethrough(false);
+            this.IO.setUnderlined(false);
+            this.IO.setItalic(false);
             if (value2 < 0) {
                value2 = 15;
             }
@@ -33,23 +33,23 @@ public class FontRenderContext {
          } else {
             switch (value2) {
                case 16:
-                  this.IO.ad(true);
+                  this.IO.setObfuscated(true);
                   break;
                case 17:
-                  this.IO.ab(true);
+                  this.IO.setBold(true);
                   break;
                case 18:
-                  this.IO.ae(true);
+                  this.IO.setStrikethrough(true);
                   break;
                case 19:
-                  this.IO.af(true);
+                  this.IO.setUnderlined(true);
                   break;
                case 20:
-                  this.IO.ac(true);
+                  this.IO.setItalic(true);
                   break;
                case 21:
                   this.IR = this.IQ;
-                  this.IO.si();
+                  this.IO.reset();
             }
          }
 
@@ -68,37 +68,37 @@ public class FontRenderContext {
    }
 
    @Generated
-   public static FontRenderContext.FontRenderContextBuilder wv() {
+   public static FontRenderContext.FontRenderContextBuilder builder() {
       return new FontRenderContext.FontRenderContextBuilder();
    }
 
    @Generated
-   public FontColorState ww() {
+   public FontColorState getColorState() {
       return this.IO;
    }
 
    @Generated
-   public char[] wx() {
+   public char[] getCharacters() {
       return this.IP;
    }
 
    @Generated
-   public int wy() {
+   public int getInitialColor() {
       return this.IQ;
    }
 
    @Generated
-   public int wz() {
+   public int getRenderedColor() {
       return this.IR;
    }
 
    @Generated
-   public boolean wA() {
+   public boolean isApplyColorCodes() {
       return this.IS;
    }
 
    @Generated
-   public FontRenderContext ag(boolean flag) {
+   public FontRenderContext setApplyColorCodes(boolean flag) {
       this.IS = flag;
       return this;
    }
@@ -139,31 +139,31 @@ public class FontRenderContext {
       }
 
       @Generated
-      public FontRenderContext.FontRenderContextBuilder a(char[] characterArray) {
+      public FontRenderContext.FontRenderContextBuilder characters(char[] characterArray) {
          this.IP = characterArray;
          return this;
       }
 
       @Generated
-      public FontRenderContext.FontRenderContextBuilder an(int value) {
+      public FontRenderContext.FontRenderContextBuilder initialColor(int value) {
          this.IQ = value;
          return this;
       }
 
       @Generated
-      public FontRenderContext.FontRenderContextBuilder ao(int value) {
+      public FontRenderContext.FontRenderContextBuilder renderedColor(int value) {
          this.IR = value;
          return this;
       }
 
       @Generated
-      public FontRenderContext.FontRenderContextBuilder ah(boolean flag) {
+      public FontRenderContext.FontRenderContextBuilder applyColorCodes(boolean flag) {
          this.IS = flag;
          return this;
       }
 
       @Generated
-      public FontRenderContext wB() {
+      public FontRenderContext build() {
          return new FontRenderContext(this.IP, this.IQ, this.IR, this.IS);
       }
 

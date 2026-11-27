@@ -26,16 +26,16 @@ public class ThePit extends Module {
       .defaults("Auto-use features", ThePitItemType.GOLDEN_HEAD, ThePitItemType.AAA_RATED_STEAK, ThePitItemType.FRACTURED_SOUL, ThePitItemType.RAGE_POTATO)
       .build();
    private final BooleanSetting hideRewoundBots = BooleanSetting.builder("hide-rewound-bots").defaultValue("Hide rewound bots", true).build();
-   private static final int of = 36;
-   private static final int og = -1;
-   private static final String oh = "Solve: ";
-   private static final String oi = "QUICK MATHS";
-   private static final String oj = "[0-9+\\-*/^().\\s]+";
-   private final Queue<String> ok = new ConcurrentLinkedQueue<>();
-   private final Stopwatch ol = new Stopwatch();
-   private int om = -1;
+   private static final int hotbarSlotStart = 36;
+   private static final int noSlot = -1;
+   private static final String solvePrefix = "Solve: ";
+   private static final String quickMathsText = "QUICK MATHS";
+   private static final String expressionPattern = "[0-9+\\-*/^().\\s]+";
+   private final Queue<String> pendingMessages = new ConcurrentLinkedQueue<>();
+   private final Stopwatch cooldownTimer = new Stopwatch();
+   private int previousSlot = -1;
    private PitItemContext on;
-   private boolean oo;
+   private boolean usingItem;
 
    public ThePit(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -43,8 +43,8 @@ public class ThePit extends Module {
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
-      if (!this.ok.isEmpty() && this.automath.getValue()) {
-         String text = this.ok.poll();
+      if (!this.pendingMessages.isEmpty() && this.automath.getValue()) {
+         String text = this.pendingMessages.poll();
          NetworkUtils.sendChatMessage(text);
       }
 
@@ -66,32 +66,32 @@ public class ThePit extends Module {
                      .trim();
                   if (!text5.isEmpty() && text5.matches("[0-9+\\-*/^().\\s]+")) {
                      try {
-                        double doubleValue = new ThePit.ExpressionParser(text5).ja();
+                        double doubleValue = new ThePit.ExpressionParser(text5).parse();
                         if (Double.isNaN(doubleValue) || Double.isInfinite(doubleValue)) {
                            throw new ArithmeticException("result was not finite");
                         }
 
-                        String text6 = q(doubleValue);
-                        this.ok.clear();
+                        String text6 = formatNumber(doubleValue);
+                        this.pendingMessages.clear();
                         if (this.automath.getValue()) {
-                           this.ok.add("/achat " + text6);
+                           this.pendingMessages.add("/achat " + text6);
                         }
                      } catch (Exception exception) {
                         String text7 = exception.getMessage() != null ? exception.getMessage() : exception.getClass().getSimpleName();
                         MoonClient.getInstance()
                            .getNotifications()
-                           .a(Notification.rK().ar("The Pit - Auto Math").as("Failed to solve expression. " + text7).a(NotificationType.ERROR).j(3000L).rT());
+                           .add(Notification.builder().title("The Pit - Auto Math").message("Failed to solve expression. " + text7).type(NotificationType.ERROR).duration(3000L).build());
                      }
                   } else {
                      MoonClient.getInstance()
                         .getNotifications()
-                        .a(
-                           Notification.rK()
-                              .ar("The Pit - Auto Math")
-                              .as("Could not calculate expression. Possibly unsafe.")
-                              .a(NotificationType.ERROR)
-                              .j(3000L)
-                              .rT()
+                        .add(
+                           Notification.builder()
+                              .title("The Pit - Auto Math")
+                              .message("Could not calculate expression. Possibly unsafe.")
+                              .type(NotificationType.ERROR)
+                              .duration(3000L)
+                              .build()
                         );
                   }
                }
@@ -102,59 +102,59 @@ public class ThePit extends Module {
 
    @Override
    public void onDisable() {
-      if (mc.thePlayer != null && this.om != -1) {
-         mc.thePlayer.inventory.currentItem = this.om;
+      if (minecraft.thePlayer != null && this.previousSlot != -1) {
+         minecraft.thePlayer.inventory.currentItem = this.previousSlot;
       }
 
-      this.iV();
+      this.resetState();
       super.onDisable();
    }
 
-   private void iV() {
-      if (this.oo) {
-         this.w(this.iW());
+   private void resetState() {
+      if (this.usingItem) {
+         this.setUseKeyPressed(this.isUseKeyDown());
       }
 
-      this.om = -1;
+      this.previousSlot = -1;
       this.on = null;
-      this.oo = false;
+      this.usingItem = false;
    }
 
    @Subscribe
-   public void a(CurrentItemEvent currentItemEvent) {
-      if (this.om != -1) {
-         currentItemEvent.setCurrentItem(this.om);
+   public void onCurrentItem(CurrentItemEvent currentItemEvent) {
+      if (this.previousSlot != -1) {
+         currentItemEvent.setCurrentItem(this.previousSlot);
       }
    }
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
-         if (mc.thePlayer == null || mc.theWorld == null) {
-            this.iV();
+         if (minecraft.thePlayer == null || minecraft.theWorld == null) {
+            this.resetState();
          } else if (this.on != null) {
-            this.b(this.on);
+            this.useItem(this.on);
          } else {
-            if (this.oo) {
-               if (mc.thePlayer.isUsingItem()) {
-                  this.w(true);
+            if (this.usingItem) {
+               if (minecraft.thePlayer.isUsingItem()) {
+                  this.setUseKeyPressed(true);
                   return;
                }
 
-               this.oo = false;
-               this.w(this.iW());
+               this.usingItem = false;
+               this.setUseKeyPressed(this.isUseKeyDown());
             }
 
-            if (this.om != -1) {
-               mc.thePlayer.inventory.currentItem = this.om;
-               this.om = -1;
-               this.ol.reset();
-            } else if (mc.currentScreen == null) {
-               if (this.ol.checkAndReset(300L)) {
-                  for (PitItemContext pitItemContext : this.iX()) {
+            if (this.previousSlot != -1) {
+               minecraft.thePlayer.inventory.currentItem = this.previousSlot;
+               this.previousSlot = -1;
+               this.cooldownTimer.reset();
+            } else if (minecraft.currentScreen == null) {
+               if (this.cooldownTimer.checkAndReset(300L)) {
+                  for (PitItemContext pitItemContext : this.findUsableItems()) {
                      ThePitItemType thePitItemType = pitItemContext.pitItemType();
                      if (this.autoUseFeatures.isSelected(thePitItemType)) {
-                        this.a(pitItemContext);
+                        this.selectItem(pitItemContext);
                         break;
                      }
                   }
@@ -164,54 +164,54 @@ public class ThePit extends Module {
       }
    }
 
-   private void a(PitItemContext pitItemContext) {
+   private void selectItem(PitItemContext pitItemContext) {
       int value = pitItemContext.slot().slotNumber - 36;
-      this.om = mc.thePlayer.inventory.currentItem;
-      mc.thePlayer.inventory.currentItem = value;
-      if (mc.thePlayer.isUsingItem()) {
+      this.previousSlot = minecraft.thePlayer.inventory.currentItem;
+      minecraft.thePlayer.inventory.currentItem = value;
+      if (minecraft.thePlayer.isUsingItem()) {
          this.on = pitItemContext;
       } else {
-         this.b(pitItemContext);
+         this.useItem(pitItemContext);
       }
    }
 
-   private void b(PitItemContext pitItemContext) {
+   private void useItem(PitItemContext pitItemContext) {
       this.on = null;
-      ItemStack stack = mc.thePlayer.inventory.getCurrentItem();
+      ItemStack stack = minecraft.thePlayer.inventory.getCurrentItem();
       ThePitItemType thePitItemType = pitItemContext.pitItemType();
       if (stack != null && Item.getIdFromItem(stack.getItem()) == thePitItemType.itemId()) {
-         mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, stack);
-         mc.rightClickDelayTimer = 4;
+         minecraft.playerController.sendUseItem(minecraft.thePlayer, minecraft.theWorld, stack);
+         minecraft.rightClickDelayTimer = 4;
          EnumAction enumAction = stack.getItemUseAction();
-         if (mc.thePlayer.isUsingItem() && (enumAction == EnumAction.EAT || enumAction == EnumAction.DRINK)) {
-            this.oo = true;
-            this.w(true);
+         if (minecraft.thePlayer.isUsingItem() && (enumAction == EnumAction.EAT || enumAction == EnumAction.DRINK)) {
+            this.usingItem = true;
+            this.setUseKeyPressed(true);
          }
 
          ChatUtils.sendMessage("<red>" + thePitItemType.displayName() + " <gray>was successfully used!");
       }
    }
 
-   private void w(boolean flag) {
-      KeyBinding.setKeyBindState(mc.gameSettings.keyBindUseItem.getKeyCode(), flag);
+   private void setUseKeyPressed(boolean flag) {
+      KeyBinding.setKeyBindState(minecraft.gameSettings.keyBindUseItem.getKeyCode(), flag);
    }
 
-   private boolean iW() {
-      int value = mc.gameSettings.keyBindUseItem.getKeyCode();
+   private boolean isUseKeyDown() {
+      int value = minecraft.gameSettings.keyBindUseItem.getKeyCode();
       return value < 0 ? e.kU(value + 100) : d.kR(value);
    }
 
-   private Set<PitItemContext> iX() {
+   private Set<PitItemContext> findUsableItems() {
       HashSet set = new HashSet();
-      if (mc.thePlayer != null && mc.thePlayer.inventoryContainer != null) {
+      if (minecraft.thePlayer != null && minecraft.thePlayer.inventoryContainer != null) {
          ThePitItemType[] thePitItemTypeArray = ThePitItemType.values();
 
-         for (Slot slot : mc.thePlayer.inventoryContainer.inventorySlots) {
+         for (Slot slot : minecraft.thePlayer.inventoryContainer.inventorySlots) {
             if (slot.slotNumber >= 36) {
                ItemStack stack = slot.getStack();
                if (stack != null) {
                   for (ThePitItemType thePitItemType : thePitItemTypeArray) {
-                     boolean flag = thePitItemType.predicate().test(mc, stack);
+                     boolean flag = thePitItemType.predicate().test(minecraft, stack);
                      boolean flag2 = thePitItemType.itemId() == Item.getIdFromItem(stack.getItem());
                      if (flag && flag2) {
                         set.add(new PitItemContext(thePitItemType, slot, stack));
@@ -227,7 +227,7 @@ public class ThePit extends Module {
       }
    }
 
-   private static String q(double doubleValue) {
+   private static String formatNumber(double doubleValue) {
       if (doubleValue == Math.rint(doubleValue) && Math.abs(doubleValue) < 1.0E15) {
          return String.valueOf((long)doubleValue);
       }
@@ -237,77 +237,77 @@ public class ThePit extends Module {
    }
 
    @Generated
-   public BooleanSetting iY() {
+   public BooleanSetting getHideRewoundBots() {
       return this.hideRewoundBots;
    }
 
    private static final class ExpressionParser {
-      private final String op;
-      private int oq = -1;
-      private int or;
+      private final String expression;
+      private int position = -1;
+      private int currentChar;
 
       ExpressionParser(String text) {
-         this.op = text;
-         this.iZ();
+         this.expression = text;
+         this.advance();
       }
 
-      private void iZ() {
-         this.or = ++this.oq < this.op.length() ? this.op.charAt(this.oq) : -1;
+      private void advance() {
+         this.currentChar = ++this.position < this.expression.length() ? this.expression.charAt(this.position) : -1;
       }
 
-      private boolean u(int value) {
-         while (this.or == 32 || this.or == 9) {
-            this.iZ();
+      private boolean match(int value) {
+         while (this.currentChar == 32 || this.currentChar == 9) {
+            this.advance();
          }
 
-         if (this.or == value) {
-            this.iZ();
+         if (this.currentChar == value) {
+            this.advance();
             return true;
          } else {
             return false;
          }
       }
 
-      double ja() {
-         double doubleValue = this.jb();
+      double parse() {
+         double doubleValue = this.parseAdditive();
 
-         while (this.or == 32 || this.or == 9) {
-            this.iZ();
+         while (this.currentChar == 32 || this.currentChar == 9) {
+            this.advance();
          }
 
-         if (this.oq < this.op.length()) {
-            throw new IllegalArgumentException("Unexpected '" + (char)this.or + "'");
+         if (this.position < this.expression.length()) {
+            throw new IllegalArgumentException("Unexpected '" + (char)this.currentChar + "'");
          } else {
             return doubleValue;
          }
       }
 
-      private double jb() {
-         double doubleValue = this.jc();
+      private double parseAdditive() {
+         double doubleValue = this.parseMultiplicative();
 
          while (true) {
-            while (!this.u(43)) {
-               if (!this.u(45)) {
+            while (!this.match(43)) {
+               if (!this.match(45)) {
                   return doubleValue;
                }
 
-               doubleValue -= this.jc();
+               doubleValue -= this.parseMultiplicative();
             }
 
-            doubleValue += this.jc();
+            doubleValue += this.parseMultiplicative();
          }
       }
 
-      private double jc() {
-         double doubleValue = this.jd();
+      private double parseMultiplicative() {
+         double doubleValue = this.parsePower();
 
          while (true) {
-            while (!this.u(42)) {
-               if (!this.u(47)) {
+            while (!this.match(42)) {
+               if (!this.match(47)) {
                   return doubleValue;
                }
 
-               double doubleValue2 = this.jd();
+               double doubleValue2 = this.parsePower();
                if (doubleValue2 == 0.0) {
                   throw new ArithmeticException("Division by zero");
                }
@@ -315,46 +315,46 @@ public class ThePit extends Module {
                doubleValue /= doubleValue2;
             }
 
-            doubleValue *= this.jd();
+            doubleValue *= this.parsePower();
          }
       }
 
-      private double jd() {
-         double doubleValue = this.je();
-         return this.u(94) ? Math.pow(doubleValue, this.jd()) : doubleValue;
+      private double parsePower() {
+         double doubleValue = this.parseUnary();
+         return this.match(94) ? Math.pow(doubleValue, this.parsePower()) : doubleValue;
       }
 
-      private double je() {
-         if (this.u(43)) {
-            return this.je();
+      private double parseUnary() {
+         if (this.match(43)) {
+            return this.parseUnary();
          } else {
-            return this.u(45) ? -this.je() : this.jf();
+            return this.match(45) ? -this.parseUnary() : this.parsePrimary();
          }
       }
 
-      private double jf() {
-         if (this.u(40)) {
-            double doubleValue = this.jb();
-            if (!this.u(41)) {
+      private double parsePrimary() {
+         if (this.match(40)) {
+            double doubleValue = this.parseAdditive();
+            if (!this.match(41)) {
                throw new IllegalArgumentException("Missing ')'");
             } else {
                return doubleValue;
             }
          } else {
-            while (this.or == 32 || this.or == 9) {
-               this.iZ();
+            while (this.currentChar == 32 || this.currentChar == 9) {
+               this.advance();
             }
 
-            int value = this.oq;
+            int value = this.position;
 
-            while (this.or >= 48 && this.or <= 57 || this.or == 46) {
-               this.iZ();
+            while (this.currentChar >= 48 && this.currentChar <= 57 || this.currentChar == 46) {
+               this.advance();
             }
 
-            if (value == this.oq) {
-               throw new IllegalArgumentException(this.or == -1 ? "Unexpected end" : "Unexpected '" + (char)this.or + "'");
+            if (value == this.position) {
+               throw new IllegalArgumentException(this.currentChar == -1 ? "Unexpected end" : "Unexpected '" + (char)this.currentChar + "'");
             } else {
-               return Double.parseDouble(this.op.substring(value, this.oq));
+               return Double.parseDouble(this.expression.substring(value, this.position));
             }
          }
       }

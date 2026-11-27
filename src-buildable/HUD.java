@@ -8,14 +8,14 @@ import lombok.Generated;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class HUD extends Module {
-   private static final ProfilerSection sd = Profiler.au("HUD rebuild");
-   private static final ProfilerSection se = Profiler.av("HUD components");
-   private boolean sf = true;
+   private static final ProfilerSection rebuildProfiler = Profiler.section("HUD rebuild");
+   private static final ProfilerSection componentsProfiler = Profiler.gpuSection("HUD components");
+   private boolean dirty = true;
    private final EnumSetting<HUD.HudFontType> customFontType = EnumSetting.builder("custom-font-type", HUD.HudFontType.class)
       .defaultValue("Font", HUD.HudFontType.ROBOTO)
       .tooltip("Font used by every HUD element that has Custom Font enabled")
       .build();
-   private final FloatSetting scale = FloatSetting.builder("scale").range("Scale", 1.0F, 0.5F, 4.0F, 0.1F).onChange((floatValue, floatValue2) -> this.sf = true).build();
+   private final FloatSetting scale = FloatSetting.builder("scale").range("Scale", 1.0F, 0.5F, 4.0F, 0.1F).onChange((floatValue, floatValue2) -> this.dirty = true).build();
    protected final BooleanSetting alEnabled = BooleanSetting.builder("al-enabled").defaultValue("Enabled", true).build();
    protected final MultiSelectSetting<ModuleCategory> shownCategories = MultiSelectSetting.builder("shown-categories", ModuleCategory.class)
       .defaults("Shown Categories", ModuleCategory.values())
@@ -39,11 +39,11 @@ public class HUD extends Module {
    protected final BooleanSetting alTextShadow = BooleanSetting.builder("al-text-shadow").defaultValue("Shadow", true).build();
    protected final EnumSetting<HUD.NameFormatting> alModuleNameFormatting = EnumSetting.builder("al-module-name-formatting", HUD.NameFormatting.class)
       .defaultValue("Name Formatting", HUD.NameFormatting.NORMAL)
-      .onChange((nameFormatting, nameFormatting2) -> mc.addScheduledTask(() -> MoonClient.getInstance().getEventBus().publish(new ArraylistUpdateEvent())))
+      .onChange((nameFormatting, nameFormatting2) -> minecraft.addScheduledTask(() -> MoonClient.getInstance().getEventBus().publish(new ArraylistUpdateEvent())))
       .build();
    protected final EnumSetting<HUD.SuffixStyle> alSuffixType = EnumSetting.builder("al-suffix-type", HUD.SuffixStyle.class)
       .defaultValue("Suffix Style", HUD.SuffixStyle.SPACE)
-      .onChange((suffixStyle, suffixStyle2) -> mc.addScheduledTask(() -> MoonClient.getInstance().getEventBus().publish(new ArraylistUpdateEvent())))
+      .onChange((suffixStyle, suffixStyle2) -> minecraft.addScheduledTask(() -> MoonClient.getInstance().getEventBus().publish(new ArraylistUpdateEvent())))
       .build();
    protected final SettingGroup text = SettingGroup.builder()
       .settings("Text", this.alCustomFont, this.alFontSize, this.alTextShadow, this.alModuleNameFormatting, this.alSuffixType)
@@ -240,21 +240,21 @@ public class HUD extends Module {
          this.pitEventTrackerHideTitle
       )
       .build();
-   private RenderTask qB;
-   private RenderTask qC;
-   private RenderTask tq;
-   private RenderTask tr;
-   private RenderTask ts;
-   private RenderTask qA;
-   private RenderTask tt;
-   private RenderTask tu;
-   private RenderTask tv;
-   private RenderTask tw;
-   private final EffectBackdrop tx = new EffectBackdrop();
-   private long ty;
-   public final List<DraggableComponent> tz = new ArrayList<>();
-   public final List<HudComponent> tA = new ArrayList<>();
-   private HudModuleList pA;
+   private RenderTask rectTask;
+   private RenderTask backdropTask;
+   private RenderTask backdropSteppedTask;
+   private RenderTask roundedTask;
+   private RenderTask steppedTask;
+   private RenderTask fontTask;
+   private RenderTask textTask;
+   private RenderTask panelTask;
+   private RenderTask iconTask;
+   private RenderTask outlineTask;
+   private final EffectBackdrop backdrop = new EffectBackdrop();
+   private long rebuildCount;
+   public final List<DraggableComponent> draggableComponents = new ArrayList<>();
+   public final List<HudComponent> components = new ArrayList<>();
+   private HudModuleList moduleListComponent;
 
    public HUD(String text2, String text3, String text4, ModuleCategory moduleCategory) {
       super(text2, text3, text4, moduleCategory);
@@ -266,91 +266,91 @@ public class HUD extends Module {
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void a(HudDrawEvent hudDrawEvent) {
-      try (RenderProfiler$Scope renderProfiler$Scope = sd.sr()) {
+   public void onHudDraw(HudDrawEvent hudDrawEvent) {
+      try (RenderProfiler$Scope renderProfiler$Scope = rebuildProfiler.scope()) {
          Font font = this.customFontType.getValue().supplier().get();
-         if (this.sf) {
-            this.sf = false;
-            this.ty++;
-            if (this.qB != null) {
-               this.qB.tg().rV();
+         if (this.dirty) {
+            this.dirty = false;
+            this.rebuildCount++;
+            if (this.rectTask != null) {
+               this.rectTask.getState().release();
             }
 
-            if (this.qC != null) {
-               this.qC.tg().rV();
+            if (this.backdropTask != null) {
+               this.backdropTask.getState().release();
             }
 
-            if (this.tq != null) {
-               this.tq.tg().rV();
+            if (this.backdropSteppedTask != null) {
+               this.backdropSteppedTask.getState().release();
             }
 
-            if (this.tr != null) {
-               this.tr.tg().rV();
+            if (this.roundedTask != null) {
+               this.roundedTask.getState().release();
             }
 
-            if (this.ts != null) {
-               this.ts.tg().rV();
+            if (this.steppedTask != null) {
+               this.steppedTask.getState().release();
             }
 
-            if (this.qA != null) {
-               this.qA.tg().rV();
+            if (this.fontTask != null) {
+               this.fontTask.getState().release();
             }
 
-            if (this.tu != null) {
-               this.tu.tg().rV();
+            if (this.panelTask != null) {
+               this.panelTask.getState().release();
             }
 
-            if (this.tt != null) {
-               this.tt.tg().rV();
+            if (this.textTask != null) {
+               this.textTask.getState().release();
             }
 
-            if (this.tv != null) {
-               this.tv.tg().rV();
+            if (this.iconTask != null) {
+               this.iconTask.getState().release();
             }
 
-            if (this.tw != null) {
-               this.tw.tg().rV();
+            if (this.outlineTask != null) {
+               this.outlineTask.getState().release();
             }
 
-            this.qB = RenderTask.tf().b(ShaderType.RECTANGLE).tj().tl().tm();
-            this.tr = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tj().tl().tm();
-            this.ts = RenderTask.tf().b(ShaderType.STEPPED_SHAPE).tj().tl().tm();
-            this.qA = RenderTask.tf().b(ShaderType.MSDF).tj().tl().b(font).tm();
-            this.tv = RenderTask.tf().b(ShaderType.MSDF).tj().tl().b(MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS)).tm();
-            this.qC = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tj().tl().tm();
-            this.tq = RenderTask.tf().b(ShaderType.STEPPED_SHAPE).tj().tl().tm();
-            this.tu = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tj().tl().tm();
-            this.tt = RenderTask.tf().b(ShaderType.MSDF).tj().tl().b(font).tm();
-            this.tw = RenderTask.tf().b(ShaderType.OUTLINE_ROUNDED_RECTANGLE).tj().tl().tm();
+            this.rectTask = RenderTask.builder().shader(ShaderType.RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.roundedTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.steppedTask = RenderTask.builder().shader(ShaderType.STEPPED_SHAPE).vertexBuffer().pipelineOption().build();
+            this.fontTask = RenderTask.builder().shader(ShaderType.MSDF).vertexBuffer().pipelineOption().font(font).build();
+            this.iconTask = RenderTask.builder().shader(ShaderType.MSDF).vertexBuffer().pipelineOption().font(MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS)).build();
+            this.backdropTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.backdropSteppedTask = RenderTask.builder().shader(ShaderType.STEPPED_SHAPE).vertexBuffer().pipelineOption().build();
+            this.panelTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.textTask = RenderTask.builder().shader(ShaderType.MSDF).vertexBuffer().pipelineOption().font(font).build();
+            this.outlineTask = RenderTask.builder().shader(ShaderType.OUTLINE_ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
 
-            for (HudComponent hudComponent : this.tA) {
-               hudComponent.e(this.qB);
-               hudComponent.f(this.tr);
-               hudComponent.g(this.qC);
-               hudComponent.h(this.qA);
+            for (HudComponent hudComponent : this.components) {
+               hudComponent.renderRect(this.rectTask);
+               hudComponent.renderRoundedRect(this.roundedTask);
+               hudComponent.renderOverlay(this.backdropTask);
+               hudComponent.renderContent(this.fontTask);
             }
 
-            for (DraggableComponent draggableComponent : this.tz) {
-               if (draggableComponent.qL()) {
-                  DraggableComponentProperties draggableComponentProperties = draggableComponent.qK();
-                  if (!draggableComponentProperties.qT()) {
-                     float floatValue = font.a(draggableComponentProperties.title(), 12.0F);
-                     font.b(this.tt, draggableComponentProperties.title(), 12.0F, draggableComponent.x() + draggableComponent.qN() / 2.0F - floatValue / 2.0F, draggableComponent.y() + 4.0F, -1);
-                     draggableComponent.F(Math.max(draggableComponent.qN(), floatValue + 8.0F));
+            for (DraggableComponent draggableComponent : this.draggableComponents) {
+               if (draggableComponent.isEnabled()) {
+                  DraggableComponentProperties draggableComponentProperties = draggableComponent.getProperties();
+                  if (!draggableComponentProperties.isDisableTitle()) {
+                     float floatValue = font.getStringWidth(draggableComponentProperties.title(), 12.0F);
+                     font.drawTextShadowed(this.textTask, draggableComponentProperties.title(), 12.0F, draggableComponent.x() + draggableComponent.getWidth() / 2.0F - floatValue / 2.0F, draggableComponent.y() + 4.0F, -1);
+                     draggableComponent.F(Math.max(draggableComponent.getWidth(), floatValue + 8.0F));
                   }
 
-                  draggableComponent.G(Math.max(draggableComponent.qO(), draggableComponentProperties.qT() ? 4.0F : 8.0F + font.M(12.0F)));
-                  if (!draggableComponentProperties.qS()) {
-                     this.tr.a(RoundedRect.a(draggableComponent.x() - 1.0F, draggableComponent.y() - 1.0F, draggableComponent.qN() + 2.0F, draggableComponent.qO() + 2.0F, 6.0F, Integer.MIN_VALUE));
-                     this.qC.a(RoundedRect.a(draggableComponent.x() - 1.0F, draggableComponent.y() - 1.0F, draggableComponent.qN() + 2.0F, draggableComponent.qO() + 2.0F, 6.0F, java.awt.Color.BLACK.getRGB()));
+                  draggableComponent.G(Math.max(draggableComponent.getHeight(), draggableComponentProperties.isDisableTitle() ? 4.0F : 8.0F + font.M(12.0F)));
+                  if (!draggableComponentProperties.isDisableBackground()) {
+                     this.roundedTask.addDrawCommand(RoundedRect.of(draggableComponent.x() - 1.0F, draggableComponent.y() - 1.0F, draggableComponent.getWidth() + 2.0F, draggableComponent.getHeight() + 2.0F, 6.0F, Integer.MIN_VALUE));
+                     this.backdropTask.addDrawCommand(RoundedRect.of(draggableComponent.x() - 1.0F, draggableComponent.y() - 1.0F, draggableComponent.getWidth() + 2.0F, draggableComponent.getHeight() + 2.0F, 6.0F, java.awt.Color.BLACK.getRGB()));
                   }
 
                   draggableComponent.H(draggableComponent.x() + 4.0F);
-                  draggableComponent.I(draggableComponent.y() + (draggableComponentProperties.qT() ? 4.0F : 8.0F + font.M(12.0F)));
-                  draggableComponent.e(this.qB);
-                  draggableComponent.g(this.qC);
-                  draggableComponent.f(this.tr);
-                  draggableComponent.h(this.tt);
+                  draggableComponent.I(draggableComponent.y() + (draggableComponentProperties.isDisableTitle() ? 4.0F : 8.0F + font.M(12.0F)));
+                  draggableComponent.prepare(this.rectTask);
+                  draggableComponent.renderShadow(this.backdropTask);
+                  draggableComponent.renderBackground(this.roundedTask);
+                  draggableComponent.renderContent(this.textTask);
                }
             }
          }
@@ -358,40 +358,40 @@ public class HUD extends Module {
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void b(HudRenderEvent hudRenderEvent) {
-      try (RenderProfiler$Scope renderProfiler$Scope = se.sr()) {
-         if (mc.gameSettings.showDebugInfo) {
+   public void onHudRender(HudRenderEvent hudRenderEvent) {
+      try (RenderProfiler$Scope renderProfiler$Scope = componentsProfiler.scope()) {
+         if (minecraft.gameSettings.showDebugInfo) {
             return;
          }
 
-         if (this.qC != null) {
-            this.tx.a(this.ty, this::na);
+         if (this.backdropTask != null) {
+            this.backdrop.renderBackdrop(this.rebuildCount, this::renderBackdrop);
          }
 
          GlStateManager.disableDepth();
          GlStateManager.RH();
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-         RenderTransform.e(this.scale.getValue(), this.scale.getValue(), 1.0F);
-         this.qB.render();
-         this.tr.render();
-         this.ts.render();
-         this.tw.render();
-         this.tu.render();
-         this.tt.render();
-         this.qA.render();
-         this.tv.render();
-         RenderTransform.sI();
+         RenderTransform.setScale(this.scale.getValue(), this.scale.getValue(), 1.0F);
+         this.rectTask.render();
+         this.roundedTask.render();
+         this.steppedTask.render();
+         this.outlineTask.render();
+         this.panelTask.render();
+         this.textTask.render();
+         this.fontTask.render();
+         this.iconTask.render();
+         RenderTransform.resetScale();
          GlStateManager.enableTexture2D();
          GlStateManager.RH();
          GlStateManager.scale(this.scale.getValue(), this.scale.getValue(), 1.0F);
 
-         for (HudComponent hudComponent : this.tA) {
-            hudComponent.qJ();
+         for (HudComponent hudComponent : this.components) {
+            hudComponent.renderFallbackText();
          }
 
-         for (DraggableComponent draggableComponent : this.tz) {
-            if (draggableComponent.qL()) {
-               draggableComponent.qJ();
+         for (DraggableComponent draggableComponent : this.draggableComponents) {
+            if (draggableComponent.isEnabled()) {
+               draggableComponent.render();
             }
          }
 
@@ -400,416 +400,416 @@ public class HUD extends Module {
       }
    }
 
-   private void na() {
-      RenderTransform.e(this.scale.getValue(), this.scale.getValue(), 1.0F);
-      this.qC.render();
-      this.tq.render();
-      RenderTransform.sI();
+   private void renderBackdrop() {
+      RenderTransform.setScale(this.scale.getValue(), this.scale.getValue(), 1.0F);
+      this.backdropTask.render();
+      this.backdropSteppedTask.render();
+      RenderTransform.resetScale();
    }
 
-   public void a(HudModuleList hudModuleList) {
-      hudModuleList.rm().clear();
+   public void clearComponents(HudModuleList hudModuleList) {
+      hudModuleList.getModuleColors().clear();
    }
 
    @Generated
-   public EnumSetting<HUD.HudFontType> nb() {
+   public EnumSetting<HUD.HudFontType> getCustomFontType() {
       return this.customFontType;
    }
 
    @Generated
-   public FloatSetting kg() {
+   public FloatSetting getScale() {
       return this.scale;
    }
 
    @Generated
-   public BooleanSetting nc() {
+   public BooleanSetting getAlEnabled() {
       return this.alEnabled;
    }
 
    @Generated
-   public MultiSelectSetting<ModuleCategory> nd() {
+   public MultiSelectSetting<ModuleCategory> getShownCategories() {
       return this.shownCategories;
    }
 
    @Generated
-   public BooleanSetting ne() {
+   public BooleanSetting getAlCustomFont() {
       return this.alCustomFont;
    }
 
    @Generated
-   public FloatSetting nf() {
+   public FloatSetting getAlFontSize() {
       return this.alFontSize;
    }
 
    @Generated
-   public BooleanSetting ng() {
+   public BooleanSetting getAlTextShadow() {
       return this.alTextShadow;
    }
 
    @Generated
-   public EnumSetting<HUD.NameFormatting> nh() {
+   public EnumSetting<HUD.NameFormatting> getAlModuleNameFormatting() {
       return this.alModuleNameFormatting;
    }
 
    @Generated
-   public EnumSetting<HUD.SuffixStyle> ni() {
+   public EnumSetting<HUD.SuffixStyle> getAlSuffixType() {
       return this.alSuffixType;
    }
 
    @Generated
-   public SettingGroup nj() {
+   public SettingGroup getTextGroup() {
       return this.text;
    }
 
    @Generated
-   public EnumSetting<HUD.TextColorMode> nk() {
+   public EnumSetting<HUD.TextColorMode> getAlTextColor() {
       return this.alTextColor;
    }
 
    @Generated
-   public BooleanSetting nl() {
+   public BooleanSetting getAlClickguiColor() {
       return this.alClickguiColor;
    }
 
    @Generated
-   public ColorSetting nm() {
+   public ColorSetting getAlColorOne() {
       return this.alColorOne;
    }
 
    @Generated
-   public ColorSetting nn() {
+   public ColorSetting getAlColorTwo() {
       return this.alColorTwo;
    }
 
    @Generated
-   public FloatSetting no() {
+   public FloatSetting getAlFadeOffset() {
       return this.alFadeOffset;
    }
 
    @Generated
-   public SettingGroup np() {
+   public SettingGroup getColorsGroup() {
       return this.colors;
    }
 
    @Generated
-   public BooleanSetting nq() {
+   public BooleanSetting getAlBackground() {
       return this.alBackground;
    }
 
    @Generated
-   public ColorSetting nr() {
+   public ColorSetting getAlBackgroundColor() {
       return this.alBackgroundColor;
    }
 
    @Generated
-   public IntegerSetting ns() {
+   public IntegerSetting getAlBackgroundOpacity() {
       return this.alBackgroundOpacity;
    }
 
    @Generated
-   public BooleanSetting nt() {
+   public BooleanSetting getAlBackgroundColoredGlow() {
       return this.alBackgroundColoredGlow;
    }
 
    @Generated
-   public BooleanSetting nu() {
+   public BooleanSetting getAlRounded() {
       return this.alRounded;
    }
 
    @Generated
-   public FloatSetting nv() {
+   public FloatSetting getAlRadius() {
       return this.alRadius;
    }
 
    @Generated
-   public SettingGroup nw() {
+   public SettingGroup getBackgroundGroup() {
       return this.background;
    }
 
    @Generated
-   public BooleanSetting nx() {
+   public BooleanSetting getAlSidebar() {
       return this.alSidebar;
    }
 
    @Generated
-   public EnumSetting<HUD.SidebarStyle> ny() {
+   public EnumSetting<HUD.SidebarStyle> getAlSidebarType() {
       return this.alSidebarType;
    }
 
    @Generated
-   public FloatSetting nz() {
+   public FloatSetting getAlOutlineWidth() {
       return this.alOutlineWidth;
    }
 
    @Generated
-   public EnumSetting<HUD.SidebarColorMode> nA() {
+   public EnumSetting<HUD.SidebarColorMode> getAlSidebarColor() {
       return this.alSidebarColor;
    }
 
    @Generated
-   public ColorSetting nB() {
+   public ColorSetting getAlColorOneSb() {
       return this.alColorOneSb;
    }
 
    @Generated
-   public ColorSetting nC() {
+   public ColorSetting getAlColorTwoSb() {
       return this.alColorTwoSb;
    }
 
    @Generated
-   public FloatSetting nD() {
+   public FloatSetting getAlFadeOffsetSb() {
       return this.alFadeOffsetSb;
    }
 
    @Generated
-   public SettingGroup nE() {
+   public SettingGroup getSidebarGroup() {
       return this.sidebar;
    }
 
    @Generated
-   public IntegerSetting nF() {
+   public IntegerSetting getAlOffset() {
       return this.alOffset;
    }
 
    @Generated
-   public IntegerSetting nG() {
+   public IntegerSetting getAlSpacing() {
       return this.alSpacing;
    }
 
    @Generated
-   public FloatSetting nH() {
+   public FloatSetting getAlHorSpacing() {
       return this.alHorSpacing;
    }
 
    @Generated
-   public SettingGroup nI() {
+   public SettingGroup getLayoutGroup() {
       return this.layout;
    }
 
    @Generated
-   public SettingGroup nJ() {
+   public SettingGroup getModuleListGroup() {
       return this.moduleList;
    }
 
    @Generated
-   public BooleanSetting nK() {
+   public BooleanSetting getWmEnabled() {
       return this.wmEnabled;
    }
 
    @Generated
-   public EnumSetting<HUD.WatermarkMode> nL() {
+   public EnumSetting<HUD.WatermarkMode> getWmMode() {
       return this.wmMode;
    }
 
    @Generated
-   public StringSetting nM() {
+   public StringSetting getWmClientname() {
       return this.wmClientname;
    }
 
    @Generated
-   public BooleanSetting nN() {
+   public BooleanSetting getWmCustomFont() {
       return this.wmCustomFont;
    }
 
    @Generated
-   public EnumSetting<HUD.ColorMode> nO() {
+   public EnumSetting<HUD.ColorMode> getWmColor() {
       return this.wmColor;
    }
 
    @Generated
-   public ColorSetting nP() {
+   public ColorSetting getWmColorOne() {
       return this.wmColorOne;
    }
 
    @Generated
-   public ColorSetting nQ() {
+   public ColorSetting getWmColorTwo() {
       return this.wmColorTwo;
    }
 
    @Generated
-   public SettingGroup nR() {
+   public SettingGroup getWatermarkGroup() {
       return this.watermark;
    }
 
    @Generated
-   public BooleanSetting nS() {
+   public BooleanSetting getInfoFpsEnabled() {
       return this.infoFpsEnabled;
    }
 
    @Generated
-   public BooleanSetting nT() {
+   public BooleanSetting getInfoBpsEnabled() {
       return this.infoBpsEnabled;
    }
 
    @Generated
-   public BooleanSetting nU() {
+   public BooleanSetting getInfoBuildEnabled() {
       return this.infoBuildEnabled;
    }
 
    @Generated
-   public BooleanSetting nV() {
+   public BooleanSetting getInfoCustomFont() {
       return this.infoCustomFont;
    }
 
    @Generated
-   public EnumSetting<HUD.ColorMode> nW() {
+   public EnumSetting<HUD.ColorMode> getInfoPrefixColor() {
       return this.infoPrefixColor;
    }
 
    @Generated
-   public ColorSetting nX() {
+   public ColorSetting getInfoPrefixColOne() {
       return this.infoPrefixColOne;
    }
 
    @Generated
-   public ColorSetting nY() {
+   public ColorSetting getInfoPrefixColTwo() {
       return this.infoPrefixColTwo;
    }
 
    @Generated
-   public SettingGroup nZ() {
+   public SettingGroup getInformationGroup() {
       return this.information;
    }
 
    @Generated
-   public BooleanSetting oa() {
+   public BooleanSetting getPotEnabled() {
       return this.potEnabled;
    }
 
    @Generated
-   public BooleanSetting ob() {
+   public BooleanSetting getPotShowIcons() {
       return this.potShowIcons;
    }
 
    @Generated
-   public BooleanSetting oc() {
+   public BooleanSetting getPotCustomFont() {
       return this.potCustomFont;
    }
 
    @Generated
-   public SettingGroup od() {
+   public SettingGroup getPotionsGroup() {
       return this.potions;
    }
 
    @Generated
-   public BooleanSetting oe() {
+   public BooleanSetting getPitEventTracker() {
       return this.pitEventTracker;
    }
 
    @Generated
-   public EnumSetting<HUD.PitEventTrackerStyle> of() {
+   public EnumSetting<HUD.PitEventTrackerStyle> getPitEventTrackerStyle() {
       return this.pitEventTrackerStyle;
    }
 
    @Generated
-   public BooleanSetting og() {
+   public BooleanSetting getPitEventTrackerRunning() {
       return this.pitEventTrackerRunning;
    }
 
    @Generated
-   public BooleanSetting oh() {
+   public BooleanSetting getPitEventTrackerMajor() {
       return this.pitEventTrackerMajor;
    }
 
    @Generated
-   public BooleanSetting oi() {
+   public BooleanSetting getPitEventTrackerHideTitle() {
       return this.pitEventTrackerHideTitle;
    }
 
    @Generated
-   public SettingGroup oj() {
+   public SettingGroup getPitEventTrackerGroup() {
       return this.pitEventTracker2;
    }
 
    @Generated
-   public RenderTask lc() {
-      return this.qB;
+   public RenderTask getRectTask() {
+      return this.rectTask;
    }
 
    @Generated
-   public RenderTask ld() {
-      return this.qC;
+   public RenderTask getBackdropTask() {
+      return this.backdropTask;
    }
 
    @Generated
-   public RenderTask ok() {
-      return this.tq;
+   public RenderTask getBackdropSteppedTask() {
+      return this.backdropSteppedTask;
    }
 
    @Generated
-   public RenderTask ol() {
-      return this.tr;
+   public RenderTask getRoundedTask() {
+      return this.roundedTask;
    }
 
    @Generated
-   public RenderTask om() {
-      return this.ts;
+   public RenderTask getSteppedTask() {
+      return this.steppedTask;
    }
 
    @Generated
-   public RenderTask lb() {
-      return this.qA;
+   public RenderTask getFontTask() {
+      return this.fontTask;
    }
 
    @Generated
    public RenderTask on() {
-      return this.tt;
+      return this.textTask;
    }
 
    @Generated
-   public RenderTask oo() {
-      return this.tu;
+   public RenderTask getPanelTask() {
+      return this.panelTask;
    }
 
    @Generated
-   public RenderTask op() {
-      return this.tv;
+   public RenderTask getIconTask() {
+      return this.iconTask;
    }
 
    @Generated
-   public RenderTask oq() {
-      return this.tw;
+   public RenderTask getOutlineTask() {
+      return this.outlineTask;
    }
 
    @Generated
-   public EffectBackdrop or() {
-      return this.tx;
+   public EffectBackdrop getBackdrop() {
+      return this.backdrop;
    }
 
    @Generated
-   public long os() {
-      return this.ty;
+   public long getRebuildCount() {
+      return this.rebuildCount;
    }
 
    @Generated
-   public List<DraggableComponent> ot() {
-      return this.tz;
+   public List<DraggableComponent> getDraggableComponents() {
+      return this.draggableComponents;
    }
 
    @Generated
-   public List<HudComponent> ou() {
-      return this.tA;
+   public List<HudComponent> getComponents() {
+      return this.components;
    }
 
    @Generated
-   public HudModuleList ov() {
-      return this.pA;
+   public HudModuleList getModuleListComponent() {
+      return this.moduleListComponent;
    }
 
    @Generated
    public HUD x(boolean flag) {
-      this.sf = flag;
+      this.dirty = flag;
       return this;
    }
 
    @Generated
-   public boolean ow() {
-      return this.sf;
+   public boolean isDirty() {
+      return this.dirty;
    }
 
    @Generated
-   public HUD b(HudModuleList hudModuleList) {
-      this.pA = hudModuleList;
+   public HUD setModuleListComponent(HudModuleList hudModuleList) {
+      this.moduleListComponent = hudModuleList;
       return this;
    }
 
@@ -833,10 +833,10 @@ public class HUD extends Module {
    }
 
    public enum HudFontType implements DisplayNameProvider {
-      ROBOTO("Roboto", () -> MoonClient.getInstance().getMsdfFonts().a(FontType.ROBOTO_MEDIUM)),
-      PRODUCT_SANS("Product Sans", () -> MoonClient.getInstance().getMsdfFonts().a(FontType.PRODUCT_SANS)),
-      SF_UI("San Francisco", () -> MoonClient.getInstance().getMsdfFonts().a(FontType.SF_UI)),
-      VOLTE("Volte", () -> MoonClient.getInstance().getMsdfFonts().a(FontType.VOLTE_SEMI_BOLD));
+      ROBOTO("Roboto", () -> MoonClient.getInstance().getMsdfFonts().getFont(FontType.ROBOTO_MEDIUM)),
+      PRODUCT_SANS("Product Sans", () -> MoonClient.getInstance().getMsdfFonts().getFont(FontType.PRODUCT_SANS)),
+      SF_UI("San Francisco", () -> MoonClient.getInstance().getMsdfFonts().getFont(FontType.SF_UI)),
+      VOLTE("Volte", () -> MoonClient.getInstance().getMsdfFonts().getFont(FontType.VOLTE_SEMI_BOLD));
 
       private final String displayName;
       private final Supplier<Font> supplier;

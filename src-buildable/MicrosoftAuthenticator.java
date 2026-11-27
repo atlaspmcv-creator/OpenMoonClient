@@ -7,51 +7,51 @@ public class MicrosoftAuthenticator implements Authenticator {
    private final ExecutorService service = Executors.newSingleThreadExecutor();
 
    @Override
-   public void c(Account account) {
-      if (account.aP() instanceof MicrosoftAccountData microsoftAccountData) {
+   public void authenticate(Account account) {
+      if (account.getData() instanceof MicrosoftAccountData microsoftAccountData) {
          this.service
             .submit(
                () -> {
-                  boolean flag = this.a(account, microsoftAccountData.aX());
+                  boolean flag = this.loginWithAccessToken(account, microsoftAccountData.getAccessToken());
                   boolean flag2 = false;
                   if (!flag) {
-                     flag2 = this.a(account, microsoftAccountData);
+                     flag2 = this.loginWithRefreshToken(account, microsoftAccountData);
                   }
 
                   if (!flag2 && !flag) {
-                     AccountLoginManager.bl
-                        .a(
+                     AccountLoginManager.microsoftAuthGateway
+                        .login(
                            false,
                            "",
                            var2xx -> {
                               if (var2xx != null) {
-                                 String text = var2xx.aX();
-                                 String text2 = var2xx.aW();
-                                 microsoftAccountData.k(text2);
-                                 microsoftAccountData.l(text);
+                                 String text = var2xx.getAccessToken();
+                                 String text2 = var2xx.getRefreshToken();
+                                 microsoftAccountData.setRefreshToken(text2);
+                                 microsoftAccountData.setAccessToken(text);
                                  Session session = Minecraft.getMinecraft().JS();
-                                 microsoftAccountData.j(session.getUsername());
+                                 microsoftAccountData.setName(session.getUsername());
                                  MoonClient.getInstance().setAccount(account);
                                  MoonClient.getInstance()
                                     .getNotifications()
-                                    .a(
-                                       Notification.rK()
-                                          .ar("Account Manager")
-                                          .as("Successfully logged into account with name " + account.aP().name())
-                                          .a(NotificationType.SUCCESS)
-                                          .j(3000L)
-                                          .rT()
+                                    .add(
+                                       Notification.builder()
+                                          .title("Account Manager")
+                                          .message("Successfully logged into account with name " + account.getData().name())
+                                          .type(NotificationType.SUCCESS)
+                                          .duration(3000L)
+                                          .build()
                                     );
                               } else {
                                  MoonClient.getInstance()
                                     .getNotifications()
-                                    .a(
-                                       Notification.rK()
-                                          .ar("Account Manager")
-                                          .as("Failed logging into account with name " + account.aP().name())
-                                          .a(NotificationType.SUCCESS)
-                                          .j(3000L)
-                                          .rT()
+                                    .add(
+                                       Notification.builder()
+                                          .title("Account Manager")
+                                          .message("Failed logging into account with name " + account.getData().name())
+                                          .type(NotificationType.SUCCESS)
+                                          .duration(3000L)
+                                          .build()
                                     );
                               }
                            }
@@ -62,22 +62,22 @@ public class MicrosoftAuthenticator implements Authenticator {
       }
    }
 
-   private boolean a(Account account, String text) {
+   private boolean loginWithAccessToken(Account account, String text) {
       try {
-         MinecraftAccountProfile minecraftAccountProfile = MicrosoftAuth.a(new AccountTokens("", text, ""));
-         Session session = new Session(minecraftAccountProfile.aD(), minecraftAccountProfile.bL().toString(), minecraftAccountProfile.bM().aX(), "mojang");
+         MinecraftAccountProfile minecraftAccountProfile = MicrosoftAuth.requestMinecraftProfile(new AccountTokens("", text, ""));
+         Session session = new Session(minecraftAccountProfile.getUsername(), minecraftAccountProfile.getUuid().toString(), minecraftAccountProfile.getTokens().getAccessToken(), "mojang");
          Minecraft.getMinecraft().a(session);
          MoonClient.getInstance().getLogger().info("Successfully logged in to account " + session.getUsername() + " from access token");
          MoonClient.getInstance().setAccount(account);
          MoonClient.getInstance()
             .getNotifications()
-            .a(
-               Notification.rK()
-                  .ar("Account Manager")
-                  .as("Successfully logged into account with name " + session.getUsername())
-                  .a(NotificationType.SUCCESS)
-                  .j(3000L)
-                  .rT()
+            .add(
+               Notification.builder()
+                  .title("Account Manager")
+                  .message("Successfully logged into account with name " + session.getUsername())
+                  .type(NotificationType.SUCCESS)
+                  .duration(3000L)
+                  .build()
             );
          return true;
       } catch (Exception exception) {
@@ -86,28 +86,28 @@ public class MicrosoftAuthenticator implements Authenticator {
       }
    }
 
-   private boolean a(Account account, MicrosoftAccountData microsoftAccountData) {
+   private boolean loginWithRefreshToken(Account account, MicrosoftAccountData microsoftAccountData) {
       try {
-         OAuthTokenResponse oAuthTokenResponse = MicrosoftAuth.q(microsoftAccountData.aW());
-         XboxUserTokenResponse xboxUserTokenResponse = MicrosoftAuth.a(oAuthTokenResponse, false);
-         XstsTokenResponse xstsTokenResponse = MicrosoftAuth.a(xboxUserTokenResponse);
-         MinecraftAccessTokenResponse minecraftAccessTokenResponse = MicrosoftAuth.b(xstsTokenResponse.bI().bJ()[0].bK(), xstsTokenResponse.bH());
-         MinecraftAccountProfile minecraftAccountProfile = MicrosoftAuth.a(new AccountTokens(oAuthTokenResponse.aX(), minecraftAccessTokenResponse.aX(), oAuthTokenResponse.aW()));
-         Session session = new Session(minecraftAccountProfile.aD(), minecraftAccountProfile.bL().toString(), minecraftAccountProfile.bM().aX(), "mojang");
+         OAuthTokenResponse oAuthTokenResponse = MicrosoftAuth.refreshAccessToken(microsoftAccountData.getRefreshToken());
+         XboxUserTokenResponse xboxUserTokenResponse = MicrosoftAuth.requestXboxUserToken(oAuthTokenResponse, false);
+         XstsTokenResponse xstsTokenResponse = MicrosoftAuth.requestXstsToken(xboxUserTokenResponse);
+         MinecraftAccessTokenResponse minecraftAccessTokenResponse = MicrosoftAuth.requestMinecraftAccessToken(xstsTokenResponse.getDisplayClaims().getXui()[0].getUhs(), xstsTokenResponse.getToken());
+         MinecraftAccountProfile minecraftAccountProfile = MicrosoftAuth.requestMinecraftProfile(new AccountTokens(oAuthTokenResponse.getAccessToken(), minecraftAccessTokenResponse.getAccessToken(), oAuthTokenResponse.getRefreshToken()));
+         Session session = new Session(minecraftAccountProfile.getUsername(), minecraftAccountProfile.getUuid().toString(), minecraftAccountProfile.getTokens().getAccessToken(), "mojang");
          MoonClient.getInstance().setAccount(account);
          Minecraft.getMinecraft().a(session);
          MoonClient.getInstance().getLogger().info("Successfully logged in to account " + session.getUsername() + " from refresh token");
-         microsoftAccountData.k(oAuthTokenResponse.aW());
-         microsoftAccountData.l(minecraftAccessTokenResponse.aX());
+         microsoftAccountData.setRefreshToken(oAuthTokenResponse.getRefreshToken());
+         microsoftAccountData.setAccessToken(minecraftAccessTokenResponse.getAccessToken());
          MoonClient.getInstance()
             .getNotifications()
-            .a(
-               Notification.rK()
-                  .ar("Account Manager")
-                  .as("Successfully logged into account with name " + microsoftAccountData.name())
-                  .a(NotificationType.SUCCESS)
-                  .j(3000L)
-                  .rT()
+            .add(
+               Notification.builder()
+                  .title("Account Manager")
+                  .message("Successfully logged into account with name " + microsoftAccountData.name())
+                  .type(NotificationType.SUCCESS)
+                  .duration(3000L)
+                  .build()
             );
          return true;
       } catch (Exception exception) {

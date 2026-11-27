@@ -171,17 +171,17 @@ public class ScaffoldWalk extends Module {
          this.rotationSpeed
       )
       .build();
-   private final ScaffoldRotationController ng = new ScaffoldRotationController(this);
-   private final ScaffoldBlockSearch nh = new ScaffoldBlockSearch();
-   private final ScaffoldBlockInteractor ni = new ScaffoldBlockInteractor(this);
-   private boolean nj;
-   private int nk;
-   private double nl;
-   private boolean nm;
-   private int nn;
-   private final ScaffoldSneakController no = new ScaffoldSneakController();
-   private KillAura gq;
-   private boolean np;
+   private final ScaffoldRotationController rotationController = new ScaffoldRotationController(this);
+   private final ScaffoldBlockSearch blockSearch = new ScaffoldBlockSearch();
+   private final ScaffoldBlockInteractor blockInteractor = new ScaffoldBlockInteractor(this);
+   private boolean rotationPending;
+   private int previousSlot;
+   private double placementY;
+   private boolean breezlyLeft;
+   private int breezlyTicks;
+   private final ScaffoldSneakController sneakController = new ScaffoldSneakController();
+   private KillAura killAuraX;
+   private boolean placing;
    /** Step and Speed are disabled while Scaffold is on; each is restored only if it was on before. */
    private boolean reenableStepOnScaffoldOff;
    private boolean reenableSpeedOnScaffoldOff;
@@ -207,36 +207,36 @@ public class ScaffoldWalk extends Module {
          }
       }
 
-      if (mc.thePlayer != null) {
-         this.nl = this.groundLevelBelow();
-         mc.thePlayer.itemSearch.onEnable();
-         this.ng.reset();
-         this.nk = mc.thePlayer.inventory.currentItem;
+      if (minecraft.thePlayer != null) {
+         this.placementY = this.groundLevelBelow();
+         minecraft.thePlayer.itemSearch.onEnable();
+         this.rotationController.reset();
+         this.previousSlot = minecraft.thePlayer.inventory.currentItem;
          if (this.allowSprinting.getValue()) {
             this.sprintMode.getValue().sprint().setScaffold(this);
             this.sprintMode.getValue().sprint().reset();
          }
 
          super.onEnable();
-         this.nm = false;
-         this.nn = 0;
+         this.breezlyLeft = false;
+         this.breezlyTicks = 0;
       }
    }
 
    @Override
    public void onDisable() {
       this.restoreStepAndSpeed();
-      if (mc.thePlayer != null) {
-         mc.thePlayer.itemSearch.selectSlot(this.nk);
-         mc.thePlayer.itemSearch.onDisable();
+      if (minecraft.thePlayer != null) {
+         minecraft.thePlayer.itemSearch.selectSlot(this.previousSlot);
+         minecraft.thePlayer.itemSearch.onDisable();
          if (this.allowSprinting.getValue()) {
             this.sprintMode.getValue().sprint().setScaffold(this);
             this.sprintMode.getValue().sprint().disable();
          }
 
-         this.no.clear();
-         int value = mc.gameSettings.keyBindLeft.getKeyCode();
-         int value2 = mc.gameSettings.keyBindRight.getKeyCode();
+         this.sneakController.clear();
+         int value = minecraft.gameSettings.keyBindLeft.getKeyCode();
+         int value2 = minecraft.gameSettings.keyBindRight.getKeyCode();
          KeyBinding.setKeyBindState(value2, d.kR(value2));
          KeyBinding.setKeyBindState(value, d.kR(value));
          super.onDisable();
@@ -263,49 +263,49 @@ public class ScaffoldWalk extends Module {
       }
    }
 
-   private int hK() {
+   private int randomSneakDuration() {
       return MathUtil.randomInt(this.minSneakDuration.getValue(), Math.max(this.maxSneakDuration.getValue(), this.minSneakDuration.getValue()));
    }
 
    @Subscribe
-   public void a(CurrentItemEvent currentItemEvent) {
+   public void onCurrentItem(CurrentItemEvent currentItemEvent) {
       if (this.switchSilently.getValue()) {
-         currentItemEvent.setCurrentItem(this.nk);
+         currentItemEvent.setCurrentItem(this.previousSlot);
       }
    }
 
    @Subscribe
-   public void a(CurrentSlotEvent currentSlotEvent) {
+   public void onCurrentSlot(CurrentSlotEvent currentSlotEvent) {
       if (this.switchSilently.getValue()) {
-         currentSlotEvent.setSlot(this.nk);
+         currentSlotEvent.setSlot(this.previousSlot);
       }
    }
 
    @Subscribe
-   public void a(SlotChangeEvent slotChangeEvent) {
+   public void onSlotChange(SlotChangeEvent slotChangeEvent) {
       if (this.switchSilently.getValue()) {
-         this.nk = slotChangeEvent.getSlot();
+         this.previousSlot = slotChangeEvent.getSlot();
       }
 
       slotChangeEvent.setCancelled(true);
    }
 
    @Subscribe
-   public void a(SafeWalkEvent safeWalkEvent) {
-      if (this.safeWalkMode.getValue() == ScaffoldWalk.SafeWalkMode.NORMAL && mc.thePlayer.onGround) {
+   public void onSafeWalkX(SafeWalkEvent safeWalkEvent) {
+      if (this.safeWalkMode.getValue() == ScaffoldWalk.SafeWalkMode.NORMAL && minecraft.thePlayer.onGround) {
          safeWalkEvent.setCancelled(true);
       }
    }
 
    @Subscribe
-   public void a(StrafeEvent strafeEvent) {
-      if (!this.hM()) {
-         Vector2f vector2f = this.ng.getRotationState().getRotation();
+   public void onStrafe(StrafeEvent strafeEvent) {
+      if (!this.hasAuraTarget()) {
+         Vector2f vector2f = this.rotationController.getRotationState().getRotation();
          float floatValue = strafeEvent.getForward() * strafeEvent.getForward() + strafeEvent.getStrafe() * strafeEvent.getStrafe();
-         if ((this.nj || this.ix().getValue()) && floatValue > 1.0E-6F & this.correctMovement.getValue() && this.rotate.getValue()) {
+         if ((this.rotationPending || this.getKeepRotation().getValue()) && floatValue > 1.0E-6F & this.correctMovement.getValue() && this.rotate.getValue()) {
             float floatValue2 = vector2f.x();
-            float[] floatValueArray = RotationUtils.getMovementInput(mc.thePlayer.rotationYaw, floatValue2);
-            float floatValue3 = 0.98F * (mc.thePlayer.isUsingItem() ? 0.2F : 1.0F) * (mc.thePlayer.isSneaking() ? 0.3F : 1.0F);
+            float[] floatValueArray = RotationUtils.getMovementInput(minecraft.thePlayer.rotationYaw, floatValue2);
+            float floatValue3 = 0.98F * (minecraft.thePlayer.isUsingItem() ? 0.2F : 1.0F) * (minecraft.thePlayer.isSneaking() ? 0.3F : 1.0F);
             strafeEvent.setYaw(floatValue2);
             strafeEvent.setForward(floatValueArray[0] * floatValue3);
             strafeEvent.setStrafe(floatValueArray[1] * floatValue3);
@@ -314,35 +314,35 @@ public class ScaffoldWalk extends Module {
    }
 
    @Subscribe
-   public void a(InputMoveEvent inputMoveEvent) {
-      if (this.correctMovement.getValue() && !this.hM() && mc.thePlayer.Lx()) {
-         float floatValue = this.ng.getRotationState().getRotation().x();
-         float[] floatValueArray = RotationUtils.getMovementInput(mc.thePlayer.rotationYaw, floatValue);
+   public void onInputMove(InputMoveEvent inputMoveEvent) {
+      if (this.correctMovement.getValue() && !this.hasAuraTarget() && minecraft.thePlayer.Lx()) {
+         float floatValue = this.rotationController.getRotationState().getRotation().x();
+         float[] floatValueArray = RotationUtils.getMovementInput(minecraft.thePlayer.rotationYaw, floatValue);
          inputMoveEvent.setForward(floatValueArray[0]);
       }
    }
 
-   private boolean hL() {
-      if (this.gq == null) {
-         this.gq = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
+   private boolean isAuraActive() {
+      if (this.killAuraX == null) {
+         this.killAuraX = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
       }
 
-      return this.gq != null && this.gq.isEnabled() && this.gq.eY().getValue() && !this.np;
+      return this.killAuraX != null && this.killAuraX.isEnabled() && this.killAuraX.getAllowWithScaffold().getValue() && !this.placing;
    }
 
-   private boolean hM() {
-      return this.hL() && this.gq.eZ().hasTarget();
+   private boolean hasAuraTarget() {
+      return this.isAuraActive() && this.killAuraX.getTargetSelector().hasTarget();
    }
 
-   private int hN() {
-      InventoryLayoutSetting inventoryLayoutSetting = Settings.zp().zF();
+   private int findSwordSlot() {
+      InventoryLayoutSetting inventoryLayoutSetting = Settings.getInventory().getLayout();
       int value = inventoryLayoutSetting.hotbarIndex(InventoryItemType.SWORD);
-      if (value != -1 && InventoryItemType.SWORD.matches(mc.thePlayer.inventory.getStackInSlot(value))) {
+      if (value != -1 && InventoryItemType.SWORD.matches(minecraft.thePlayer.inventory.getStackInSlot(value))) {
          return value;
       }
 
       for (int value2 = 0; value2 < 9; value2++) {
-         if (InventoryItemType.SWORD.matches(mc.thePlayer.inventory.getStackInSlot(value2))) {
+         if (InventoryItemType.SWORD.matches(minecraft.thePlayer.inventory.getStackInSlot(value2))) {
             return value2;
          }
       }
@@ -350,19 +350,19 @@ public class ScaffoldWalk extends Module {
       return -1;
    }
 
-   private void hO() {
-      if (this.hM()) {
-         int value = this.hN();
+   private void switchToPlacementSlot() {
+      if (this.hasAuraTarget()) {
+         int value = this.findSwordSlot();
          if (value != -1) {
-            mc.thePlayer.itemSearch.selectSlot(value);
+            minecraft.thePlayer.itemSearch.selectSlot(value);
          }
       } else {
          if (this.switchToBlock.getValue()) {
-            ScaffoldBlockInventory scaffoldBlockInventory = mc.thePlayer.itemSearch;
+            ScaffoldBlockInventory scaffoldBlockInventory = minecraft.thePlayer.itemSearch;
             if (scaffoldBlockInventory.hasBlockInHotbar()) {
                ScaffoldBlockSlot scaffoldBlockSlot = scaffoldBlockInventory.findBlockSlot();
                if (scaffoldBlockSlot.hasItemStack()) {
-                  mc.thePlayer.itemSearch.selectSlot(scaffoldBlockSlot.getPosition());
+                  minecraft.thePlayer.itemSearch.selectSlot(scaffoldBlockSlot.getPosition());
                }
             }
          }
@@ -376,17 +376,17 @@ public class ScaffoldWalk extends Module {
 
    /** Physical state of the use-item bind; mouse binds are read through the mouse helper, not KeyBinding.pressed. */
    private boolean isUseItemKeyDown() {
-      int value = mc.gameSettings.keyBindUseItem.getKeyCode();
+      int value = minecraft.gameSettings.keyBindUseItem.getKeyCode();
       return value < 0 ? e.kU(value + 100) : d.kR(value);
    }
 
    /** Feet level of the first solid block below the player, used when Scaffold is toggled mid-air. */
    private double groundLevelBelow() {
-      double doubleValue = Math.floor(mc.thePlayer.getEntityBoundingBox().minY);
-      if (mc.theWorld != null) {
+      double doubleValue = Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY);
+      if (minecraft.theWorld != null) {
          for (int value = 0; value < 8; value++) {
-            BlockPos pos = new BlockPos(mc.thePlayer.posX, doubleValue - 1.0 - value, mc.thePlayer.posZ);
-            if (!mc.theWorld.getBlockState(pos).getBlock().isReplaceable(mc.theWorld, pos)) {
+            BlockPos pos = new BlockPos(minecraft.thePlayer.posX, doubleValue - 1.0 - value, minecraft.thePlayer.posZ);
+            if (!minecraft.theWorld.getBlockState(pos).getBlock().isReplaceable(minecraft.theWorld, pos)) {
                return doubleValue - value;
             }
          }
@@ -397,55 +397,55 @@ public class ScaffoldWalk extends Module {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (tickEvent.getPhase() == TickEvent.a.PRE && mc.thePlayer != null) {
-         if (mc.thePlayer.onGround
-            || this.tower.getValue() && mc.gameSettings.keyBindJump.isKeyDown() && !mc.thePlayer.Lx()
+      if (tickEvent.getPhase() == TickEvent.a.PRE && minecraft.thePlayer != null) {
+         if (minecraft.thePlayer.onGround
+            || this.tower.getValue() && minecraft.gameSettings.keyBindJump.isKeyDown() && !minecraft.thePlayer.Lx()
             || !this.keepYActive()) {
-            this.nl = Math.floor(mc.thePlayer.getEntityBoundingBox().minY);
+            this.placementY = Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY);
          }
 
          // Same Y is a flat telly: the bridge stays at the last ground level while jumping.
          // Never let a stale high level target a block at or above the feet (that is what
          // made keep-y place one extra block under the player and climb).
-         this.nl = Math.min(this.nl, Math.floor(mc.thePlayer.getEntityBoundingBox().minY));
+         this.placementY = Math.min(this.placementY, Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY));
 
-         this.np = this.hP() || this.hQ();
-         this.hO();
-         BlockPos pos = new BlockPos(mc.thePlayer.posX, this.nl - 0.5, mc.thePlayer.posZ);
-         boolean flag = this.hP();
-         if (flag || this.hQ()) {
-            this.nh.search(pos, this.searchRadius.getValue().floatValue());
-            BlockPos pos2 = this.nh.getBlockPos();
-            EnumFacing facing = this.nh.getFacing();
+         this.placing = this.isPlacementRequired() || this.needsBlock();
+         this.switchToPlacementSlot();
+         BlockPos pos = new BlockPos(minecraft.thePlayer.posX, this.placementY - 0.5, minecraft.thePlayer.posZ);
+         boolean flag = this.isPlacementRequired();
+         if (flag || this.needsBlock()) {
+            this.blockSearch.search(pos, this.searchRadius.getValue().floatValue());
+            BlockPos pos2 = this.blockSearch.getBlockPos();
+            EnumFacing facing = this.blockSearch.getFacing();
             if (flag && pos2 != null) {
-               this.ng.updateRotation(pos2, facing);
+               this.rotationController.updateRotation(pos2, facing);
             }
          }
 
-         this.ng.getRotationState().updateRotation(this.iB().getValue().intValue(), this.iA().getValue());
+         this.rotationController.getRotationState().updateRotation(this.getRotationSpeed().getValue().intValue(), this.getUseSensitivity().getValue());
       }
    }
 
-   private boolean hP() {
-      BlockPos pos = new BlockPos(mc.thePlayer.posX, this.nl - 0.5, mc.thePlayer.posZ);
+   private boolean isPlacementRequired() {
+      BlockPos pos = new BlockPos(minecraft.thePlayer.posX, this.placementY - 0.5, minecraft.thePlayer.posZ);
 
       return switch ((ScaffoldWalk.EdgeDetection)this.edgeDetection.getValue()) {
-         case SIMPLE -> mc.theWorld.getBlockState(pos).getBlock().isReplaceable(mc.theWorld, pos);
-         case BOX -> !this.hR();
+         case SIMPLE -> minecraft.theWorld.getBlockState(pos).getBlock().isReplaceable(minecraft.theWorld, pos);
+         case BOX -> !this.hasGroundBelow();
       };
    }
 
-   private boolean hQ() {
-      BlockPos pos = new BlockPos(mc.thePlayer.posX, this.nl - 0.5, mc.thePlayer.posZ);
-      return mc.theWorld.getBlockState(pos).getBlock().isReplaceable(mc.theWorld, pos) || !this.hR();
+   private boolean needsBlock() {
+      BlockPos pos = new BlockPos(minecraft.thePlayer.posX, this.placementY - 0.5, minecraft.thePlayer.posZ);
+      return minecraft.theWorld.getBlockState(pos).getBlock().isReplaceable(minecraft.theWorld, pos) || !this.hasGroundBelow();
    }
 
-   private boolean hR() {
+   private boolean hasGroundBelow() {
       double doubleValue = -0.1;
-      AxisAlignedBB box = new AxisAlignedBB(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ)
+      AxisAlignedBB box = new AxisAlignedBB(minecraft.thePlayer.posX, minecraft.thePlayer.posY, minecraft.thePlayer.posZ)
          .expand(this.edgeBoxSize.getValue().floatValue(), 0.0, this.edgeBoxSize.getValue().floatValue());
 
-      for (AxisAlignedBB box2 : mc.thePlayer.worldObj.getCollidingBoundingBoxes(mc.thePlayer, box.addCoord(0.0, doubleValue, 0.0))) {
+      for (AxisAlignedBB box2 : minecraft.thePlayer.worldObj.getCollidingBoundingBoxes(minecraft.thePlayer, box.addCoord(0.0, doubleValue, 0.0))) {
          doubleValue = box2.calculateYOffset(box, doubleValue);
       }
 
@@ -453,72 +453,72 @@ public class ScaffoldWalk extends Module {
    }
 
    @Subscribe
-   public void a(ClientTickEvent clientTickEvent) {
-      if (this.hQ() && this.nh.getBlockPos() != null) {
-         BlockPos pos = new BlockPos(mc.thePlayer.posX, this.nl - 0.5, mc.thePlayer.posZ);
+   public void onClientTick(ClientTickEvent clientTickEvent) {
+      if (this.needsBlock() && this.blockSearch.getBlockPos() != null) {
+         BlockPos pos = new BlockPos(minecraft.thePlayer.posX, this.placementY - 0.5, minecraft.thePlayer.posZ);
 
          for (int value = 0; value < 3; value++) {
-            boolean flag = !this.iq().getValue() || this.ng.canPlace(this.nh.getBlockPos(), this.nh.getFacing());
+            boolean flag = !this.getRaytrace().getValue() || this.rotationController.canPlace(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
             if (!flag) {
                break;
             }
 
-            this.ni.placeBlock(this.nh.getBlockPos(), this.nh.getFacing());
-            if (this.hR()) {
+            this.blockInteractor.placeBlock(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
+            if (this.hasGroundBelow()) {
                break;
             }
 
-            this.nh.search(pos, this.searchRadius.getValue().floatValue());
-            if (this.nh.getBlockPos() == null) {
+            this.blockSearch.search(pos, this.searchRadius.getValue().floatValue());
+            if (this.blockSearch.getBlockPos() == null) {
                break;
             }
          }
 
-         boolean flag2 = this.hR();
-         if (mc.thePlayer.onGround && !flag2 && this.safeWalkMode.getValue() == ScaffoldWalk.SafeWalkMode.JUMP) {
-            mc.thePlayer.jump();
+         boolean flag2 = this.hasGroundBelow();
+         if (minecraft.thePlayer.onGround && !flag2 && this.safeWalkMode.getValue() == ScaffoldWalk.SafeWalkMode.JUMP) {
+            minecraft.thePlayer.jump();
          }
 
          if (this.sneakFeatures.isSelected(ScaffoldWalk.SneakFeature.EDGE)) {
-            this.no.requestSneak(this.hK());
+            this.sneakController.requestSneak(this.randomSneakDuration());
          }
 
          if (this.unSprintOnPlace.getValue()) {
-            KeyBinding.setKeyBindState(mc.gameSettings.keyBindSprint.getKeyCode(), false);
-            mc.thePlayer.setSprinting(false);
+            KeyBinding.setKeyBindState(minecraft.gameSettings.keyBindSprint.getKeyCode(), false);
+            minecraft.thePlayer.setSprinting(false);
          }
 
-         if (this.tower.getValue() && (!this.keepYActive() || !mc.thePlayer.Lx())) {
+         if (this.tower.getValue() && (!this.keepYActive() || !minecraft.thePlayer.Lx())) {
             this.towerMode.getValue().tower().tower();
          }
-      } else if (mc.objectMouseOver != null) {
-         this.hO();
+      } else if (minecraft.objectMouseOver != null) {
+         this.switchToPlacementSlot();
          boolean flag3 = this.missClickChance.getValue() >= MathUtil.randomInt(1, 100);
-         BlockPos pos2 = mc.objectMouseOver.getBlockPos();
-         ItemStack stack = mc.thePlayer.getCurrentEquippedItem();
-         if (flag3 && pos2 != null && mc.thePlayer.itemSearch.isBlockStack(stack)) {
-            mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, stack);
+         BlockPos pos2 = minecraft.objectMouseOver.getBlockPos();
+         ItemStack stack = minecraft.thePlayer.getCurrentEquippedItem();
+         if (flag3 && pos2 != null && minecraft.thePlayer.itemSearch.isBlockStack(stack)) {
+            minecraft.playerController.sendUseItem(minecraft.thePlayer, minecraft.theWorld, stack);
             if (this.doubleClickChance.getValue() >= MathUtil.randomInt(1, 100)) {
-               mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, stack);
+               minecraft.playerController.sendUseItem(minecraft.thePlayer, minecraft.theWorld, stack);
             }
          }
       }
 
-      if (this.sneakFeatures.isSelected(ScaffoldWalk.SneakFeature.DISTANCE) && this.no.getMovementDistance() >= this.sneakActivationDistance.getValue().floatValue()) {
-         this.no.requestSneak(this.hK());
+      if (this.sneakFeatures.isSelected(ScaffoldWalk.SneakFeature.DISTANCE) && this.sneakController.getMovementDistance() >= this.sneakActivationDistance.getValue().floatValue()) {
+         this.sneakController.requestSneak(this.randomSneakDuration());
       }
 
-      if (this.sneakFeatures.isSelected(ScaffoldWalk.SneakFeature.DELAY) && mc.thePlayer.ticksExisted % this.sneakActivationDelay.getValue() == 0) {
-         this.no.requestSneak(this.hK());
+      if (this.sneakFeatures.isSelected(ScaffoldWalk.SneakFeature.DELAY) && minecraft.thePlayer.ticksExisted % this.sneakActivationDelay.getValue() == 0) {
+         this.sneakController.requestSneak(this.randomSneakDuration());
       }
 
-      this.no.update();
+      this.sneakController.update();
    }
 
    @Subscribe
-   public void a(RotationEvent rotationEvent) {
-      Vector2f vector2f = this.ng.getRotationState().getRotation();
-      if (vector2f != null && !this.hM()) {
+   public void onRotation(RotationEvent rotationEvent) {
+      Vector2f vector2f = this.rotationController.getRotationState().getRotation();
+      if (vector2f != null && !this.hasAuraTarget()) {
          rotationEvent.setYaw(vector2f.x());
          rotationEvent.setPitch(vector2f.y());
       }
@@ -527,23 +527,23 @@ public class ScaffoldWalk extends Module {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (!this.allowSprinting.getValue()) {
-         KeyBinding.setKeyBindState(mc.gameSettings.keyBindSprint.getKeyCode(), false);
-         mc.thePlayer.setSprinting(false);
+         KeyBinding.setKeyBindState(minecraft.gameSettings.keyBindSprint.getKeyCode(), false);
+         minecraft.thePlayer.setSprinting(false);
       }
 
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         int value = mc.gameSettings.keyBindLeft.getKeyCode();
-         int value2 = mc.gameSettings.keyBindRight.getKeyCode();
-         KeyBinding.setKeyBindState(value2, d.kR(value2) && mc.currentScreen == null);
-         KeyBinding.setKeyBindState(value, d.kR(value) && mc.currentScreen == null);
-         boolean flag = mc.thePlayer.onGround && mc.thePlayer.moveForward > 0.0F && mc.currentScreen == null;
+         int value = minecraft.gameSettings.keyBindLeft.getKeyCode();
+         int value2 = minecraft.gameSettings.keyBindRight.getKeyCode();
+         KeyBinding.setKeyBindState(value2, d.kR(value2) && minecraft.currentScreen == null);
+         KeyBinding.setKeyBindState(value, d.kR(value) && minecraft.currentScreen == null);
+         boolean flag = minecraft.thePlayer.onGround && minecraft.thePlayer.moveForward > 0.0F && minecraft.currentScreen == null;
          if (flag && this.breezlyPattern.getValue()) {
-            if (this.nn++ >= this.breezlydelay.getValue()) {
-               this.nm = !this.nm;
-               this.nn = 0;
+            if (this.breezlyTicks++ >= this.breezlydelay.getValue()) {
+               this.breezlyLeft = !this.breezlyLeft;
+               this.breezlyTicks = 0;
             }
 
-            if (this.nm) {
+            if (this.breezlyLeft) {
                KeyBinding.setKeyBindState(value, true);
             } else {
                KeyBinding.setKeyBindState(value2, true);
@@ -554,19 +554,19 @@ public class ScaffoldWalk extends Module {
       if (this.limitMovementSpeed.getValue()
          && updateEvent.getPhase() == UpdateEvent.Phase.PRE
          && MoveUtils.getBaseSpeed() > this.speedLimit.getValue().floatValue()
-         && mc.thePlayer.Lx()
-         && mc.thePlayer.onGround) {
+         && minecraft.thePlayer.Lx()
+         && minecraft.thePlayer.onGround) {
          MoveUtils.setSpeed(this.speedLimit.getValue().floatValue());
       }
 
-      Vector2f vector2f = this.ng.getRotationState().getRotation();
-      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && this.rotate.getValue() && vector2f != null && !this.hM() && (this.nj || this.ix().getValue())) {
+      Vector2f vector2f = this.rotationController.getRotationState().getRotation();
+      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && this.rotate.getValue() && vector2f != null && !this.hasAuraTarget() && (this.rotationPending || this.getKeepRotation().getValue())) {
          updateEvent.setYaw(vector2f.x());
          updateEvent.setPitch(vector2f.y());
-         this.nj = false;
+         this.rotationPending = false;
       }
 
-      if (this.tower.getValue() && (!this.keepYActive() || !mc.thePlayer.Lx())) {
+      if (this.tower.getValue() && (!this.keepYActive() || !minecraft.thePlayer.Lx())) {
          this.towerMode.getValue().tower().onUpdate(updateEvent);
       }
 
@@ -578,7 +578,7 @@ public class ScaffoldWalk extends Module {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (this.tower.getValue() && (!this.keepYActive() || !mc.thePlayer.Lx())) {
+      if (this.tower.getValue() && (!this.keepYActive() || !minecraft.thePlayer.Lx())) {
          this.towerMode.getValue().tower().onMove(moveEvent);
       }
 
@@ -597,64 +597,64 @@ public class ScaffoldWalk extends Module {
    }
 
    @Subscribe
-   public void a(AuraCheckEvent auraCheckEvent) {
-      if (!this.hL()) {
+   public void onAuraCheck(AuraCheckEvent auraCheckEvent) {
+      if (!this.isAuraActive()) {
          auraCheckEvent.setCancelled(true);
       }
    }
 
    @Generated
-   public EnumSetting<ScaffoldWalk.EdgeDetection> hS() {
+   public EnumSetting<ScaffoldWalk.EdgeDetection> getEdgeDetection() {
       return this.edgeDetection;
    }
 
    @Generated
-   public FloatSetting hT() {
+   public FloatSetting getEdgeBoxSize() {
       return this.edgeBoxSize;
    }
 
    @Generated
-   public FloatSetting hU() {
+   public FloatSetting getSearchRadius() {
       return this.searchRadius;
    }
 
    @Generated
-   public BooleanSetting hV() {
+   public BooleanSetting getSwitchToBlock() {
       return this.switchToBlock;
    }
 
    @Generated
-   public BooleanSetting hW() {
+   public BooleanSetting getSwitchSilently() {
       return this.switchSilently;
    }
 
    @Generated
-   public SettingGroup hX() {
+   public SettingGroup getGeneralSettings() {
       return this.generalSettings;
    }
 
    @Generated
-   public BooleanSetting hY() {
+   public BooleanSetting getTower() {
       return this.tower;
    }
 
    @Generated
-   public EnumSetting<ScaffoldWalk.TowerMode> hZ() {
+   public EnumSetting<ScaffoldWalk.TowerMode> getTowerMode() {
       return this.towerMode;
    }
 
    @Generated
-   public BooleanSetting ia() {
+   public BooleanSetting getAllowSprinting() {
       return this.allowSprinting;
    }
 
    @Generated
-   public EnumSetting<ScaffoldWalk.SprintMode> ib() {
+   public EnumSetting<ScaffoldWalk.SprintMode> getSprintMode() {
       return this.sprintMode;
    }
 
    @Generated
-   public BooleanSetting ic() {
+   public BooleanSetting getHypixelSlowSprint() {
       return this.hypixelSlowSprint;
    }
 
@@ -664,7 +664,7 @@ public class ScaffoldWalk extends Module {
    }
 
    @Generated
-   public BooleanSetting ie() {
+   public BooleanSetting getKeepY() {
       return this.keepY;
    }
 
@@ -674,42 +674,42 @@ public class ScaffoldWalk extends Module {
    }
 
    @Generated
-   public IntegerSetting ig() {
+   public IntegerSetting getBreezlyDelay() {
       return this.breezlydelay;
    }
 
    @Generated
-   public EnumSetting<ScaffoldWalk.SafeWalkMode> ih() {
+   public EnumSetting<ScaffoldWalk.SafeWalkMode> getSafeWalkMode() {
       return this.safeWalkMode;
    }
 
    @Generated
-   public BooleanSetting eA() {
+   public BooleanSetting getCorrectMovement() {
       return this.correctMovement;
    }
 
    @Generated
-   public BooleanSetting ii() {
+   public BooleanSetting getLimitMovementSpeed() {
       return this.limitMovementSpeed;
    }
 
    @Generated
-   public FloatSetting ij() {
+   public FloatSetting getSpeedLimit() {
       return this.speedLimit;
    }
 
    @Generated
-   public MultiSelectSetting<ScaffoldWalk.SneakFeature> ik() {
+   public MultiSelectSetting<ScaffoldWalk.SneakFeature> getSneakFeatures() {
       return this.sneakFeatures;
    }
 
    @Generated
-   public IntegerSetting il() {
+   public IntegerSetting getMinSneakDuration() {
       return this.minSneakDuration;
    }
 
    @Generated
-   public IntegerSetting im() {
+   public IntegerSetting getMaxSneakDuration() {
       return this.maxSneakDuration;
    }
 
@@ -719,22 +719,22 @@ public class ScaffoldWalk extends Module {
    }
 
    @Generated
-   public FloatSetting io() {
+   public FloatSetting getSneakActivationDistance() {
       return this.sneakActivationDistance;
    }
 
    @Generated
-   public BooleanSetting ip() {
+   public BooleanSetting getSwingAfterPlace() {
       return this.swingAfterPlace;
    }
 
    @Generated
-   public BooleanSetting iq() {
+   public BooleanSetting getRaytrace() {
       return this.raytrace;
    }
 
    @Generated
-   public IntegerSetting ir() {
+   public IntegerSetting getMissClickChance() {
       return this.missClickChance;
    }
 
@@ -744,123 +744,123 @@ public class ScaffoldWalk extends Module {
    }
 
    @Generated
-   public SettingGroup it() {
+   public SettingGroup getPlacementSettings() {
       return this.placementSettings;
    }
 
    @Generated
-   public SettingGroup iu() {
+   public SettingGroup getMovementSettings() {
       return this.movementSettings;
    }
 
    @Generated
-   public SettingGroup iv() {
+   public SettingGroup getSneakSettings() {
       return this.sneakSettings;
    }
 
    @Generated
-   public BooleanSetting ez() {
+   public BooleanSetting getRotate() {
       return this.rotate;
    }
 
    @Generated
-   public BooleanSetting iw() {
+   public BooleanSetting getBackOnStart() {
       return this.backOnStart;
    }
 
    @Generated
-   public BooleanSetting ix() {
+   public BooleanSetting getKeepRotation() {
       return this.keepRotation;
    }
 
    @Generated
-   public BooleanSetting iy() {
+   public BooleanSetting getOnlyRotateIfRequired() {
       return this.onlyRotateIfRequired;
    }
 
    @Generated
-   public BooleanSetting iz() {
+   public BooleanSetting getMiddlePoint() {
       return this.middlePoint;
    }
 
    @Generated
-   public BooleanSetting iA() {
+   public BooleanSetting getUseSensitivity() {
       return this.useSensitivity;
    }
 
    @Generated
-   public IntegerSetting iB() {
+   public IntegerSetting getRotationSpeed() {
       return this.rotationSpeed;
    }
 
    @Generated
-   public EnumSetting<ScaffoldWalk.RotationMode> iC() {
+   public EnumSetting<ScaffoldWalk.RotationMode> getRotationMode() {
       return this.rotationMode;
    }
 
    @Generated
-   public SettingGroup eJ() {
+   public SettingGroup getRotationSettings() {
       return this.rotationSettings;
    }
 
    @Generated
-   public ScaffoldRotationController iD() {
-      return this.ng;
+   public ScaffoldRotationController getRotationController() {
+      return this.rotationController;
    }
 
    @Generated
-   public ScaffoldBlockSearch iE() {
-      return this.nh;
+   public ScaffoldBlockSearch getBlockSearch() {
+      return this.blockSearch;
    }
 
    @Generated
-   public ScaffoldBlockInteractor iF() {
-      return this.ni;
+   public ScaffoldBlockInteractor getBlockInteractor() {
+      return this.blockInteractor;
    }
 
    @Generated
-   public boolean iG() {
-      return this.nj;
+   public boolean isRotationPending() {
+      return this.rotationPending;
    }
 
    @Generated
-   public int iH() {
-      return this.nk;
+   public int getPreviousSlot() {
+      return this.previousSlot;
    }
 
    @Generated
-   public double iI() {
-      return this.nl;
+   public double getPlacementY() {
+      return this.placementY;
    }
 
    @Generated
-   public boolean iJ() {
-      return this.nm;
+   public boolean isBreezlyLeft() {
+      return this.breezlyLeft;
    }
 
    @Generated
-   public int iK() {
-      return this.nn;
+   public int getBreezlyTicks() {
+      return this.breezlyTicks;
    }
 
    @Generated
-   public ScaffoldSneakController iL() {
-      return this.no;
+   public ScaffoldSneakController getSneakController() {
+      return this.sneakController;
    }
 
    @Generated
-   public KillAura fL() {
-      return this.gq;
+   public KillAura getKillAura() {
+      return this.killAuraX;
    }
 
    @Generated
-   public boolean iM() {
-      return this.np;
+   public boolean isPlacing() {
+      return this.placing;
    }
 
    @Generated
-   public ScaffoldWalk v(boolean flag) {
-      this.nj = flag;
+   public ScaffoldWalk setRotationPending(boolean flag) {
+      this.rotationPending = flag;
       return this;
    }
 

@@ -9,18 +9,18 @@ import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
 public class LuaTypeTranslator {
-   private static final Map<Class<?>, LuaValueTranslator<?>> Ow = new HashMap<>();
+   private static final Map<Class<?>, LuaValueTranslator<?>> translators = new HashMap<>();
 
    public static LuaValue translate(Object object) {
       if (object == null) {
          return LuaTable.NIL;
       }
 
-      LuaValueTranslator luaValueTranslator = Ow.get(object.getClass());
-      return luaValueTranslator == null ? LuaTable.NIL : luaValueTranslator.translate(c(object));
+      LuaValueTranslator luaValueTranslator = translators.get(object.getClass());
+      return luaValueTranslator == null ? LuaTable.NIL : luaValueTranslator.translate(cast(object));
    }
 
-   private static <T> T c(Object object) {
+   private static <T> T cast(Object object) {
       try {
          return (T)object;
       } catch (Exception exception) {
@@ -30,11 +30,11 @@ public class LuaTypeTranslator {
    }
 
    static {
-      Ow.put(Block.class, new BlockLuaTranslator());
-      Ow.put(Potion.class, new PotionLuaTranslator());
-      Ow.put(RayCastResult.class, new RayCastResultTranslator());
-      Ow.put(Item.class, new ItemLuaTranslator());
-      Ow.put(Enchantment.class, new EnchantmentTranslator());
-      Ow.put(TextRenderBatch.class, new RenderBatchTranslator());
+      translators.put(Block.class, new BlockLuaTranslator());
+      translators.put(Potion.class, new PotionLuaTranslator());
+      translators.put(RayCastResult.class, new RayCastResultTranslator());
+      translators.put(Item.class, new ItemLuaTranslator());
+      translators.put(Enchantment.class, new EnchantmentTranslator());
+      translators.put(TextRenderBatch.class, new RenderBatchTranslator());
    }
 }

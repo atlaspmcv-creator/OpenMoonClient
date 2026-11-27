@@ -15,7 +15,7 @@ public class VelocityGrimMode extends ModuleReference<Velocity> {
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
-      if (ek.thePlayer != null && ek.thePlayer.ticksExisted > 20) {
+      if (minecraft.thePlayer != null && minecraft.thePlayer.ticksExisted > 20) {
          if (packetEvent.getPacket() instanceof C0FPacketConfirmTransaction c0FPacketConfirmTransaction) {
             if (!this.positionLookReceived && this.velocityPending) {
                packetEvent.setCancelled(true);
@@ -36,7 +36,7 @@ public class VelocityGrimMode extends ModuleReference<Velocity> {
 
          C0FPacketConfirmTransaction c0FPacketConfirmTransaction;
          while ((c0FPacketConfirmTransaction = this.transactionQueue.poll()) != null) {
-            ek.thePlayer.sendQueue.m(c0FPacketConfirmTransaction);
+            minecraft.thePlayer.sendQueue.m(c0FPacketConfirmTransaction);
          }
 
          this.module().setSuffix("Grim (2.0)");

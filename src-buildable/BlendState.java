@@ -25,7 +25,7 @@ public class BlendState {
       this(flag, value, value2, value, value2);
    }
 
-   public void a(boolean flag, int value, int value2, int value3, int value4) {
+   public void set(boolean flag, int value, int value2, int value3, int value4) {
       this.enabled = flag;
       this.srcFactor = value;
       this.dstFactor = value2;
@@ -33,7 +33,7 @@ public class BlendState {
       this.dstFactorAlpha = value4;
    }
 
-   public void e(BlendState blendState) {
+   public void copyFrom(BlendState blendState) {
       this.enabled = blendState.enabled;
       this.srcFactor = blendState.srcFactor;
       this.dstFactor = blendState.dstFactor;
@@ -41,19 +41,19 @@ public class BlendState {
       this.dstFactorAlpha = blendState.dstFactorAlpha;
    }
 
-   public void bg(boolean flag) {
+   public void setEnabled(boolean flag) {
       this.enabled = flag;
    }
 
-   public void Sm() {
+   public void enable() {
       this.enabled = true;
    }
 
-   public void Sl() {
+   public void disable() {
       this.enabled = false;
    }
 
-   public void ce(int value, int value2) {
+   public void setFactors(int value, int value2) {
       this.srcFactor = value;
       this.dstFactor = value2;
       this.srcFactorAlpha = value;
@@ -67,27 +67,27 @@ public class BlendState {
       this.dstFactorAlpha = value4;
    }
 
-   public boolean aLr() {
+   public boolean isEnabled() {
       return this.enabled;
    }
 
-   public int aLu() {
+   public int getSrcFactor() {
       return this.srcFactor;
    }
 
-   public int aLv() {
+   public int getDstFactor() {
       return this.dstFactor;
    }
 
-   public int aLw() {
+   public int getSrcFactorAlpha() {
       return this.srcFactorAlpha;
    }
 
-   public int aLx() {
+   public int getDstFactorAlpha() {
       return this.dstFactorAlpha;
    }
 
-   public boolean aLy() {
+   public boolean hasSeparateAlpha() {
       return this.srcFactor != this.srcFactorAlpha || this.dstFactor != this.dstFactorAlpha;
    }
 

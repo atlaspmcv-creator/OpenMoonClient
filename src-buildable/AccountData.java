@@ -15,18 +15,18 @@ public class AccountData {
    }
 
    @Generated
-   public Map<String, AccountSessionData> aS() {
+   public Map<String, AccountSessionData> getSessions() {
       return this.sessions;
    }
 
    @Generated
-   public AccountData j(String text) {
+   public AccountData setName(String text) {
       this.name = text;
       return this;
    }
 
    @Generated
-   public AccountData a(Map<String, AccountSessionData> map) {
+   public AccountData setSessions(Map<String, AccountSessionData> map) {
       this.sessions = map;
       return this;
    }

@@ -4,52 +4,52 @@ import net.minecraft.client.shader.Framebuffer;
 import org.lwjgl.opengl.g;
 
 public class BlurRenderer extends RenderLayer {
-   private static final ProfilerSection vk = Profiler.av("Blur");
-   private static final ProfilerSection vl = Profiler.av("Blur depth copy");
-   private static final ProfilerSection vm = Profiler.av("Blur mask");
-   private static final ProfilerSection vn = Profiler.av("Fog blur");
-   private static final ProfilerSection vo = Profiler.av("ESP");
-   private static final ProfilerSection vp = Profiler.av("Blur composite");
-   private static final ProfilerCounter vq = Profiler.aw("Blur redraws");
-   private final Framebuffer vr = new Framebuffer(1, 1, false);
-   private final KawaseBlur vs = new KawaseBlur(1, 33648);
-   private int vt;
-   private int vu;
-   private final FrameLimiter vv = new FrameLimiter();
-   private final Thread vw;
-   private boolean ua;
-   private final Framebuffer vx = new Framebuffer(1, 1, false);
-   private final MoonFramebuffer vy = new MoonFramebuffer(1, 1, false);
-   private int vz;
-   private int vA;
-   private long vB = System.currentTimeMillis();
-   private ESP vC;
-   private EffectsManager bg;
+   private static final ProfilerSection blurSection = Profiler.gpuSection("Blur");
+   private static final ProfilerSection depthCopySection = Profiler.gpuSection("Blur depth copy");
+   private static final ProfilerSection maskSection = Profiler.gpuSection("Blur mask");
+   private static final ProfilerSection fogBlurSection = Profiler.gpuSection("Fog blur");
+   private static final ProfilerSection espSection = Profiler.gpuSection("ESP");
+   private static final ProfilerSection compositeSection = Profiler.gpuSection("Blur composite");
+   private static final ProfilerCounter redrawCounter = Profiler.counter("Blur redraws");
+   private final Framebuffer maskFramebuffer = new Framebuffer(1, 1, false);
+   private final KawaseBlur kawaseBlur = new KawaseBlur(1, 33648);
+   private int radius;
+   private int iterations;
+   private final FrameLimiter frameLimiter = new FrameLimiter();
+   private final Thread effectThread;
+   private boolean pendingRedraw;
+   private final Framebuffer outputFramebuffer = new Framebuffer(1, 1, false);
+   private final MoonFramebuffer depthFramebuffer = new MoonFramebuffer(1, 1, false);
+   private int framesThisSecond;
+   private int fps;
+   private long lastFpsUpdate = System.currentTimeMillis();
+   private ESP esp;
+   private EffectsManager effectsManager;
 
    public BlurRenderer(int value, int value2) {
-      this.vt = value;
-      this.vu = value2;
-      this.vw = new Thread(() -> {
+      this.radius = value;
+      this.iterations = value2;
+      this.effectThread = new Thread(() -> {
          while (true) {
-            this.ua = true;
-            this.vv.C(this.pp());
+            this.pendingRedraw = true;
+            this.frameLimiter.C(this.getTargetFps());
          }
       }, "Moon Effect Ticking");
-      this.vw.start();
+      this.effectThread.start();
    }
 
    @Override
-   public void pl() {
-      try (RenderProfiler$Scope renderProfiler$Scope = vl.sr()) {
-         this.pm();
+   public void prepareLayer() {
+      try (RenderProfiler$Scope renderProfiler$Scope = depthCopySection.scope()) {
+         this.copyDepth();
       }
 
-      super.pl();
+      super.prepareLayer();
    }
 
-   private void pm() {
-      if (this.vy.resize(vD.displayWidth, vD.displayHeight)) {
-         this.vy.bindFramebufferTexture();
+   private void copyDepth() {
+      if (this.depthFramebuffer.resize(mc.displayWidth, mc.displayHeight)) {
+         this.depthFramebuffer.bindFramebufferTexture();
          GlStateManager.glTexParameteri(3553, 10240, 9728);
          GlStateManager.glTexParameteri(3553, 10241, 9728);
       }
@@ -57,54 +57,54 @@ public class BlurRenderer extends RenderLayer {
       GlStateManager.RH();
       GlStateManager.LH();
       GlStateManager.enableTexture2D();
-      this.vy.bindFramebuffer(true);
-      this.vy.clear();
-      FramebufferBlit.a(vD.getFramebuffer().depthBufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
+      this.depthFramebuffer.bindFramebuffer(true);
+      this.depthFramebuffer.clear();
+      FramebufferBlit.blitToScreen(mc.getFramebuffer().depthBufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
    @Override
-   public void pn() {
-      try (RenderProfiler$Scope renderProfiler$Scope = vk.sr()) {
+   public void renderLayer() {
+      try (RenderProfiler$Scope renderProfiler$Scope = blurSection.scope()) {
          this.render();
       }
    }
 
    private void render() {
-      if (this.vC == null) {
-         this.vC = MoonClient.getInstance().getModuleManager().getByClass(ESP.class);
+      if (this.esp == null) {
+         this.esp = MoonClient.getInstance().getModuleManager().getByClass(ESP.class);
       }
 
       if (g.aPJ()) {
-         if (this.vx.aH(vD.displayWidth, vD.displayHeight)) {
-            this.vx.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
+         if (this.outputFramebuffer.aH(mc.displayWidth, mc.displayHeight)) {
+            this.outputFramebuffer.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
          }
 
-         if (System.currentTimeMillis() - this.vB >= 1000L) {
-            this.vA = this.vz;
-            this.vz = 0;
-            this.vB = System.currentTimeMillis();
+         if (System.currentTimeMillis() - this.lastFpsUpdate >= 1000L) {
+            this.fps = this.framesThisSecond;
+            this.framesThisSecond = 0;
+            this.lastFpsUpdate = System.currentTimeMillis();
          }
 
-         if (this.ua) {
-            this.vz++;
-            vq.ss();
-            this.vx.framebufferClear();
-            if (this.vr.aH(vD.displayWidth, vD.displayHeight)) {
-               this.vr.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
+         if (this.pendingRedraw) {
+            this.framesThisSecond++;
+            redrawCounter.increment();
+            this.outputFramebuffer.framebufferClear();
+            if (this.maskFramebuffer.aH(mc.displayWidth, mc.displayHeight)) {
+               this.maskFramebuffer.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
             }
 
-            try (RenderProfiler$Scope renderProfiler$Scope = vm.sr()) {
-               this.vr.bindFramebuffer(false);
-               this.vr.Zi();
+            try (RenderProfiler$Scope renderProfiler$Scope = maskSection.scope()) {
+               this.maskFramebuffer.bindFramebuffer(false);
+               this.maskFramebuffer.Zi();
                EffectRenderEvent effectRenderEvent = new EffectRenderEvent(false);
                MoonClient.getInstance().getEventBus().publish(effectRenderEvent);
-               if (vD.currentScreen instanceof ClickGuiScreen clickGuiScreen) {
-                  clickGuiScreen.d(effectRenderEvent);
+               if (mc.currentScreen instanceof ClickGuiScreen clickGuiScreen) {
+                  clickGuiScreen.onEffectRender(effectRenderEvent);
                }
             }
 
-            this.vs.a(vD.getFramebuffer().framebufferTexture, vD.displayWidth, vD.displayHeight, this.vx, this.vt, this.vu);
-            this.ua = false;
+            this.kawaseBlur.render(mc.getFramebuffer().framebufferTexture, mc.displayWidth, mc.displayHeight, this.outputFramebuffer, this.radius, this.iterations);
+            this.pendingRedraw = false;
          }
 
          GlStateManager.RH();
@@ -112,38 +112,38 @@ public class BlurRenderer extends RenderLayer {
          GlStateManager.enableTexture2D();
          GlStateManager.alphaFunc(516, 0.0F);
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-         if (this.bg == null) {
-            this.bg = MoonClient.getInstance().getEffectsManager();
+         if (this.effectsManager == null) {
+            this.effectsManager = MoonClient.getInstance().getEffectsManager();
          }
 
-         vD.getFramebuffer().bindFramebuffer(true);
-         if (this.bg.pu().zx().getValue()) {
-            this.po();
+         mc.getFramebuffer().bindFramebuffer(true);
+         if (this.effectsManager.getEffectsSection().getFogBlur().getValue()) {
+            this.renderFogBlur();
          }
 
-         try (RenderProfiler$Scope renderProfiler$Scope2 = vo.sr()) {
+         try (RenderProfiler$Scope renderProfiler$Scope2 = espSection.scope()) {
             MoonClient.getInstance().getEventBus().publish(new PostBlurRenderEvent());
          }
 
-         try (RenderProfiler$Scope renderProfiler$Scope3 = vp.sr()) {
+         try (RenderProfiler$Scope renderProfiler$Scope3 = compositeSection.scope()) {
             GlStateManager.RH();
-            KawaseBlur.k(this.vx.framebufferTexture, this.vr.framebufferTexture);
+            KawaseBlur.compositeMasked(this.outputFramebuffer.framebufferTexture, this.maskFramebuffer.framebufferTexture);
          }
       }
    }
 
-   private void po() {
-      try (RenderProfiler$Scope renderProfiler$Scope = vn.sr()) {
-         RenderTask task = RenderTask.tf().b(ShaderType.KAWASE_FOG).tm();
-         if (task.th() instanceof KawaseFogDispatcher kawaseFogDispatcher) {
-            kawaseFogDispatcher.tX().xH();
-            kawaseFogDispatcher.getDistanceUniform().bk(this.bg.pu().zy().getValue());
-            kawaseFogDispatcher.getDepthUniform().at(TextureUnits.getTextureUnit2());
+   private void renderFogBlur() {
+      try (RenderProfiler$Scope renderProfiler$Scope = fogBlurSection.scope()) {
+         RenderTask task = RenderTask.builder().shader(ShaderType.KAWASE_FOG).build();
+         if (task.getDispatcher() instanceof KawaseFogDispatcher kawaseFogDispatcher) {
+            kawaseFogDispatcher.getShaderProgram().use();
+            kawaseFogDispatcher.getDistanceUniform().set1f(this.effectsManager.getEffectsSection().getFogBlurDistance().getValue());
+            kawaseFogDispatcher.getDepthUniform().setInt(TextureUnits.getTextureUnit2());
             GlStateManager.setActiveTexture(TextureUnits.getGlTextureUnit2());
-            GlStateManager.bindTexture(this.vy.framebufferTexture);
-            kawaseFogDispatcher.getBlurUniform().at(TextureUnits.getTextureUnit1());
+            GlStateManager.bindTexture(this.depthFramebuffer.framebufferTexture);
+            kawaseFogDispatcher.getBlurUniform().setInt(TextureUnits.getTextureUnit1());
             GlStateManager.setActiveTexture(TextureUnits.getGlTextureUnit1());
-            GlStateManager.bindTexture(this.vx.framebufferTexture);
+            GlStateManager.bindTexture(this.outputFramebuffer.framebufferTexture);
          }
 
          GlStateManager.setActiveTexture(33984);
@@ -151,35 +151,35 @@ public class BlurRenderer extends RenderLayer {
       }
    }
 
-   private int pp() {
-      return this.vt >= 3 && this.vu > 3 ? 45 : 60;
+   private int getTargetFps() {
+      return this.radius >= 3 && this.iterations > 3 ? 45 : 60;
    }
 
    @Generated
    public BlurRenderer A(int value) {
-      this.vt = value;
+      this.radius = value;
       return this;
    }
 
    @Generated
    public BlurRenderer B(int value) {
-      this.vu = value;
+      this.iterations = value;
       return this;
    }
 
    @Generated
    public BlurRenderer y(boolean flag) {
-      this.ua = flag;
+      this.pendingRedraw = flag;
       return this;
    }
 
    @Generated
-   public Framebuffer pq() {
-      return this.vx;
+   public Framebuffer getOutputFramebuffer() {
+      return this.outputFramebuffer;
    }
 
    @Generated
    public int fps() {
-      return this.vA;
+      return this.fps;
    }
 }

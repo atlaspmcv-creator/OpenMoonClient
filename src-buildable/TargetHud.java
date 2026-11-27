@@ -7,7 +7,7 @@ import org.lwjgl.input.e;
 import org.lwjgl.opengl.g;
 
 public class TargetHud extends Module {
-   private static final ProfilerSection uZ = Profiler.av("Target HUD");
+   private static final ProfilerSection profilerSection = Profiler.gpuSection("Target HUD");
    private final EnumSetting<TargetHud.Design> design = EnumSetting.builder("design", TargetHud.Design.class)
       .defaultValue("Design", TargetHud.Design.MOON)
       .build();
@@ -25,10 +25,10 @@ public class TargetHud extends Module {
       .build();
    private final FloatSetting x = FloatSetting.builder("ClientboundLocationPacket").range("X", 0.0F, 0.0F, 100000.0F, 1.0F).visibility(() -> false).build();
    private final FloatSetting y = FloatSetting.builder("ClientboundPitEventsPacket").range("Y", 0.0F, 0.0F, 100000.0F, 1.0F).visibility(() -> false).build();
-   private EffectsManager bg;
-   private float nQ;
-   private float nR;
-   private boolean vg;
+   private EffectsManager effectsManager;
+   private float dragOffsetX;
+   private float dragOffsetY;
+   private boolean hovered;
    private boolean dragging;
 
    public TargetHud(String text, String text2, String text3, ModuleCategory moduleCategory) {
@@ -36,28 +36,28 @@ public class TargetHud extends Module {
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void a(HudRenderEvent hudRenderEvent) {
-      try (RenderProfiler$Scope renderProfiler$Scope = uZ.sr()) {
-         this.eo();
-         TargetHudRenderer targetHudRenderer = this.pa();
-         Tuple tuple = this.iP();
+   public void onHudRender(HudRenderEvent hudRenderEvent) {
+      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.scope()) {
+         this.ensureEffectsManager();
+         TargetHudRenderer targetHudRenderer = this.getRenderer();
+         Tuple tuple = this.getMousePosition();
          int value = (Integer)tuple.getFirst();
          int value2 = (Integer)tuple.getSecond();
-         this.vg = this.a(value, value2, this.x.getValue(), this.y.getValue(), targetHudRenderer.width(), targetHudRenderer.height());
+         this.hovered = this.isMouseOver(value, value2, this.x.getValue(), this.y.getValue(), targetHudRenderer.width(), targetHudRenderer.height());
          if (!e.kU(0)) {
             this.dragging = false;
          }
 
-         if ((this.vg || this.dragging) && e.kU(0) && mc.currentScreen instanceof GuiChat) {
+         if ((this.hovered || this.dragging) && e.kU(0) && minecraft.currentScreen instanceof GuiChat) {
             if (!this.dragging) {
-               this.nQ = this.x.getValue() - value;
-               this.nR = this.y.getValue() - value2;
+               this.dragOffsetX = this.x.getValue() - value;
+               this.dragOffsetY = this.y.getValue() - value2;
                this.dragging = true;
             }
 
-            this.x.setValue(value + this.nQ);
-            this.y.setValue(value2 + this.nR);
-            this.bg.pw().pJ();
+            this.x.setValue(value + this.dragOffsetX);
+            this.y.setValue(value2 + this.dragOffsetY);
+            this.effectsManager.getShadowRenderer().invalidate();
          }
 
          targetHudRenderer.render();
@@ -66,29 +66,29 @@ public class TargetHud extends Module {
 
    @Subscribe(priority = Priority.LOWEST)
    public void onEffectRender(EffectRenderEvent effectRenderEvent) {
-      this.pa().E(effectRenderEvent.cG());
+      this.getRenderer().E(effectRenderEvent.isDarkBackground());
    }
 
    @Subscribe
-   public void a(Render2DEvent render2DEvent) {
-      this.pa().ry();
+   public void onRender2D(Render2DEvent render2DEvent) {
+      this.getRenderer().onRender2D();
    }
 
-   private TargetHudRenderer pa() {
+   private TargetHudRenderer getRenderer() {
       TargetHudRenderer targetHudRenderer = this.design.getValue().targetHud();
-      targetHudRenderer.a(this);
+      targetHudRenderer.setTargetHud(this);
       return targetHudRenderer;
    }
 
-   private boolean a(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   private boolean isMouseOver(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       return value >= floatValue && value <= floatValue + floatValue3 && value2 >= floatValue2 && value2 <= floatValue2 + floatValue4;
    }
 
-   private void eo() {
-      this.bg = MoonClient.getInstance().getEffectsManager();
+   private void ensureEffectsManager() {
+      this.effectsManager = MoonClient.getInstance().getEffectsManager();
    }
 
-   private Tuple<Integer, Integer> iP() {
+   private Tuple<Integer, Integer> getMousePosition() {
       int value = e.aoW();
       int value2 = g.Ee() - e.aoX();
       float floatValue = ScaledResolutionManager.getScaledResolution().getScaleFactor();
@@ -98,57 +98,57 @@ public class TargetHud extends Module {
    }
 
    @Generated
-   public EnumSetting<TargetHud.Design> pb() {
+   public EnumSetting<TargetHud.Design> getDesignSetting() {
       return this.design;
    }
 
    @Generated
-   public BooleanSetting pc() {
+   public BooleanSetting getSyncWithModuleListSetting() {
       return this.syncWithModuleList;
    }
 
    @Generated
-   public ColorSetting pd() {
+   public ColorSetting getMoonColorSetting() {
       return this.moonColor;
    }
 
    @Generated
-   public BooleanSetting pe() {
+   public BooleanSetting getBlurAnimationSetting() {
       return this.blurAnimation;
    }
 
    @Generated
-   public FloatSetting ke() {
+   public FloatSetting getXSetting() {
       return this.x;
    }
 
    @Generated
-   public FloatSetting kf() {
+   public FloatSetting getYSetting() {
       return this.y;
    }
 
    @Generated
-   public EffectsManager aH() {
-      return this.bg;
+   public EffectsManager getEffectsManager() {
+      return this.effectsManager;
    }
 
    @Generated
-   public float pf() {
-      return this.nQ;
+   public float getDragOffsetX() {
+      return this.dragOffsetX;
    }
 
    @Generated
-   public float pg() {
-      return this.nR;
+   public float getDragOffsetY() {
+      return this.dragOffsetY;
    }
 
    @Generated
-   public boolean ph() {
-      return this.vg;
+   public boolean isHovered() {
+      return this.hovered;
    }
 
    @Generated
-   public boolean pi() {
+   public boolean isDragging() {
       return this.dragging;
    }
 

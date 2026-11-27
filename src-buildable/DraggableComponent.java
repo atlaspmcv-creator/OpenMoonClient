@@ -10,65 +10,65 @@ import lombok.Generated;
 import net.minecraft.client.Minecraft;
 
 public abstract class DraggableComponent {
-   protected static final Minecraft yC = Minecraft.getMinecraft();
-   private static final Gson yD = new GsonBuilder().setPrettyPrinting().create();
-   private final String yE;
-   protected final HUD yF;
+   protected static final Minecraft mc = Minecraft.getMinecraft();
+   private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+   private final String name;
+   protected final HUD hud;
    private float x;
    private float y;
-   private float yG;
-   private float yH;
-   private float yI;
-   private float yJ;
+   private float width;
+   private float height;
+   private float contentX;
+   private float contentY;
 
-   public void g(File file) {
-      File file2 = new File(file, this.yE + ".json");
-      String text = yD.toJson(new DraggableComponentData(this.x, this.y));
+   public void save(File file) {
+      File file2 = new File(file, this.name + ".json");
+      String text = gson.toJson(new DraggableComponentData(this.x, this.y));
 
       try {
          Files.writeString(file2.toPath(), text, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
       } catch (IOException iOException) {
-         MoonClient.getInstance().getLogger().error("Failed to save component data of " + this.yE, new Object[]{iOException});
+         MoonClient.getInstance().getLogger().error("Failed to save component data of " + this.name, new Object[]{iOException});
       }
    }
 
-   public void f(File file) {
-      File file2 = new File(file, this.yE + ".json");
+   public void load(File file) {
+      File file2 = new File(file, this.name + ".json");
       if (!file2.exists()) {
-         MoonClient.getInstance().getLogger().info("Failed to load component data of " + this.yE + " as the component does not exist!");
+         MoonClient.getInstance().getLogger().info("Failed to load component data of " + this.name + " as the component does not exist!");
       } else {
          try {
-            DraggableComponentData draggableComponentData = (DraggableComponentData)yD.fromJson(new FileReader(file2), DraggableComponentData.class);
+            DraggableComponentData draggableComponentData = (DraggableComponentData)gson.fromJson(new FileReader(file2), DraggableComponentData.class);
             this.x = draggableComponentData.x();
             this.y = draggableComponentData.y();
          } catch (FileNotFoundException fileNotFoundException) {
-            MoonClient.getInstance().getLogger().error("Failed to load component data of " + this.yE, new Object[]{fileNotFoundException});
+            MoonClient.getInstance().getLogger().error("Failed to load component data of " + this.name, new Object[]{fileNotFoundException});
          }
       }
    }
 
-   public abstract void e(RenderTask task);
+   public abstract void prepare(RenderTask task);
 
-   public abstract void f(RenderTask task);
+   public abstract void renderBackground(RenderTask task);
 
-   public abstract void g(RenderTask task);
+   public abstract void renderShadow(RenderTask task);
 
-   public abstract void h(RenderTask task);
+   public abstract void renderContent(RenderTask task);
 
-   public abstract void qJ();
+   public abstract void render();
 
-   public abstract DraggableComponentProperties qK();
+   public abstract DraggableComponentProperties getProperties();
 
-   public abstract boolean qL();
+   public abstract boolean isEnabled();
 
    @Generated
-   public String bG() {
-      return this.yE;
+   public String getName() {
+      return this.name;
    }
 
    @Generated
-   public HUD qM() {
-      return this.yF;
+   public HUD getHud() {
+      return this.hud;
    }
 
    @Generated
@@ -82,23 +82,23 @@ public abstract class DraggableComponent {
    }
 
    @Generated
-   public float qN() {
-      return this.yG;
+   public float getWidth() {
+      return this.width;
    }
 
    @Generated
-   public float qO() {
-      return this.yH;
+   public float getHeight() {
+      return this.height;
    }
 
    @Generated
-   public float qP() {
-      return this.yI;
+   public float getContentX() {
+      return this.contentX;
    }
 
    @Generated
-   public float qQ() {
-      return this.yJ;
+   public float getContentY() {
+      return this.contentY;
    }
 
    @Generated
@@ -115,31 +115,31 @@ public abstract class DraggableComponent {
 
    @Generated
    public DraggableComponent F(float floatValue) {
-      this.yG = floatValue;
+      this.width = floatValue;
       return this;
    }
 
    @Generated
    public DraggableComponent G(float floatValue) {
-      this.yH = floatValue;
+      this.height = floatValue;
       return this;
    }
 
    @Generated
    public DraggableComponent H(float floatValue) {
-      this.yI = floatValue;
+      this.contentX = floatValue;
       return this;
    }
 
    @Generated
    public DraggableComponent I(float floatValue) {
-      this.yJ = floatValue;
+      this.contentY = floatValue;
       return this;
    }
 
    @Generated
    public DraggableComponent(String text, HUD hUD) {
-      this.yE = text;
-      this.yF = hUD;
+      this.name = text;
+      this.hud = hUD;
    }
 }

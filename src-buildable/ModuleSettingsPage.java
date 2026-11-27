@@ -6,59 +6,59 @@ import java.util.function.Consumer;
 import lombok.Generated;
 
 public class ModuleSettingsPage extends Page implements Expandable {
-   private static final float Wa = -2.0F;
-   private static final float Wb = 8.5F;
-   private static final float Wc = 16.0F;
-   private static final float Wd = 6.0F;
-   private static final float We = 7.5F;
-   private static final float Wf = 17.0F;
-   private static final float Wg = 21.5F;
-   private static final long Wh = 3000L;
-   private static final long Wi = 250L;
-   private final SettingsSection Wj;
-   private final List<ModuleSettingsPage.Row> Wk = new ArrayList<>();
-   private final List<ModuleSettingsPage.Section> Wl = new ArrayList<>();
+   private static final float contentOffset = -2.0F;
+   private static final float bottomPadding = 8.5F;
+   private static final float labelHeight = 16.0F;
+   private static final float hairlineOffset = 6.0F;
+   private static final float hairlineGap = 7.5F;
+   private static final float accentPreviewHeight = 17.0F;
+   private static final float accentPreviewSpacing = 21.5F;
+   private static final long resetConfirmDuration = 3000L;
+   private static final long badgeRefreshInterval = 250L;
+   private final SettingsSection section;
+   private final List<ModuleSettingsPage.Row> rows = new ArrayList<>();
+   private final List<ModuleSettingsPage.Section> sections = new ArrayList<>();
    private float VM;
-   private long Wm;
-   private int Wn;
-   private long Wo;
+   private long resetConfirmUntil;
+   private int changedCount;
+   private long lastBadgeUpdate;
 
    public ModuleSettingsPage(PageManager pageManager, SettingsSection settingsSection) {
-      super(pageManager, settingsSection.displayName(), settingsSection.icon(), settingsSection.bV());
-      this.Wj = settingsSection;
+      super(pageManager, settingsSection.displayName(), settingsSection.icon(), settingsSection.getDescription());
+      this.section = settingsSection;
       ModuleSettingsPage.Row row = null;
 
       for (Setting setting : settingsSection.getSettings()) {
          if (!setting.isGrouped()) {
-            SettingComponent settingComponent = SettingWidgetFactory.a(this, setting, 0.0F, 0.0F, 140.0F);
+            SettingComponent settingComponent = SettingWidgetFactory.create(this, setting, 0.0F, 0.0F, 140.0F);
             if (settingComponent != null) {
-               String text = settingsSection.a(setting);
-               String text2 = text != null ? text : (row != null ? row.Wr : null);
+               String text = settingsSection.getHeading(setting);
+               String text2 = text != null ? text : (row != null ? row.description : null);
                ModuleSettingsPage.Row row2 = new ModuleSettingsPage.Row(settingComponent, text, text2);
-               this.Wk.add(row2);
+               this.rows.add(row2);
                row = row2;
             }
          }
       }
 
-      this.bM(0.0F);
+      this.layoutRows(0.0F);
    }
 
    @Override
    public boolean isExpanded() {
-      return !this.Df();
+      return !this.isExpanded();
    }
 
    @Override
-   public SearchResult bR(String text) {
-      if (this.Wj.displayName().toLowerCase(Locale.ROOT).contains(text)) {
-         return new SearchResult(this.Wj.displayName(), this.Wj.icon(), this, false);
+   public SearchResult search(String text) {
+      if (this.section.displayName().toLowerCase(Locale.ROOT).contains(text)) {
+         return new SearchResult(this.section.displayName(), this.section.icon(), this, false);
       }
 
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         String text2 = row.Wp.AU().displayName();
-         if (row.Wp.qL() && text2 != null && text2.toLowerCase(Locale.ROOT).contains(text)) {
-            return new SearchResult(this.Wj.displayName(), this.Wj.icon(), this, true);
+      for (ModuleSettingsPage.Row row : this.rows) {
+         String text2 = row.component.AU().displayName();
+         if (row.component.isVisible() && text2 != null && text2.toLowerCase(Locale.ROOT).contains(text)) {
+            return new SearchResult(this.section.displayName(), this.section.icon(), this, true);
          }
       }
 
@@ -67,8 +67,8 @@ public class ModuleSettingsPage extends Page implements Expandable {
 
    @Override
    public boolean BA() {
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         if (row.Ws && row.Wp.qL()) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         if (row.visible && row.component.isVisible()) {
             return true;
          }
       }
@@ -77,61 +77,61 @@ public class ModuleSettingsPage extends Page implements Expandable {
    }
 
    @Override
-   public void bQ(String text) {
-      super.bQ(text);
-      this.Ci();
+   public void setSearchQuery(String text) {
+      super.setSearchQuery(text);
+      this.updateFilter();
    }
 
    @Override
-   public void Bo() {
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         row.Wp.jy();
+   public void refresh() {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         row.component.updateHeight();
       }
 
-      this.bM(this.CU());
+      this.layoutRows(this.CU());
       this.CT();
    }
 
    @Override
    protected Panel.HeaderBadge BH() {
       long longValue = System.currentTimeMillis();
-      boolean flag = longValue < this.Wm;
-      if (longValue - this.Wo > 250L) {
-         this.Wn = this.Cl();
-         this.Wo = longValue;
+      boolean flag = longValue < this.resetConfirmUntil;
+      if (longValue - this.lastBadgeUpdate > 250L) {
+         this.changedCount = this.countChangedSettings();
+         this.lastBadgeUpdate = longValue;
       }
 
       if (flag) {
-         return new Panel.HeaderBadge("\ue042", "Reset?", GuiColors.a(-1750963, 0.25F), -27246, true);
+         return new Panel.HeaderBadge("\ue042", "Reset?", GuiColors.withAlpha(-1750963, 0.25F), -27246, true);
       } else {
-         return this.Wn == 0 ? null : new Panel.HeaderBadge("\ue042", String.valueOf(this.Wn), 486539263, -4934472, true);
+         return this.changedCount == 0 ? null : new Panel.HeaderBadge("\ue042", String.valueOf(this.changedCount), 486539263, -4934472, true);
       }
    }
 
    @Override
-   protected boolean Cf() {
+   protected boolean isHeaderBadgeClickable() {
       long longValue = System.currentTimeMillis();
-      if (longValue < this.Wm) {
-         this.Wj.si();
-         this.Wm = 0L;
-         this.Wo = 0L;
+      if (longValue < this.resetConfirmUntil) {
+         this.section.resetDefaults();
+         this.resetConfirmUntil = 0L;
+         this.lastBadgeUpdate = 0L;
       } else {
-         this.Wm = longValue + 3000L;
+         this.resetConfirmUntil = longValue + 3000L;
       }
 
       return true;
    }
 
    @Override
-   protected String Cg() {
-      return System.currentTimeMillis() < this.Wm
-         ? "Click again to restore every " + this.Wj.displayName().toLowerCase(Locale.ROOT) + " setting"
-         : this.Wn + (this.Wn == 1 ? " setting changed" : " settings changed");
+   protected String getBadgeTooltipTitle() {
+      return System.currentTimeMillis() < this.resetConfirmUntil
+         ? "Click again to restore every " + this.section.displayName().toLowerCase(Locale.ROOT) + " setting"
+         : this.changedCount + (this.changedCount == 1 ? " setting changed" : " settings changed");
    }
 
    @Override
-   protected String Ch() {
-      return System.currentTimeMillis() < this.Wm ? null : "Click to restore defaults";
+   protected String getBadgeTooltipText() {
+      return System.currentTimeMillis() < this.resetConfirmUntil ? null : "Click to restore defaults";
    }
 
    @Override
@@ -140,46 +140,46 @@ public class ModuleSettingsPage extends Page implements Expandable {
    }
 
    @Override
-   protected void bL(float floatValue) {
-      this.bM(floatValue);
+   protected void layoutChildren(float floatValue) {
+      this.layoutRows(floatValue);
    }
 
    @Override
    protected void y(int value, int value2) {
-      this.Cj();
-      this.g(settingComponent -> settingComponent.render(value, value2));
+      this.renderSections();
+      this.forEachVisibleSetting(settingComponent -> settingComponent.render(value, value2));
       if (!this.BA()) {
-         this.Ck();
+         this.renderEmptyState();
       }
    }
 
    @Override
    protected void z(int value, int value2) {
-      this.g(settingComponent -> settingComponent.renderShadow(value, value2));
+      this.forEachVisibleSetting(settingComponent -> settingComponent.renderShadow(value, value2));
    }
 
    @Override
    protected void B(int value, int value2) {
-      this.g(settingComponent -> settingComponent.renderHighlight(value, value2));
+      this.forEachVisibleSetting(settingComponent -> settingComponent.renderHighlight(value, value2));
 
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         row.Wp.jy();
+      for (ModuleSettingsPage.Row row : this.rows) {
+         row.component.updateHeight();
       }
    }
 
    @Override
-   protected void n(int value, int value2, int value3) {
+   protected void onContentClicked(int value, int value2, int value3) {
       ArrayList list = new ArrayList();
 
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         if (row.Wp instanceof ColorSettingWidget colorSettingWidget && !colorSettingWidget.AF()) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         if (row.component instanceof ColorSettingWidget colorSettingWidget && !colorSettingWidget.AF()) {
             list.add(colorSettingWidget);
          }
       }
 
-      for (ModuleSettingsPage.Row row2 : this.Wk) {
-         boolean flag = row2.Ws && row2.Wp.qL();
-         row2.Wp.mouseClicked(flag ? value : -1073741824, flag ? value2 : -1073741824, value3);
+      for (ModuleSettingsPage.Row row2 : this.rows) {
+         boolean flag = row2.visible && row2.component.isVisible();
+         row2.component.mouseClicked(flag ? value : -1073741824, flag ? value2 : -1073741824, value3);
       }
 
       ColorSettingWidget colorSettingWidget2 = null;
@@ -191,16 +191,16 @@ public class ModuleSettingsPage extends Page implements Expandable {
       }
 
       if (colorSettingWidget2 != null) {
-         for (ModuleSettingsPage.Row row3 : this.Wk) {
-            if (row3.Wp instanceof ColorSettingWidget colorSettingWidget4 && colorSettingWidget4 != colorSettingWidget2 && colorSettingWidget4.AF()) {
-               if (this.a(row3)) {
+         for (ModuleSettingsPage.Row row3 : this.rows) {
+            if (row3.component instanceof ColorSettingWidget colorSettingWidget4 && colorSettingWidget4 != colorSettingWidget2 && colorSettingWidget4.AF()) {
+               if (this.isRowVisible(row3)) {
                   colorSettingWidget4.AZ();
                } else {
-                  boolean flag2 = row3.Ws && colorSettingWidget4.y() + colorSettingWidget4.height() < this.y() + 32.0F;
+                  boolean flag2 = row3.visible && colorSettingWidget4.y() + colorSettingWidget4.height() < this.y() + 32.0F;
                   float floatValue = colorSettingWidget4.height();
                   colorSettingWidget4.AY();
                   if (flag2) {
-                     this.bZ(-(floatValue - 22.0F * colorSettingWidget4.Bg()));
+                     this.scrollBy(-(floatValue - 22.0F * colorSettingWidget4.getExpandProgress()));
                   }
                }
             }
@@ -209,25 +209,25 @@ public class ModuleSettingsPage extends Page implements Expandable {
    }
 
    @Override
-   protected void o(int value, int value2, int value3) {
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         row.Wp.mouseReleased(value, value2, value3);
+   protected void onContentReleased(int value, int value2, int value3) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         row.component.mouseReleased(value, value2, value3);
       }
    }
 
    @Override
-   protected void d(char character, int value) {
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         if (row.Ws && row.Wp.qL()) {
-            row.Wp.keyTyped(character, value);
+   protected void onContentKeyTyped(char character, int value) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         if (row.visible && row.component.isVisible()) {
+            row.component.keyTyped(character, value);
          }
       }
    }
 
    @Override
    protected boolean BY() {
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         if (row.Ws && row.Wp.qL() && row.Wp.isCapturingInput()) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         if (row.visible && row.component.isVisible() && row.component.isCapturingInput()) {
             return true;
          }
       }
@@ -236,63 +236,63 @@ public class ModuleSettingsPage extends Page implements Expandable {
    }
 
    @Override
-   public void Bn() {
-      super.Bn();
-      this.Wm = 0L;
+   public void reset() {
+      super.reset();
+      this.resetConfirmUntil = 0L;
    }
 
-   private void Ci() {
-      String text = this.Wj.displayName().toLowerCase(Locale.ROOT);
-      boolean flag = this.Va.isEmpty() || text.contains(this.Va);
+   private void updateFilter() {
+      String text = this.section.displayName().toLowerCase(Locale.ROOT);
+      boolean flag = this.searchQuery.isEmpty() || text.contains(this.searchQuery);
 
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         String text2 = row.Wp.AU().displayName();
-         row.Ws = flag
-            || row.Wr != null && row.Wr.toLowerCase(Locale.ROOT).contains(this.Va)
-            || text2 != null && text2.toLowerCase(Locale.ROOT).contains(this.Va);
+      for (ModuleSettingsPage.Row row : this.rows) {
+         String text2 = row.component.AU().displayName();
+         row.visible = flag
+            || row.description != null && row.description.toLowerCase(Locale.ROOT).contains(this.searchQuery)
+            || text2 != null && text2.toLowerCase(Locale.ROOT).contains(this.searchQuery);
       }
    }
 
-   private void bM(float floatValue) {
-      if (!this.Va.isEmpty() && !this.BA()) {
-         this.Wl.clear();
+   private void layoutRows(float floatValue) {
+      if (!this.searchQuery.isEmpty() && !this.BA()) {
+         this.sections.clear();
          this.VM = 20.0F;
       } else {
-         this.Wl.clear();
+         this.sections.clear();
          float floatValue2 = floatValue + -2.0F;
          boolean flag = true;
 
-         for (ModuleSettingsPage.Row row : this.Wk) {
-            if (!row.Ws) {
-               row.Wp.setX(this.x());
-               row.Wp.setWidth(140.0F);
-               row.Wp.setY(floatValue2);
+         for (ModuleSettingsPage.Row row : this.rows) {
+            if (!row.visible) {
+               row.component.setX(this.x());
+               row.component.setWidth(140.0F);
+               row.component.setY(floatValue2);
             } else {
-               if (row.Wq != null) {
-                  boolean flag2 = row.Wq.equalsIgnoreCase(row.Wp.AU().displayName());
+               if (row.label != null) {
+                  boolean flag2 = row.label.equalsIgnoreCase(row.component.AU().displayName());
                   if (flag) {
                      if (!flag2) {
-                        this.Wl.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.LABEL, floatValue2, row.Wq));
+                        this.sections.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.LABEL, floatValue2, row.label));
                         floatValue2 += 16.0F;
                      }
                   } else if (flag2) {
-                     this.Wl.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.HAIRLINE, floatValue2 + 6.0F, null));
+                     this.sections.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.HAIRLINE, floatValue2 + 6.0F, null));
                      floatValue2 += 7.5F;
                   } else {
-                     this.Wl.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.HAIRLINE, floatValue2 + 6.0F, null));
-                     this.Wl.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.LABEL, floatValue2 + 7.5F, row.Wq));
+                     this.sections.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.HAIRLINE, floatValue2 + 6.0F, null));
+                     this.sections.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.LABEL, floatValue2 + 7.5F, row.label));
                      floatValue2 += 23.5F;
                   }
                }
 
                flag = false;
-               row.Wp.setX(this.x());
-               row.Wp.setWidth(140.0F);
-               row.Wp.setY(floatValue2);
-               floatValue2 += row.Wp.height();
-               String text = row.Wp.AU().getId();
-               if (this.Wj == Settings.zm() && text.equals("accent")) {
-                  this.Wl.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.ACCENT_PREVIEW, floatValue2, null));
+               row.component.setX(this.x());
+               row.component.setWidth(140.0F);
+               row.component.setY(floatValue2);
+               floatValue2 += row.component.height();
+               String text = row.component.AU().getId();
+               if (this.section == Settings.getTheme() && text.equals("accent")) {
+                  this.sections.add(new ModuleSettingsPage.Section(ModuleSettingsPage.SectionType.ACCENT_PREVIEW, floatValue2, null));
                   floatValue2 += 21.5F;
                }
             }
@@ -303,24 +303,24 @@ public class ModuleSettingsPage extends Page implements Expandable {
       }
    }
 
-   private void Cj() {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_SEMI_BOLD);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.GRADIENT).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task4 = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task5 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      RenderTask task6 = RenderTask.tf().b(ShaderType.MSDF).b(font2).tm();
-      int value = this.bk();
+   private void renderSections() {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_SEMI_BOLD);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.GRADIENT).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task4 = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task5 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      RenderTask task6 = RenderTask.builder().shader(ShaderType.MSDF).font(font2).build();
+      int value = this.getAccentColor();
 
-      for (ModuleSettingsPage.Section section : this.Wl) {
+      for (ModuleSettingsPage.Section section : this.sections) {
          switch (section.type) {
             case LABEL:
-               GuiUtil.c(font, task5, section.text.toUpperCase(Locale.ROOT), 6.5F, this.x() + 8.0F, section.y + 8.0F + 1.0F, -4934472);
+               GuiUtil.drawText(font, task5, section.text.toUpperCase(Locale.ROOT), 6.5F, this.x() + 8.0F, section.y + 8.0F + 1.0F, -4934472);
                break;
             case HAIRLINE:
-               task.a(Rect.b(this.x() + 8.0F, section.y, 124.0F, 0.5F, 419430399));
+               task.addDrawCommand(Rect.create(this.x() + 8.0F, section.y, 124.0F, 0.5F, 419430399));
                break;
             case ACCENT_PREVIEW:
                float floatValue = this.x() + 8.0F;
@@ -329,22 +329,22 @@ public class ModuleSettingsPage extends Page implements Expandable {
                float floatValue4 = floatValue2 + 8.5F;
                float floatValue5 = 6.0F;
                int value2 = -15066598;
-               int value3 = GuiColors.d(value2, value | 0xFF000000, 0.42F);
-               int value4 = GuiColors.d(value2, value | 0xFF000000, 0.08F);
-               RoundedRect roundedRect = RoundedRect.a(floatValue, floatValue2 - 0.75F, floatValue5 * 2.0F + 0.5F, 18.5F, floatValue5, value3);
+               int value3 = GuiColors.lerpColor(value2, value | 0xFF000000, 0.42F);
+               int value4 = GuiColors.lerpColor(value2, value | 0xFF000000, 0.08F);
+               RoundedRect roundedRect = RoundedRect.of(floatValue, floatValue2 - 0.75F, floatValue5 * 2.0F + 0.5F, 18.5F, floatValue5, value3);
                roundedRect.V(false);
                roundedRect.X(false);
-               RoundedRect roundedRect2 = RoundedRect.a(floatValue + floatValue3 - floatValue5 * 2.0F - 0.75F, floatValue2 - 0.5F, floatValue5 * 2.0F + 0.5F, 18.5F, floatValue5, value4);
+               RoundedRect roundedRect2 = RoundedRect.of(floatValue + floatValue3 - floatValue5 * 2.0F - 0.75F, floatValue2 - 0.5F, floatValue5 * 2.0F + 0.5F, 18.5F, floatValue5, value4);
                roundedRect2.U(false);
                roundedRect2.W(false);
-               task4.a(roundedRect);
-               task4.a(roundedRect2);
-               task2.a(GradientRect.a(floatValue + floatValue5, floatValue2, floatValue3 - floatValue5 * 2.0F, 17.0F, value3, value4, false));
-               GuiUtil.c(font2, task6, "Enabled module", 7.0F, floatValue + 5.0F, floatValue4, -1);
-               float floatValue6 = font2.a("Button", 6.5F) + 10.0F;
+               task4.addDrawCommand(roundedRect);
+               task4.addDrawCommand(roundedRect2);
+               task2.addDrawCommand(GradientRect.of(floatValue + floatValue5, floatValue2, floatValue3 - floatValue5 * 2.0F, 17.0F, value3, value4, false));
+               GuiUtil.drawText(font2, task6, "Enabled module", 7.0F, floatValue + 5.0F, floatValue4, -1);
+               float floatValue6 = font2.getStringWidth("Button", 6.5F) + 10.0F;
                float floatValue7 = floatValue + floatValue3 - 4.0F - floatValue6;
-               task3.a(RoundedRect.a(floatValue7, floatValue4 - 5.5F, floatValue6, 11.0F, 3.0F, value | 0xFF000000));
-               GuiUtil.c(font2, task6, "Button", 6.5F, floatValue7 + 5.0F, floatValue4, -1);
+               task3.addDrawCommand(RoundedRect.of(floatValue7, floatValue4 - 5.5F, floatValue6, 11.0F, 3.0F, value | 0xFF000000));
+               GuiUtil.drawText(font2, task6, "Button", 6.5F, floatValue7 + 5.0F, floatValue4, -1);
          }
       }
 
@@ -356,53 +356,53 @@ public class ModuleSettingsPage extends Page implements Expandable {
       task6.render();
    }
 
-   private void Ck() {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
+   private void renderEmptyState() {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
       String text = "No matches";
-      GuiUtil.c(font, task, text, 7.0F, this.x() + 70.0F - font.a(text, 7.0F) / 2.0F, this.y() + 32.0F + 10.0F, -7566190);
+      GuiUtil.drawText(font, task, text, 7.0F, this.x() + 70.0F - font.getStringWidth(text, 7.0F) / 2.0F, this.y() + 32.0F + 10.0F, -7566190);
       task.render();
    }
 
-   private boolean a(ModuleSettingsPage.Row row) {
-      SettingComponent settingComponent = row.Wp;
-      return row.Ws && settingComponent.Bg() > 0.0F && settingComponent.y() <= this.y() + this.height() && settingComponent.y() + settingComponent.height() >= this.y() + 32.0F && this.Dd().sZ() > 0.01F;
+   private boolean isRowVisible(ModuleSettingsPage.Row row) {
+      SettingComponent settingComponent = row.component;
+      return row.visible && settingComponent.getExpandProgress() > 0.0F && settingComponent.y() <= this.y() + this.height() && settingComponent.y() + settingComponent.height() >= this.y() + 32.0F && this.getExpandAnimation().getValue() > 0.01F;
    }
 
-   private void g(Consumer<SettingComponent> consumer) {
+   private void forEachVisibleSetting(Consumer<SettingComponent> consumer) {
       float floatValue = ScaledResolutionManager.getScaledResolution().getScaledHeight();
       boolean flag = ClickGuiState.RE;
       float floatValue2 = this.y() + 32.0F;
       float floatValue3 = this.y() + this.height();
 
-      for (ModuleSettingsPage.Row row : this.Wk) {
-         SettingComponent settingComponent = row.Wp;
-         if (row.Ws && !(settingComponent.Bg() <= 0.0F) && !(settingComponent.y() > floatValue3) && !(settingComponent.y() + settingComponent.height() < floatValue2)) {
+      for (ModuleSettingsPage.Row row : this.rows) {
+         SettingComponent settingComponent = row.component;
+         if (row.visible && !(settingComponent.getExpandProgress() <= 0.0F) && !(settingComponent.y() > floatValue3) && !(settingComponent.y() + settingComponent.height() < floatValue2)) {
             float floatValue4 = ClickGuiState.RF;
-            float floatValue5 = settingComponent.y() / floatValue * (floatValue4 - settingComponent.Bg() * floatValue4);
+            float floatValue5 = settingComponent.y() / floatValue * (floatValue4 - settingComponent.getExpandProgress() * floatValue4);
             if (!flag) {
-               RenderTransform.X(settingComponent.Bg());
-               RenderTransform.sI();
-               RenderTransform.e(floatValue4, settingComponent.Bg() * floatValue4, 1.0F);
-               RenderTransform.f(0.0F, floatValue5, 0.0F);
+               RenderTransform.X(settingComponent.getExpandProgress());
+               RenderTransform.resetScale();
+               RenderTransform.setScale(floatValue4, settingComponent.getExpandProgress() * floatValue4, 1.0F);
+               RenderTransform.setTranslate(0.0F, floatValue5, 0.0F);
             }
 
             consumer.accept(settingComponent);
             if (!flag) {
-               RenderTransform.sL();
-               RenderTransform.sI();
-               RenderTransform.e(floatValue4, floatValue4, 1.0F);
-               RenderTransform.sJ();
+               RenderTransform.resetAlpha();
+               RenderTransform.resetScale();
+               RenderTransform.setScale(floatValue4, floatValue4, 1.0F);
+               RenderTransform.resetTranslate();
             }
          }
       }
    }
 
-   private int Cl() {
+   private int countChangedSettings() {
       int value = 0;
 
-      for (Setting setting : this.Wj.getSettings()) {
-         JsonObject jsonObject = this.Wj.zI().get(setting.getId());
+      for (Setting setting : this.section.getSettings()) {
+         JsonObject jsonObject = this.section.getDefaults().get(setting.getId());
          if (jsonObject != null && !jsonObject.equals(setting.toJson())) {
             value++;
          }
@@ -412,20 +412,20 @@ public class ModuleSettingsPage extends Page implements Expandable {
    }
 
    @Generated
-   public SettingsSection Cm() {
-      return this.Wj;
+   public SettingsSection getSection() {
+      return this.section;
    }
 
    private static final class Row {
-      private final SettingComponent Wp;
-      private final String Wq;
-      private final String Wr;
-      private boolean Ws = true;
+      private final SettingComponent component;
+      private final String label;
+      private final String description;
+      private boolean visible = true;
 
       private Row(SettingComponent settingComponent, String text, String text2) {
-         this.Wp = settingComponent;
-         this.Wq = text;
-         this.Wr = text2;
+         this.component = settingComponent;
+         this.label = text;
+         this.description = text2;
       }
    }
 

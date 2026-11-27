@@ -28,40 +28,40 @@ public class Esp2DHealthBar extends Esp2DElement {
          float floatValue8 = floatValue - this.inset - floatValue7;
          float floatValue9 = floatValue6;
          int value = this.getHealthColor(entity2);
-         this.rectTask.a(Rect.b(floatValue8, floatValue2, 0.5F, floatValue9, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue8, floatValue2, floatValue7, 0.5F, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue8 + floatValue7 - this.inset, floatValue2, 0.5F, floatValue9, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue8, floatValue2 + floatValue9 - this.inset, floatValue7, 0.5F, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue8, floatValue2, floatValue7, floatValue9, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue8, floatValue2, 0.5F, floatValue9, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue8, floatValue2, floatValue7, 0.5F, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue8 + floatValue7 - this.inset, floatValue2, 0.5F, floatValue9, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue8, floatValue2 + floatValue9 - this.inset, floatValue7, 0.5F, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue8, floatValue2, floatValue7, floatValue9, Integer.MIN_VALUE));
          float floatValue10 = this.getAnimatedHealth(entity2, true);
          float floatValue11 = floatValue9 * floatValue10;
-         if (this.getEsp().lz().getValue() != ESP.HealthColorType.GRADIENT) {
+         if (this.getEsp().getTwoDHealthColorType().getValue() != ESP.HealthColorType.GRADIENT) {
             this.rectTask
-               .a(
-                  Rect.b(
+               .addDrawCommand(
+                  Rect.create(
                      floatValue8 + this.inset,
                      floatValue2 + this.inset + (floatValue9 - floatValue11),
                      floatValue7 - this.inset * 2.0F,
                      floatValue11 - this.inset * 2.0F,
-                     this.getEsp().lz().getValue() == ESP.HealthColorType.STATIC ? this.getEsp().lA().getValue() : value
+                     this.getEsp().getTwoDHealthColorType().getValue() == ESP.HealthColorType.STATIC ? this.getEsp().getTwoDHealthColorOne().getValue() : value
                   )
                );
          } else {
             this.roundedRectTask
-               .a(
-                  GradientRect.a(
+               .addDrawCommand(
+                  GradientRect.of(
                      floatValue8 + this.inset,
                      floatValue2 + this.inset + (floatValue9 - floatValue11),
                      floatValue7 - this.inset * 2.0F,
                      floatValue11 - this.inset * 2.0F,
-                     this.getEsp().lA().getValue(),
-                     this.getEsp().lB().getValue(),
+                     this.getEsp().getTwoDHealthColorOne().getValue(),
+                     this.getEsp().getTwoDHealthColorTwo().getValue(),
                      true
                   )
                );
          }
 
-         if (entity2.getHealth() < entity2.getMaxHealth() && this.getEsp().ly().getValue()) {
+         if (entity2.getHealth() < entity2.getMaxHealth() && this.getEsp().getTwoDShowHealth().getValue()) {
             String text = Math.round(MathHelper.clamp_float(entity2.getHealth() / entity2.getMaxHealth(), 0.0F, 1.0F) * 100.0F) + "";
             bitmapFont.drawOutline(this.textTask, text, floatValue8 + floatValue7 - bitmapFont.getWidth(text), floatValue2 + this.inset + (floatValue9 - floatValue11) - bitmapFont.height(), 1.0F, -1);
          }
@@ -70,7 +70,7 @@ public class Esp2DHealthBar extends Esp2DElement {
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lx().getValue() && entity instanceof EntityLivingBase;
+      return this.getEsp().getTwoDHealthEnabled().getValue() && entity instanceof EntityLivingBase;
    }
 
    private int getHealthColor(EntityLivingBase entity) {

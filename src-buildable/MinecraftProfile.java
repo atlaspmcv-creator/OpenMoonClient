@@ -8,7 +8,7 @@ public class MinecraftProfile {
    private String name;
 
    @Generated
-   public String bG() {
+   public String getId() {
       return this.id;
    }
 

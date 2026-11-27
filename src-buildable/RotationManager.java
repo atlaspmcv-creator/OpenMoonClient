@@ -40,9 +40,9 @@ public class RotationManager {
 
    public void updateRotation(EntityLivingBase entity) {
       if (entity == null) {
-         if (this.killAura.eF().getValue() && this.targetRotation != null && this.lastRotation != null) {
+         if (this.killAura.getPreventBackSnap().getValue() && this.targetRotation != null && this.lastRotation != null) {
             org.lwjgl.util.vector.k k = new org.lwjgl.util.vector.k(
-               this.stepAngle(this.lastRotation.x, minecraft.thePlayer.rotationYaw, this.killAura.eC().getValue()), this.stepAngle(this.lastRotation.y, minecraft.thePlayer.rotationPitch, this.killAura.eC().getValue())
+               this.stepAngle(this.lastRotation.x, minecraft.thePlayer.rotationYaw, this.killAura.getRotationSpeed().getValue()), this.stepAngle(this.lastRotation.y, minecraft.thePlayer.rotationPitch, this.killAura.getRotationSpeed().getValue())
             );
             if (this.aiming) {
                if (k.aBz() == minecraft.thePlayer.rotationYaw && minecraft.thePlayer.rotationPitch == minecraft.thePlayer.rotationPitch) {
@@ -59,7 +59,7 @@ public class RotationManager {
             this.targetRotation = new org.lwjgl.util.vector.k(minecraft.thePlayer.rotationYaw, minecraft.thePlayer.rotationPitch);
          }
       } else {
-         if (this.killAura.eD().getValue()) {
+         if (this.killAura.getOnlyRotateWhenNeeded().getValue()) {
             MovingObjectPosition movingObjectPosition = RayTraceUtils.rayTraceFromEyes(this.targetRotation.aBz(), this.targetRotation.aBA(), 6.0F, 1.0F);
             if (movingObjectPosition != null && movingObjectPosition.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && movingObjectPosition.entityHit == entity) {
                this.lastRotation = new org.lwjgl.util.vector.k(this.targetRotation.x, this.targetRotation.y);
@@ -67,7 +67,7 @@ public class RotationManager {
             }
          }
 
-         if (this.killAura.eE().getValue()) {
+         if (this.killAura.getDontRotateInHitbox().getValue()) {
             Vec3 vec = minecraft.thePlayer.getPositionEyes(1.0F);
             AxisAlignedBB box = entity.getEntityBoundingBox();
             if (box.isVecInside(vec)) {
@@ -105,7 +105,7 @@ public class RotationManager {
    }
 
    private org.lwjgl.util.vector.k calculateRotation(Vector3f vector3f, Vector3f vector3f2) {
-      MultiSelectSetting multiSelectSetting = this.killAura.eG();
+      MultiSelectSetting multiSelectSetting = this.killAura.getRandomizationTypes();
       if (multiSelectSetting.isSelected(KillAura.RandomizationType.ATTACK_POINT)) {
          vector3f2 = vector3f2.add(new Vector3f((float)MathUtil.randomDouble(-0.1, 0.1), (float)MathUtil.randomDouble(-0.25, 0.25), (float)MathUtil.randomDouble(-0.1, 0.1)));
       }
@@ -114,16 +114,16 @@ public class RotationManager {
       float floatValue = MathHelper.sqrt_float(vector3f3.x() * vector3f3.x() + vector3f3.z() * vector3f3.z());
       float floatValue2 = MathHelper.O(vector3f3.z(), vector3f3.x()) * radToDeg - 90.0F;
       float floatValue3 = -MathHelper.O(vector3f3.y(), floatValue) * radToDeg;
-      floatValue2 = this.stepAngle(this.lastRotation.x, floatValue2, this.killAura.eC().getValue());
-      floatValue3 = this.stepAngle(this.lastRotation.y, floatValue3, this.killAura.eC().getValue());
+      floatValue2 = this.stepAngle(this.lastRotation.x, floatValue2, this.killAura.getRotationSpeed().getValue());
+      floatValue3 = this.stepAngle(this.lastRotation.y, floatValue3, this.killAura.getRotationSpeed().getValue());
       if (multiSelectSetting.isSelected(KillAura.RandomizationType.NORMAL)) {
-         FloatSetting floatSetting = this.killAura.eI();
+         FloatSetting floatSetting = this.killAura.getRandomizationAmount();
          floatValue2 += MathUtil.randomFloat(-floatSetting.getValue(), floatSetting.getValue());
          floatValue3 += MathUtil.randomFloat(-floatSetting.getValue(), floatSetting.getValue());
       }
 
       if (multiSelectSetting.isSelected(KillAura.RandomizationType.CIRCULAR)) {
-         this.circleIndex = (int)(this.circleIndex + 36.0F * this.killAura.eH().getValue());
+         this.circleIndex = (int)(this.circleIndex + 36.0F * this.killAura.getCircularSpeed().getValue());
          int value = this.circleIndex % 360;
          if (this.circleIndex > 2147483287) {
             this.circleIndex = 0;

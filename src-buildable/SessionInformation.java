@@ -24,12 +24,12 @@ import org.lwjgl.input.e;
 import org.lwjgl.opengl.g;
 
 public class SessionInformation extends Module {
-   private static final ProfilerSection nq = Profiler.av("Session information");
-   private final Map<String, SessionMessageTemplates> nr = new HashMap<>();
+   private static final ProfilerSection profilerSection = Profiler.gpuSection("Session information");
+   private final Map<String, SessionMessageTemplates> messageTemplates = new HashMap<>();
    private final ModularListSetting servers = ModularListSetting.builder("servers")
       .defaultValue("Detection types", "hypixel.net")
       .tooltip("Make sure this equals the server you are on!")
-      .d(text -> this.iN())
+      .onChange(text -> this.getSessionDirectory())
       .build();
    private final BooleanSetting autoDetectServer = BooleanSetting.builder("auto-detect-server").defaultValue("Auto detect server", true).build();
    private final FloatSetting renderScale = FloatSetting.builder("render-scale").range("Render scale", 1.0F, 0.25F, 4.0F, 0.1F).build();
@@ -41,14 +41,14 @@ public class SessionInformation extends Module {
       .displayName("Open server directory")
       .onChange(
          (voidValue, voidValue2) -> {
-            File file = this.iN();
+            File file = this.getSessionDirectory();
 
             try {
                FileDialogUtils.openFile(file);
             } catch (IOException iOException) {
                MoonClient.getInstance()
                   .getNotifications()
-                  .a(Notification.rK().ar("Session Information").as("Failed to open session information directory").a(NotificationType.ERROR).j(2000L).rT());
+                  .add(Notification.builder().title("Session Information").message("Failed to open session information directory").type(NotificationType.ERROR).duration(2000L).build());
             }
          }
       )
@@ -57,125 +57,125 @@ public class SessionInformation extends Module {
       .displayName("Reload detections")
       .onChange(
          (voidValue, voidValue2) -> {
-            this.nr.forEach((text, var1xx) -> var1xx.reload());
+            this.messageTemplates.forEach((text, var1xx) -> var1xx.reload());
             MoonClient.getInstance()
                .getNotifications()
-               .a(Notification.rK().ar("Session Information").as("Reloaded all detection entries").a(NotificationType.SUCCESS).j(2000L).rT());
+               .add(Notification.builder().title("Session Information").message("Reloaded all detection entries").type(NotificationType.SUCCESS).duration(2000L).build());
          }
       )
       .build();
    private final FloatSetting x = FloatSetting.builder("ClientboundLocationPacket").range("X", 0.0F, 0.0F, 100000.0F, 1.0F).visibility(() -> false).build();
    private final FloatSetting y = FloatSetting.builder("ClientboundPitEventsPacket").range("Y", 0.0F, 0.0F, 100000.0F, 1.0F).visibility(() -> false).build();
-   private final ExecutorService nD = Executors.newSingleThreadExecutor();
-   private final Map<ServerData, ServerIcon> nE = new HashMap<>();
-   private RenderTask nF;
-   private RenderTask nG;
-   private RenderTask nH;
-   private RenderTask nI;
-   private RenderTask nJ;
-   private final FrameLimiter nK = new FrameLimiter();
-   private static final float nL = 7.75F;
-   private static final float nM = 6.25F;
-   private static final float nN = 6.0F;
-   private ClickGUI nO;
-   private EffectsManager nP;
+   private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
+   private final Map<ServerData, ServerIcon> serverIcons = new HashMap<>();
+   private RenderTask backgroundTask;
+   private RenderTask textTask;
+   private RenderTask iconGlyphTask;
+   private RenderTask iconTextureTask;
+   private RenderTask glowTask;
+   private final FrameLimiter frameLimiter = new FrameLimiter();
+   private static final float titleFontSize = 7.75F;
+   private static final float textFontSize = 6.25F;
+   private static final float horizontalPadding = 6.0F;
+   private ClickGUI clickGui;
+   private EffectsManager effectsManager;
    private HUD moduleHud;
-   private float nQ;
-   private float nR;
+   private float dragOffsetX;
+   private float dragOffsetY;
    private boolean dragging;
    private int kills;
    private int deaths;
-   private int nS;
-   private int nT;
-   private long nU;
+   private int sessionKills;
+   private int sessionDeaths;
+   private long lastUpdateTime;
    private long playTime;
-   private long nV;
-   private String nW = "0s";
-   private boolean nX = true;
+   private long sessionPlayTime;
+   private String playTimeText = "0s";
+   private boolean needsRebuild = true;
    private float width;
    private float height;
-   private final List<WrappedSessionMeta> nY = List.of(
+   private final List<WrappedSessionMeta> sessionMetas = List.of(
       WrappedSessionMeta.builder().icon("\uf889").message(() -> this.kills + " kills").x(2.0F).build(),
       WrappedSessionMeta.builder().icon("\uf89a").message(() -> this.deaths + " deaths").x(2.0F).build(),
-      WrappedSessionMeta.builder().icon("\ue8b5").message(() -> this.nW).x(2.0F).build()
+      WrappedSessionMeta.builder().icon("\ue8b5").message(() -> this.playTimeText).x(2.0F).build()
    );
 
    public SessionInformation(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
-      this.iN();
+      this.getSessionDirectory();
       Thread thread = new Thread(() -> {
          while (true) {
-            this.nK.C(g.awX().aTa());
-            this.nX = true;
+            this.frameLimiter.C(g.awX().aTa());
+            this.needsRebuild = true;
          }
       }, "Moon Notification Ticker");
       thread.start();
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void a(HudRenderEvent hudRenderEvent) {
-      try (RenderProfiler$Scope renderProfiler$Scope = nq.sr()) {
+   public void onHudRender(HudRenderEvent hudRenderEvent) {
+      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.scope()) {
          String text = "Singleplayer";
          boolean flag = true;
          ResourceLocation location = null;
-         if (mc.getCurrentServerData() != null) {
-            ServerIcon serverIcon = this.nE.computeIfAbsent(mc.getCurrentServerData(), ServerIcon::new);
+         if (minecraft.getCurrentServerData() != null) {
+            ServerIcon serverIcon = this.serverIcons.computeIfAbsent(minecraft.getCurrentServerData(), ServerIcon::new);
             if (serverIcon.isValid()) {
                location = serverIcon.getLocation();
                flag = false;
             }
 
-            text = mc.getCurrentServerData().serverIP;
+            text = minecraft.getCurrentServerData().serverIP;
          }
 
          if (flag) {
             location = ServerListEntryNormal.aiS;
          }
 
-         Tuple tuple = this.iP();
+         Tuple tuple = this.getMousePosition();
          int value = (Integer)tuple.getFirst();
          int value2 = (Integer)tuple.getSecond();
-         boolean flag2 = this.a(
+         boolean flag2 = this.isHovered(
             value, value2, this.x.getValue(), this.y.getValue(), this.width * this.renderScale.getValue(), this.height * this.renderScale.getValue()
          );
          if (!e.kU(0)) {
             this.dragging = false;
          }
 
-         if ((flag2 || this.dragging) && e.kU(0) && mc.currentScreen instanceof GuiChat) {
+         if ((flag2 || this.dragging) && e.kU(0) && minecraft.currentScreen instanceof GuiChat) {
             if (!this.dragging) {
-               this.nQ = this.x.getValue() - value;
-               this.nR = this.y.getValue() - value2;
+               this.dragOffsetX = this.x.getValue() - value;
+               this.dragOffsetY = this.y.getValue() - value2;
                this.dragging = true;
             }
 
-            this.x.setValue(value + this.nQ);
-            this.y.setValue(value2 + this.nR);
-            this.nP.pv().y(true);
-            this.nP.pw().pJ();
-            this.nX = true;
+            this.x.setValue(value + this.dragOffsetX);
+            this.y.setValue(value2 + this.dragOffsetY);
+            this.effectsManager.getBlurRenderer().y(true);
+            this.effectsManager.getShadowRenderer().invalidate();
+            this.needsRebuild = true;
          }
 
-         if (this.nF != null && this.nG != null && this.nH != null && this.nI != null) {
-            RenderTransform.e(this.renderScale.getValue(), this.renderScale.getValue(), 1.0F);
+         if (this.backgroundTask != null && this.textTask != null && this.iconGlyphTask != null && this.iconTextureTask != null) {
+            RenderTransform.setScale(this.renderScale.getValue(), this.renderScale.getValue(), 1.0F);
             GlStateManager.RH();
-            this.nF.render();
-            this.nG.render();
-            this.nH.render();
-            mc.getTextureManager().f(location);
-            this.nI.render();
+            this.backgroundTask.render();
+            this.textTask.render();
+            this.iconGlyphTask.render();
+            minecraft.getTextureManager().f(location);
+            this.iconTextureTask.render();
             GlStateManager.bindTexture(0);
-            RenderTransform.sI();
+            RenderTransform.resetScale();
          }
 
-         if (this.nX) {
-            MsdfFont msdfFont = (MsdfFont)MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_SYMBOLS_OUTLINED_REGULAR);
-            if (this.nO == null) {
-               this.nO = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
+         if (this.needsRebuild) {
+            MsdfFont msdfFont = (MsdfFont)MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_SYMBOLS_OUTLINED_REGULAR);
+            if (this.clickGui == null) {
+               this.clickGui = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
             }
 
-            if (this.nP == null) {
-               this.nP = MoonClient.getInstance().getEffectsManager();
+            if (this.effectsManager == null) {
+               this.effectsManager = MoonClient.getInstance().getEffectsManager();
             }
 
             float floatValue = this.renderScale.getValue();
@@ -184,43 +184,43 @@ public class SessionInformation extends Module {
             float floatValue4 = floatValue2 + 6.0F;
             float floatValue5 = floatValue3 + 6.0F;
             float floatValue6 = 16.566668F;
-            float floatValue7 = NotificationRenderer.AM.a("§lSession Information", 7.75F);
+            float floatValue7 = NotificationRenderer.AM.getStringWidth("§lSession Information", 7.75F);
             this.width = floatValue7 + 12.0F + 4.0F + floatValue6;
             this.height = floatValue6 * 4.0F + 12.0F + 6.0F;
-            if (this.nF != null) {
-               this.nF.tg().rV();
+            if (this.backgroundTask != null) {
+               this.backgroundTask.getState().release();
             }
 
-            if (this.nG != null) {
-               this.nG.tg().rV();
+            if (this.textTask != null) {
+               this.textTask.getState().release();
             }
 
-            if (this.nH != null) {
-               this.nH.tg().rV();
+            if (this.iconGlyphTask != null) {
+               this.iconGlyphTask.getState().release();
             }
 
-            if (this.nI != null) {
-               this.nI.tg().rV();
+            if (this.iconTextureTask != null) {
+               this.iconTextureTask.getState().release();
             }
 
-            if (this.nJ != null) {
-               this.nJ.tg().rV();
+            if (this.glowTask != null) {
+               this.glowTask.getState().release();
             }
 
-            this.nF = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tj().tl().tm();
-            this.nJ = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tj().tl().tm();
-            this.nH = RenderTask.tf().b(ShaderType.MSDF).b(msdfFont).tj().tl().tm();
-            this.nG = RenderTask.tf().b(ShaderType.MSDF).tj().tl().b(NotificationRenderer.AM).tm();
-            this.nI = RenderTask.tf().b(ShaderType.TEXTURE_ROUND).tj().tl().tm();
+            this.backgroundTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.glowTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.iconGlyphTask = RenderTask.builder().shader(ShaderType.MSDF).font(msdfFont).vertexBuffer().pipelineOption().build();
+            this.textTask = RenderTask.builder().shader(ShaderType.MSDF).vertexBuffer().pipelineOption().font(NotificationRenderer.AM).build();
+            this.iconTextureTask = RenderTask.builder().shader(ShaderType.TEXTURE_ROUND).vertexBuffer().pipelineOption().build();
             byte byteValue = -1;
-            this.nF
-               .a(
-                  RoundedRect.a(floatValue2, floatValue3, this.width, this.height, 8.0F, new Color(java.awt.Color.BLACK.getRGB()).cs(this.nP.pr() ? 0.275F : 0.4F).getRGB())
+            this.backgroundTask
+               .addDrawCommand(
+                  RoundedRect.of(floatValue2, floatValue3, this.width, this.height, 8.0F, new Color(java.awt.Color.BLACK.getRGB()).withAlphaFloat(this.effectsManager.isBlurEnabled() ? 0.275F : 0.4F).getRGB())
                );
-            this.nJ.a(RoundedRect.a(floatValue2 - 0.45F, floatValue3 - 0.45F, this.width + 0.9F, this.height + 0.9F, 8.5F, java.awt.Color.BLACK.getRGB()));
+            this.glowTask.addDrawCommand(RoundedRect.of(floatValue2 - 0.45F, floatValue3 - 0.45F, this.width + 0.9F, this.height + 0.9F, 8.5F, java.awt.Color.BLACK.getRGB()));
             NotificationRenderer.AM
-               .a(
-                  this.nG,
+               .renderText(
+                  this.textTask,
                   "Session Information",
                   7.75F,
                   floatValue2 + 6.0F + floatValue6 + 4.0F,
@@ -230,47 +230,47 @@ public class SessionInformation extends Module {
                   false,
                   0.0F
                );
-            this.nI.a(RoundedTextureRect.create(floatValue4, floatValue5, floatValue4 + floatValue6, floatValue5 + floatValue6, 0.0F, 0.0F, 1.0F, 1.0F, 4.5F, -1));
+            this.iconTextureTask.addDrawCommand(RoundedTextureRect.create(floatValue4, floatValue5, floatValue4 + floatValue6, floatValue5 + floatValue6, 0.0F, 0.0F, 1.0F, 1.0F, 4.5F, -1));
             float floatValue8 = floatValue5 + floatValue6 + 2.0F;
 
-            for (WrappedSessionMeta wrappedSessionMeta : this.nY) {
+            for (WrappedSessionMeta wrappedSessionMeta : this.sessionMetas) {
                String text2 = wrappedSessionMeta.getMessage().get();
                String text3 = wrappedSessionMeta.icon();
                float floatValue9 = wrappedSessionMeta.getOffset();
-               Glyph glyph = msdfFont.wT().xn().b(text3.charAt(0));
-               float floatValue10 = glyph.wO() * 9.0F;
+               Glyph glyph = msdfFont.getProvider().getGlyphProvider().getGlyph(text3.charAt(0));
+               float floatValue10 = glyph.getAdvance() * 9.0F;
                float floatValue11 = glyph.height() * 9.0F;
-               NotificationRenderer.AM.c(this.nG, text2, 6.25F, floatValue2 + 6.0F + floatValue6 + 4.0F, floatValue8 + 5.5F, byteValue);
-               msdfFont.c(this.nH, text3, 9.0F, floatValue2 + 6.0F + floatValue6 / 2.0F - floatValue10 / 2.0F, floatValue8 + floatValue6 / 2.0F - floatValue11 / 4.0F - floatValue9, -2236963);
-               this.nF.a(RoundedRect.a(floatValue2 + 6.0F, floatValue8, floatValue6, floatValue6, 4.5F, 1073741824));
+               NotificationRenderer.AM.drawText(this.textTask, text2, 6.25F, floatValue2 + 6.0F + floatValue6 + 4.0F, floatValue8 + 5.5F, byteValue);
+               msdfFont.drawText(this.iconGlyphTask, text3, 9.0F, floatValue2 + 6.0F + floatValue6 / 2.0F - floatValue10 / 2.0F, floatValue8 + floatValue6 / 2.0F - floatValue11 / 4.0F - floatValue9, -2236963);
+               this.backgroundTask.addDrawCommand(RoundedRect.of(floatValue2 + 6.0F, floatValue8, floatValue6, floatValue6, 4.5F, 1073741824));
                floatValue8 += floatValue6 + 2.0F;
             }
 
-            this.nX = false;
+            this.needsRebuild = false;
          }
       }
    }
 
    @Subscribe(priority = Priority.LOWEST)
    public void onEffectRender(EffectRenderEvent effectRenderEvent) {
-      if (this.nJ != null) {
-         RenderTransform.e(this.renderScale.getValue(), this.renderScale.getValue(), 1.0F);
-         this.nJ.render();
-         RenderTransform.sI();
+      if (this.glowTask != null) {
+         RenderTransform.setScale(this.renderScale.getValue(), this.renderScale.getValue(), 1.0F);
+         this.glowTask.render();
+         RenderTransform.resetScale();
       }
    }
 
    @Subscribe
-   public void a(ServerJoinEvent serverJoinEvent) {
+   public void onServerJoin(ServerJoinEvent serverJoinEvent) {
       this.kills = 0;
       this.deaths = 0;
-      this.nV = 0L;
+      this.sessionPlayTime = 0L;
       this.playTime = 0L;
    }
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      ServerData serverData = mc.getCurrentServerData();
+      ServerData serverData = minecraft.getCurrentServerData();
       if (this.autoDetectServer.getValue()) {
          for (String text : this.servers.getAvailableValues()) {
             if (serverData != null && serverData.serverIP.contains(text)) {
@@ -280,37 +280,37 @@ public class SessionInformation extends Module {
          }
       }
 
-      if (System.currentTimeMillis() - this.nU >= 1000L && mc.thePlayer != null) {
-         this.nV += 1000L;
+      if (System.currentTimeMillis() - this.lastUpdateTime >= 1000L && minecraft.thePlayer != null) {
+         this.sessionPlayTime += 1000L;
          Account account = MoonClient.getInstance().getAccount();
          if (account != null && serverData != null) {
-            AccountData accountData = account.aP();
-            Map<String, AccountSessionData> map = accountData.aS();
+            AccountData accountData = account.getData();
+            Map<String, AccountSessionData> map = accountData.getSessions();
             AccountSessionData accountSessionData = map.computeIfAbsent(serverData.serverIP, text2 -> new AccountSessionData());
-            this.kills = accountSessionData.aT();
-            this.deaths = accountSessionData.aU();
-            this.playTime = accountSessionData.aV();
+            this.kills = accountSessionData.getKills();
+            this.deaths = accountSessionData.getDeaths();
+            this.playTime = accountSessionData.getPlayTime();
             String text3 = this.servers.getValue();
             if (serverData.serverIP.contains(text3)) {
-               this.kills = this.kills + this.nS;
-               this.deaths = this.deaths + this.nT;
-               this.playTime = this.playTime + this.nV;
+               this.kills = this.kills + this.sessionKills;
+               this.deaths = this.deaths + this.sessionDeaths;
+               this.playTime = this.playTime + this.sessionPlayTime;
             }
 
-            accountSessionData.e(this.kills);
-            accountSessionData.f(this.deaths);
-            accountSessionData.b(this.playTime);
-            this.nS = 0;
-            this.nT = 0;
-            this.nV = 0L;
-            this.nD.submit(() -> MoonClient.getInstance().getAccountStorage().a(MoonClient.getInstance().getAccountList().aR()));
+            accountSessionData.setKills(this.kills);
+            accountSessionData.setDeaths(this.deaths);
+            accountSessionData.setPlayTime(this.playTime);
+            this.sessionKills = 0;
+            this.sessionDeaths = 0;
+            this.sessionPlayTime = 0L;
+            this.ioExecutor.submit(() -> MoonClient.getInstance().getAccountStorage().save(MoonClient.getInstance().getAccountList().getAccounts()));
          } else if (serverData != null) {
-            this.kills = this.kills + this.nS;
-            this.deaths = this.deaths + this.nT;
-            this.playTime = this.playTime + this.nV;
-            this.nS = 0;
-            this.nT = 0;
-            this.nV = 0L;
+            this.kills = this.kills + this.sessionKills;
+            this.deaths = this.deaths + this.sessionDeaths;
+            this.playTime = this.playTime + this.sessionPlayTime;
+            this.sessionKills = 0;
+            this.sessionDeaths = 0;
+            this.sessionPlayTime = 0L;
          }
 
          LocalDateTime localDateTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(this.playTime), ZoneId.systemDefault());
@@ -350,36 +350,36 @@ public class SessionInformation extends Module {
             text4 = "0s";
          }
 
-         this.nW = text4;
-         this.nU = System.currentTimeMillis();
+         this.playTimeText = text4;
+         this.lastUpdateTime = System.currentTimeMillis();
       }
    }
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
       if (packetEvent.getPacket() instanceof S02PacketChat s02PacketChat && (s02PacketChat.getType() == 0 || s02PacketChat.getType() == 1)) {
-         this.ai(s02PacketChat.getChatComponent().azV());
+         this.processChatMessage(s02PacketChat.getChatComponent().azV());
       }
    }
 
-   private void ai(String text) {
+   private void processChatMessage(String text) {
       String text2 = this.servers.getValue();
-      SessionMessageTemplates sessionMessageTemplates = this.nr.get(text2);
-      if (sessionMessageTemplates != null && mc.thePlayer != null) {
-         String text3 = mc.thePlayer.getName();
+      SessionMessageTemplates sessionMessageTemplates = this.messageTemplates.get(text2);
+      if (sessionMessageTemplates != null && minecraft.thePlayer != null) {
+         String text3 = minecraft.thePlayer.getName();
          boolean flag = sessionMessageTemplates.getKillTemplates().stream().filter(text4 -> !text4.isEmpty()).map(text5 -> text5.replaceAll("%p", text3)).anyMatch(text::contains);
          boolean flag2 = sessionMessageTemplates.getDeathTemplates().stream().filter(text6 -> !text6.isEmpty()).map(text7 -> text7.replaceAll("%p", text3)).anyMatch(text::contains);
          if (flag) {
-            this.nS++;
+            this.sessionKills++;
          }
 
          if (flag2) {
-            this.nT++;
+            this.sessionDeaths++;
          }
       }
    }
 
-   private File iN() {
+   private File getSessionDirectory() {
       File file = MoonClient.getInstance().getDataFolder();
       File file2 = new File(file, "session");
       if (!file2.exists()) {
@@ -423,13 +423,13 @@ public class SessionInformation extends Module {
             } catch (IOException iOException) {
                MoonClient.getInstance()
                   .getNotifications()
-                  .a(
-                     Notification.rK()
-                        .ar("Session Information")
-                        .as("Failed to create kills and deaths templates for " + text)
-                        .a(NotificationType.ERROR)
-                        .j(2000L)
-                        .rT()
+                  .add(
+                     Notification.builder()
+                        .title("Session Information")
+                        .message("Failed to create kills and deaths templates for " + text)
+                        .type(NotificationType.ERROR)
+                        .duration(2000L)
+                        .build()
                   );
             }
          } else {
@@ -444,18 +444,18 @@ public class SessionInformation extends Module {
             } catch (IOException iOException2) {
                MoonClient.getInstance()
                   .getNotifications()
-                  .a(
-                     Notification.rK()
-                        .ar("Session Information")
-                        .as("Failed to create kills and deaths templates for " + text)
-                        .a(NotificationType.ERROR)
-                        .j(2000L)
-                        .rT()
+                  .add(
+                     Notification.builder()
+                        .title("Session Information")
+                        .message("Failed to create kills and deaths templates for " + text)
+                        .type(NotificationType.ERROR)
+                        .duration(2000L)
+                        .build()
                   );
             }
          }
 
-         SessionMessageTemplates sessionMessageTemplates = this.nr.computeIfAbsent(text, text2 -> new SessionMessageTemplates());
+         SessionMessageTemplates sessionMessageTemplates = this.messageTemplates.computeIfAbsent(text, text2 -> new SessionMessageTemplates());
          sessionMessageTemplates.loadKillTemplates(file4);
          sessionMessageTemplates.loadDeathTemplates(file5);
       }
@@ -463,23 +463,23 @@ public class SessionInformation extends Module {
       return file2;
    }
 
-   private boolean a(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   private boolean isHovered(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       return value >= floatValue && value <= floatValue + floatValue3 && value2 >= floatValue2 && value2 <= floatValue2 + floatValue4;
    }
 
    private int color() {
-      this.iO();
-      return this.syncWithModuleList.getValue() ? this.a(0.0F, this.moduleHud, HUD.ColorMode.SYNC, HudColors.qV(), HudColors.qW()) : this.color.getValue();
+      this.ensureModules();
+      return this.syncWithModuleList.getValue() ? this.getHudColor(0.0F, this.moduleHud, HUD.ColorMode.SYNC, HudColors.getPrimaryColor(), HudColors.getSecondaryColor()) : this.color.getValue();
    }
 
-   private void iO() {
-      if (this.moduleHud == null || this.nP == null) {
+   private void ensureModules() {
+      if (this.moduleHud == null || this.effectsManager == null) {
          this.moduleHud = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
-         this.nP = MoonClient.getInstance().getEffectsManager();
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
    }
 
-   private Tuple<Integer, Integer> iP() {
+   private Tuple<Integer, Integer> getMousePosition() {
       int value = e.aoW();
       int value2 = g.Ee() - e.aoX();
       float floatValue = ScaledResolutionManager.getScaledResolution().getScaleFactor();
@@ -488,16 +488,16 @@ public class SessionInformation extends Module {
       return new Tuple<>(value, value2);
    }
 
-   private int a(float floatValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
-      return this.a(floatValue, 4500.0, hUD, colorMode, value, value2);
+   private int getHudColor(float floatValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
+      return this.getAnimatedHudColor(floatValue, 4500.0, hUD, colorMode, value, value2);
    }
 
-   private int a(float floatValue, double doubleValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
+   private int getAnimatedHudColor(float floatValue, double doubleValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
       int value3 = colorMode.ordinal();
       if (colorMode == HUD.ColorMode.SYNC) {
-         value = HudColors.qV();
-         value2 = HudColors.qW();
-         value3 = HudColors.qX().ordinal() + 1;
+         value = HudColors.getPrimaryColor();
+         value2 = HudColors.getSecondaryColor();
+         value3 = HudColors.getTextColorMode().ordinal() + 1;
       }
 
       int value4 = -1;

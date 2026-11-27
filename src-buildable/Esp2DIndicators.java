@@ -7,7 +7,7 @@ public class Esp2DIndicators extends Esp2DElement {
    private final List<TargetFilter> filters = List.of(new TargetFilter() {
       @Override
       public boolean matches(Entity entity) {
-         return entity instanceof EntityPlayer player && player.isBlocking() && Esp2DIndicators.this.getEsp().lO().isSelected(ESP.IndicatorType.BLOCK);
+         return entity instanceof EntityPlayer player && player.isBlocking() && Esp2DIndicators.this.getEsp().getTwoDIndicatorTypes().isSelected(ESP.IndicatorType.BLOCK);
       }
 
       @Override
@@ -17,7 +17,7 @@ public class Esp2DIndicators extends Esp2DElement {
    }, new TargetFilter() {
       @Override
       public boolean matches(Entity entity) {
-         return entity instanceof EntityPlayer player && player.isSneaking() && Esp2DIndicators.this.getEsp().lO().isSelected(ESP.IndicatorType.SNEAK);
+         return entity instanceof EntityPlayer player && player.isSneaking() && Esp2DIndicators.this.getEsp().getTwoDIndicatorTypes().isSelected(ESP.IndicatorType.SNEAK);
       }
 
       @Override
@@ -27,7 +27,7 @@ public class Esp2DIndicators extends Esp2DElement {
    }, new TargetFilter() {
       @Override
       public boolean matches(Entity entity) {
-         return entity instanceof EntityPlayer player && player.getHealth() / player.getMaxHealth() < 0.25 && Esp2DIndicators.this.getEsp().lO().isSelected(ESP.IndicatorType.LOW_HP);
+         return entity instanceof EntityPlayer player && player.getHealth() / player.getMaxHealth() < 0.25 && Esp2DIndicators.this.getEsp().getTwoDIndicatorTypes().isSelected(ESP.IndicatorType.LOW_HP);
       }
 
       @Override
@@ -65,6 +65,6 @@ public class Esp2DIndicators extends Esp2DElement {
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lN().getValue();
+      return this.getEsp().getTwoDIndicatorEnabled().getValue();
    }
 }

@@ -90,7 +90,7 @@ public class BitmapFontRenderer extends AbstractFont {
                   float floatValue8 = glyphMetrics.getY() / 128.0F;
                   float floatValue9 = (glyphMetrics.getX() + glyphMetrics.getWidth()) / 128.0F;
                   float floatValue10 = (glyphMetrics.getY() + glyphMetrics.getHeight()) / 128.0F;
-                  task.a(TintedTextureRect.create(floatValue4, floatValue2, floatValue5, floatValue6, floatValue7, floatValue8, floatValue9, floatValue10, value));
+                  task.addDrawCommand(TintedTextureRect.create(floatValue4, floatValue2, floatValue5, floatValue6, floatValue7, floatValue8, floatValue9, floatValue10, value));
                   floatValue4 += glyphMetrics.getWidth() + 1;
                }
             }

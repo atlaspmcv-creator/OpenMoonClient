@@ -11,16 +11,16 @@ import org.lwjgl.input.d;
 import org.lwjgl.input.e;
 
 public class ClickGuiScreen extends GuiScreen {
-   private static final ProfilerSection Qq = Profiler.av("ClickGUI");
-   private static final float Qr = 4.0F;
-   private final ShadowRenderer Qs = new ShadowRenderer(4.0F);
-   private final ShadowRenderer Qt = new ShadowRenderer(4.0F);
-   private static final long Qu = 150L;
-   private static final long Qv = 320L;
-   private Animation Qw = new Animation(320L, Easing.LINEAR);
-   private boolean Qx = true;
-   private final ClickGuiBlur Qy = new ClickGuiBlur();
-   private final GameGrayscale Qz = new GameGrayscale();
+   private static final ProfilerSection profilerSection = Profiler.gpuSection("ClickGUI");
+   private static final float shadowRadius = 4.0F;
+   private final ShadowRenderer shadowRenderer = new ShadowRenderer(4.0F);
+   private final ShadowRenderer effectShadowRenderer = new ShadowRenderer(4.0F);
+   private static final long shortAnimationDuration = 150L;
+   private static final long longAnimationDuration = 320L;
+   private Animation openAnimation = new Animation(320L, Easing.LINEAR);
+   private boolean blurAnimation = true;
+   private final ClickGuiBlur clickGuiBlur = new ClickGuiBlur();
+   private final GameGrayscale gameGrayscale = new GameGrayscale();
    private final GameBlur QA = new GameBlur();
    private static final float QB = 0.15F;
    private static final float QC = 5.0F;
@@ -46,60 +46,60 @@ public class ClickGuiScreen extends GuiScreen {
    private int QW;
    private int QX;
    private ClickGUI QY;
-   private EffectsManager bg;
+   private EffectsManager effectsManager;
    private final ClickGuiLayer QZ = new ClickGuiLayer();
-   private boolean Ra;
-   private boolean Rb;
-   private boolean Rc;
-   private TooltipRequest Rd;
-   private Overlay Re;
-   private boolean Rf;
-   private String Rg = "";
-   private String Rh = "";
-   private String Ri = "";
-   private float Rj;
-   private float Rk;
-   private PageManager Rl;
-   private SearchResult Rm;
-   private long Rn;
-   private boolean Ro;
-   private long Rp = -1L;
+   private boolean closing;
+   private boolean renderingEffects;
+   private boolean initialized;
+   private TooltipRequest tooltipRequest;
+   private Overlay overlay;
+   private boolean typing;
+   private String searchInput = "";
+   private String moduleSearchText = "";
+   private String pageSearchText = "";
+   private float lastSearchBarX;
+   private float lastSearchBarY;
+   private PageManager pageManager;
+   private SearchResult searchResult;
+   private long settingsButtonHoverStart;
+   private boolean middleMouseDown;
+   private long lastEffectsUpdate = -1L;
 
-   public void be() {
+   public void initGui() {
       if (this.QY == null) {
          this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
       }
 
-      if (this.Rc) {
+      if (this.initialized) {
          super.initGui();
       } else {
-         this.Rc = true;
-         this.Rp = -1L;
-         ClickGuiState.RF = this.QY.kg().getValue();
-         this.QZ.pt();
-         this.Ra = false;
-         this.Qx = this.QY.kN().getValue() == ClickGUI.ModernAnimation.BLUR;
-         this.Qw = new Animation(this.Qx ? 320L : 150L, Easing.LINEAR);
-         this.Qw.cw(0.0F);
+         this.initialized = true;
+         this.lastEffectsUpdate = -1L;
+         ClickGuiState.RF = this.QY.getScale().getValue();
+         this.QZ.invalidate();
+         this.closing = false;
+         this.blurAnimation = this.QY.getModernAnimation().getValue() == ClickGUI.ModernAnimation.BLUR;
+         this.openAnimation = new Animation(this.blurAnimation ? 320L : 150L, Easing.LINEAR);
+         this.openAnimation.setValue(0.0F);
 
          for (GuiComponent guiComponent : this.QN) {
-            guiComponent.as(true);
+            guiComponent.setInitialized(true);
          }
 
-         this.Rf = false;
-         if (this.Rl != null) {
-            this.Rl.si();
+         this.typing = false;
+         if (this.pageManager != null) {
+            this.pageManager.reset();
          }
 
-         this.Ri = "";
-         this.bO("");
+         this.pageSearchText = "";
+         this.setSearchText("");
          super.initGui();
       }
    }
 
    public void init() {
-      this.Qs.b(booleanValue -> this.zU());
-      this.Qt.b(booleanValue2 -> this.d(new EffectRenderEvent(true)));
+      this.shadowRenderer.callback(booleanValue -> this.renderShadows());
+      this.effectShadowRenderer.callback(booleanValue2 -> this.onEffectRender(new EffectRenderEvent(true)));
       float floatValue = 5.0F;
       float floatValue2 = 33.0F;
 
@@ -114,99 +114,99 @@ public class ClickGuiScreen extends GuiScreen {
          }
       }
 
-      this.Rl = new PageManager(this.QN);
+      this.pageManager = new PageManager(this.QN);
    }
 
-   private void zU() {
+   private void renderShadows() {
       if (this.QY == null) {
          this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
       }
 
-      this.An();
+      this.applyTransform();
 
-      for (GuiComponent guiComponent : this.Ac()) {
-         this.a(guiComponent, () -> guiComponent.t(this.QW, this.QX));
+      for (GuiComponent guiComponent : this.getVisibleComponents()) {
+         this.runWithExpansion(guiComponent, () -> guiComponent.render(this.QW, this.QX));
       }
 
-      this.Aq();
+      this.resetTransform();
    }
 
-   public void zV() {
+   public void resetLayout() {
       this.QO.clear();
       this.QO.addAll(this.QN);
 
       for (GuiComponent guiComponent : this.QN) {
-         guiComponent.at(false);
+         guiComponent.setMoved(false);
       }
 
-      if (this.Rl != null) {
-         this.Rl.zV();
+      if (this.pageManager != null) {
+         this.pageManager.refreshPageOrder();
       }
    }
 
-   public void c(Render2DEvent render2DEvent) {
+   public void onRender2D(Render2DEvent render2DEvent) {
       if (this.QY == null) {
          this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
       }
 
-      if (this.QY.kP().getValue() || this.QY.kO().getValue()) {
-         this.Aq();
-         float floatValue = this.Ao();
-         if (this.QY.kP().getValue()) {
-            this.QA.j(floatValue, this.QY.kQ().getValue());
+      if (this.QY.getBlurGame().getValue() || this.QY.getGrayscale().getValue()) {
+         this.resetTransform();
+         float floatValue = this.getEffectStrength();
+         if (this.QY.getBlurGame().getValue()) {
+            this.QA.render(floatValue, this.QY.getBlurGameStrength().getValue());
          }
 
-         if (this.QY.kO().getValue()) {
-            this.Qz.bx(floatValue);
+         if (this.QY.getGrayscale().getValue()) {
+            this.gameGrayscale.render(floatValue);
          }
       }
 
-      if (!this.Qw.EB() || System.currentTimeMillis() - this.QU < 500L) {
-         this.Am();
+      if (!this.openAnimation.EB() || System.currentTimeMillis() - this.QU < 500L) {
+         this.invalidateEffects();
       }
 
-      if (this.Rl != null && this.Rl.Bm()) {
-         this.Am();
+      if (this.pageManager != null && this.pageManager.isAnimating()) {
+         this.invalidateEffects();
       }
 
-      if (this.Aj() != this.Rj || this.Al() != this.Rk) {
-         this.Rj = this.Aj();
-         this.Rk = this.Al();
-         this.Am();
+      if (this.getSearchBarX() != this.lastSearchBarX || this.getTopY() != this.lastSearchBarY) {
+         this.lastSearchBarX = this.getSearchBarX();
+         this.lastSearchBarY = this.getTopY();
+         this.invalidateEffects();
       }
 
-      this.An();
+      this.applyTransform();
 
-      for (GuiComponent guiComponent : this.Ac()) {
-         this.a(guiComponent, guiComponent::AC);
+      for (GuiComponent guiComponent : this.getVisibleComponents()) {
+         this.runWithExpansion(guiComponent, guiComponent::AC);
       }
 
-      this.Aq();
+      this.resetTransform();
    }
 
-   public void d(EffectRenderEvent effectRenderEvent) {
-      if (this.Rb) {
-         this.An();
+   public void onEffectRender(EffectRenderEvent effectRenderEvent) {
+      if (this.renderingEffects) {
+         this.applyTransform();
 
-         for (GuiComponent guiComponent : this.Ac()) {
-            this.a(guiComponent, () -> guiComponent.ao(effectRenderEvent.cG()));
+         for (GuiComponent guiComponent : this.getVisibleComponents()) {
+            this.runWithExpansion(guiComponent, () -> guiComponent.renderBackground(effectRenderEvent.isDarkBackground()));
          }
 
-         RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-         task.a(RoundedRect.a(this.Aj(), this.Al(), 200.0F, 20.0F, 6.0F, effectRenderEvent.cG() ? -872415232 : -1));
-         task.a(RoundedRect.a(this.Ak(), this.Al(), 20.0F, 20.0F, 6.0F, effectRenderEvent.cG() ? -872415232 : -1));
+         RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+         task.addDrawCommand(RoundedRect.of(this.getSearchBarX(), this.getTopY(), 200.0F, 20.0F, 6.0F, effectRenderEvent.isDarkBackground() ? -872415232 : -1));
+         task.addDrawCommand(RoundedRect.of(this.getSettingsButtonX(), this.getTopY(), 20.0F, 20.0F, 6.0F, effectRenderEvent.isDarkBackground() ? -872415232 : -1));
          task.render();
-         this.Aq();
+         this.resetTransform();
       }
    }
 
-   public void a(int value, int value2, float floatValue) {
-      try (RenderProfiler$Scope renderProfiler$Scope = Qq.sr()) {
-         this.QZ.b(() -> this.b(value, value2, floatValue));
+   public void drawScreen(int value, int value2, float floatValue) {
+      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.scope()) {
+         this.QZ.render(() -> this.renderScreen(value, value2, floatValue));
       }
    }
 
-   private void b(int value, int value2, float floatValue) {
+   private void renderScreen(int value, int value2, float floatValue) {
       if (this.QY == null) {
          this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
       }
@@ -215,172 +215,172 @@ public class ClickGuiScreen extends GuiScreen {
       value = (int)(value / floatValue2);
       value2 = (int)(value2 / floatValue2);
       int value3 = e.aRE();
-      ClickGuiState.RE = !this.Qw.EB() || this.Rl.Bm();
+      ClickGuiState.RE = !this.openAnimation.EB() || this.pageManager.isAnimating();
       this.QW = value;
       this.QX = value2;
       GlStateManager.RH();
-      boolean flag = this.Qx && (this.Ra || !this.Qw.EB()) && this.Qy.Ay();
+      boolean flag = this.blurAnimation && (this.closing || !this.openAnimation.EB()) && this.clickGuiBlur.captureScene();
 
       try {
-         this.k(value, value2, value3);
+         this.renderPanels(value, value2, value3);
       } finally {
          if (flag) {
-            this.Qy.by(8.0F * (float)Math.sqrt(1.0F - this.Ap()));
+            this.clickGuiBlur.applyBlur(8.0F * (float)Math.sqrt(1.0F - this.getEasedProgress()));
          }
       }
 
-      ClickGuiState.RH = !this.Ra && (this.Rf || this.Ae());
-      boolean flag2 = this.Qx ? this.Qw.EB() || this.Qw.EE() <= 0.02F : this.Qw.EE() < 0.5;
-      if (this.Ra && flag2) {
+      ClickGuiState.RH = !this.closing && (this.typing || this.isTyping());
+      boolean flag2 = this.blurAnimation ? this.openAnimation.EB() || this.openAnimation.EE() <= 0.02F : this.openAnimation.EE() < 0.5;
+      if (this.closing && flag2) {
          this.mc.displayGuiScreen(null);
          if (this.mc.currentScreen == null) {
             this.mc.setIngameFocus();
          }
       }
 
-      if (!this.Qw.EB()) {
+      if (!this.openAnimation.EB()) {
          this.QU = System.currentTimeMillis();
       }
 
-      this.Qw.a(0.0F, 1.0F, !this.Ra);
-      if (this.Re != null) {
-         this.Re.C(value, value2);
+      this.openAnimation.animateTo(0.0F, 1.0F, !this.closing);
+      if (this.overlay != null) {
+         this.overlay.C(value, value2);
       }
 
       super.drawScreen(value, value2, floatValue);
    }
 
-   private void k(int value, int value2, int value3) {
-      this.An();
-      float floatValue = this.Ai();
+   private void renderPanels(int value, int value2, int value3) {
+      this.applyTransform();
+      float floatValue = this.getStartX();
 
       for (GuiComponent guiComponent : this.QN) {
          if (!guiComponent.DE()) {
-            guiComponent.cb(floatValue);
-            guiComponent.cc(33.0F);
+            guiComponent.setX(floatValue);
+            guiComponent.setY(33.0F);
          }
 
          floatValue += 145.0F;
       }
 
-      this.Rl.i(ClickGuiState.Az(), ClickGuiState.AA(), 33.0F);
-      GuiComponent guiComponent2 = this.s(value, value2);
+      this.pageManager.layoutColumns(ClickGuiState.getGuiWidth(), ClickGuiState.AA(), 33.0F);
+      GuiComponent guiComponent2 = this.getComponentAt(value, value2);
       boolean flag = e.kU(0);
-      if (flag && !this.Ro && this.Re == null) {
-         boolean flag2 = a(value, value2, this.Aj(), this.Al(), 225.0F, 20.0F);
+      if (flag && !this.middleMouseDown && this.overlay == null) {
+         boolean flag2 = isInsideRect(value, value2, this.getSearchBarX(), this.getTopY(), 225.0F, 20.0F);
          GuiComponent guiComponent3 = flag2 ? null : guiComponent2;
 
-         for (GuiComponent guiComponent4 : this.Ad()) {
+         for (GuiComponent guiComponent4 : this.getAllPanels()) {
             if (guiComponent4 instanceof Panel panel) {
-               panel.aq(guiComponent4 == guiComponent3);
-               panel.ar(guiComponent4 == guiComponent3 && panel.J(value, value2));
+               panel.setSelected(guiComponent4 == guiComponent3);
+               panel.setHovered(guiComponent4 == guiComponent3 && panel.J(value, value2));
             }
          }
       }
 
-      this.Ro = flag;
+      this.middleMouseDown = flag;
 
-      for (GuiComponent guiComponent5 : this.Ad()) {
-         guiComponent5.au(guiComponent5 == guiComponent2 && this.Re == null);
+      for (GuiComponent guiComponent5 : this.getAllPanels()) {
+         guiComponent5.setHovered(guiComponent5 == guiComponent2 && this.overlay == null);
       }
 
-      if (value3 != 0 && this.Re == null && guiComponent2 instanceof Panel panel2 && panel2.J(value, value2)) {
-         panel2.aN(value3);
+      if (value3 != 0 && this.overlay == null && guiComponent2 instanceof Panel panel2 && panel2.J(value, value2)) {
+         panel2.scroll(value3);
       }
 
-      if (this.bg == null) {
-         this.bg = MoonClient.getInstance().getEffectsManager();
+      if (this.effectsManager == null) {
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
 
-      long longValue = this.bg.pw().pN();
-      if (longValue != this.Rp) {
-         this.Rp = longValue;
-         this.Qs.pJ();
-         this.Qt.pJ();
+      long longValue = this.effectsManager.getShadowRenderer().getRenderCount();
+      if (longValue != this.lastEffectsUpdate) {
+         this.lastEffectsUpdate = longValue;
+         this.shadowRenderer.invalidate();
+         this.effectShadowRenderer.invalidate();
       }
 
-      this.zW();
+      this.renderBackground();
       int value4 = value;
       int value5 = value2;
 
-      for (GuiComponent guiComponent6 : this.Ac()) {
-         boolean flag3 = this.a(guiComponent6);
-         this.a(guiComponent6, () -> guiComponent6.v(flag3 ? value4 : -1073741824, flag3 ? value5 : -1073741824));
+      for (GuiComponent guiComponent6 : this.getVisibleComponents()) {
+         boolean flag3 = this.isComponentVisible(guiComponent6);
+         this.runWithExpansion(guiComponent6, () -> guiComponent6.mouseDragged(flag3 ? value4 : -1073741824, flag3 ? value5 : -1073741824));
       }
 
-      if (this.QY.kM().getValue()) {
+      if (this.QY.getPostProcessing().getValue()) {
          GlStateManager.disableDepth();
-         this.Qs.pn();
+         this.shadowRenderer.renderLayer();
          GlStateManager.enableDepth();
       }
 
-      this.An();
+      this.applyTransform();
 
-      for (GuiComponent guiComponent7 : this.Ac()) {
-         boolean flag4 = this.a(guiComponent7);
-         this.a(guiComponent7, () -> guiComponent7.u(flag4 ? value4 : -1073741824, flag4 ? value5 : -1073741824));
+      for (GuiComponent guiComponent7 : this.getVisibleComponents()) {
+         boolean flag4 = this.isComponentVisible(guiComponent7);
+         this.runWithExpansion(guiComponent7, () -> guiComponent7.renderHighlight(flag4 ? value4 : -1073741824, flag4 ? value5 : -1073741824));
       }
 
-      this.Rl.Bo();
-      this.p(value, value2);
-      this.r(value, value2);
-      if (this.Rd != null) {
-         if (!this.Ra && this.Qw.EB()) {
-            this.Rd.zO();
+      this.pageManager.updatePages();
+      this.renderSearchBar(value, value2);
+      this.renderSettingsButton(value, value2);
+      if (this.tooltipRequest != null) {
+         if (!this.closing && this.openAnimation.EB()) {
+            this.tooltipRequest.show();
          }
 
-         this.Rd = null;
+         this.tooltipRequest = null;
       }
 
-      this.Aq();
+      this.resetTransform();
    }
 
-   private void zW() {
-      this.Aq();
-      this.Rb = true;
+   private void renderBackground() {
+      this.resetTransform();
+      this.renderingEffects = true;
 
       try {
-         Framebuffer framebuffer = this.bg.pv().pq();
-         if (this.bg.pr() && framebuffer.framebufferWidth == this.mc.displayWidth && framebuffer.framebufferHeight == this.mc.displayHeight) {
-            this.Qy.a(framebuffer.framebufferTexture, () -> this.d(new EffectRenderEvent(false)));
+         Framebuffer framebuffer = this.effectsManager.getBlurRenderer().getOutputFramebuffer();
+         if (this.effectsManager.isBlurEnabled() && framebuffer.framebufferWidth == this.mc.displayWidth && framebuffer.framebufferHeight == this.mc.displayHeight) {
+            this.clickGuiBlur.blurContent(framebuffer.framebufferTexture, () -> this.onEffectRender(new EffectRenderEvent(false)));
          }
 
-         if (this.bg.ps()) {
-            ShadowRenderer shadowRenderer = this.bg.pw();
-            this.Qt.y(shadowRenderer.radius());
-            this.Qt.z(shadowRenderer.strength());
+         if (this.effectsManager.isShadowEnabled()) {
+            ShadowRenderer shadowRenderer = this.effectsManager.getShadowRenderer();
+            this.effectShadowRenderer.y(shadowRenderer.radius());
+            this.effectShadowRenderer.z(shadowRenderer.strength());
             GlStateManager.disableDepth();
 
             try {
-               this.Qt.pn();
+               this.effectShadowRenderer.renderLayer();
             } finally {
                GlStateManager.enableDepth();
             }
          }
       } finally {
-         this.Rb = false;
+         this.renderingEffects = false;
       }
 
       GlStateManager.RH();
       GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-      this.An();
+      this.applyTransform();
    }
 
-   public void bf() {
+   public void onGuiClosed() {
       ClickGuiState.RH = false;
-      this.Rf = false;
-      this.Rc = false;
+      this.typing = false;
+      this.initialized = false;
       d.er(false);
-      Settings.zs().zk();
+      Settings.getGlobalSettings().save();
    }
 
-   public void a(Overlay overlay) {
-      this.Re = overlay;
+   public void setOverlay(Overlay overlay) {
+      this.overlay = overlay;
       if (overlay != null) {
-         for (GuiComponent guiComponent : this.Ad()) {
+         for (GuiComponent guiComponent : this.getAllPanels()) {
             if (guiComponent instanceof Panel panel) {
-               panel.aq(false);
-               panel.ar(false);
+               panel.setSelected(false);
+               panel.setHovered(false);
             }
          }
 
@@ -388,33 +388,33 @@ public class ClickGuiScreen extends GuiScreen {
       }
    }
 
-   public void zX() {
-      this.an(false);
-      this.Ah();
-      if (this.Rl.Bt()) {
-         this.Rl.Bl();
-         this.bO(this.Rh);
+   public void closeSearch() {
+      this.setTyping(false);
+      this.clearFocus();
+      if (this.pageManager.isSearchOpen()) {
+         this.pageManager.closeSearch();
+         this.setSearchText(this.moduleSearchText);
       } else {
-         this.Rl.b(null);
-         this.Rg = this.Ri;
-         this.Rm = null;
+         this.pageManager.openSearchResult(null);
+         this.searchInput = this.pageSearchText;
+         this.searchResult = null;
       }
    }
 
-   private void a(SearchResult searchResult) {
-      String text = searchResult.carryQuery() ? this.Rg.trim() : "";
-      this.an(false);
-      this.Rh = "";
+   private void openSearchResult(SearchResult searchResult) {
+      String text = searchResult.carryQuery() ? this.searchInput.trim() : "";
+      this.setTyping(false);
+      this.moduleSearchText = "";
       ClickGuiState.RI = "";
-      this.Ah();
-      this.Rl.b(searchResult);
-      this.Rm = null;
-      this.bO(text);
+      this.clearFocus();
+      this.pageManager.openSearchResult(searchResult);
+      this.searchResult = null;
+      this.setSearchText(text);
    }
 
-   protected void b(int value, int value2, int value3) throws IOException {
-      if (this.Re != null) {
-         this.Re.b(value, value2, value3);
+   protected void mouseClicked(int value, int value2, int value3) throws IOException {
+      if (this.overlay != null) {
+         this.overlay.mouseClicked(value, value2, value3);
       } else {
          if (this.QY == null) {
             this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
@@ -423,46 +423,46 @@ public class ClickGuiScreen extends GuiScreen {
          float floatValue = ClickGuiState.RF;
          value = (int)(value / floatValue);
          value2 = (int)(value2 / floatValue);
-         boolean flag = a(value, value2, this.Aj(), this.Al(), 200.0F, 20.0F);
-         if (value3 == 0 && a(value, value2, this.Ak(), this.Al(), 20.0F, 20.0F)) {
-            this.zX();
-         } else if (flag && value3 == 0 && this.Rm != null && this.q(value, value2)) {
-            this.a(this.Rm);
+         boolean flag = isInsideRect(value, value2, this.getSearchBarX(), this.getTopY(), 200.0F, 20.0F);
+         if (value3 == 0 && isInsideRect(value, value2, this.getSettingsButtonX(), this.getTopY(), 20.0F, 20.0F)) {
+            this.closeSearch();
+         } else if (flag && value3 == 0 && this.searchResult != null && this.isSearchResultHovered(value, value2)) {
+            this.openSearchResult(this.searchResult);
          } else {
             if (flag && value3 == 0) {
-               if (!this.Rg.isEmpty() && a(value, value2, this.Aj() + 200.0F - 20.0F, this.Al(), 20.0F, 20.0F)) {
-                  this.bO("");
+               if (!this.searchInput.isEmpty() && isInsideRect(value, value2, this.getSearchBarX() + 200.0F - 20.0F, this.getTopY(), 20.0F, 20.0F)) {
+                  this.setSearchText("");
                }
 
-               this.an(true);
-            } else if (this.Rf) {
-               this.an(false);
+               this.setTyping(true);
+            } else if (this.typing) {
+               this.setTyping(false);
             }
 
-            List list = this.Ab();
-            GuiComponent guiComponent = flag ? null : this.s(value, value2);
+            List list = this.getActiveComponents();
+            GuiComponent guiComponent = flag ? null : this.getComponentAt(value, value2);
             if (guiComponent != null) {
                list.remove(guiComponent);
                list.add(guiComponent);
             }
 
             if (value3 == 0) {
-               for (GuiComponent guiComponent2 : this.Ad()) {
+               for (GuiComponent guiComponent2 : this.getAllPanels()) {
                   if (guiComponent2 instanceof Panel panel) {
-                     panel.aq(guiComponent2 == guiComponent);
+                     panel.setSelected(guiComponent2 == guiComponent);
                   }
                }
             }
 
             if (guiComponent instanceof Page page) {
-               this.Rl.a(page);
+               this.pageManager.setSelectedPage(page);
             }
 
             for (GuiComponent guiComponent3 : new ArrayList<GuiComponent>(list)) {
                if (guiComponent3 == guiComponent) {
-                  guiComponent3.b(value, value2, value3);
+                  guiComponent3.mouseClicked(value, value2, value3);
                } else {
-                  guiComponent3.b(-1073741824, -1073741824, value3);
+                  guiComponent3.mouseClicked(-1073741824, -1073741824, value3);
                }
             }
 
@@ -471,9 +471,9 @@ public class ClickGuiScreen extends GuiScreen {
       }
    }
 
-   protected void l(int value, int value2, int value3) {
-      if (this.Re != null) {
-         this.Re.l(value, value2, value3);
+   protected void mouseReleased(int value, int value2, int value3) {
+      if (this.overlay != null) {
+         this.overlay.mouseReleased(value, value2, value3);
       } else {
          if (this.QY == null) {
             this.QY = MoonClient.getInstance().getModuleManager().getByClass(ClickGUI.class);
@@ -483,14 +483,14 @@ public class ClickGuiScreen extends GuiScreen {
          value = (int)(value / floatValue);
          value2 = (int)(value2 / floatValue);
 
-         for (GuiComponent guiComponent : this.Ab()) {
-            guiComponent.l(value, value2, value3);
+         for (GuiComponent guiComponent : this.getActiveComponents()) {
+            guiComponent.mouseReleased(value, value2, value3);
          }
 
          if (value3 == 0) {
-            for (GuiComponent guiComponent2 : this.Ad()) {
+            for (GuiComponent guiComponent2 : this.getAllPanels()) {
                if (guiComponent2 instanceof Panel panel) {
-                  panel.aq(false);
+                  panel.setSelected(false);
                }
             }
          }
@@ -499,37 +499,37 @@ public class ClickGuiScreen extends GuiScreen {
       }
    }
 
-   protected void a(char character, int value) throws IOException {
-      if (this.Re != null) {
+   protected void keyTyped(char character, int value) throws IOException {
+      if (this.overlay != null) {
          if (value == 1) {
-            this.a((Overlay)null);
+            this.setOverlay((Overlay)null);
          } else {
-            this.Re.a(character, value);
+            this.overlay.keyTyped(character, value);
          }
       } else {
-         boolean flag = this.Ae();
+         boolean flag = this.isTyping();
          if (value == 51 && GuiScreen.isCtrlKeyDown() && !flag) {
-            this.zX();
-         } else if (this.Rf) {
-            this.b(character, value);
-         } else if (this.Rl.Bt()) {
-            this.a(character, value, flag);
+            this.closeSearch();
+         } else if (this.typing) {
+            this.handleSearchKey(character, value);
+         } else if (this.pageManager.isSearchOpen()) {
+            this.handlePageKey(character, value, flag);
          } else if (value == 1) {
             if (flag) {
-               this.Ah();
-            } else if (!this.Rg.isEmpty()) {
-               this.bO("");
+               this.clearFocus();
+            } else if (!this.searchInput.isEmpty()) {
+               this.setSearchText("");
             } else {
-               if (!this.Ra) {
-                  this.Qw.cw(1.0F);
-                  this.Ra = true;
+               if (!this.closing) {
+                  this.openAnimation.setValue(1.0F);
+                  this.closing = true;
                }
             }
          } else if (!flag && value == 33 && GuiScreen.isCtrlKeyDown()) {
-            this.an(true);
+            this.setTyping(true);
          } else {
             for (GuiComponent guiComponent : this.QO) {
-               guiComponent.a(character, value);
+               guiComponent.keyTyped(character, value);
             }
 
             if (!flag) {
@@ -539,159 +539,159 @@ public class ClickGuiScreen extends GuiScreen {
       }
    }
 
-   public boolean zY() {
+   public boolean doesGuiPauseGame() {
       return false;
    }
 
-   private void a(char character, int value, boolean flag) {
+   private void handlePageKey(char character, int value, boolean flag) {
       if (value == 1) {
-         if (flag && this.Rl.Br().BG()) {
-            this.Rl.Br().a(character, value);
+         if (flag && this.pageManager.getConfigsPage().BG()) {
+            this.pageManager.getConfigsPage().keyTyped(character, value);
          } else if (flag) {
-            this.Ah();
-         } else if (!this.Rg.isEmpty()) {
-            this.bO("");
+            this.clearFocus();
+         } else if (!this.searchInput.isEmpty()) {
+            this.setSearchText("");
          } else {
-            this.zX();
+            this.closeSearch();
          }
       } else if (!flag && GuiScreen.isCtrlKeyDown() && value == 33) {
-         this.an(true);
+         this.setTyping(true);
       } else if (!flag && GuiScreen.isCtrlKeyDown() && value == 49) {
-         this.Rl.a(this.Rl.Br());
-         this.Rl.Br().ap(false);
-         this.Rl.Br().BF();
+         this.pageManager.setSelectedPage(this.pageManager.getConfigsPage());
+         this.pageManager.getConfigsPage().setExpanded(false);
+         this.pageManager.getConfigsPage().BF();
       } else {
-         Page page = this.Rl.Bv();
-         if (flag || page == null || !page.aG(value)) {
-            for (Page page2 : this.Rl.Bq()) {
-               page2.a(character, value);
+         Page page = this.pageManager.getSelectedPage();
+         if (flag || page == null || !page.handleKey(value)) {
+            for (Page page2 : this.pageManager.getSortedPages()) {
+               page2.keyTyped(character, value);
             }
          }
       }
    }
 
-   private void b(char character, int value) {
+   private void handleSearchKey(char character, int value) {
       switch (value) {
          case 1:
-            if (this.Rg.isEmpty()) {
-               this.an(false);
+            if (this.searchInput.isEmpty()) {
+               this.setTyping(false);
             } else {
-               this.bO("");
+               this.setSearchText("");
             }
             break;
          case 14:
             if (GuiScreen.isCtrlKeyDown()) {
-               this.bO("");
-            } else if (!this.Rg.isEmpty()) {
-               this.bO(this.Rg.substring(0, this.Rg.length() - 1));
+               this.setSearchText("");
+            } else if (!this.searchInput.isEmpty()) {
+               this.setSearchText(this.searchInput.substring(0, this.searchInput.length() - 1));
             }
             break;
          case 28:
          case 156:
-            if (this.Rm != null && !this.Ag()) {
-               this.a(this.Rm);
+            if (this.searchResult != null && !this.isAnyCategoryEmpty()) {
+               this.openSearchResult(this.searchResult);
             } else {
-               this.an(false);
+               this.setTyping(false);
             }
             break;
          default:
             if (GuiScreen.isCtrlKeyDown() && value == 30) {
-               this.bO("");
-            } else if (ChatAllowedCharacters.isAllowedCharacter(character) && this.Rg.length() < 32) {
-               this.bO(this.Rg + character);
+               this.setSearchText("");
+            } else if (ChatAllowedCharacters.isAllowedCharacter(character) && this.searchInput.length() < 32) {
+               this.setSearchText(this.searchInput + character);
             }
       }
    }
 
-   private void an(boolean flag) {
-      this.Rf = flag;
+   private void setTyping(boolean flag) {
+      this.typing = flag;
       d.er(flag);
    }
 
-   private void bO(String text) {
-      this.Rg = text;
+   private void setSearchText(String text) {
+      this.searchInput = text;
       String text2 = text.trim().toLowerCase(Locale.ROOT);
-      if (this.Rl != null && this.Rl.Bt()) {
-         this.Ri = text;
-         this.Rl.bQ(text2);
-         this.Rm = null;
+      if (this.pageManager != null && this.pageManager.isSearchOpen()) {
+         this.pageSearchText = text;
+         this.pageManager.setSearchQuery(text2);
+         this.searchResult = null;
       } else {
-         this.Rh = text;
+         this.moduleSearchText = text;
          ClickGuiState.RI = text2;
-         this.Rm = this.Rl != null && text2.length() >= 3 ? this.Rl.bR(text2) : null;
+         this.searchResult = this.pageManager != null && text2.length() >= 3 ? this.pageManager.search(text2) : null;
 
          for (GuiComponent guiComponent : this.QN) {
             if (guiComponent instanceof CategoryPanel categoryPanel) {
-               categoryPanel.bQ(text2);
+               categoryPanel.setSearchQuery(text2);
             }
          }
       }
    }
 
-   private void p(int value, int value2) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      int value3 = Settings.zm().zL().getValue();
-      float floatValue = this.Aj();
-      float floatValue2 = this.Al();
-      boolean flag = this.Af();
-      boolean flag2 = this.Rl.Bt();
-      boolean flag3 = this.Re == null && a(value, value2, floatValue, floatValue2, 200.0F, 20.0F);
-      this.QQ.d(flag3 ? 1.0F : 0.0F, 0.35F);
-      this.QP.d(!this.Rf && !flag ? 0.0F : 1.0F, 0.35F);
-      float floatValue3 = this.QP.Ey();
+   private void renderSearchBar(int value, int value2) {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      int value3 = Settings.getTheme().getAccent().getValue();
+      float floatValue = this.getSearchBarX();
+      float floatValue2 = this.getTopY();
+      boolean flag = this.isBinding();
+      boolean flag2 = this.pageManager.isSearchOpen();
+      boolean flag3 = this.overlay == null && isInsideRect(value, value2, floatValue, floatValue2, 200.0F, 20.0F);
+      this.QQ.update(flag3 ? 1.0F : 0.0F, 0.35F);
+      this.QP.update(!this.typing && !flag ? 0.0F : 1.0F, 0.35F);
+      float floatValue3 = this.QP.getValue();
       float floatValue4 = floatValue2 + 10.0F;
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.OUTLINE_ROUNDED_RECTANGLE).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      RenderTask task4 = RenderTask.tf().b(ShaderType.MSDF).b(font2).tm();
-      task.a(RoundedRect.a(floatValue, floatValue2, 200.0F, 20.0F, 6.0F, -182707172));
-      task.a(RoundedRect.a(floatValue, floatValue2, 200.0F, 20.0F, 6.0F, GuiColors.a(-1, 0.05F * Math.max(this.QQ.Ey(), floatValue3))));
-      task2.a(RoundedOutline.a(floatValue - 0.5F, floatValue2 - 0.5F, 201.0F, 21.0F, 6.0F, 0.25F + 0.25F * floatValue3, GuiColors.d(-12763843, value3, floatValue3)));
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.OUTLINE_ROUNDED_RECTANGLE).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      RenderTask task4 = RenderTask.builder().shader(ShaderType.MSDF).font(font2).build();
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, 200.0F, 20.0F, 6.0F, -182707172));
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, 200.0F, 20.0F, 6.0F, GuiColors.withAlpha(-1, 0.05F * Math.max(this.QQ.getValue(), floatValue3))));
+      task2.addDrawCommand(RoundedOutline.create(floatValue - 0.5F, floatValue2 - 0.5F, 201.0F, 21.0F, 6.0F, 0.25F + 0.25F * floatValue3, GuiColors.lerpColor(-12763843, value3, floatValue3)));
       float floatValue5 = 9.5F;
       float floatValue6 = 7.5F;
       float floatValue7 = 7.0F;
       String text = flag ? "\ue312" : "\ue8b6";
-      b(font2, task4, text, floatValue5, floatValue + floatValue7, floatValue4, GuiColors.d(-7566190, -1, floatValue3));
-      float floatValue8 = floatValue + floatValue7 + font2.a(text, floatValue5) + 4.0F;
+      drawText(font2, task4, text, floatValue5, floatValue + floatValue7, floatValue4, GuiColors.lerpColor(-7566190, -1, floatValue3));
+      float floatValue8 = floatValue + floatValue7 + font2.getStringWidth(text, floatValue5) + 4.0F;
       float floatValue9 = 200.0F - (floatValue8 - floatValue) - 20.0F - 2.0F;
-      if (this.Rm != null && !flag && !this.Rg.isEmpty()) {
-         floatValue9 -= this.zZ() + 4.0F;
+      if (this.searchResult != null && !flag && !this.searchInput.isEmpty()) {
+         floatValue9 -= this.getSearchResultWidth() + 4.0F;
       }
 
-      boolean flag4 = this.Rf && System.currentTimeMillis() / 500L % 2L == 0L;
+      boolean flag4 = this.typing && System.currentTimeMillis() / 500L % 2L == 0L;
       if (flag) {
          String text2 = "Press a key   |   Del: unbind   |   Esc: cancel";
-         a(font, task3, text2, floatValue6, floatValue8, floatValue4, -1);
-      } else if (this.Rg.isEmpty()) {
-         String text3 = this.Rf ? "Type to search..." : (flag2 ? "Search client settings" : "Search modules");
-         a(font, task3, text3, floatValue6, floatValue8, floatValue4, -7566190);
+         drawCenteredText(font, task3, text2, floatValue6, floatValue8, floatValue4, -1);
+      } else if (this.searchInput.isEmpty()) {
+         String text3 = this.typing ? "Type to search..." : (flag2 ? "Search client settings" : "Search modules");
+         drawCenteredText(font, task3, text3, floatValue6, floatValue8, floatValue4, -7566190);
          if (flag4) {
-            a(font, task3, "|", floatValue6, floatValue8 - 1.5F, floatValue4, -1);
+            drawCenteredText(font, task3, "|", floatValue6, floatValue8 - 1.5F, floatValue4, -1);
          }
 
-         if (!this.Rf) {
+         if (!this.typing) {
             String text4 = "Ctrl+F";
             float floatValue10 = 6.0F;
-            float floatValue11 = font.a(text4, floatValue10);
+            float floatValue11 = font.getStringWidth(text4, floatValue10);
             float floatValue12 = 12.0F;
             float floatValue13 = floatValue11 + 7.0F;
             float floatValue14 = floatValue + 200.0F - (20.0F - floatValue12) / 2.0F - floatValue13;
-            task.a(RoundedRect.a(floatValue14, floatValue4 - floatValue12 / 2.0F, floatValue13, floatValue12, 3.0F, 486539263));
-            a(font, task3, text4, floatValue10, floatValue14 + 3.5F, floatValue4, -6052957);
+            task.addDrawCommand(RoundedRect.of(floatValue14, floatValue4 - floatValue12 / 2.0F, floatValue13, floatValue12, 3.0F, 486539263));
+            drawCenteredText(font, task3, text4, floatValue10, floatValue14 + 3.5F, floatValue4, -6052957);
          }
       } else {
-         String text5 = font.a(this.Rg, (int)floatValue9, floatValue6, true);
-         a(font, task3, text5, floatValue6, floatValue8, floatValue4, -1);
+         String text5 = font.trimToWidth(this.searchInput, (int)floatValue9, floatValue6, true);
+         drawCenteredText(font, task3, text5, floatValue6, floatValue8, floatValue4, -1);
          if (flag4) {
-            a(font, task3, "|", floatValue6, floatValue8 + font.a(text5, floatValue6) + 0.5F, floatValue4, -1);
+            drawCenteredText(font, task3, "|", floatValue6, floatValue8 + font.getStringWidth(text5, floatValue6) + 0.5F, floatValue4, -1);
          }
 
          String text6 = "\ue5cd";
-         boolean flag5 = flag3 && a(value, value2, floatValue + 200.0F - 20.0F, floatValue2, 20.0F, 20.0F);
-         b(font2, task4, text6, floatValue5, floatValue + 200.0F - floatValue7 - font2.a(text6, floatValue5), floatValue4, flag5 ? -1 : -7566190);
-         if (this.Rm != null) {
-            this.a(task, task3, task4, value, value2, value3, flag3);
+         boolean flag5 = flag3 && isInsideRect(value, value2, floatValue + 200.0F - 20.0F, floatValue2, 20.0F, 20.0F);
+         drawText(font2, task4, text6, floatValue5, floatValue + 200.0F - floatValue7 - font2.getStringWidth(text6, floatValue5), floatValue4, flag5 ? -1 : -7566190);
+         if (this.searchResult != null) {
+            this.renderSearchResult(task, task3, task4, value, value2, value3, flag3);
          }
       }
 
@@ -701,77 +701,77 @@ public class ClickGuiScreen extends GuiScreen {
       task3.render();
    }
 
-   private void a(RenderTask task, RenderTask task2, RenderTask task3, int value, int value2, int value3, boolean flag) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      boolean flag2 = flag && this.q(value, value2);
-      this.QT.d(flag2 ? 1.0F : 0.0F, 0.35F);
-      float floatValue = this.Aa();
-      float floatValue2 = this.zZ();
+   private void renderSearchResult(RenderTask task, RenderTask task2, RenderTask task3, int value, int value2, int value3, boolean flag) {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      boolean flag2 = flag && this.isSearchResultHovered(value, value2);
+      this.QT.update(flag2 ? 1.0F : 0.0F, 0.35F);
+      float floatValue = this.getSearchResultX();
+      float floatValue2 = this.getSearchResultWidth();
       float floatValue3 = 13.0F;
-      float floatValue4 = this.Al() + 10.0F;
-      task.a(RoundedRect.a(floatValue, floatValue4 - floatValue3 / 2.0F, floatValue2, floatValue3, 4.0F, GuiColors.a(value3, 0.25F + 0.2F * this.QT.Ey())));
-      String text = this.Rm.icon();
-      b(font2, task3, text, 7.5F, floatValue + 4.0F, floatValue4, -1);
-      float floatValue5 = floatValue + 4.0F + font2.a(text, 7.5F) + 3.0F;
-      a(font, task2, this.Rm.title(), 6.5F, floatValue5, floatValue4, -1);
+      float floatValue4 = this.getTopY() + 10.0F;
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue4 - floatValue3 / 2.0F, floatValue2, floatValue3, 4.0F, GuiColors.withAlpha(value3, 0.25F + 0.2F * this.QT.getValue())));
+      String text = this.searchResult.icon();
+      drawText(font2, task3, text, 7.5F, floatValue + 4.0F, floatValue4, -1);
+      float floatValue5 = floatValue + 4.0F + font2.getStringWidth(text, 7.5F) + 3.0F;
+      drawCenteredText(font, task2, this.searchResult.title(), 6.5F, floatValue5, floatValue4, -1);
       String text2 = "\ue5cc";
-      b(font2, task3, text2, 7.5F, floatValue5 + font.a(this.Rm.title(), 6.5F) + 1.0F, floatValue4, -4934472);
+      drawText(font2, task3, text2, 7.5F, floatValue5 + font.getStringWidth(this.searchResult.title(), 6.5F) + 1.0F, floatValue4, -4934472);
       if (flag2) {
-         this.a(new TooltipRequest(new Tooltip("Open " + this.Rm.title() + " in client settings") {
+         this.setTooltipRequest(new TooltipRequest(new Tooltip("Open " + this.searchResult.title() + " in client settings") {
             @Override
-            protected String Aw() {
-               return ClickGuiScreen.this.Ag() ? null : "Enter";
+            protected String getDescription() {
+               return ClickGuiScreen.this.isAnyCategoryEmpty() ? null : "Enter";
             }
 
             @Override
-            public boolean Ax() {
+            public boolean shouldShow() {
                return true;
             }
          }, value, value2));
       }
    }
 
-   private float zZ() {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      Font font2 = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      return 4.0F + font2.a(this.Rm.icon(), 7.5F) + 3.0F + font.a(this.Rm.title(), 6.5F) + 1.0F + font2.a("\ue5cc", 7.5F) + 3.0F;
+   private float getSearchResultWidth() {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      Font font2 = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      return 4.0F + font2.getStringWidth(this.searchResult.icon(), 7.5F) + 3.0F + font.getStringWidth(this.searchResult.title(), 6.5F) + 1.0F + font2.getStringWidth("\ue5cc", 7.5F) + 3.0F;
    }
 
-   private float Aa() {
-      return this.Aj() + 200.0F - 20.0F - this.zZ();
+   private float getSearchResultX() {
+      return this.getSearchBarX() + 200.0F - 20.0F - this.getSearchResultWidth();
    }
 
-   private boolean q(int value, int value2) {
-      return this.Rm != null && !this.Rg.isEmpty() && !this.Af() && a(value, value2, this.Aa(), this.Al() + 2.0F, this.zZ(), 16.0F);
+   private boolean isSearchResultHovered(int value, int value2) {
+      return this.searchResult != null && !this.searchInput.isEmpty() && !this.isBinding() && isInsideRect(value, value2, this.getSearchResultX(), this.getTopY() + 2.0F, this.getSearchResultWidth(), 16.0F);
    }
 
-   private void r(int value, int value2) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.MATERIAL_ICONS);
-      int value3 = Settings.zm().zL().getValue();
-      float floatValue = this.Ak();
-      float floatValue2 = this.Al();
-      boolean flag = this.Re == null && a(value, value2, floatValue, floatValue2, 20.0F, 20.0F);
-      this.QR.d(flag ? 1.0F : 0.0F, 0.35F);
-      this.QS.d(this.Rl.Bt() ? 1.0F : 0.0F, 0.3F);
-      float floatValue3 = this.QS.Ey();
-      float floatValue4 = Math.max(this.QR.Ey(), floatValue3);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.OUTLINE_ROUNDED_RECTANGLE).tm();
-      RenderTask task3 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      task.a(RoundedRect.a(floatValue, floatValue2, 20.0F, 20.0F, 6.0F, -182707172));
-      task.a(RoundedRect.a(floatValue, floatValue2, 20.0F, 20.0F, 6.0F, GuiColors.d(GuiColors.a(-1, 0.05F * this.QR.Ey()), GuiColors.a(value3, 0.25F), floatValue3)));
-      task2.a(RoundedOutline.a(floatValue - 0.5F, floatValue2 - 0.5F, 21.0F, 21.0F, 6.0F, 0.25F + 0.25F * floatValue3, GuiColors.d(-12763843, value3, floatValue3)));
+   private void renderSettingsButton(int value, int value2) {
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.MATERIAL_ICONS);
+      int value3 = Settings.getTheme().getAccent().getValue();
+      float floatValue = this.getSettingsButtonX();
+      float floatValue2 = this.getTopY();
+      boolean flag = this.overlay == null && isInsideRect(value, value2, floatValue, floatValue2, 20.0F, 20.0F);
+      this.QR.update(flag ? 1.0F : 0.0F, 0.35F);
+      this.QS.update(this.pageManager.isSearchOpen() ? 1.0F : 0.0F, 0.3F);
+      float floatValue3 = this.QS.getValue();
+      float floatValue4 = Math.max(this.QR.getValue(), floatValue3);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.OUTLINE_ROUNDED_RECTANGLE).build();
+      RenderTask task3 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, 20.0F, 20.0F, 6.0F, -182707172));
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, 20.0F, 20.0F, 6.0F, GuiColors.lerpColor(GuiColors.withAlpha(-1, 0.05F * this.QR.getValue()), GuiColors.withAlpha(value3, 0.25F), floatValue3)));
+      task2.addDrawCommand(RoundedOutline.create(floatValue - 0.5F, floatValue2 - 0.5F, 21.0F, 21.0F, 6.0F, 0.25F + 0.25F * floatValue3, GuiColors.lerpColor(-12763843, value3, floatValue3)));
       float floatValue5 = 10.5F;
-      int value4 = GuiColors.d(-4934472, -1, floatValue4);
+      int value4 = GuiColors.lerpColor(-4934472, -1, floatValue4);
       String text = "\ue8b8";
       String text2 = "\ue5c3";
       if (floatValue3 < 0.99F) {
-         b(font, task3, text, floatValue5, floatValue + 10.0F - font.a(text, floatValue5) / 2.0F, floatValue2 + 10.0F, GuiColors.a(value4, 1.0F - floatValue3));
+         drawText(font, task3, text, floatValue5, floatValue + 10.0F - font.getStringWidth(text, floatValue5) / 2.0F, floatValue2 + 10.0F, GuiColors.withAlpha(value4, 1.0F - floatValue3));
       }
 
       if (floatValue3 > 0.01F) {
-         b(font, task3, text2, floatValue5, floatValue + 10.0F - font.a(text2, floatValue5) / 2.0F, floatValue2 + 10.0F, GuiColors.a(value4, floatValue3));
+         drawText(font, task3, text2, floatValue5, floatValue + 10.0F - font.getStringWidth(text2, floatValue5) / 2.0F, floatValue2 + 10.0F, GuiColors.withAlpha(value4, floatValue3));
       }
 
       task.render();
@@ -779,50 +779,50 @@ public class ClickGuiScreen extends GuiScreen {
       task3.render();
       long longValue = System.currentTimeMillis();
       if (flag) {
-         if (this.Rn == 0L) {
-            this.Rn = longValue;
+         if (this.settingsButtonHoverStart == 0L) {
+            this.settingsButtonHoverStart = longValue;
          }
       } else {
-         this.Rn = 0L;
+         this.settingsButtonHoverStart = 0L;
       }
 
-      if (flag && longValue - this.Rn >= 450L) {
-         final boolean flag2 = this.Rl.Bt();
-         this.a(new TooltipRequest(new Tooltip(flag2 ? "Back to modules" : "Client settings") {
+      if (flag && longValue - this.settingsButtonHoverStart >= 450L) {
+         final boolean flag2 = this.pageManager.isSearchOpen();
+         this.setTooltipRequest(new TooltipRequest(new Tooltip(flag2 ? "Back to modules" : "Client settings") {
             @Override
-            protected String Aw() {
+            protected String getDescription() {
                return flag2 ? "Esc   |   Ctrl+," : "Theme, effects, configs and scripts   |   Ctrl+,";
             }
 
             @Override
-            public boolean Ax() {
+            public boolean shouldShow() {
                return true;
             }
          }, value, value2));
       }
    }
 
-   private static void a(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
-      font.c(task, text, floatValue, floatValue2, TextUtil.a(font, floatValue, floatValue3), value);
+   private static void drawCenteredText(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
+      font.drawText(task, text, floatValue, floatValue2, TextUtil.centerY(font, floatValue, floatValue3), value);
    }
 
-   private static void b(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
-      font.c(task, text, floatValue, floatValue2, TextUtil.a(font, text, floatValue, floatValue3), value);
+   private static void drawText(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
+      font.drawText(task, text, floatValue, floatValue2, TextUtil.centerYForText(font, text, floatValue, floatValue3), value);
    }
 
-   private void a(GuiComponent guiComponent, Runnable runnable) {
+   private void runWithExpansion(GuiComponent guiComponent, Runnable runnable) {
       if (guiComponent instanceof Panel panel) {
-         float floatValue = RenderTransform.sZ();
-         float floatValue2 = panel.Dd().Bw();
+         float floatValue = RenderTransform.getAlpha();
+         float floatValue2 = panel.getExpandAnimation().getVelocity();
          float floatValue3 = guiComponent.y();
-         RenderTransform.X(floatValue * panel.Dd().sZ());
+         RenderTransform.X(floatValue * panel.getExpandAnimation().getValue());
          if (floatValue2 != 0.0F) {
-            guiComponent.cc(floatValue3 + floatValue2);
+            guiComponent.setY(floatValue3 + floatValue2);
          }
 
          runnable.run();
          if (floatValue2 != 0.0F) {
-            guiComponent.cc(floatValue3);
+            guiComponent.setY(floatValue3);
          }
 
          RenderTransform.X(floatValue);
@@ -831,22 +831,22 @@ public class ClickGuiScreen extends GuiScreen {
       }
    }
 
-   private List<? extends GuiComponent> Ab() {
-      return this.Rl.Bt() ? this.Rl.Bq() : this.QO;
+   private List<? extends GuiComponent> getActiveComponents() {
+      return this.pageManager.isSearchOpen() ? this.pageManager.getSortedPages() : this.QO;
    }
 
-   private List<GuiComponent> Ac() {
+   private List<GuiComponent> getVisibleComponents() {
       ArrayList list = new ArrayList();
 
       for (GuiComponent guiComponent : this.QO) {
-         if (b(guiComponent) > 0.01F) {
+         if (getExpandScale(guiComponent) > 0.01F) {
             list.add(guiComponent);
          }
       }
 
-      if (this.Rl != null) {
-         for (GuiComponent guiComponent2 : this.Rl.Bq()) {
-            if (b(guiComponent2) > 0.01F) {
+      if (this.pageManager != null) {
+         for (GuiComponent guiComponent2 : this.pageManager.getSortedPages()) {
+            if (getExpandScale(guiComponent2) > 0.01F) {
                list.add(guiComponent2);
             }
          }
@@ -855,26 +855,26 @@ public class ClickGuiScreen extends GuiScreen {
       return list;
    }
 
-   private List<GuiComponent> Ad() {
+   private List<GuiComponent> getAllPanels() {
       ArrayList list = new ArrayList<>(this.QN);
-      list.addAll(this.Rl.Bp());
+      list.addAll(this.pageManager.getPages());
       return list;
    }
 
-   private boolean a(GuiComponent guiComponent) {
-      return !this.Ab().contains(guiComponent) ? false : !(guiComponent instanceof Panel panel && (!panel.Dd().Bx() || !(panel.Dd().By() > 0.5F)));
+   private boolean isComponentVisible(GuiComponent guiComponent) {
+      return !this.getActiveComponents().contains(guiComponent) ? false : !(guiComponent instanceof Panel panel && (!panel.getExpandAnimation().isFinished() || !(panel.getExpandAnimation().getTarget() > 0.5F)));
    }
 
-   private static float b(GuiComponent guiComponent) {
-      return guiComponent instanceof Panel panel ? panel.Dd().sZ() : 1.0F;
+   private static float getExpandScale(GuiComponent guiComponent) {
+      return guiComponent instanceof Panel panel ? panel.getExpandAnimation().getValue() : 1.0F;
    }
 
-   private GuiComponent s(int value, int value2) {
-      List list = this.Ab();
+   private GuiComponent getComponentAt(int value, int value2) {
+      List list = this.getActiveComponents();
 
       for (int value3 = list.size() - 1; value3 >= 0; value3--) {
          GuiComponent guiComponent = (GuiComponent)list.get(value3);
-         if (this.a(guiComponent) && guiComponent.a(value, value2)) {
+         if (this.isComponentVisible(guiComponent) && guiComponent.isMouseOver(value, value2)) {
             return guiComponent;
          }
       }
@@ -882,8 +882,8 @@ public class ClickGuiScreen extends GuiScreen {
       return null;
    }
 
-   private boolean Ae() {
-      for (GuiComponent guiComponent : this.Ab()) {
+   private boolean isTyping() {
+      for (GuiComponent guiComponent : this.getActiveComponents()) {
          if (guiComponent.AD()) {
             return true;
          }
@@ -892,7 +892,7 @@ public class ClickGuiScreen extends GuiScreen {
       return false;
    }
 
-   private boolean Af() {
+   private boolean isBinding() {
       for (GuiComponent guiComponent : this.QN) {
          if (guiComponent instanceof CategoryPanel categoryPanel && categoryPanel.AR()) {
             return true;
@@ -902,7 +902,7 @@ public class ClickGuiScreen extends GuiScreen {
       return false;
    }
 
-   private boolean Ag() {
+   private boolean isAnyCategoryEmpty() {
       for (GuiComponent guiComponent : this.QN) {
          if (guiComponent instanceof CategoryPanel categoryPanel && !categoryPanel.CJ()) {
             return true;
@@ -912,115 +912,115 @@ public class ClickGuiScreen extends GuiScreen {
       return false;
    }
 
-   private void Ah() {
-      for (GuiComponent guiComponent : this.Ab()) {
-         guiComponent.b(-1073741824, -1073741824, 0);
-         guiComponent.l(-1073741824, -1073741824, 0);
+   private void clearFocus() {
+      for (GuiComponent guiComponent : this.getActiveComponents()) {
+         guiComponent.mouseClicked(-1073741824, -1073741824, 0);
+         guiComponent.mouseReleased(-1073741824, -1073741824, 0);
       }
 
-      for (GuiComponent guiComponent2 : this.Ad()) {
+      for (GuiComponent guiComponent2 : this.getAllPanels()) {
          if (guiComponent2 instanceof Panel panel) {
             panel.CQ();
-            panel.aq(false);
+            panel.setSelected(false);
          }
       }
 
-      if (this.Rl.Bt()) {
-         this.Rl.Bn();
+      if (this.pageManager.isSearchOpen()) {
+         this.pageManager.hidePages();
       }
    }
 
-   private float Ai() {
+   private float getStartX() {
       return 5.0F;
    }
 
-   private float Aj() {
-      return Math.max(5.0F, ClickGuiState.Az() / 2.0F - 112.5F);
+   private float getSearchBarX() {
+      return Math.max(5.0F, ClickGuiState.getGuiWidth() / 2.0F - 112.5F);
    }
 
-   private float Ak() {
-      return this.Aj() + 200.0F + 5.0F;
+   private float getSettingsButtonX() {
+      return this.getSearchBarX() + 200.0F + 5.0F;
    }
 
-   private float Al() {
+   private float getTopY() {
       return 6.0F;
    }
 
-   private void Am() {
-      if (this.bg == null) {
-         this.bg = MoonClient.getInstance().getEffectsManager();
+   private void invalidateEffects() {
+      if (this.effectsManager == null) {
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
 
-      this.bg.pv().y(true);
-      this.bg.pw().pJ();
+      this.effectsManager.getBlurRenderer().y(true);
+      this.effectsManager.getShadowRenderer().invalidate();
    }
 
-   private void An() {
-      if (!this.Qx) {
-         float floatValue = this.Qw.EE();
+   private void applyTransform() {
+      if (!this.blurAnimation) {
+         float floatValue = this.openAnimation.EE();
          float floatValue2 = 1.0F - floatValue;
          float floatValue3 = floatValue2 / 2.0F;
          float floatValue4 = floatValue2 / 2.0F;
-         RenderTransform.e(floatValue * ClickGuiState.RF, floatValue * ClickGuiState.RF, 1.0F);
-         RenderTransform.f(floatValue3, floatValue4, 0.0F);
+         RenderTransform.setScale(floatValue * ClickGuiState.RF, floatValue * ClickGuiState.RF, 1.0F);
+         RenderTransform.setTranslate(floatValue3, floatValue4, 0.0F);
          RenderTransform.X(floatValue);
       } else {
-         float floatValue5 = this.Ap();
+         float floatValue5 = this.getEasedProgress();
          float floatValue6 = 1.0F + 0.15F * (1.0F - floatValue5);
          float floatValue7 = (1.0F - floatValue6) / (2.0F * floatValue6 * ClickGuiState.RF);
-         RenderTransform.e(floatValue6 * ClickGuiState.RF, floatValue6 * ClickGuiState.RF, 1.0F);
-         RenderTransform.f(floatValue7, floatValue7, 0.0F);
+         RenderTransform.setScale(floatValue6 * ClickGuiState.RF, floatValue6 * ClickGuiState.RF, 1.0F);
+         RenderTransform.setTranslate(floatValue7, floatValue7, 0.0F);
          RenderTransform.X(Math.min(1.0F, floatValue5 * 1.5F));
       }
    }
 
-   private float Ao() {
-      return this.Qx ? this.Ap() : Math.max(0.0F, Math.min(1.0F, this.Qw.EE()));
+   private float getEffectStrength() {
+      return this.blurAnimation ? this.getEasedProgress() : Math.max(0.0F, Math.min(1.0F, this.openAnimation.EE()));
    }
 
-   private float Ap() {
-      float floatValue = Math.max(0.0F, Math.min(1.0F, this.Qw.EE()));
+   private float getEasedProgress() {
+      float floatValue = Math.max(0.0F, Math.min(1.0F, this.openAnimation.EE()));
       return 1.0F - (1.0F - floatValue) * (1.0F - floatValue) * (1.0F - floatValue);
    }
 
-   private void Aq() {
-      RenderTransform.sL();
-      RenderTransform.sI();
-      RenderTransform.sJ();
+   private void resetTransform() {
+      RenderTransform.resetAlpha();
+      RenderTransform.resetScale();
+      RenderTransform.resetTranslate();
    }
 
-   private static boolean a(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   private static boolean isInsideRect(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       return value >= floatValue && value <= floatValue + floatValue3 && value2 >= floatValue2 && value2 <= floatValue2 + floatValue4;
    }
 
    @Generated
-   public ShadowRenderer bl() {
-      return this.Qs;
+   public ShadowRenderer getShadowRenderer() {
+      return this.shadowRenderer;
    }
 
    @Generated
-   public CategoryPanel Ar() {
+   public CategoryPanel getScriptsPanel() {
       return this.QV;
    }
 
    @Generated
-   public ClickGUI As() {
+   public ClickGUI getClickGuiModule() {
       return this.QY;
    }
 
    @Generated
-   public ClickGuiScreen a(TooltipRequest tooltipRequest) {
-      this.Rd = tooltipRequest;
+   public ClickGuiScreen setTooltipRequest(TooltipRequest tooltipRequest) {
+      this.tooltipRequest = tooltipRequest;
       return this;
    }
 
    @Generated
-   public Overlay At() {
-      return this.Re;
+   public Overlay getOverlay() {
+      return this.overlay;
    }
 
    @Generated
-   public PageManager Au() {
-      return this.Rl;
+   public PageManager getPageManager() {
+      return this.pageManager;
    }
 }

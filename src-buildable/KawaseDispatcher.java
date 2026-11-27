@@ -1,42 +1,42 @@
 import lombok.Generated;
 
 public abstract class KawaseDispatcher extends ShaderDispatcher {
-   protected final Uniform Hq = Uniform.xJ().aV("kawase.texture").b(() -> this.shader).xL();
-   protected final Uniform Hr = Uniform.xJ().aV("kawase.offset").b(() -> this.shader).xL();
-   protected final Uniform Hs = Uniform.xJ().aV("kawase.texelSize").b(() -> this.shader).xL();
-   protected final Uniform Ht = Uniform.xJ().aV("kawase.alpha").b(() -> this.shader).xL();
+   protected final Uniform textureUniform = Uniform.builder().name("kawase.texture").shader(() -> this.shader).build();
+   protected final Uniform offsetUniform = Uniform.builder().name("kawase.offset").shader(() -> this.shader).build();
+   protected final Uniform texelSizeUniform = Uniform.builder().name("kawase.texelSize").shader(() -> this.shader).build();
+   protected final Uniform alphaUniform = Uniform.builder().name("kawase.alpha").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.Hq.tU();
-      this.Hr.tU();
-      this.Hs.tU();
-      this.Ht.tU();
+      this.textureUniform.link();
+      this.offsetUniform.link();
+      this.texelSizeUniform.link();
+      this.alphaUniform.link();
    }
 
    @Override
    public void render(RenderTaskState renderTaskState) {
-      this.a(renderTaskState);
+      this.writeQuadVertices(renderTaskState);
       super.render(renderTaskState);
    }
 
    @Generated
-   public Uniform vq() {
-      return this.Hq;
+   public Uniform getTextureUniform() {
+      return this.textureUniform;
    }
 
    @Generated
-   public Uniform vK() {
-      return this.Hr;
+   public Uniform getOffsetUniform() {
+      return this.offsetUniform;
    }
 
    @Generated
-   public Uniform vp() {
-      return this.Hs;
+   public Uniform getTexelSizeUniform() {
+      return this.texelSizeUniform;
    }
 
    @Generated
-   public Uniform vL() {
-      return this.Ht;
+   public Uniform getAlphaUniform() {
+      return this.alphaUniform;
    }
 }

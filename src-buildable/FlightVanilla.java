@@ -8,12 +8,12 @@ public class FlightVanilla extends ModuleReference<Flight> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       float floatValue = this.module().vanillaVerticalSpeed.getValue();
-      ek.thePlayer.motionY = ek.gameSettings.keyBindSneak.isKeyDown() ? -floatValue : (ek.gameSettings.keyBindJump.isKeyDown() ? floatValue : 0.0);
+      minecraft.thePlayer.motionY = minecraft.gameSettings.keyBindSneak.isKeyDown() ? -floatValue : (minecraft.gameSettings.keyBindJump.isKeyDown() ? floatValue : 0.0);
    }
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.Lx()) {
+      if (minecraft.thePlayer.Lx()) {
          float floatValue = this.module().vanillaHorizontalSpeed.getValue();
          moveEvent.setDirection(floatValue);
       } else {

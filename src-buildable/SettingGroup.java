@@ -21,32 +21,32 @@ public class SettingGroup extends Setting<List<Setting>> {
    }
 
    public static class a {
-      private final SettingGroup Ph = new SettingGroup();
+      private final SettingGroup setting = new SettingGroup();
 
       public SettingGroup.a settings(String text, Setting<?>... settingArray) {
-         this.Ph.displayName(text);
-         this.Ph.setValue(List.of(settingArray));
+         this.setting.displayName(text);
+         this.setting.setValue(List.of(settingArray));
 
          for (Setting setting : settingArray) {
             setting.grouped(true);
-            setting.group(this.Ph);
+            setting.group(this.setting);
          }
 
          return this;
       }
 
       public SettingGroup.a visibility(Supplier<Boolean> supplier) {
-         this.Ph.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public SettingGroup.a tooltip(String text) {
-         this.Ph.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public SettingGroup build() {
-         return this.Ph;
+         return this.setting;
       }
    }
 }

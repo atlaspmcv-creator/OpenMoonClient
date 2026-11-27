@@ -167,11 +167,11 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
       @Generated
       private String displayName;
       @Generated
-      private ArrayList<Integer> Pm;
+      private ArrayList<Integer> slotKeys;
       @Generated
-      private ArrayList<InventoryItemType> Pn;
+      private ArrayList<InventoryItemType> slotValues;
       @Generated
-      private SettingChangeListener<InventoryItemType[]> Po;
+      private SettingChangeListener<InventoryItemType[]> changeListener;
       @Generated
       private Supplier<Boolean> OP;
       @Generated
@@ -195,13 +195,13 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
 
       @Generated
       public InventoryLayoutSetting.a slot(Integer integerValue, InventoryItemType inventoryItemType) {
-         if (this.Pm == null) {
-            this.Pm = new ArrayList<>();
-            this.Pn = new ArrayList<>();
+         if (this.slotKeys == null) {
+            this.slotKeys = new ArrayList<>();
+            this.slotValues = new ArrayList<>();
          }
 
-         this.Pm.add(integerValue);
-         this.Pn.add(inventoryItemType);
+         this.slotKeys.add(integerValue);
+         this.slotValues.add(inventoryItemType);
          return this;
       }
 
@@ -211,14 +211,14 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
             throw new NullPointerException("slots cannot be null");
          }
 
-         if (this.Pm == null) {
-            this.Pm = new ArrayList<>();
-            this.Pn = new ArrayList<>();
+         if (this.slotKeys == null) {
+            this.slotKeys = new ArrayList<>();
+            this.slotValues = new ArrayList<>();
          }
 
          for (Entry entry : map.entrySet()) {
-            this.Pm.add((Integer)entry.getKey());
-            this.Pn.add((InventoryItemType)entry.getValue());
+            this.slotKeys.add((Integer)entry.getKey());
+            this.slotValues.add((InventoryItemType)entry.getValue());
          }
 
          return this;
@@ -226,9 +226,9 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
 
       @Generated
       public InventoryLayoutSetting.a clearSlots() {
-         if (this.Pm != null) {
-            this.Pm.clear();
-            this.Pn.clear();
+         if (this.slotKeys != null) {
+            this.slotKeys.clear();
+            this.slotValues.clear();
          }
 
          return this;
@@ -236,7 +236,7 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
 
       @Generated
       public InventoryLayoutSetting.a onChange(SettingChangeListener<InventoryItemType[]> settingChangeListener) {
-         this.Po = settingChangeListener;
+         this.changeListener = settingChangeListener;
          return this;
       }
 
@@ -254,19 +254,19 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
 
       @Generated
       public InventoryLayoutSetting build() {
-         return new InventoryLayoutSetting(this.id, this.displayName, switch (this.Pm == null ? 0 : this.Pm.size()) {
+         return new InventoryLayoutSetting(this.id, this.displayName, switch (this.slotKeys == null ? 0 : this.slotKeys.size()) {
             case 0 -> Collections.emptyMap();
-            case 1 -> Collections.singletonMap(this.Pm.get(0), this.Pn.get(0));
+            case 1 -> Collections.singletonMap(this.slotKeys.get(0), this.slotValues.get(0));
             default -> {
-               LinkedHashMap linkedHashMap = new LinkedHashMap(this.Pm.size() < 1073741824 ? 1 + this.Pm.size() + (this.Pm.size() - 3) / 3 : Integer.MAX_VALUE);
+               LinkedHashMap linkedHashMap = new LinkedHashMap(this.slotKeys.size() < 1073741824 ? 1 + this.slotKeys.size() + (this.slotKeys.size() - 3) / 3 : Integer.MAX_VALUE);
 
-               for (int value = 0; value < this.Pm.size(); value++) {
-                  linkedHashMap.put(this.Pm.get(value), this.Pn.get(value));
+               for (int value = 0; value < this.slotKeys.size(); value++) {
+                  linkedHashMap.put(this.slotKeys.get(value), this.slotValues.get(value));
                }
 
                yield Collections.unmodifiableMap(linkedHashMap);
             }
-         }, this.Po, this.OP, this.OQ);
+         }, this.changeListener, this.OP, this.OQ);
       }
 
       @Generated
@@ -277,11 +277,11 @@ public class InventoryLayoutSetting extends Setting<InventoryItemType[]> {
             + ", displayName="
             + this.displayName
             + ", slots$key="
-            + this.Pm
+            + this.slotKeys
             + ", slots$value="
-            + this.Pn
+            + this.slotValues
             + ", onChange="
-            + this.Po
+            + this.changeListener
             + ", visibility="
             + this.OP
             + ", tooltip="

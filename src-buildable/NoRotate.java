@@ -6,7 +6,7 @@ public class NoRotate extends Module {
    }
 
    @Subscribe
-   public void a(TeleportEvent teleportEvent) {
+   public void onTeleport(TeleportEvent teleportEvent) {
       teleportEvent.setKeepRotation(true);
    }
 }

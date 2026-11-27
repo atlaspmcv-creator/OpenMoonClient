@@ -14,12 +14,12 @@ public class FriendStore {
       } else if (!(object instanceof FriendStore friendStore)) {
          return false;
       } else {
-         return !friendStore.b(this) ? false : Arrays.deepEquals(this.dV(), friendStore.dV());
+         return !friendStore.canEqual(this) ? false : Arrays.deepEquals(this.getFriends(), friendStore.getFriends());
       }
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof FriendStore;
    }
 
@@ -28,22 +28,22 @@ public class FriendStore {
    public int hashCode() {
       byte byteValue = 59;
       byte byteValue2 = 1;
-      return byteValue2 * 59 + Arrays.deepHashCode(this.dV());
+      return byteValue2 * 59 + Arrays.deepHashCode(this.getFriends());
    }
 
    @Generated
    @Override
    public String toString() {
-      return "FriendStore(friends=" + Arrays.deepToString(this.dV()) + ")";
+      return "FriendStore(friends=" + Arrays.deepToString(this.getFriends()) + ")";
    }
 
    @Generated
-   public Friend[] dV() {
+   public Friend[] getFriends() {
       return this.friends;
    }
 
    @Generated
-   public FriendStore a(Friend[] friendArray) {
+   public FriendStore friends(Friend[] friendArray) {
       this.friends = friendArray;
       return this;
    }

@@ -73,9 +73,9 @@ public class EspOutlineRenderer extends EspElementRenderer {
 
    public void renderOutlinePass(MoonFramebuffer moonFramebuffer) {
       if (this.jumpFloodBaseTask == null) {
-         this.jumpFloodTask = RenderTask.tf().b(ShaderType.ENTITY_OUTLINE).tl().tj().tm();
-         this.entityOutlineTask = RenderTask.tf().b(ShaderType.JUMP_FLOOD_OUTLINE).tl().tj().tm();
-         this.jumpFloodBaseTask = RenderTask.tf().b(ShaderType.JUMP_FLOOD_OUTLINE_BASE).tl().tj().tm();
+         this.jumpFloodTask = RenderTask.builder().shader(ShaderType.ENTITY_OUTLINE).pipelineOption().vertexBuffer().build();
+         this.entityOutlineTask = RenderTask.builder().shader(ShaderType.JUMP_FLOOD_OUTLINE).pipelineOption().vertexBuffer().build();
+         this.jumpFloodBaseTask = RenderTask.builder().shader(ShaderType.JUMP_FLOOD_OUTLINE_BASE).pipelineOption().vertexBuffer().build();
       }
 
       if (this.pingFramebuffer.resize(minecraft.displayWidth, minecraft.displayHeight)) {
@@ -90,7 +90,7 @@ public class EspOutlineRenderer extends EspElementRenderer {
          this.resultFramebuffer.setFramebufferFilter(9728);
       }
 
-      int value = this.getEsp().mh().getValue();
+      int value = this.getEsp().getOutlineOutlineIntensity().getValue();
       if (value <= 0) {
          this.resultFramebuffer.bindFramebuffer(false);
          this.resultFramebuffer.clear();
@@ -112,28 +112,28 @@ public class EspOutlineRenderer extends EspElementRenderer {
       moonFramebuffer.bindFramebufferTexture();
       this.pingFramebuffer.bindFramebuffer(false);
       this.pingFramebuffer.clear();
-      if (this.jumpFloodBaseTask.th() instanceof JumpFloodOutlineBaseDispatcher jumpFloodOutlineBaseDispatcher) {
-         jumpFloodOutlineBaseDispatcher.tX().xH();
+      if (this.jumpFloodBaseTask.getDispatcher() instanceof JumpFloodOutlineBaseDispatcher jumpFloodOutlineBaseDispatcher) {
+         jumpFloodOutlineBaseDispatcher.getShaderProgram().use();
          GL13.glActiveTexture(33984);
          GlStateManager.bindTexture(moonFramebuffer.framebufferTexture);
-         jumpFloodOutlineBaseDispatcher.getTextureUniform().at(0);
+         jumpFloodOutlineBaseDispatcher.getTextureUniform().setInt(0);
       }
 
       this.jumpFloodBaseTask.render();
    }
 
    public void renderJumpFloodPass(MoonFramebuffer moonFramebuffer) {
-      int value = this.getEsp().mh().getValue();
+      int value = this.getEsp().getOutlineOutlineIntensity().getValue();
 
       for (int value2 = Integer.highestOneBit(value); value2 > 0; value2 >>= 1) {
          this.pongFramebuffer.bindFramebuffer(false);
-         if (this.entityOutlineTask.th() instanceof JumpFloodOutlineDispatcher jumpFloodOutlineDispatcher) {
-            jumpFloodOutlineDispatcher.tX().xH();
+         if (this.entityOutlineTask.getDispatcher() instanceof JumpFloodOutlineDispatcher jumpFloodOutlineDispatcher) {
+            jumpFloodOutlineDispatcher.getShaderProgram().use();
             GL13.glActiveTexture(33984);
             GlStateManager.bindTexture(this.pingFramebuffer.framebufferTexture);
-            jumpFloodOutlineDispatcher.getTexUniform().at(0);
-            jumpFloodOutlineDispatcher.getJumpDistanceUniform().e(value2, 0.0F, 0.0F, 0.0F);
-            jumpFloodOutlineDispatcher.getTexelSizeUniform().k(minecraft.displayWidth, minecraft.displayHeight);
+            jumpFloodOutlineDispatcher.getTexUniform().setInt(0);
+            jumpFloodOutlineDispatcher.getJumpDistanceUniform().set4f(value2, 0.0F, 0.0F, 0.0F);
+            jumpFloodOutlineDispatcher.getTexelSizeUniform().set2f(minecraft.displayWidth, minecraft.displayHeight);
          }
 
          MoonFramebuffer moonFramebuffer2 = this.pingFramebuffer;
@@ -145,21 +145,21 @@ public class EspOutlineRenderer extends EspElementRenderer {
       GlStateManager.tryBlendFuncSeparate(1, 0, 1, 0);
       this.resultFramebuffer.bindFramebuffer(false);
       this.resultFramebuffer.clear();
-      if (this.jumpFloodTask.th() instanceof EntityOutlineDispatcher entityOutlineDispatcher) {
-         entityOutlineDispatcher.tX().xH();
+      if (this.jumpFloodTask.getDispatcher() instanceof EntityOutlineDispatcher entityOutlineDispatcher) {
+         entityOutlineDispatcher.getShaderProgram().use();
          GL13.glActiveTexture(TextureUnits.getGlTextureUnit1());
-         entityOutlineDispatcher.getStencilTexUniform().at(TextureUnits.getTextureUnit1());
+         entityOutlineDispatcher.getStencilTexUniform().setInt(TextureUnits.getTextureUnit1());
          GlStateManager.bindTexture(this.pingFramebuffer.framebufferTexture);
          GL13.glActiveTexture(33984);
-         entityOutlineDispatcher.getTexUniform().at(0);
+         entityOutlineDispatcher.getTexUniform().setInt(0);
          GlStateManager.bindTexture(moonFramebuffer.framebufferTexture);
-         entityOutlineDispatcher.getOutlineTexelSizeUniform().k(1.0F / minecraft.displayWidth, 1.0F / minecraft.displayHeight);
-         entityOutlineDispatcher.getOutlineRadiusUniform().bk(value);
-         entityOutlineDispatcher.getBezierSamplesUniform().a(this.outlineWeights);
-         entityOutlineDispatcher.getDistanceScaleEnabledUniform().ai(false);
-         entityOutlineDispatcher.getBrightnessUniform().bk(this.getEsp().mi().getValue());
-         entityOutlineDispatcher.getContrastUniform().bk(this.getEsp().mj().getValue());
-         entityOutlineDispatcher.getSaturationUniform().bk(this.getEsp().mk().getValue());
+         entityOutlineDispatcher.getOutlineTexelSizeUniform().set2f(1.0F / minecraft.displayWidth, 1.0F / minecraft.displayHeight);
+         entityOutlineDispatcher.getOutlineRadiusUniform().set1f(value);
+         entityOutlineDispatcher.getBezierSamplesUniform().setFloatArray(this.outlineWeights);
+         entityOutlineDispatcher.getDistanceScaleEnabledUniform().setBoolean(false);
+         entityOutlineDispatcher.getBrightnessUniform().set1f(this.getEsp().getOutlineBrightness().getValue());
+         entityOutlineDispatcher.getContrastUniform().set1f(this.getEsp().getOutlineContrast().getValue());
+         entityOutlineDispatcher.getSaturationUniform().set1f(this.getEsp().getOutlineSaturation().getValue());
       }
 
       this.jumpFloodTask.render();

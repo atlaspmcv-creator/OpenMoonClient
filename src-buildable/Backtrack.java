@@ -38,10 +38,10 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vector3d;
 
 public class Backtrack extends Module {
-   private static final int hj = -84;
-   private static final int hk = 0;
-   private static final int hl = 1;
-   private static final int hm = 2;
+   private static final int fakeEntityId = -84;
+   private static final int packetTypeOther = 0;
+   private static final int packetTypeRelativeMove = 1;
+   private static final int packetTypeTeleport = 2;
    private final EnumSetting<Backtrack.Mode> mode = EnumSetting.builder("mode", Backtrack.Mode.class).defaultValue("Mode", Backtrack.Mode.PULSE).build();
    private final IntegerSetting lagDelay = IntegerSetting.builder("lag-delay").range("Lag delay", 250, 10, 2500, 5).build();
    public final BooleanSetting constantSmooth = BooleanSetting.builder("constant-smooth")
@@ -59,18 +59,18 @@ public class Backtrack extends Module {
       .visibility(this.renderRealPosition::getValue)
       .build();
    private final ColorSetting color = ColorSetting.builder("color").defaultValue("Color", -1).visibility(this.renderRealPosition::getValue).build();
-   private final ReentrantLock hv = new ReentrantLock();
-   private final LinkedList<Backtrack.QueuedPacket> hw = new LinkedList<>();
-   private final Vector3d hx = new Vector3d();
-   private long hy;
-   private Vector3d hz = new Vector3d();
-   private Vector3d hA = new Vector3d();
+   private final ReentrantLock lock = new ReentrantLock();
+   private final LinkedList<Backtrack.QueuedPacket> queue = new LinkedList<>();
+   private final Vector3d serverPosition = new Vector3d();
+   private long lastFlush;
+   private Vector3d attackPosition = new Vector3d();
+   private Vector3d lastQueuePosition = new Vector3d();
    private Entity target;
-   private EntityOtherPlayerMP hB;
-   private long hC;
-   private boolean hD;
-   private long hE;
-   private final Predicate<Packet<?>> hF = packet -> packet instanceof S03PacketTimeUpdate
+   private EntityOtherPlayerMP fakePlayer;
+   private long currentDelay;
+   private boolean pendingFlush;
+   private long lastAttackTime;
+   private final Predicate<Packet<?>> ignoredPackets = packet -> packet instanceof S03PacketTimeUpdate
       || packet instanceof S06PacketUpdateHealth
       || packet instanceof S19PacketEntityStatus
       || packet instanceof S0BPacketAnimation
@@ -90,55 +90,55 @@ public class Backtrack extends Module {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       this.setSuffix(this.mode.getValue().displayName());
-      if (mc.thePlayer == null || mc.thePlayer.worldObj == null) {
-         this.hD = true;
-      } else if (!mc.thePlayer.isDead && mc.thePlayer.ticksExisted > 50 && this.target != null) {
-         if ((this.hB == null || this.target instanceof EntityPlayer && !this.target.getName().equals(this.hB.getName()))
+      if (minecraft.thePlayer == null || minecraft.thePlayer.worldObj == null) {
+         this.pendingFlush = true;
+      } else if (!minecraft.thePlayer.isDead && minecraft.thePlayer.ticksExisted > 50 && this.target != null) {
+         if ((this.fakePlayer == null || this.target instanceof EntityPlayer && !this.target.getName().equals(this.fakePlayer.getName()))
             && this.target instanceof EntityPlayer player) {
-            if (this.hB != null) {
-               mc.theWorld.removeEntityFromWorld(this.hB.getEntityId());
-               this.hB = null;
+            if (this.fakePlayer != null) {
+               minecraft.theWorld.removeEntityFromWorld(this.fakePlayer.getEntityId());
+               this.fakePlayer = null;
             }
 
-            this.hB = new EntityOtherPlayerMP(mc.theWorld, player.getGameProfile());
-            this.hB.setPositionAndRotation(this.hx.x, this.hx.y, this.hx.z, this.hB.rotationYaw, this.hB.rotationPitch);
-            this.hB.inventory = player.inventory;
-            this.hB.inventoryContainer = player.inventoryContainer;
-            mc.theWorld.addEntityToWorld(-84, this.hB);
+            this.fakePlayer = new EntityOtherPlayerMP(minecraft.theWorld, player.getGameProfile());
+            this.fakePlayer.setPositionAndRotation(this.serverPosition.x, this.serverPosition.y, this.serverPosition.z, this.fakePlayer.rotationYaw, this.fakePlayer.rotationPitch);
+            this.fakePlayer.inventory = player.inventory;
+            this.fakePlayer.inventoryContainer = player.inventoryContainer;
+            minecraft.theWorld.addEntityToWorld(-84, this.fakePlayer);
          }
 
-         if (this.target instanceof EntityPlayer player2 && this.hB != null) {
-            this.hB.inventory.setItemStack(player2.inventory.getItemStack());
-            this.hB.clientUpdateEntityNBT(this.target.getNBTTagCompound());
-            this.hB.getDataWatcher().updateWatchedObjectsFromList(this.target.getDataWatcher().getAllWatched());
+         if (this.target instanceof EntityPlayer player2 && this.fakePlayer != null) {
+            this.fakePlayer.inventory.setItemStack(player2.inventory.getItemStack());
+            this.fakePlayer.clientUpdateEntityNBT(this.target.getNBTTagCompound());
+            this.fakePlayer.getDataWatcher().updateWatchedObjectsFromList(this.target.getDataWatcher().getAllWatched());
          }
 
          if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-            Vector3d vector3d = new Vector3d(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ);
-            double doubleValue = this.a(vector3d, this.hx);
-            double doubleValue2 = this.a(vector3d, this.hA);
-            boolean flag = this.hx.x != this.target.posX || this.hx.y != this.target.posY || this.hx.z != this.target.posZ;
+            Vector3d vector3d = new Vector3d(minecraft.thePlayer.posX, minecraft.thePlayer.posY, minecraft.thePlayer.posZ);
+            double doubleValue = this.horizontalDistance(vector3d, this.serverPosition);
+            double doubleValue2 = this.horizontalDistance(vector3d, this.lastQueuePosition);
+            boolean flag = this.serverPosition.x != this.target.posX || this.serverPosition.y != this.target.posY || this.serverPosition.z != this.target.posZ;
             boolean flag2 = doubleValue2 > doubleValue || !flag || doubleValue >= 6.0 || doubleValue <= 1.5;
             long longValue = flag2 ? 0L : this.lagDelay.getValue().intValue();
             if (longValue == 0L) {
-               this.hC = 0L;
+               this.currentDelay = 0L;
             } else if (this.constantSmooth.getValue()) {
-               this.hC = Math.min(this.lagDelay.getValue().intValue(), this.hC + this.constantSmoothIncrease.getValue().intValue());
+               this.currentDelay = Math.min(this.lagDelay.getValue().intValue(), this.currentDelay + this.constantSmoothIncrease.getValue().intValue());
             } else {
-               this.hC = this.lagDelay.getValue().intValue();
+               this.currentDelay = this.lagDelay.getValue().intValue();
             }
          }
       } else {
-         this.hD = true;
+         this.pendingFlush = true;
       }
    }
 
    @Subscribe(priority = Priority.LOWEST)
    public void onPacket(PacketEvent packetEvent) {
-      if (mc.theWorld != null && !mc.isIntegratedServerRunning()) {
+      if (minecraft.theWorld != null && !minecraft.isIntegratedServerRunning()) {
          long longValue = System.currentTimeMillis();
          if (packetEvent.getPacket() instanceof C02PacketUseEntity c02PacketUseEntity && c02PacketUseEntity.getAction() == C02PacketUseEntity.Action.ATTACK) {
-            this.a(c02PacketUseEntity);
+            this.onAttack(c02PacketUseEntity);
          }
 
          if (!packetEvent.isCancelled()) {
@@ -146,32 +146,32 @@ public class Backtrack extends Module {
                for (int value : s13PacketDestroyEntities.getEntityIDs()) {
                   if (this.target != null && this.target.getEntityId() == value) {
                      this.target = null;
-                     this.hD = true;
+                     this.pendingFlush = true;
                      break;
                   }
                }
             }
 
-            if (!packetEvent.isOutgoing() && this.b(packetEvent.getPacket()) && this.target != null) {
-               if (!this.hF.test(packetEvent.getPacket())) {
+            if (!packetEvent.isOutgoing() && this.shouldDelay(packetEvent.getPacket()) && this.target != null) {
+               if (!this.ignoredPackets.test(packetEvent.getPacket())) {
                   if (packetEvent.getPacket() instanceof S0BPacketAnimation s0BPacketAnimation
                      && this.target != null
-                     && this.hB != null
+                     && this.fakePlayer != null
                      && s0BPacketAnimation.getEntityID() == this.target.getEntityId()) {
-                     this.hB.swingItem();
+                     this.fakePlayer.swingItem();
                      packetEvent.setCancelled(true);
                   } else {
-                     int value2 = this.c(packetEvent.getPacket());
+                     int value2 = this.applyPacket(packetEvent.getPacket());
                      packetEvent.setCancelled(true);
-                     Backtrack.QueuedPacket queuedPacket = new Backtrack.QueuedPacket(packetEvent.getPacket(), longValue, value2, this.hx);
-                     this.hv.lock();
+                     Backtrack.QueuedPacket queuedPacket = new Backtrack.QueuedPacket(packetEvent.getPacket(), longValue, value2, this.serverPosition);
+                     this.lock.lock();
 
                      try {
-                        this.hw.add(queuedPacket);
+                        this.queue.add(queuedPacket);
                      } catch (Exception exception) {
                         exception.printStackTrace();
                      } finally {
-                        this.hv.unlock();
+                        this.lock.unlock();
                      }
                   }
                }
@@ -181,26 +181,26 @@ public class Backtrack extends Module {
    }
 
    @Subscribe
-   public void a(RenderTickEvent renderTickEvent) {
+   public void onRenderTick(RenderTickEvent renderTickEvent) {
       if (renderTickEvent.getPhase() == RenderTickEvent.Phase.POST) {
-         if (!this.hw.isEmpty()) {
-            if (!this.hD && mc.thePlayer != null) {
+         if (!this.queue.isEmpty()) {
+            if (!this.pendingFlush && minecraft.thePlayer != null) {
                long longValue = System.currentTimeMillis();
-               this.e(longValue);
+               this.processQueue(longValue);
             } else {
                this.flush();
-               this.hD = false;
+               this.pendingFlush = false;
             }
          }
       }
    }
 
-   private void e(long longValue) {
-      Vector3d vector3d = new Vector3d(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ);
-      double doubleValue = this.a(vector3d, this.hx);
-      double doubleValue2 = this.a(vector3d, this.hA);
+   private void processQueue(long longValue) {
+      Vector3d vector3d = new Vector3d(minecraft.thePlayer.posX, minecraft.thePlayer.posY, minecraft.thePlayer.posZ);
+      double doubleValue = this.horizontalDistance(vector3d, this.serverPosition);
+      double doubleValue2 = this.horizontalDistance(vector3d, this.lastQueuePosition);
       boolean flag = doubleValue2 >= doubleValue || doubleValue >= 6.0 || doubleValue <= 2.75;
-      boolean flag2 = longValue - this.hy > this.lagDelay.getValue() - 5;
+      boolean flag2 = longValue - this.lastFlush > this.lagDelay.getValue() - 5;
       switch ((Backtrack.Mode)this.mode.getValue()) {
          case PULSE:
             if (flag || flag2) {
@@ -208,119 +208,119 @@ public class Backtrack extends Module {
             }
             break;
          case CONSTANT:
-            this.f(this.hC);
+            this.releasePackets(this.currentDelay);
       }
    }
 
    private void flush() {
-      this.hy = System.currentTimeMillis();
-      this.f(0L);
+      this.lastFlush = System.currentTimeMillis();
+      this.releasePackets(0L);
    }
 
-   private void f(long longValue) {
-      this.hv.lock();
+   private void releasePackets(long longValue) {
+      this.lock.lock();
 
       try {
          long longValue2 = System.currentTimeMillis();
 
          Backtrack.QueuedPacket queuedPacket;
-         while ((queuedPacket = this.hw.peek()) != null) {
-            Packet packet = queuedPacket.hI;
-            long longValue3 = queuedPacket.hG;
+         while ((queuedPacket = this.queue.peek()) != null) {
+            Packet packet = queuedPacket.packet;
+            long longValue3 = queuedPacket.timestamp;
             if (longValue2 - longValue3 < longValue) {
                break;
             }
 
-            if (mc.getNetHandler() != null) {
-               mc.k(packet);
+            if (minecraft.getNetHandler() != null) {
+               minecraft.k(packet);
             }
 
-            this.hA = queuedPacket.hJ;
-            this.hw.poll();
+            this.lastQueuePosition = queuedPacket.position;
+            this.queue.poll();
          }
       } catch (Exception exception) {
          exception.printStackTrace();
       } finally {
-         this.hv.unlock();
+         this.lock.unlock();
       }
    }
 
    @Subscribe
-   public void a(EntityLayerRenderEvent entityLayerRenderEvent) {
-      if (this.e(entityLayerRenderEvent.getEntity())) {
+   public void onEntityLayerRender(EntityLayerRenderEvent entityLayerRenderEvent) {
+      if (this.isFakePlayer(entityLayerRenderEvent.getEntity())) {
          entityLayerRenderEvent.setCancelled(true);
       }
    }
 
    @Subscribe
-   public void a(ModelRenderEvent modelRenderEvent) {
-      if (this.e(modelRenderEvent.getEntity())) {
+   public void onModelRender(ModelRenderEvent modelRenderEvent) {
+      if (this.isFakePlayer(modelRenderEvent.getEntity())) {
          modelRenderEvent.setCancelled(true);
       }
    }
 
    @Subscribe
-   public void a(EntityRenderEvent entityRenderEvent) {
-      if (this.e(entityRenderEvent.getEntity())) {
+   public void onEntityRender(EntityRenderEvent entityRenderEvent) {
+      if (this.isFakePlayer(entityRenderEvent.getEntity())) {
          entityRenderEvent.setCancelled(true);
       }
    }
 
    @Subscribe
-   public void a(NameTagRenderEvent nameTagRenderEvent) {
-      if (this.e(nameTagRenderEvent.getEntity())) {
+   public void onNameTagRender(NameTagRenderEvent nameTagRenderEvent) {
+      if (this.isFakePlayer(nameTagRenderEvent.getEntity())) {
          nameTagRenderEvent.setCancelled(true);
       }
    }
 
-   private void gs() {
-      this.hA.x = this.hx.x;
-      this.hA.y = this.hx.y;
-      this.hA.z = this.hx.z;
+   private void syncLastPosition() {
+      this.lastQueuePosition.x = this.serverPosition.x;
+      this.lastQueuePosition.y = this.serverPosition.y;
+      this.lastQueuePosition.z = this.serverPosition.z;
    }
 
-   private double a(Vector3d vector3d, Vector3d vector3d2) {
+   private double horizontalDistance(Vector3d vector3d, Vector3d vector3d2) {
       double doubleValue = vector3d.x - vector3d2.x;
       double doubleValue2 = vector3d.z - vector3d2.z;
       return Math.sqrt(doubleValue * doubleValue + doubleValue2 * doubleValue2);
    }
 
-   private void a(C02PacketUseEntity c02PacketUseEntity) {
-      Entity entity = mc.theWorld.getEntityByID(c02PacketUseEntity.fx());
+   private void onAttack(C02PacketUseEntity c02PacketUseEntity) {
+      Entity entity = minecraft.theWorld.getEntityByID(c02PacketUseEntity.fx());
       if (entity instanceof EntityPlayer) {
          if (this.target != null && this.target.getEntityId() == c02PacketUseEntity.fx() && this.showOnAttack.getValue()) {
-            this.hz = new Vector3d(this.hx.x, this.hx.y, this.hx.z);
-            this.hE = System.currentTimeMillis();
+            this.attackPosition = new Vector3d(this.serverPosition.x, this.serverPosition.y, this.serverPosition.z);
+            this.lastAttackTime = System.currentTimeMillis();
          }
 
          if (this.target == null || this.target.getEntityId() != c02PacketUseEntity.fx()) {
-            this.target = c02PacketUseEntity.getEntityFromWorld(mc.theWorld);
+            this.target = c02PacketUseEntity.getEntityFromWorld(minecraft.theWorld);
             if (this.target != null) {
-               this.hA.x = this.target.posX;
-               this.hA.y = this.target.posY;
-               this.hA.z = this.target.posZ;
-               this.hx.x = this.target.posX;
-               this.hx.y = this.target.posY;
-               this.hx.z = this.target.posZ;
+               this.lastQueuePosition.x = this.target.posX;
+               this.lastQueuePosition.y = this.target.posY;
+               this.lastQueuePosition.z = this.target.posZ;
+               this.serverPosition.x = this.target.posX;
+               this.serverPosition.y = this.target.posY;
+               this.serverPosition.z = this.target.posZ;
             }
 
             if (this.target instanceof EntityPlayer player) {
-               if (this.hB != null) {
-                  mc.theWorld.removeEntityFromWorld(this.hB.getEntityId());
-                  this.hB = null;
+               if (this.fakePlayer != null) {
+                  minecraft.theWorld.removeEntityFromWorld(this.fakePlayer.getEntityId());
+                  this.fakePlayer = null;
                }
 
-               this.hB = new EntityOtherPlayerMP(mc.theWorld, player.getGameProfile());
-               mc.theWorld.addEntityToWorld(-84, this.hB);
-               this.hB.setPositionAndRotation(this.hx.x, this.hx.y, this.hx.z, this.hB.rotationYaw, this.hB.rotationPitch);
-               this.hB.serverPosX = this.target.serverPosX;
-               this.hB.serverPosY = this.target.serverPosY;
-               this.hB.serverPosZ = this.target.serverPosZ;
-               this.hB.inventory = player.inventory;
-               this.hB.inventoryContainer = player.inventoryContainer;
+               this.fakePlayer = new EntityOtherPlayerMP(minecraft.theWorld, player.getGameProfile());
+               minecraft.theWorld.addEntityToWorld(-84, this.fakePlayer);
+               this.fakePlayer.setPositionAndRotation(this.serverPosition.x, this.serverPosition.y, this.serverPosition.z, this.fakePlayer.rotationYaw, this.fakePlayer.rotationPitch);
+               this.fakePlayer.serverPosX = this.target.serverPosX;
+               this.fakePlayer.serverPosY = this.target.serverPosY;
+               this.fakePlayer.serverPosZ = this.target.serverPosZ;
+               this.fakePlayer.inventory = player.inventory;
+               this.fakePlayer.inventoryContainer = player.inventoryContainer;
             }
 
-            this.hD = true;
+            this.pendingFlush = true;
          }
       }
    }
@@ -332,17 +332,17 @@ public class Backtrack extends Module {
 
    @Override
    public void onDisable() {
-      if (mc.thePlayer != null && !mc.thePlayer.isDead && mc.theWorld != null) {
-         if (this.hB != null) {
-            mc.theWorld.removeEntityFromWorld(this.hB.getEntityId());
-            this.hB = null;
+      if (minecraft.thePlayer != null && !minecraft.thePlayer.isDead && minecraft.theWorld != null) {
+         if (this.fakePlayer != null) {
+            minecraft.theWorld.removeEntityFromWorld(this.fakePlayer.getEntityId());
+            this.fakePlayer = null;
          }
 
          this.flush();
       }
    }
 
-   private boolean b(Packet<?> packet) {
+   private boolean shouldDelay(Packet<?> packet) {
       boolean flag = packet instanceof S00PacketDisconnect
          || packet instanceof S01PacketEncryptionRequest
          || packet instanceof S02PacketLoginSuccess
@@ -351,47 +351,47 @@ public class Backtrack extends Module {
       return !flag && !flag2;
    }
 
-   private boolean e(Entity entity) {
+   private boolean isFakePlayer(Entity entity) {
       return !(entity instanceof EntityLivingBase) ? false : entity.getEntityId() == -84;
    }
 
-   private int c(Packet<?> packet) {
+   private int applyPacket(Packet<?> packet) {
       if (packet instanceof S14PacketEntity s14PacketEntity) {
-         Entity entity = s14PacketEntity.getEntity(mc.theWorld);
+         Entity entity = s14PacketEntity.getEntity(minecraft.theWorld);
          if (entity != null && entity.equals(this.target)) {
-            this.hx.x = this.hx.x + s14PacketEntity.apD() / 32.0;
-            this.hx.y = this.hx.y + s14PacketEntity.apE() / 32.0;
-            this.hx.z = this.hx.z + s14PacketEntity.apF() / 32.0;
-            if (this.hB != null) {
-               this.hB.serverPosX = this.hB.serverPosX + s14PacketEntity.apD();
-               this.hB.serverPosY = this.hB.serverPosY + s14PacketEntity.apE();
-               this.hB.serverPosZ = this.hB.serverPosZ + s14PacketEntity.apF();
-               double doubleValue = this.hB.serverPosX / 32.0;
-               double doubleValue2 = this.hB.serverPosY / 32.0;
-               double doubleValue3 = this.hB.serverPosZ / 32.0;
+            this.serverPosition.x = this.serverPosition.x + s14PacketEntity.apD() / 32.0;
+            this.serverPosition.y = this.serverPosition.y + s14PacketEntity.apE() / 32.0;
+            this.serverPosition.z = this.serverPosition.z + s14PacketEntity.apF() / 32.0;
+            if (this.fakePlayer != null) {
+               this.fakePlayer.serverPosX = this.fakePlayer.serverPosX + s14PacketEntity.apD();
+               this.fakePlayer.serverPosY = this.fakePlayer.serverPosY + s14PacketEntity.apE();
+               this.fakePlayer.serverPosZ = this.fakePlayer.serverPosZ + s14PacketEntity.apF();
+               double doubleValue = this.fakePlayer.serverPosX / 32.0;
+               double doubleValue2 = this.fakePlayer.serverPosY / 32.0;
+               double doubleValue3 = this.fakePlayer.serverPosZ / 32.0;
                float floatValue = s14PacketEntity.func_149060_h() ? s14PacketEntity.apG() * 360 / 256.0F : entity.rotationYaw;
                float floatValue2 = s14PacketEntity.func_149060_h() ? s14PacketEntity.apH() * 360 / 256.0F : entity.rotationPitch;
-               this.hB.setPositionAndRotation2(doubleValue, doubleValue2, doubleValue3, floatValue, floatValue2, 3, true);
+               this.fakePlayer.setPositionAndRotation2(doubleValue, doubleValue2, doubleValue3, floatValue, floatValue2, 3, true);
             }
          }
 
          return 1;
       } else if (packet instanceof S18PacketEntityTeleport s18PacketEntityTeleport) {
          if (s18PacketEntityTeleport.getEntityId() == this.target.getEntityId()) {
-            this.hx.x = s18PacketEntityTeleport.getX() / 32.0;
-            this.hx.y = s18PacketEntityTeleport.getY() / 32.0;
-            this.hx.z = s18PacketEntityTeleport.getZ() / 32.0;
-            if (this.hB != null) {
-               this.hB.serverPosX = s18PacketEntityTeleport.getX();
-               this.hB.serverPosY = s18PacketEntityTeleport.getY();
-               this.hB.serverPosZ = s18PacketEntityTeleport.getZ();
-               double doubleValue4 = this.hB.serverPosX / 32.0;
-               double doubleValue5 = this.hB.serverPosY / 32.0;
-               double doubleValue6 = this.hB.serverPosZ / 32.0;
+            this.serverPosition.x = s18PacketEntityTeleport.getX() / 32.0;
+            this.serverPosition.y = s18PacketEntityTeleport.getY() / 32.0;
+            this.serverPosition.z = s18PacketEntityTeleport.getZ() / 32.0;
+            if (this.fakePlayer != null) {
+               this.fakePlayer.serverPosX = s18PacketEntityTeleport.getX();
+               this.fakePlayer.serverPosY = s18PacketEntityTeleport.getY();
+               this.fakePlayer.serverPosZ = s18PacketEntityTeleport.getZ();
+               double doubleValue4 = this.fakePlayer.serverPosX / 32.0;
+               double doubleValue5 = this.fakePlayer.serverPosY / 32.0;
+               double doubleValue6 = this.fakePlayer.serverPosZ / 32.0;
                float floatValue3 = s18PacketEntityTeleport.getYaw() * 360 / 256.0F;
                float floatValue4 = s18PacketEntityTeleport.getPitch() * 360 / 256.0F;
-               this.hB.setPositionAndRotation2(doubleValue4, doubleValue5, doubleValue6, floatValue3, floatValue4, 3, true);
-               this.hB.onGround = s18PacketEntityTeleport.getOnGround();
+               this.fakePlayer.setPositionAndRotation2(doubleValue4, doubleValue5, doubleValue6, floatValue3, floatValue4, 3, true);
+               this.fakePlayer.onGround = s18PacketEntityTeleport.getOnGround();
             }
          }
 
@@ -400,11 +400,11 @@ public class Backtrack extends Module {
          if (packet instanceof S1CPacketEntityMetadata s1CPacketEntityMetadata) {
             List list = s1CPacketEntityMetadata.func_149376_c();
             int value = s1CPacketEntityMetadata.getEntityId();
-            if (value == this.target.getEntityId() && this.hB != null) {
-               this.hB.getDataWatcher().updateWatchedObjectsFromList(list);
-               this.hB.setFlag(0, false);
-               this.hB.bP(true);
-               this.hB.setSprinting(false);
+            if (value == this.target.getEntityId() && this.fakePlayer != null) {
+               this.fakePlayer.getDataWatcher().updateWatchedObjectsFromList(list);
+               this.fakePlayer.setFlag(0, false);
+               this.fakePlayer.bP(true);
+               this.fakePlayer.setSprinting(false);
             }
          }
 
@@ -414,28 +414,28 @@ public class Backtrack extends Module {
 
    @Subscribe
    public void onOverlayRender(OverlayRenderEvent overlayRenderEvent) {
-      if (this.hB != null && this.target != null && !this.target.isDead && overlayRenderEvent.dE() == OverlayRenderEvent.Phase.PRE && this.renderRealPosition.getValue()) {
-         boolean flag = System.currentTimeMillis() - this.hE <= 500L || !this.showOnAttack.getValue();
+      if (this.fakePlayer != null && this.target != null && !this.target.isDead && overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.PRE && this.renderRealPosition.getValue()) {
+         boolean flag = System.currentTimeMillis() - this.lastAttackTime <= 500L || !this.showOnAttack.getValue();
          if (flag) {
             GlStateManager.enableCull();
             GlStateManager.disableDepth();
-            RenderTask task = RenderTask.tf().b(ShaderType.WORLD).J(this.outline.getValue() ? 1 : 7).tk().tm();
-            EntityOtherPlayerMP entityOtherPlayerMP = this.hB;
-            float floatValue = mc.timer.renderPartialTicks;
+            RenderTask task = RenderTask.builder().shader(ShaderType.WORLD).J(this.outline.getValue() ? 1 : 7).matrices().build();
+            EntityOtherPlayerMP entityOtherPlayerMP = this.fakePlayer;
+            float floatValue = minecraft.timer.renderPartialTicks;
             double doubleValue = Render2DUtils.lerp(entityOtherPlayerMP.posX, entityOtherPlayerMP.lastTickPosX, floatValue);
             double doubleValue2 = Render2DUtils.lerp(entityOtherPlayerMP.posY, entityOtherPlayerMP.lastTickPosY, floatValue);
             double doubleValue3 = Render2DUtils.lerp(entityOtherPlayerMP.posZ, entityOtherPlayerMP.lastTickPosZ, floatValue);
             if (this.showOnAttack.getValue()) {
-               doubleValue = this.hz.x;
-               doubleValue2 = this.hz.y;
-               doubleValue3 = this.hz.z;
+               doubleValue = this.attackPosition.x;
+               doubleValue2 = this.attackPosition.y;
+               doubleValue3 = this.attackPosition.z;
             }
 
             float floatValue2 = entityOtherPlayerMP.width;
             float floatValue3 = entityOtherPlayerMP.height + 0.1F;
-            double doubleValue4 = mc.getRenderManager().Vu();
-            double doubleValue5 = mc.getRenderManager().Vv();
-            double doubleValue6 = mc.getRenderManager().Vw();
+            double doubleValue4 = minecraft.getRenderManager().Vu();
+            double doubleValue5 = minecraft.getRenderManager().Vv();
+            double doubleValue6 = minecraft.getRenderManager().Vw();
             AxisAlignedBB box = new AxisAlignedBB(
                doubleValue - doubleValue4 - floatValue2 + 0.25,
                doubleValue2 - doubleValue5,
@@ -444,7 +444,7 @@ public class Backtrack extends Module {
                doubleValue2 - doubleValue5 + floatValue3,
                doubleValue3 - doubleValue6 + floatValue2 - 0.25
             );
-            task.a(BoxOutline.create(box, this.outline.getValue() ? this.color.getValue() : new Color(this.color.getValue()).cs(0.5F).getRGB()));
+            task.addDrawCommand(BoxOutline.create(box, this.outline.getValue() ? this.color.getValue() : new Color(this.color.getValue()).withAlphaFloat(0.5F).getRGB()));
             task.render();
             GlStateManager.enableDepth();
          }
@@ -470,17 +470,17 @@ public class Backtrack extends Module {
    }
 
    private static class QueuedPacket {
-      private final long hG;
-      private final int hH;
-      private final Packet<?> hI;
-      private Vector3d hJ;
+      private final long timestamp;
+      private final int type;
+      private final Packet<?> packet;
+      private Vector3d position;
 
       public QueuedPacket(Packet<?> packet, long longValue, int value, Vector3d vector3d) {
-         this.hI = packet;
-         this.hG = longValue;
-         this.hH = value;
+         this.packet = packet;
+         this.timestamp = longValue;
+         this.type = value;
          if (vector3d != null) {
-            this.hJ = new Vector3d(vector3d.x, vector3d.y, vector3d.z);
+            this.position = new Vector3d(vector3d.x, vector3d.y, vector3d.z);
          }
       }
    }

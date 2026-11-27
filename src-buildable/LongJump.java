@@ -22,17 +22,17 @@ public class LongJump extends Module {
    }
 
    @Generated
-   public ModeSetting<LongJump.Mode> ek() {
+   public ModeSetting<LongJump.Mode> getModeSetting() {
       return this.mode;
    }
 
    @Generated
-   public FloatSetting hf() {
+   public FloatSetting getVanillaHeightSetting() {
       return this.vanillaHeight;
    }
 
    @Generated
-   public FloatSetting hg() {
+   public FloatSetting getVanillaSpeedSetting() {
       return this.vanillaSpeed;
    }
 

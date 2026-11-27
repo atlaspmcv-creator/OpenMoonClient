@@ -2,11 +2,11 @@ import lombok.Generated;
 import org.lwjgl.opengl.GL20;
 
 public class TextureShader extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(TintedTextureRect.class).aI("texture").aK("texture").aJ("texture").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(TintedTextureRect.class).setAttributes("texture").setVertex("texture").setFragment("texture").build();
 
    @Override
    protected void setupUniforms() {
-      int value = GL20.glGetUniformLocation(this.shader.xI(), "tex");
+      int value = GL20.glGetUniformLocation(this.shader.getProgramId(), "tex");
       GL20.glUniform1i(value, 0);
    }
 

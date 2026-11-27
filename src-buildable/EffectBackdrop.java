@@ -3,34 +3,34 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.shader.Framebuffer;
 
 public final class EffectBackdrop {
-   private static final Minecraft vE = Minecraft.getMinecraft();
-   private static final ProfilerSection vF = Profiler.av("Effect backdrop");
-   private final Framebuffer vG = new Framebuffer(1, 1, false);
-   private final Framebuffer vH = new Framebuffer(1, 1, false);
-   private long vI = Long.MIN_VALUE;
-   private long vJ = Long.MIN_VALUE;
-   private float vK;
-   private float vL;
+   private static final Minecraft minecraft = Minecraft.getMinecraft();
+   private static final ProfilerSection profilerSection = Profiler.gpuSection("Effect backdrop");
+   private final Framebuffer blurFramebuffer = new Framebuffer(1, 1, false);
+   private final Framebuffer shadowFramebuffer = new Framebuffer(1, 1, false);
+   private long blurFrame = Long.MIN_VALUE;
+   private long shadowFrame = Long.MIN_VALUE;
+   private float shadowRadius;
+   private float shadowStrength;
 
-   public void a(long longValue, Runnable runnable) {
-      try (RenderProfiler$Scope renderProfiler$Scope = vF.sr()) {
+   public void renderBackdrop(long longValue, Runnable runnable) {
+      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.scope()) {
          EffectsManager effectsManager = MoonClient.getInstance().getEffectsManager();
-         Framebuffer framebuffer = vE.getFramebuffer();
-         if (a(this.vG)) {
-            this.vI = Long.MIN_VALUE;
+         Framebuffer framebuffer = minecraft.getFramebuffer();
+         if (resizeIfNeeded(this.blurFramebuffer)) {
+            this.blurFrame = Long.MIN_VALUE;
          }
 
-         if (a(this.vH)) {
-            this.vJ = Long.MIN_VALUE;
+         if (resizeIfNeeded(this.shadowFramebuffer)) {
+            this.shadowFrame = Long.MIN_VALUE;
          }
 
          GlStateManager.disableDepth();
-         if (effectsManager.pr()) {
-            this.a(effectsManager, framebuffer, longValue, runnable);
+         if (effectsManager.isBlurEnabled()) {
+            this.renderBlurBackdrop(effectsManager, framebuffer, longValue, runnable);
          }
 
-         if (effectsManager.ps()) {
-            this.a(effectsManager.pw(), framebuffer, longValue, runnable);
+         if (effectsManager.isShadowEnabled()) {
+            this.renderShadowBackdrop(effectsManager.getShadowRenderer(), framebuffer, longValue, runnable);
          }
 
          framebuffer.bindFramebuffer(true);
@@ -41,41 +41,41 @@ public final class EffectBackdrop {
       }
    }
 
-   private void a(EffectsManager effectsManager, Framebuffer framebuffer, long longValue, Runnable runnable) {
-      if (this.vI != longValue) {
-         this.vG.bindFramebuffer(true);
+   private void renderBlurBackdrop(EffectsManager effectsManager, Framebuffer framebuffer, long longValue, Runnable runnable) {
+      if (this.blurFrame != longValue) {
+         this.blurFramebuffer.bindFramebuffer(true);
          FramebufferUtils.clear();
          GlStateManager.RH();
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 771);
          runnable.run();
-         this.vI = longValue;
+         this.blurFrame = longValue;
       }
 
       framebuffer.bindFramebuffer(true);
       GlStateManager.RH();
       GlStateManager.tryBlendFuncSeparate(770, 771, 1, 771);
-      KawaseBlur.k(effectsManager.pv().pq().framebufferTexture, this.vG.framebufferTexture);
+      KawaseBlur.compositeMasked(effectsManager.getBlurRenderer().getOutputFramebuffer().framebufferTexture, this.blurFramebuffer.framebufferTexture);
    }
 
-   private void a(ShadowRenderer shadowRenderer, Framebuffer framebuffer, long longValue, Runnable runnable) {
-      if (this.vJ != longValue || this.vK != shadowRenderer.radius() || this.vL != shadowRenderer.strength()) {
-         SdfShadow.a(this.vH, shadowRenderer.radius(), shadowRenderer.strength(), runnable);
-         this.vJ = longValue;
-         this.vK = shadowRenderer.radius();
-         this.vL = shadowRenderer.strength();
+   private void renderShadowBackdrop(ShadowRenderer shadowRenderer, Framebuffer framebuffer, long longValue, Runnable runnable) {
+      if (this.shadowFrame != longValue || this.shadowRadius != shadowRenderer.radius() || this.shadowStrength != shadowRenderer.strength()) {
+         SdfShadow.render(this.shadowFramebuffer, shadowRenderer.radius(), shadowRenderer.strength(), runnable);
+         this.shadowFrame = longValue;
+         this.shadowRadius = shadowRenderer.radius();
+         this.shadowStrength = shadowRenderer.strength();
       }
 
       framebuffer.bindFramebuffer(true);
-      SdfShadow.xO();
-      FramebufferBlit.a(this.vH.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
+      SdfShadow.restoreBlendState();
+      FramebufferBlit.blitToScreen(this.shadowFramebuffer.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
    }
 
-   private static boolean a(Framebuffer framebuffer) {
-      if (framebuffer.framebufferWidth == vE.displayWidth && framebuffer.framebufferHeight == vE.displayHeight) {
+   private static boolean resizeIfNeeded(Framebuffer framebuffer) {
+      if (framebuffer.framebufferWidth == minecraft.displayWidth && framebuffer.framebufferHeight == minecraft.displayHeight) {
          return false;
       }
 
-      FramebufferUtils.resize(framebuffer, vE.displayWidth, vE.displayHeight);
+      FramebufferUtils.resize(framebuffer, minecraft.displayWidth, minecraft.displayHeight);
       return true;
    }
 }

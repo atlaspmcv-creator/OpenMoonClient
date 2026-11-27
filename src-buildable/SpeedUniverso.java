@@ -16,17 +16,17 @@ public class SpeedUniverso extends ModuleReference<Speed> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         double doubleValue = ek.thePlayer.posX - ek.thePlayer.lastTickPosX;
-         double doubleValue2 = ek.thePlayer.posZ - ek.thePlayer.lastTickPosZ;
+         double doubleValue = minecraft.thePlayer.posX - minecraft.thePlayer.lastTickPosX;
+         double doubleValue2 = minecraft.thePlayer.posZ - minecraft.thePlayer.lastTickPosZ;
          this.lastHorizontalSpeed = Math.sqrt(doubleValue * doubleValue + doubleValue2 * doubleValue2);
       }
    }
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.Lx()) {
+      if (minecraft.thePlayer.Lx()) {
          this.stage++;
-         boolean flag = this.stage == 1 && ek.thePlayer.onGround;
+         boolean flag = this.stage == 1 && minecraft.thePlayer.onGround;
          boolean flag2 = this.stage == 2;
          float floatValue = 0.6F;
          this.moveSpeed = this.lastHorizontalSpeed;
@@ -37,7 +37,7 @@ public class SpeedUniverso extends ModuleReference<Speed> {
 
          if (flag) {
             this.moveSpeed += 0.2F;
-            this.moveSpeed = this.moveSpeed + ek.thePlayer.getAIMoveSpeed() * 0.16277136F / (float)Math.pow(0.91F * floatValue, 3.0);
+            this.moveSpeed = this.moveSpeed + minecraft.thePlayer.getAIMoveSpeed() * 0.16277136F / (float)Math.pow(0.91F * floatValue, 3.0);
             this.moveSpeed *= 0.98F;
          } else {
             this.moveSpeed += 0.025999999F;
@@ -46,29 +46,29 @@ public class SpeedUniverso extends ModuleReference<Speed> {
          switch (this.stage) {
             case 1:
                float floatValue2 = 0.4F;
-               if (ek.thePlayer.onGround && ek.thePlayer.Lx()) {
-                  if (ek.thePlayer.isPotionActive(Potion.jump)) {
-                     floatValue2 += (ek.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;
+               if (minecraft.thePlayer.onGround && minecraft.thePlayer.Lx()) {
+                  if (minecraft.thePlayer.isPotionActive(Potion.jump)) {
+                     floatValue2 += (minecraft.thePlayer.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;
                   }
 
-                  moveEvent.setY(ek.thePlayer.motionY = floatValue2);
+                  moveEvent.setY(minecraft.thePlayer.motionY = floatValue2);
                }
             case 2:
                break;
             default:
-               AxisAlignedBB box = ek.thePlayer.getEntityBoundingBox().offset(0.0, ek.thePlayer.motionY, 0.0);
-               boolean flag3 = ek.thePlayer.isCollidedVertically;
-               if ((ek.theWorld.getCollidingBoundingBoxes(ek.thePlayer, box).size() > 0 || flag3) && this.stage > 0) {
+               AxisAlignedBB box = minecraft.thePlayer.getEntityBoundingBox().offset(0.0, minecraft.thePlayer.motionY, 0.0);
+               boolean flag3 = minecraft.thePlayer.isCollidedVertically;
+               if ((minecraft.theWorld.getCollidingBoundingBoxes(minecraft.thePlayer, box).size() > 0 || flag3) && this.stage > 0) {
                   this.stage = 0;
                }
          }
 
-         int value = ek.thePlayer.ticksExisted - this.lastVelocityTick;
+         int value = minecraft.thePlayer.ticksExisted - this.lastVelocityTick;
          if (value > 0
             && value < 5
-            && !ek.thePlayer.isBurning()
-            && !ek.thePlayer.isInLava()
-            && !ek.thePlayer.isInWater()
+            && !minecraft.thePlayer.isBurning()
+            && !minecraft.thePlayer.isInLava()
+            && !minecraft.thePlayer.isInWater()
             && this.module().universoDamageBoost.getValue()) {
             moveEvent.setDirection(MoveUtils.getBaseSpeed() * Math.max(this.module().universoDamageBoostAmount.getValue() - value * 0.08F, 1.0F));
             this.moveSpeed *= 0.8F;
@@ -87,7 +87,7 @@ public class SpeedUniverso extends ModuleReference<Speed> {
       double doubleValue3 = Math.hypot(doubleValue, doubleValue2);
       if (doubleValue3 > 0.1 && !velocityEvent.isExplosion()) {
          this.moveSpeed = 0.216 + doubleValue3;
-         this.lastVelocityTick = ek.thePlayer.ticksExisted;
+         this.lastVelocityTick = minecraft.thePlayer.ticksExisted;
       }
    }
 

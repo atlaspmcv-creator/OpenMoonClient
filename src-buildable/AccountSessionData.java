@@ -10,34 +10,34 @@ public class AccountSessionData {
    private long playTime;
 
    @Generated
-   public int aT() {
+   public int getKills() {
       return this.kills;
    }
 
    @Generated
-   public int aU() {
+   public int getDeaths() {
       return this.deaths;
    }
 
    @Generated
-   public long aV() {
+   public long getPlayTime() {
       return this.playTime;
    }
 
    @Generated
-   public AccountSessionData e(int value) {
+   public AccountSessionData setKills(int value) {
       this.kills = value;
       return this;
    }
 
    @Generated
-   public AccountSessionData f(int value) {
+   public AccountSessionData setDeaths(int value) {
       this.deaths = value;
       return this;
    }
 
    @Generated
-   public AccountSessionData b(long longValue) {
+   public AccountSessionData setPlayTime(long longValue) {
       this.playTime = longValue;
       return this;
    }

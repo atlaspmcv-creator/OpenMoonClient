@@ -11,18 +11,18 @@ public class AttributeData {
    }
 
    @Generated
-   public AttributeDataPart[] ue() {
+   public AttributeDataPart[] getData() {
       return this.data;
    }
 
    @Generated
-   public AttributeData aA(String text) {
+   public AttributeData setPath(String text) {
       this.path = text;
       return this;
    }
 
    @Generated
-   public AttributeData a(AttributeDataPart[] attributeDataPartArray) {
+   public AttributeData setData(AttributeDataPart[] attributeDataPartArray) {
       this.data = attributeDataPartArray;
       return this;
    }
@@ -35,18 +35,18 @@ public class AttributeData {
       } else if (!(object instanceof AttributeData attributeData)) {
          return false;
       } else {
-         if (!attributeData.b(this)) {
+         if (!attributeData.canEqual(this)) {
             return false;
          }
 
          String text = this.path();
          String text2 = attributeData.path();
-         return (text == null ? text2 == null : text.equals(text2)) ? Arrays.deepEquals(this.ue(), attributeData.ue()) : false;
+         return (text == null ? text2 == null : text.equals(text2)) ? Arrays.deepEquals(this.getData(), attributeData.getData()) : false;
       }
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof AttributeData;
    }
 
@@ -57,12 +57,12 @@ public class AttributeData {
       int value = 1;
       String text = this.path();
       value = value * 59 + (text == null ? 43 : text.hashCode());
-      return value * 59 + Arrays.deepHashCode(this.ue());
+      return value * 59 + Arrays.deepHashCode(this.getData());
    }
 
    @Generated
    @Override
    public String toString() {
-      return "AttributeData(path=" + this.path() + ", data=" + Arrays.deepToString(this.ue()) + ")";
+      return "AttributeData(path=" + this.path() + ", data=" + Arrays.deepToString(this.getData()) + ")";
    }
 }

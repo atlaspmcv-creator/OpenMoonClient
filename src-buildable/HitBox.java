@@ -11,7 +11,7 @@ public class HitBox extends Module {
    }
 
    @Subscribe
-   public void a(HitBoxEvent hitBoxEvent) {
+   public void onHitBox(HitBoxEvent hitBoxEvent) {
       hitBoxEvent.setExpansion(hitBoxEvent.getExpansion() + this.expansion.getValue());
    }
 

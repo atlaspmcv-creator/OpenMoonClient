@@ -25,7 +25,7 @@ public class EspRenderBounds implements RenderBoundsProvider {
       }
 
       boolean flag = this.esp.isEnabled();
-      boolean flag2 = this.storageEsp.isEnabled() && this.storageEsp.ll().getValue();
+      boolean flag2 = this.storageEsp.isEnabled() && this.storageEsp.getTwoD().getValue();
       if (flag || flag2) {
          RenderManager renderManager = minecraft.getRenderManager();
          if (minecraft.theWorld != null) {

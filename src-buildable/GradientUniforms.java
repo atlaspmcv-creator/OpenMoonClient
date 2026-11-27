@@ -10,48 +10,48 @@ public class GradientUniforms extends UniformBinder {
    private static final HashMap<ShaderProgram, Uniform> JX = new HashMap<>();
    private static final HashMap<ShaderProgram, Uniform> JY = new HashMap<>();
    private static final HashMap<ShaderProgram, Uniform> JZ = new HashMap<>();
-   private static final HashMap<ShaderProgram, Uniform> Ka = new HashMap<>();
-   private final int Kb;
-   private final int Kc;
-   private final float Kd;
-   private final float Ke;
-   private final boolean Kf;
+   private static final HashMap<ShaderProgram, Uniform> requiredUniforms = new HashMap<>();
+   private final int color1;
+   private final int color2;
+   private final float alpha;
+   private final float timeOffset;
+   private final boolean rainbow;
 
    @Override
-   public void j(float floatValue, float floatValue2) {
+   public void apply(float floatValue, float floatValue2) {
       JU.computeIfAbsent(this.shader, shaderProgram -> {
-         Uniform uniform = Uniform.xJ().aV("gradient.color1").b(() -> this.shader).xL();
-         uniform.tU();
+         Uniform uniform = Uniform.builder().name("gradient.color1").shader(() -> this.shader).build();
+         uniform.link();
          return uniform;
       });
       JV.computeIfAbsent(this.shader, shaderProgram2 -> {
-         Uniform uniform2 = Uniform.xJ().aV("gradient.color2").b(() -> this.shader).xL();
-         uniform2.tU();
+         Uniform uniform2 = Uniform.builder().name("gradient.color2").shader(() -> this.shader).build();
+         uniform2.link();
          return uniform2;
       });
       JW.computeIfAbsent(this.shader, shaderProgram3 -> {
-         Uniform uniform3 = Uniform.xJ().aV("gradient.alpha").b(() -> this.shader).xL();
-         uniform3.tU();
+         Uniform uniform3 = Uniform.builder().name("gradient.alpha").shader(() -> this.shader).build();
+         uniform3.link();
          return uniform3;
       });
       JX.computeIfAbsent(this.shader, shaderProgram4 -> {
-         Uniform uniform4 = Uniform.xJ().aV("gradient.factor").b(() -> this.shader).xL();
-         uniform4.tU();
+         Uniform uniform4 = Uniform.builder().name("gradient.factor").shader(() -> this.shader).build();
+         uniform4.link();
          return uniform4;
       });
       JY.computeIfAbsent(this.shader, shaderProgram5 -> {
-         Uniform uniform5 = Uniform.xJ().aV("gradient.rainbow").b(() -> this.shader).xL();
-         uniform5.tU();
+         Uniform uniform5 = Uniform.builder().name("gradient.rainbow").shader(() -> this.shader).build();
+         uniform5.link();
          return uniform5;
       });
       JZ.computeIfAbsent(this.shader, shaderProgram6 -> {
-         Uniform uniform6 = Uniform.xJ().aV("gradient.time").b(() -> this.shader).xL();
-         uniform6.tU();
+         Uniform uniform6 = Uniform.builder().name("gradient.time").shader(() -> this.shader).build();
+         uniform6.link();
          return uniform6;
       });
-      Ka.computeIfAbsent(this.shader, shaderProgram7 -> {
-         Uniform uniform7 = Uniform.xJ().aV("gradient.required").b(() -> this.shader).xL();
-         uniform7.tU();
+      requiredUniforms.computeIfAbsent(this.shader, shaderProgram7 -> {
+         Uniform uniform7 = Uniform.builder().name("gradient.required").shader(() -> this.shader).build();
+         uniform7.link();
          return uniform7;
       });
       Uniform uniform8 = JU.get(this.shader);
@@ -60,44 +60,44 @@ public class GradientUniforms extends UniformBinder {
       Uniform uniform11 = JX.get(this.shader);
       Uniform uniform12 = JY.get(this.shader);
       Uniform uniform13 = JZ.get(this.shader);
-      Uniform uniform14 = Ka.get(this.shader);
-      this.a(uniform8, this.Kb);
-      this.a(uniform9, this.Kc);
-      uniform10.bk(this.Kd);
-      uniform11.at(this.Kf ? 4 : 8);
-      uniform12.ai(this.Kf);
-      uniform13.bk(((float)(System.currentTimeMillis() - JT) + this.Ke / 5.0F) / 1000.0F);
-      uniform14.at(1);
+      Uniform uniform14 = requiredUniforms.get(this.shader);
+      this.setColor(uniform8, this.color1);
+      this.setColor(uniform9, this.color2);
+      uniform10.set1f(this.alpha);
+      uniform11.setInt(this.rainbow ? 4 : 8);
+      uniform12.setBoolean(this.rainbow);
+      uniform13.set1f(((float)(System.currentTimeMillis() - JT) + this.timeOffset / 5.0F) / 1000.0F);
+      uniform14.setInt(1);
    }
 
    @Override
-   public void xz() {
-      Uniform uniform = Ka.get(this.shader);
-      this.shader.xH();
-      uniform.at(0);
+   public void reset() {
+      Uniform uniform = requiredUniforms.get(this.shader);
+      this.shader.use();
+      uniform.setInt(0);
       GL20.glUseProgram(0);
    }
 
-   private void a(Uniform uniform, int value) {
-      float floatValue = RenderTransform.sZ();
+   private void setColor(Uniform uniform, int value) {
+      float floatValue = RenderTransform.getAlpha();
       float floatValue2 = (value >> 16 & 0xFF) / 255.0F;
       float floatValue3 = (value >> 8 & 0xFF) / 255.0F;
       float floatValue4 = (value & 0xFF) / 255.0F;
       float floatValue5 = (value >> 24 & 0xFF) / 255.0F * floatValue;
-      uniform.e(floatValue2, floatValue3, floatValue4, floatValue5);
+      uniform.set4f(floatValue2, floatValue3, floatValue4, floatValue5);
    }
 
    @Generated
    private GradientUniforms(int value, int value2, float floatValue, float floatValue2, boolean flag) {
-      this.Kb = value;
-      this.Kc = value2;
-      this.Kd = floatValue;
-      this.Ke = floatValue2;
-      this.Kf = flag;
+      this.color1 = value;
+      this.color2 = value2;
+      this.alpha = floatValue;
+      this.timeOffset = floatValue2;
+      this.rainbow = flag;
    }
 
    @Generated
-   public static GradientUniforms a(int value, int value2, float floatValue, float floatValue2, boolean flag) {
+   public static GradientUniforms create(int value, int value2, float floatValue, float floatValue2, boolean flag) {
       return new GradientUniforms(value, value2, floatValue, floatValue2, flag);
    }
 }

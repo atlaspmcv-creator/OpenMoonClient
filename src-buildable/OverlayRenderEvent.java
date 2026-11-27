@@ -1,16 +1,16 @@
 import lombok.Generated;
 
 public class OverlayRenderEvent extends CancellableEvent {
-   private final OverlayRenderEvent.Phase dH;
+   private final OverlayRenderEvent.Phase phase;
 
    @Generated
    public OverlayRenderEvent(OverlayRenderEvent.Phase phase) {
-      this.dH = phase;
+      this.phase = phase;
    }
 
    @Generated
-   public OverlayRenderEvent.Phase dE() {
-      return this.dH;
+   public OverlayRenderEvent.Phase getPhase() {
+      return this.phase;
    }
 
    public enum Phase {

@@ -1,14 +1,14 @@
 import lombok.Generated;
 
 public class GlowUpDispatcher extends KawaseDispatcher {
-   protected final Uniform stencilUniform = Uniform.xJ().aV("kawase.stencil").b(() -> this.shader).xL();
-   protected final Uniform doStencilUniform = Uniform.xJ().aV("kawase.doStencil").b(() -> this.shader).xL();
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().aI("kawase").aK("glow_up").aJ("glow_up").vg();
+   protected final Uniform stencilUniform = Uniform.builder().name("kawase.stencil").shader(() -> this.shader).build();
+   protected final Uniform doStencilUniform = Uniform.builder().name("kawase.doStencil").shader(() -> this.shader).build();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("kawase").setVertex("glow_up").setFragment("glow_up").build();
 
    @Override
    protected void setupUniforms() {
-      this.stencilUniform.tU();
-      this.doStencilUniform.tU();
+      this.stencilUniform.link();
+      this.doStencilUniform.link();
       super.setupUniforms();
    }
 

@@ -1,133 +1,133 @@
 import lombok.Generated;
 
 public class ShaderDefinition {
-   private Class<? extends DrawCommand> Eq;
-   private String Er;
-   private String Es;
-   private String Et;
+   private Class<? extends DrawCommand> commandClass;
+   private String attributes;
+   private String fragment;
+   private String vertex;
    private int mode;
-   private boolean Eu;
+   private boolean optionalBuffer;
 
    @Generated
    ShaderDefinition(Class<? extends DrawCommand> clazz, String text, String text2, String text3, int value, boolean flag) {
-      this.Eq = clazz;
-      this.Er = text;
-      this.Es = text2;
-      this.Et = text3;
+      this.commandClass = clazz;
+      this.attributes = text;
+      this.fragment = text2;
+      this.vertex = text3;
       this.mode = value;
-      this.Eu = flag;
+      this.optionalBuffer = flag;
    }
 
    @Generated
-   public static ShaderDefinition.Builder uZ() {
+   public static ShaderDefinition.Builder builder() {
       return new ShaderDefinition.Builder();
    }
 
    @Generated
-   public Class<? extends DrawCommand> va() {
-      return this.Eq;
+   public Class<? extends DrawCommand> getCommandClass() {
+      return this.commandClass;
    }
 
    @Generated
-   public String vb() {
-      return this.Er;
+   public String getAttributes() {
+      return this.attributes;
    }
 
    @Generated
-   public String vc() {
-      return this.Es;
+   public String getFragment() {
+      return this.fragment;
    }
 
    @Generated
-   public String vd() {
-      return this.Et;
+   public String getVertex() {
+      return this.vertex;
    }
 
    @Generated
-   public int ve() {
+   public int getMode() {
       return this.mode;
    }
 
    @Generated
-   public boolean vf() {
-      return this.Eu;
+   public boolean isOptionalBuffer() {
+      return this.optionalBuffer;
    }
 
    @Generated
    public static class Builder {
       @Generated
-      private Class<? extends DrawCommand> Eq;
+      private Class<? extends DrawCommand> commandClass;
       @Generated
-      private String Er;
+      private String attributes;
       @Generated
-      private String Es;
+      private String fragment;
       @Generated
-      private String Et;
+      private String vertex;
       @Generated
       private int mode;
       @Generated
-      private boolean Eu;
+      private boolean optionalBuffer;
 
       @Generated
       Builder() {
       }
 
       @Generated
-      public ShaderDefinition.Builder g(Class<? extends DrawCommand> clazz) {
-         this.Eq = clazz;
+      public ShaderDefinition.Builder setCommandClass(Class<? extends DrawCommand> clazz) {
+         this.commandClass = clazz;
          return this;
       }
 
       @Generated
-      public ShaderDefinition.Builder aI(String text) {
-         this.Er = text;
+      public ShaderDefinition.Builder setAttributes(String text) {
+         this.attributes = text;
          return this;
       }
 
       @Generated
-      public ShaderDefinition.Builder aJ(String text) {
-         this.Es = text;
+      public ShaderDefinition.Builder setFragment(String text) {
+         this.fragment = text;
          return this;
       }
 
       @Generated
-      public ShaderDefinition.Builder aK(String text) {
-         this.Et = text;
+      public ShaderDefinition.Builder setVertex(String text) {
+         this.vertex = text;
          return this;
       }
 
       @Generated
-      public ShaderDefinition.Builder ad(int value) {
+      public ShaderDefinition.Builder setMode(int value) {
          this.mode = value;
          return this;
       }
 
       @Generated
       public ShaderDefinition.Builder T(boolean flag) {
-         this.Eu = flag;
+         this.optionalBuffer = flag;
          return this;
       }
 
       @Generated
-      public ShaderDefinition vg() {
-         return new ShaderDefinition(this.Eq, this.Er, this.Es, this.Et, this.mode, this.Eu);
+      public ShaderDefinition build() {
+         return new ShaderDefinition(this.commandClass, this.attributes, this.fragment, this.vertex, this.mode, this.optionalBuffer);
       }
 
       @Generated
       @Override
       public String toString() {
          return "TaskDispatcherConfiguration.TaskDispatcherConfigurationBuilder(allowed="
-            + this.Eq
+            + this.commandClass
             + ", attributes="
-            + this.Er
+            + this.attributes
             + ", fragment="
-            + this.Es
+            + this.fragment
             + ", vertex="
-            + this.Et
+            + this.vertex
             + ", mode="
             + this.mode
             + ", optionalBuffer="
-            + this.Eu
+            + this.optionalBuffer
             + ")";
       }
    }

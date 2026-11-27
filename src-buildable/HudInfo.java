@@ -3,41 +3,41 @@ import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.gui.ScaledResolution;
 
 public class HudInfo implements HudComponent {
-   private static final int zK = 9;
-   private HUD pr;
+   private static final int lineHeight = 9;
+   private HUD hud;
 
    @Override
-   public void e(RenderTask task) {
+   public void renderRect(RenderTask task) {
    }
 
    @Override
-   public void f(RenderTask task) {
+   public void renderRoundedRect(RenderTask task) {
    }
 
    @Override
-   public void g(RenderTask task) {
+   public void renderOverlay(RenderTask task) {
    }
 
    @Override
-   public void h(RenderTask task) {
-      this.eo();
-      if (this.rq() && this.pr.nV().getValue()) {
-         Font font = this.pr.nb().getValue().supplier().get();
+   public void renderContent(RenderTask task) {
+      this.ensureHud();
+      if (this.shouldRender() && this.hud.getInfoCustomFont().getValue()) {
+         Font font = this.hud.getCustomFontType().getValue().supplier().get();
          ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
-         scaledResolution.dd(1.0F / this.pr.kg().getValue());
-         String[] textArray = this.ro();
-         String[] textArray2 = this.rp();
+         scaledResolution.dd(1.0F / this.hud.getScale().getValue());
+         String[] textArray = this.buildLeftLines();
+         String[] textArray2 = this.buildRightLines();
          float floatValue = 0.0F;
          float floatValue2 = scaledResolution.getScaledHeight() - this.E(9);
 
          for (String text : textArray) {
-            font.b(
-               this.pr.on(),
+            font.drawTextShadowed(
+               this.hud.on(),
                text,
                9.0F,
                2.0F,
                floatValue2 - 1.0F - floatValue,
-               this.a(0.0F, this.pr, this.pr.nW().getValue(), this.pr.nX().getValue(), this.pr.nY().getValue())
+               this.getColor(0.0F, this.hud, this.hud.getInfoPrefixColor().getValue(), this.hud.getInfoPrefixColOne().getValue(), this.hud.getInfoPrefixColTwo().getValue())
             );
             floatValue += this.E(9);
          }
@@ -45,13 +45,13 @@ public class HudInfo implements HudComponent {
          floatValue = 0.0F;
 
          for (String text2 : textArray2) {
-            font.b(
-               this.pr.on(),
+            font.drawTextShadowed(
+               this.hud.on(),
                text2,
                9.0F,
-               scaledResolution.getScaledWidth() - this.b(text2, 9) - 2.0F,
+               scaledResolution.getScaledWidth() - this.getTextWidth(text2, 9) - 2.0F,
                floatValue2 - 1.0F - floatValue,
-               this.a(0.0F, this.pr, this.pr.nW().getValue(), this.pr.nX().getValue(), this.pr.nY().getValue())
+               this.getColor(0.0F, this.hud, this.hud.getInfoPrefixColor().getValue(), this.hud.getInfoPrefixColOne().getValue(), this.hud.getInfoPrefixColTwo().getValue())
             );
             floatValue += this.E(9);
          }
@@ -61,20 +61,20 @@ public class HudInfo implements HudComponent {
    }
 
    @Override
-   public void qJ() {
-      this.eo();
-      if (this.rq() && !this.pr.nV().getValue()) {
+   public void renderFallbackText() {
+      this.ensureHud();
+      if (this.shouldRender() && !this.hud.getInfoCustomFont().getValue()) {
          ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
-         scaledResolution.dd(1.0F / this.pr.kg().getValue());
-         String[] textArray = this.ro();
-         String[] textArray2 = this.rp();
+         scaledResolution.dd(1.0F / this.hud.getScale().getValue());
+         String[] textArray = this.buildLeftLines();
+         String[] textArray2 = this.buildRightLines();
          float floatValue = 0.0F;
          float floatValue2 = scaledResolution.getScaledHeight() - this.E(9);
 
          for (String text : textArray) {
-            yM.fontRendererObj
+            minecraft.fontRendererObj
                .drawStringWithShadow(
-                  text, 2.0F, floatValue2 - 1.0F - floatValue, this.a(0.0F, this.pr, this.pr.nW().getValue(), this.pr.nX().getValue(), this.pr.nY().getValue())
+                  text, 2.0F, floatValue2 - 1.0F - floatValue, this.getColor(0.0F, this.hud, this.hud.getInfoPrefixColor().getValue(), this.hud.getInfoPrefixColOne().getValue(), this.hud.getInfoPrefixColTwo().getValue())
                );
             floatValue += this.E(9) + 1.0F;
          }
@@ -82,12 +82,12 @@ public class HudInfo implements HudComponent {
          floatValue = 0.0F;
 
          for (String text2 : textArray2) {
-            yM.fontRendererObj
+            minecraft.fontRendererObj
                .drawStringWithShadow(
                   text2,
-                  scaledResolution.getScaledWidth() - this.b(text2, 9) - 2.0F,
+                  scaledResolution.getScaledWidth() - this.getTextWidth(text2, 9) - 2.0F,
                   floatValue2 - 1.0F - floatValue,
-                  this.a(0.0F, this.pr, this.pr.nW().getValue(), this.pr.nX().getValue(), this.pr.nY().getValue())
+                  this.getColor(0.0F, this.hud, this.hud.getInfoPrefixColor().getValue(), this.hud.getInfoPrefixColOne().getValue(), this.hud.getInfoPrefixColTwo().getValue())
                );
             floatValue += this.E(9);
          }
@@ -96,56 +96,56 @@ public class HudInfo implements HudComponent {
       }
    }
 
-   private String[] ro() {
+   private String[] buildLeftLines() {
       String text = "";
-      if (this.pr.nS().getValue()) {
+      if (this.hud.getInfoFpsEnabled().getValue()) {
          text = text + "FPS§7: §f" + Minecraft.IC() + "\n";
       }
 
-      if (this.pr.nT().getValue()) {
+      if (this.hud.getInfoBpsEnabled().getValue()) {
          text = text + "BPS§7: §f" + MathUtil.round(MoonClient.getInstance().getStats().getSpeed(), 2);
       }
 
-      if (this.pr.nT().getValue()) {
+      if (this.hud.getInfoBpsEnabled().getValue()) {
       }
 
       return text.split("\n");
    }
 
-   private String[] rp() {
+   private String[] buildRightLines() {
       String text = "";
-      if (this.pr.nU().getValue()) {
+      if (this.hud.getInfoBuildEnabled().getValue()) {
          text = text + "§74.1.0 - §f" + "9e5f43429c1b7b5f6d732c36ec31bf5c24b940f2".substring(0, 7) + " §7- " + MoonClient.getInstance().getUsername();
       }
 
       return text.split("\n");
    }
 
-   private boolean rq() {
-      return (this.pr.nS().getValue() || this.pr.nT().getValue() || this.pr.nU().getValue()) && !(yM.currentScreen instanceof GuiChat);
+   private boolean shouldRender() {
+      return (this.hud.getInfoFpsEnabled().getValue() || this.hud.getInfoBpsEnabled().getValue() || this.hud.getInfoBuildEnabled().getValue()) && !(minecraft.currentScreen instanceof GuiChat);
    }
 
-   private float b(String text, int value) {
-      if (this.pr.nV().getValue()) {
-         Font font = this.pr.nb().getValue().supplier().get();
-         return font.a(text, value);
+   private float getTextWidth(String text, int value) {
+      if (this.hud.getInfoCustomFont().getValue()) {
+         Font font = this.hud.getCustomFontType().getValue().supplier().get();
+         return font.getStringWidth(text, value);
       } else {
-         return yM.fontRendererObj.getStringWidth(text);
+         return minecraft.fontRendererObj.getStringWidth(text);
       }
    }
 
    private float E(int value) {
-      if (this.pr.nV().getValue()) {
-         Font font = this.pr.nb().getValue().supplier().get();
+      if (this.hud.getInfoCustomFont().getValue()) {
+         Font font = this.hud.getCustomFontType().getValue().supplier().get();
          return font.M(value);
       } else {
-         return yM.fontRendererObj.FONT_HEIGHT;
+         return minecraft.fontRendererObj.FONT_HEIGHT;
       }
    }
 
-   private void eo() {
-      if (this.pr == null) {
-         this.pr = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
+   private void ensureHud() {
+      if (this.hud == null) {
+         this.hud = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
       }
    }
 }

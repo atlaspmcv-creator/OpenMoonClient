@@ -16,23 +16,23 @@ public class ClientboundPingPacket extends VersionedClientboundPacket {
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.L = rewoundPacketBuffer.ab();
+      this.L = rewoundPacketBuffer.readString();
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.g(this.L);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeString(this.L);
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 

@@ -3,7 +3,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class EspGlowBlurPass {
-   private static final ProfilerSection profilerSection = Profiler.av("ESP glow blur");
+   private static final ProfilerSection profilerSection = Profiler.gpuSection("ESP glow blur");
    private static final Minecraft minecraft = Minecraft.getMinecraft();
    private static final int[] mipDivisors = new int[]{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2084, 4096};
    private final ESP esp;
@@ -16,24 +16,24 @@ public class EspGlowBlurPass {
    private RenderTask upsampleTask;
 
    public void render(MoonFramebuffer moonFramebuffer, MoonFramebuffer moonFramebuffer2) {
-      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.sr()) {
-         int value = this.getEsp().lU().getValue();
-         float floatValue = this.getEsp().lV().getValue();
+      try (RenderProfiler$Scope renderProfiler$Scope = profilerSection.scope()) {
+         int value = this.getEsp().getGlowIterations().getValue();
+         float floatValue = this.getEsp().getGlowRadius().getValue();
          int value2 = minecraft.displayWidth;
          int value3 = minecraft.displayHeight;
          if (this.cachedWidth != value2 || this.cachedHeight != value3 || this.downsampleTask == null || this.upsampleTask == null) {
             this.cachedWidth = value2;
             this.cachedHeight = value3;
             if (this.downsampleTask != null) {
-               this.downsampleTask.tg().rV();
+               this.downsampleTask.getState().release();
             }
 
             if (this.upsampleTask != null) {
-               this.upsampleTask.tg().rV();
+               this.upsampleTask.getState().release();
             }
 
-            this.downsampleTask = RenderTask.tf().b(ShaderType.GLOW_DOWN).tl().tj().tm();
-            this.upsampleTask = RenderTask.tf().b(ShaderType.GLOW_UP).tl().tj().tm();
+            this.downsampleTask = RenderTask.builder().shader(ShaderType.GLOW_DOWN).pipelineOption().vertexBuffer().build();
+            this.upsampleTask = RenderTask.builder().shader(ShaderType.GLOW_UP).pipelineOption().vertexBuffer().build();
          }
 
          if (this.baseFramebuffer.resize(minecraft.displayWidth, minecraft.displayHeight)) {
@@ -63,18 +63,18 @@ public class EspGlowBlurPass {
    }
 
    private void renderDownsample(MoonFramebuffer moonFramebuffer, MoonFramebuffer moonFramebuffer2, float floatValue) {
-      KawasePass.d(ShaderType.GLOW_DOWN).i(this.downsampleTask).as(moonFramebuffer.framebufferTexture).d(moonFramebuffer2).bi(floatValue).render();
+      KawasePass.create(ShaderType.GLOW_DOWN).withTask(this.downsampleTask).withTexture(moonFramebuffer.framebufferTexture).withMoonFramebuffer(moonFramebuffer2).withOffset(floatValue).render();
    }
 
    private void renderUpsample(MoonFramebuffer moonFramebuffer, int value, MoonFramebuffer moonFramebuffer2, float floatValue) {
       boolean flag = moonFramebuffer2 == this.baseFramebuffer;
-      KawasePass.d(ShaderType.GLOW_UP)
-         .i(this.upsampleTask)
-         .as(value)
-         .d(moonFramebuffer2)
-         .bi(floatValue)
-         .bj(flag ? this.getEsp().lW().getValue() : 1.0F)
-         .b(moonFramebuffer.framebufferTexture, flag && this.getEsp().mb().getValue())
+      KawasePass.create(ShaderType.GLOW_UP)
+         .withTask(this.upsampleTask)
+         .withTexture(value)
+         .withMoonFramebuffer(moonFramebuffer2)
+         .withOffset(floatValue)
+         .withAlpha(flag ? this.getEsp().getGlowAlpha().getValue() : 1.0F)
+         .withStencil(moonFramebuffer.framebufferTexture, flag && this.getEsp().getGlowCutInside().getValue())
          .render();
    }
 

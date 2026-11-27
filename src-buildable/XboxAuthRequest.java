@@ -10,34 +10,34 @@ public class XboxAuthRequest {
    private String tokenType;
 
    @Generated
-   public XboxAuthRequest.Properties bs() {
+   public XboxAuthRequest.Properties getProperties() {
       return this.properties;
    }
 
    @Generated
-   public String bt() {
+   public String getRelyingParty() {
       return this.relyingParty;
    }
 
    @Generated
-   public String bu() {
+   public String getTokenType() {
       return this.tokenType;
    }
 
    @Generated
-   public XboxAuthRequest a(XboxAuthRequest.Properties properties2) {
+   public XboxAuthRequest setProperties(XboxAuthRequest.Properties properties2) {
       this.properties = properties2;
       return this;
    }
 
    @Generated
-   public XboxAuthRequest u(String text) {
+   public XboxAuthRequest setRelyingParty(String text) {
       this.relyingParty = text;
       return this;
    }
 
    @Generated
-   public XboxAuthRequest v(String text) {
+   public XboxAuthRequest setTokenType(String text) {
       this.tokenType = text;
       return this;
    }
@@ -58,22 +58,22 @@ public class XboxAuthRequest {
       private String rpsTicket;
 
       @Generated
-      public String bv() {
+      public String getAuthMethod() {
          return this.authMethod;
       }
 
       @Generated
-      public String bw() {
+      public String getSiteName() {
          return this.siteName;
       }
 
       @Generated
-      public String bx() {
+      public String getRpsTicket() {
          return this.rpsTicket;
       }
 
       @Generated
-      public XboxAuthRequest.Properties w(String text) {
+      public XboxAuthRequest.Properties setAuthMethod(String text) {
          this.authMethod = text;
          return this;
       }

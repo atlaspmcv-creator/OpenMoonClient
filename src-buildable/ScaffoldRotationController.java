@@ -17,7 +17,7 @@ public class ScaffoldRotationController {
 
    public void reset() {
       this.rotationState.setRotation(minecraft.thePlayer.rotationYaw, minecraft.thePlayer.rotationPitch);
-      boolean flag = this.scaffold.iw().getValue();
+      boolean flag = this.scaffold.getBackOnStart().getValue();
       this.rotationState.resetRotation(flag ? minecraft.thePlayer.rotationYaw - 180.0F : minecraft.thePlayer.rotationYaw, flag ? 84.0F : minecraft.thePlayer.rotationPitch);
    }
 
@@ -48,7 +48,7 @@ public class ScaffoldRotationController {
       Vec3 vec = minecraft.thePlayer.getPositionEyes(1.0F);
       float floatValue = facing.getFrontOffsetY() * 0.5F + 0.5F;
       Vector3f vector3f = Vector3f.center(pos).add(facing.getFrontOffsetX() * 0.5F, floatValue, facing.getFrontOffsetZ() * 0.5F);
-      if (this.getScaffold().iz().getValue()) {
+      if (this.getScaffold().getMiddlePoint().getValue()) {
          this.alignHitVec(facing, vec, vector3f);
       }
 
@@ -57,7 +57,7 @@ public class ScaffoldRotationController {
       this.rotationState.setTargetRotation(floatValueArray[0], floatValueArray[1]);
       float floatValue2 = this.rotationState.getSearchRotation().x();
       label150:
-      switch ((ScaffoldWalk.RotationMode)this.scaffold.iC().getValue()) {
+      switch ((ScaffoldWalk.RotationMode)this.scaffold.getRotationMode().getValue()) {
          case BRUTEFORCE:
             for (float[] floatValueArray2 : rotationOffsets) {
                float floatValue3 = floatValue2 + floatValueArray2[0];
@@ -183,7 +183,7 @@ public class ScaffoldRotationController {
             }
       }
 
-      boolean flag8 = this.scaffold.iy().getValue() && this.canPlaceFrom(pos, facing, this.rotationState.getRotation().x(), this.rotationState.getRotation().y(), 4.5F);
+      boolean flag8 = this.scaffold.getOnlyRotateIfRequired().getValue() && this.canPlaceFrom(pos, facing, this.rotationState.getRotation().x(), this.rotationState.getRotation().y(), 4.5F);
       if (flag8) {
          this.rotationState.setTargetRotation(this.rotationState.getRotation().x(), this.rotationState.getRotation().y());
       }

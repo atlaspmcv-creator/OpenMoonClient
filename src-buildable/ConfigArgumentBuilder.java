@@ -1,6 +1,6 @@
 public class ConfigArgumentBuilder extends CommandArgumentBuilder<ConfigArgument> {
    public ConfigArgumentBuilder() {
-      this.cb = new ConfigArgument();
-      this.cb.c(String.class);
+      this.argument = new ConfigArgument();
+      this.argument.setType(String.class);
    }
 }

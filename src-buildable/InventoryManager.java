@@ -251,7 +251,7 @@ public class InventoryManager extends Module {
 
    /** Keeps KillAura from attacking while a potion throw is armed. */
    @Subscribe
-   public void a(AuraCheckEvent auraCheckEvent) {
+   public void onAuraCheck(AuraCheckEvent auraCheckEvent) {
       if (this.pendingPotionSlot != -1 || this.throwPotion) {
          auraCheckEvent.setCancelled(true);
       }
@@ -273,7 +273,7 @@ public class InventoryManager extends Module {
       if (tickEvent.getPhase() != TickEvent.a.PRE) {
          return;
       }
-      if (mc.thePlayer == null || mc.theWorld == null) {
+      if (minecraft.thePlayer == null || minecraft.theWorld == null) {
          this.inventoryOpen = false;
          return;
       }
@@ -313,7 +313,7 @@ public class InventoryManager extends Module {
    /** Soup/potion automation. Kept on Moon's player-update event because it sets the throw pitch. */
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      if (updateEvent.getPhase() != UpdateEvent.Phase.PRE || mc.thePlayer == null || mc.theWorld == null || mc.currentScreen != null) {
+      if (updateEvent.getPhase() != UpdateEvent.Phase.PRE || minecraft.thePlayer == null || minecraft.theWorld == null || minecraft.currentScreen != null) {
          return;
       }
       if (!this.isSupportedGameMode()) {
@@ -334,7 +334,7 @@ public class InventoryManager extends Module {
 
       if (this.autoPotion.getValue()
          && this.potionCooldown.hasElapsed(POTION_COOLDOWN_MS)
-         && mc.thePlayer.onGround
+         && minecraft.thePlayer.onGround
          && this.canConsume()
          && this.armPotion()) {
          return;
@@ -416,14 +416,14 @@ public class InventoryManager extends Module {
       this.addSlot(protectedSlots, bestAxeIncludingDamaged);
       this.addSlot(protectedSlots, bestBlocks);
       for (int i = 0; i < 36; i++) {
-         if (this.isGapple(mc.thePlayer.inventory.getStackInSlot(i))) {
+         if (this.isGapple(minecraft.thePlayer.inventory.getStackInSlot(i))) {
             protectedSlots.add(i);
          }
       }
 
       int retainedBlockCount = this.stackSize(bestBlocks);
       for (int inventorySlot = 0; inventorySlot < 36; inventorySlot++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(inventorySlot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(inventorySlot);
          if (protectedSlots.contains(inventorySlot) || stack == null || this.isIgnoredCustomName(stack)) {
             continue;
          }
@@ -444,7 +444,7 @@ public class InventoryManager extends Module {
          int preferred = bestArmor[armorType];
          int fallback = bestArmorIncludingDamaged[armorType];
          int equippedInventorySlot = 39 - armorType;
-         ItemStack equipped = mc.thePlayer.inventory.getStackInSlot(equippedInventorySlot);
+         ItemStack equipped = minecraft.thePlayer.inventory.getStackInSlot(equippedInventorySlot);
          if (preferred == -1 && fallback == -1 || preferred == equippedInventorySlot || fallback == equippedInventorySlot) {
             continue;
          }
@@ -453,7 +453,7 @@ public class InventoryManager extends Module {
          }
 
          if (equipped != null) {
-            if (mc.thePlayer.inventory.getFirstEmptyStack() != -1) {
+            if (minecraft.thePlayer.inventory.getFirstEmptyStack() != -1) {
                this.clickInventorySlot(InventoryManager.inventoryIndexToContainerSlot(equippedInventorySlot), 0, 1);
             } else {
                this.clickInventorySlot(InventoryManager.inventoryIndexToContainerSlot(equippedInventorySlot), 1, 4);
@@ -477,7 +477,7 @@ public class InventoryManager extends Module {
       reservedHotbarSlots.add(desiredHotbarSlot);
       if (preferredSource == desiredHotbarSlot
          || fallbackSource == desiredHotbarSlot
-         || this.isIgnoredCustomName(mc.thePlayer.inventory.getStackInSlot(desiredHotbarSlot))) {
+         || this.isIgnoredCustomName(minecraft.thePlayer.inventory.getStackInSlot(desiredHotbarSlot))) {
          return false;
       }
       int source = preferredSource != -1 ? preferredSource : fallbackSource;
@@ -505,29 +505,29 @@ public class InventoryManager extends Module {
    }
 
    private void clickInventorySlot(int slot, int button, int mode) {
-      if (mc.playerController == null || mc.thePlayer == null) {
+      if (minecraft.playerController == null || minecraft.thePlayer == null) {
          return;
       }
-      int windowId = mc.thePlayer.openContainer != null
-         ? mc.thePlayer.openContainer.windowId
-         : mc.thePlayer.inventoryContainer.windowId;
-      mc.playerController.windowClick(windowId, slot, button, mode, mc.thePlayer);
+      int windowId = minecraft.thePlayer.openContainer != null
+         ? minecraft.thePlayer.openContainer.windowId
+         : minecraft.thePlayer.inventoryContainer.windowId;
+      minecraft.playerController.windowClick(windowId, slot, button, mode, minecraft.thePlayer);
       this.actionDelayTicks = this.randomActionDelay();
    }
 
    private void clickPlayerInventorySlot(int slot, int button, int mode) {
-      if (mc.playerController == null || mc.thePlayer == null) {
+      if (minecraft.playerController == null || minecraft.thePlayer == null) {
          return;
       }
       boolean spoof = this.inventoryMode.getValue() == InventoryMode.SPOOF;
       if (spoof) {
-         mc.thePlayer.sendQueue.addToSendQueue(
+         minecraft.thePlayer.sendQueue.addToSendQueue(
             new C16PacketClientStatus(C16PacketClientStatus.EnumState.OPEN_INVENTORY_ACHIEVEMENT)
          );
       }
-      mc.playerController.windowClick(mc.thePlayer.inventoryContainer.windowId, slot, button, mode, mc.thePlayer);
+      minecraft.playerController.windowClick(minecraft.thePlayer.inventoryContainer.windowId, slot, button, mode, minecraft.thePlayer);
       if (spoof) {
-         mc.thePlayer.sendQueue.addToSendQueue(new C0DPacketCloseWindow(mc.thePlayer.inventoryContainer.windowId));
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C0DPacketCloseWindow(minecraft.thePlayer.inventoryContainer.windowId));
       }
    }
 
@@ -621,7 +621,7 @@ public class InventoryManager extends Module {
       double bestScore = 0.0;
       for (int i = 0; i < 36; i++) {
          int slot = wrapInventorySlot(desiredSlot + i);
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (stack == null || !(stack.getItem() instanceof ItemSword) || this.isIgnoredCustomName(stack)) {
             continue;
          }
@@ -642,7 +642,7 @@ public class InventoryManager extends Module {
       float bestScore = 1.0F;
       for (int i = 0; i < 36; i++) {
          int slot = wrapInventorySlot(desiredSlot + i);
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (stack == null || !InventoryManager.isToolOfType(stack.getItem(), tool) || this.isIgnoredCustomName(stack)) {
             continue;
          }
@@ -675,7 +675,7 @@ public class InventoryManager extends Module {
       int best = -1;
       double bestScore = 0.0;
       for (int slot = 0; slot < 40; slot++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (stack == null || !(stack.getItem() instanceof ItemArmor) || this.isIgnoredCustomName(stack)) {
             continue;
          }
@@ -700,7 +700,7 @@ public class InventoryManager extends Module {
       int bestSize = 0;
       for (int i = 0; i < 36; i++) {
          int slot = wrapInventorySlot(desiredSlot + i);
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (!this.isPlaceableBlockStack(stack) || this.isIgnoredCustomName(stack)) {
             continue;
          }
@@ -713,13 +713,13 @@ public class InventoryManager extends Module {
    }
 
    private int findGappleSlot(int desiredSlot) {
-      if (desiredSlot >= 0 && desiredSlot <= 8 && this.isGapple(mc.thePlayer.inventory.getStackInSlot(desiredSlot))) {
+      if (desiredSlot >= 0 && desiredSlot <= 8 && this.isGapple(minecraft.thePlayer.inventory.getStackInSlot(desiredSlot))) {
          return desiredSlot;
       }
       int best = -1;
       int count = 0;
       for (int i = 0; i < 36; i++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(i);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(i);
          if (this.isGapple(stack) && stack.stackSize > count && !this.isIgnoredCustomName(stack)) {
             best = i;
             count = stack.stackSize;
@@ -751,7 +751,7 @@ public class InventoryManager extends Module {
       if (inventorySlot == -1) {
          return 0;
       }
-      ItemStack stack = mc.thePlayer.inventory.getStackInSlot(inventorySlot);
+      ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(inventorySlot);
       return stack == null ? 0 : stack.stackSize;
    }
 
@@ -854,13 +854,13 @@ public class InventoryManager extends Module {
 
    private boolean canConsume() {
       KillAura aura = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
-      return aura == null || aura.eZ() == null || aura.eZ().getTarget() == null;
+      return aura == null || aura.getTargetSelector() == null || aura.getTargetSelector().getTarget() == null;
    }
 
    private boolean armPotion() {
       int slot = -1;
       boolean allowed = this.allowedPotions.isSelected(PotionType.INSTANT_HEAL);
-      float health = mc.thePlayer.getHealth();
+      float health = minecraft.thePlayer.getHealth();
       int activation = this.activationHealth.getValue();
 
       if (allowed && health <= activation) {
@@ -868,18 +868,18 @@ public class InventoryManager extends Module {
       }
       if (slot == -1
          && this.allowedPotions.isSelected(PotionType.REGENERATION)
-         && !mc.thePlayer.isPotionActive(Potion.regeneration)
+         && !minecraft.thePlayer.isPotionActive(Potion.regeneration)
          && health <= activation) {
          slot = this.findPotionSlot(Potion.regeneration.getId());
       }
       if (slot == -1
          && this.allowedPotions.isSelected(PotionType.SPEED)
-         && !mc.thePlayer.isPotionActive(Potion.moveSpeed)) {
+         && !minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
          slot = this.findPotionSlot(Potion.moveSpeed.getId());
       }
       if (slot == -1
          && this.allowedPotions.isSelected(PotionType.RESISTANCE)
-         && !mc.thePlayer.isPotionActive(Potion.resistance)) {
+         && !minecraft.thePlayer.isPotionActive(Potion.resistance)) {
          slot = this.findPotionSlot(Potion.resistance.getId());
       }
       if (slot == -1) {
@@ -900,11 +900,11 @@ public class InventoryManager extends Module {
    }
 
    private void finishPotionThrow(UpdateEvent event) {
-      if (!mc.thePlayer.onGround) {
+      if (!minecraft.thePlayer.onGround) {
          event.setPitch(90.0F);
          return;
       }
-      if (mc.thePlayer.lastReportedPitch != 90.0F) {
+      if (minecraft.thePlayer.lastReportedPitch != 90.0F) {
          event.setPitch(90.0F);
          return;
       }
@@ -914,15 +914,15 @@ public class InventoryManager extends Module {
          this.resetPotion();
          return;
       }
-      ItemStack potion = mc.thePlayer.inventory.getStackInSlot(potionSlot);
+      ItemStack potion = minecraft.thePlayer.inventory.getStackInSlot(potionSlot);
       if (potion == null || !(potion.getItem() instanceof ItemPotion)) {
          this.resetPotion();
          return;
       }
 
-      int restore = mc.thePlayer.inventory.currentItem;
+      int restore = minecraft.thePlayer.inventory.currentItem;
       this.setHeldItem(potionSlot);
-      mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.getHeldItem()));
+      minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(minecraft.thePlayer.getHeldItem()));
       this.setHeldItem(restore);
 
       this.pendingPotionSlot = -1;
@@ -938,7 +938,7 @@ public class InventoryManager extends Module {
 
    private void doSoup() {
       int soup = this.findSoupSlot();
-      if (soup == -1 || !(mc.thePlayer.getHealth() + 1.0F <= this.soupHealth.getValue())) {
+      if (soup == -1 || !(minecraft.thePlayer.getHealth() + 1.0F <= this.soupHealth.getValue())) {
          return;
       }
 
@@ -951,16 +951,16 @@ public class InventoryManager extends Module {
          soup = hotbar;
       }
 
-      int restore = mc.thePlayer.inventory.currentItem;
+      int restore = minecraft.thePlayer.inventory.currentItem;
       this.setHeldItem(soup);
-      ItemStack held = mc.thePlayer.getHeldItem();
+      ItemStack held = minecraft.thePlayer.getHeldItem();
       if (held == null || !(held.getItem() instanceof ItemSoup)) {
          this.setHeldItem(restore);
          return;
       }
-      mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(held));
+      minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(held));
       this.setHeldItem(restore);
-      mc.thePlayer.sendQueue.addToSendQueue(
+      minecraft.thePlayer.sendQueue.addToSendQueue(
          new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.DROP_ITEM, BlockPos.ORIGIN, EnumFacing.DOWN)
       );
       this.soupDelay.reset();
@@ -969,7 +969,7 @@ public class InventoryManager extends Module {
 
    private int findPotionSlot(int potionId) {
       for (int slot = 0; slot < 36; slot++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (stack == null || !(stack.getItem() instanceof ItemPotion)) {
             continue;
          }
@@ -991,7 +991,7 @@ public class InventoryManager extends Module {
 
    private int findSoupSlot() {
       for (int slot = 0; slot < 36; slot++) {
-         ItemStack stack = mc.thePlayer.inventory.getStackInSlot(slot);
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
          if (stack != null && stack.getItem() instanceof ItemSoup) {
             return slot;
          }
@@ -1001,13 +1001,13 @@ public class InventoryManager extends Module {
 
    private int findHotbarSlot(InventoryItemType type) {
       for (int slot = 0; slot < 9; slot++) {
-         if (type.matches(mc.thePlayer.inventory.getStackInSlot(slot))) {
+         if (type.matches(minecraft.thePlayer.inventory.getStackInSlot(slot))) {
             return slot;
          }
       }
       Set<Integer> reserved = this.reservedHotbarSlots();
       for (int slot = 0; slot < 9; slot++) {
-         if (mc.thePlayer.inventory.getStackInSlot(slot) == null && !reserved.contains(slot)) {
+         if (minecraft.thePlayer.inventory.getStackInSlot(slot) == null && !reserved.contains(slot)) {
             return slot;
          }
       }
@@ -1028,8 +1028,8 @@ public class InventoryManager extends Module {
    }
 
    private void setHeldItem(int slot) {
-      mc.thePlayer.inventory.currentItem = slot;
-      mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(slot));
+      minecraft.thePlayer.inventory.currentItem = slot;
+      minecraft.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(slot));
    }
 
    // ---------------------------------------------------------------------
@@ -1037,15 +1037,15 @@ public class InventoryManager extends Module {
    // ---------------------------------------------------------------------
 
    private boolean isInventoryGuiOpen() {
-      return mc.currentScreen instanceof GuiInventory
-         && ((GuiInventory)mc.currentScreen).inventorySlots instanceof ContainerPlayer;
+      return minecraft.currentScreen instanceof GuiInventory
+         && ((GuiInventory)minecraft.currentScreen).inventorySlots instanceof ContainerPlayer;
    }
 
    private boolean isSupportedGameMode() {
-      if (mc.playerController == null) {
+      if (minecraft.playerController == null) {
          return false;
       }
-      WorldSettings.GameType gameType = mc.playerController.getCurrentGameType();
+      WorldSettings.GameType gameType = minecraft.playerController.getCurrentGameType();
       return gameType == WorldSettings.GameType.SURVIVAL || gameType == WorldSettings.GameType.ADVENTURE;
    }
 

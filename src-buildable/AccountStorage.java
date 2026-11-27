@@ -9,7 +9,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 
 public class AccountStorage {
-   private static final String bk = "accounts.json";
+   private static final String fileName = "accounts.json";
    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
    private final Path file;
 
@@ -26,8 +26,8 @@ public class AccountStorage {
       this.file = path.resolve("accounts.json");
    }
 
-   public void a(Collection<Account> collection) {
-      JsonElement[] jsonElementArray = collection.stream().map(Account::aO).toArray(JsonElement[]::new);
+   public void save(Collection<Account> collection) {
+      JsonElement[] jsonElementArray = collection.stream().map(Account::toJson).toArray(JsonElement[]::new);
       String text = this.gson.toJson(jsonElementArray);
 
       try {
@@ -53,9 +53,9 @@ public class AccountStorage {
 
          if (jsonElement.isJsonArray()) {
             for (JsonElement jsonElement2 : jsonElement.getAsJsonArray()) {
-               Account account = Account.a(jsonElement2);
+               Account account = Account.fromJson(jsonElement2);
                if (account != null) {
-                  MoonClient.getInstance().getAccountList().b(account);
+                  MoonClient.getInstance().getAccountList().add(account);
                }
             }
          }

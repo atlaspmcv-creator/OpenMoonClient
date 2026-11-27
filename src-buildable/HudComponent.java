@@ -1,28 +1,28 @@
 import net.minecraft.client.Minecraft;
 
 public interface HudComponent {
-   Minecraft yM = Minecraft.getMinecraft();
+   Minecraft minecraft = Minecraft.getMinecraft();
 
-   void e(RenderTask task);
+   void renderRect(RenderTask task);
 
-   void f(RenderTask task);
+   void renderRoundedRect(RenderTask task);
 
-   void g(RenderTask task);
+   void renderOverlay(RenderTask task);
 
-   void h(RenderTask task);
+   void renderContent(RenderTask task);
 
-   void qJ();
+   void renderFallbackText();
 
-   default int a(float floatValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
-      return this.a(floatValue, 4500.0, hUD, colorMode, value, value2);
+   default int getColor(float floatValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
+      return this.getColor(floatValue, 4500.0, hUD, colorMode, value, value2);
    }
 
-   default int a(float floatValue, double doubleValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
+   default int getColor(float floatValue, double doubleValue, HUD hUD, HUD.ColorMode colorMode, int value, int value2) {
       int value3 = colorMode.ordinal();
       if (colorMode == HUD.ColorMode.SYNC) {
-         value = HudColors.qV();
-         value2 = HudColors.qW();
-         value3 = HudColors.qX().ordinal() + 1;
+         value = HudColors.getPrimaryColor();
+         value2 = HudColors.getSecondaryColor();
+         value3 = HudColors.getTextColorMode().ordinal() + 1;
       }
 
       int value4 = -1;

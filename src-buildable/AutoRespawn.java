@@ -7,10 +7,10 @@ public class AutoRespawn extends Module {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (tickEvent.getPhase() == TickEvent.a.PRE && mc.thePlayer != null && (mc.thePlayer.isDead || mc.thePlayer.getHealth() <= 0.0F)) {
-         mc.thePlayer.respawnPlayer();
-         if (mc.currentScreen != null) {
-            mc.displayGuiScreen(null);
+      if (tickEvent.getPhase() == TickEvent.a.PRE && minecraft.thePlayer != null && (minecraft.thePlayer.isDead || minecraft.thePlayer.getHealth() <= 0.0F)) {
+         minecraft.thePlayer.respawnPlayer();
+         if (minecraft.currentScreen != null) {
+            minecraft.displayGuiScreen(null);
          }
       }
    }

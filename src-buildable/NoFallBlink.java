@@ -13,22 +13,22 @@ public class NoFallBlink extends ModuleReference<NoFall> {
 
    @Override
    public void onDisable() {
-      this.packets.forEach(ek.thePlayer.sendQueue::m);
+      this.packets.forEach(minecraft.thePlayer.sendQueue::m);
       this.packets.clear();
    }
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
       if (packetEvent.isOutgoing()) {
-         if (ek.thePlayer.fallDistance >= 2.5 && !ek.thePlayer.capabilities.isFlying && !ek.thePlayer.capabilities.allowFlying && this.hasGroundBelow()) {
+         if (minecraft.thePlayer.fallDistance >= 2.5 && !minecraft.thePlayer.capabilities.isFlying && !minecraft.thePlayer.capabilities.allowFlying && this.hasGroundBelow()) {
             this.packets.add(packetEvent.getPacket());
             packetEvent.setCancelled(true);
-         } else if (ek.thePlayer.onGround
-            || ek.thePlayer.fallDistance <= 2.0F
-            || ek.thePlayer.posY < 0.0
-            || ek.thePlayer.isDead
-            || ek.playerController.isSpectator()) {
-            this.packets.forEach(ek.thePlayer.sendQueue::m);
+         } else if (minecraft.thePlayer.onGround
+            || minecraft.thePlayer.fallDistance <= 2.0F
+            || minecraft.thePlayer.posY < 0.0
+            || minecraft.thePlayer.isDead
+            || minecraft.playerController.isSpectator()) {
+            this.packets.forEach(minecraft.thePlayer.sendQueue::m);
             this.packets.clear();
          }
       }
@@ -36,19 +36,19 @@ public class NoFallBlink extends ModuleReference<NoFall> {
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && ek.thePlayer.fallDistance >= 2.5 && this.hasGroundBelow()) {
+      if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && minecraft.thePlayer.fallDistance >= 2.5 && this.hasGroundBelow()) {
          updateEvent.setOnGround(true);
       }
    }
 
    public boolean hasGroundBelow() {
-      if (ek.thePlayer == null) {
+      if (minecraft.thePlayer == null) {
          return true;
       }
 
-      for (int value = 0; value < ek.thePlayer.posY + ek.thePlayer.getEyeHeight(); value++) {
-         AxisAlignedBB box = ek.thePlayer.getEntityBoundingBox().offset(0.0, -value, 0.0);
-         if (!ek.theWorld.getCollidingBoundingBoxes(ek.thePlayer, box).isEmpty()) {
+      for (int value = 0; value < minecraft.thePlayer.posY + minecraft.thePlayer.getEyeHeight(); value++) {
+         AxisAlignedBB box = minecraft.thePlayer.getEntityBoundingBox().offset(0.0, -value, 0.0);
+         if (!minecraft.theWorld.getCollidingBoundingBoxes(minecraft.thePlayer, box).isEmpty()) {
             return true;
          }
       }

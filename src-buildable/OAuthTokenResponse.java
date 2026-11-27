@@ -8,12 +8,12 @@ public class OAuthTokenResponse {
    private String refreshToken;
 
    @Generated
-   public String aX() {
+   public String getAccessToken() {
       return this.accessToken;
    }
 
    @Generated
-   public String aW() {
+   public String getRefreshToken() {
       return this.refreshToken;
    }
 
@@ -24,7 +24,7 @@ public class OAuthTokenResponse {
    }
 
    @Generated
-   public OAuthTokenResponse q(String text) {
+   public OAuthTokenResponse setRefreshToken(String text) {
       this.refreshToken = text;
       return this;
    }

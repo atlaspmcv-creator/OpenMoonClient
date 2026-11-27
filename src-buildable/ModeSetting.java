@@ -46,35 +46,35 @@ public class ModeSetting<T extends Enum<T> & DisplayNameProvider & ModuleMode<?>
    }
 
    public static class a<U extends Enum<U> & DisplayNameProvider & ModuleMode<?>> {
-      private final ModeSetting<U> Pq;
+      private final ModeSetting<U> setting;
 
       public a(String text, Class<U> clazz, Module module) {
-         this.Pq = new ModeSetting<>(text, clazz, module);
+         this.setting = new ModeSetting<>(text, clazz, module);
       }
 
       public ModeSetting.a<U> defaultValue(String text, U enumValue) {
-         this.Pq.displayName(text);
-         this.Pq.setValue((U)enumValue);
+         this.setting.displayName(text);
+         this.setting.setValue((U)enumValue);
          return this;
       }
 
       public ModeSetting.a<U> onChange(SettingChangeListener<U> settingChangeListener) {
-         this.Pq.onModeChange = settingChangeListener;
+         this.setting.onModeChange = settingChangeListener;
          return this;
       }
 
       public ModeSetting.a<U> visibility(Supplier<Boolean> supplier) {
-         this.Pq.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public ModeSetting.a tooltip(String text) {
-         this.Pq.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public ModeSetting<U> build() {
-         return this.Pq;
+         return this.setting;
       }
    }
 }

@@ -30,12 +30,12 @@ public class AntiVoidWatchdog extends AntiVoidModeBase {
                || packetEvent.getPacket() instanceof C08PacketPlayerBlockPlacement
                || packetEvent.getPacket() instanceof C0APacketAnimation
          )) {
-         if (ek.getNetHandler().doneLoadingTerrain
-            && !ek.thePlayer.capabilities.allowFlying
-            && !ek.thePlayer.capabilities.isFlying
+         if (minecraft.getNetHandler().doneLoadingTerrain
+            && !minecraft.thePlayer.capabilities.allowFlying
+            && !minecraft.thePlayer.capabilities.isFlying
             && !this.hasGroundBelow()
             && this.lastGroundPos != null) {
-            if (ek.thePlayer.fallDistance > 20.0F) {
+            if (minecraft.thePlayer.fallDistance > 20.0F) {
                return;
             }
 
@@ -43,7 +43,7 @@ public class AntiVoidWatchdog extends AntiVoidModeBase {
                return;
             }
 
-            Block block = ek.theWorld.getBlockState(this.groundBlockPos).getBlock();
+            Block block = minecraft.theWorld.getBlockState(this.groundBlockPos).getBlock();
             if (block.getMaterial() == Material.air) {
                return;
             }
@@ -52,15 +52,15 @@ public class AntiVoidWatchdog extends AntiVoidModeBase {
             packetEvent.setCancelled(true);
          }
       } else if (packetEvent.getPacket() instanceof C03PacketPlayer c03PacketPlayer) {
-         if (ek.thePlayer.ticksExisted <= 100) {
+         if (minecraft.thePlayer.ticksExisted <= 100) {
             this.pendingPackets.clear();
             return;
          }
 
-         if (ek.getNetHandler().doneLoadingTerrain && !ek.thePlayer.capabilities.allowFlying && !ek.thePlayer.capabilities.isFlying) {
+         if (minecraft.getNetHandler().doneLoadingTerrain && !minecraft.thePlayer.capabilities.allowFlying && !minecraft.thePlayer.capabilities.isFlying) {
             if (!this.hasGroundBelow()) {
                if (this.lastGroundPos != null) {
-                  if (ek.thePlayer.fallDistance > 20.0F) {
+                  if (minecraft.thePlayer.fallDistance > 20.0F) {
                      return;
                   }
 
@@ -68,24 +68,24 @@ public class AntiVoidWatchdog extends AntiVoidModeBase {
                      return;
                   }
 
-                  Block block2 = ek.theWorld.getBlockState(this.groundBlockPos).getBlock();
+                  Block block2 = minecraft.theWorld.getBlockState(this.groundBlockPos).getBlock();
                   if (block2.getMaterial() == Material.air) {
                      return;
                   }
 
                   this.pendingPackets.add(packetEvent.getPacket());
                   packetEvent.setCancelled(true);
-                  if (ek.thePlayer.fallDistance > this.module().gL().getValue() && ++this.fallTicks >= 20) {
-                     ek.thePlayer.sendQueue.m(new C03PacketPlayer.C04PacketPlayerPosition(this.lastGroundPos.xCoord, this.lastGroundPos.yCoord - 1.0, this.lastGroundPos.zCoord, false));
+                  if (minecraft.thePlayer.fallDistance > this.module().getFallDistance().getValue() && ++this.fallTicks >= 20) {
+                     minecraft.thePlayer.sendQueue.m(new C03PacketPlayer.C04PacketPlayerPosition(this.lastGroundPos.xCoord, this.lastGroundPos.yCoord - 1.0, this.lastGroundPos.zCoord, false));
                      this.fallTicks = 0;
                      this.positionAdjusted = true;
                   }
                }
             } else {
-               if (ek.thePlayer.onGround) {
-                  this.lastGroundPos = ek.thePlayer.getPositionVector();
+               if (minecraft.thePlayer.onGround) {
+                  this.lastGroundPos = minecraft.thePlayer.getPositionVector();
                   BlockPos pos = new BlockPos(this.lastGroundPos.xCoord, this.lastGroundPos.yCoord - 1.0, this.lastGroundPos.zCoord);
-                  Block block3 = ek.theWorld.getBlockState(pos).getBlock();
+                  Block block3 = minecraft.theWorld.getBlockState(pos).getBlock();
                   if (block3.getMaterial() != Material.air) {
                      this.groundBlockPos = pos;
                   }
@@ -94,7 +94,7 @@ public class AntiVoidWatchdog extends AntiVoidModeBase {
                }
 
                if (!this.pendingPackets.isEmpty()) {
-                  this.pendingPackets.forEach(ek.thePlayer.sendQueue::m);
+                  this.pendingPackets.forEach(minecraft.thePlayer.sendQueue::m);
                   this.pendingPackets.clear();
                }
             }

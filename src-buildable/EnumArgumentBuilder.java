@@ -1,11 +1,11 @@
 public class EnumArgumentBuilder<T extends Enum<?>> extends CommandArgumentBuilder<EnumArgument<T>> {
    public EnumArgumentBuilder(Class<T> clazz) {
-      this.cb = new EnumArgument<>();
-      this.cb.c(clazz);
+      this.argument = new EnumArgument<>();
+      this.argument.setType(clazz);
    }
 
-   public EnumArgument<T> cm() {
-      this.cb.co();
-      return (EnumArgument<T>)super.ck();
+   public EnumArgument<T> build() {
+      this.argument.loadAliases();
+      return (EnumArgument<T>)super.build();
    }
 }

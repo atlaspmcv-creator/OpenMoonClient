@@ -54,7 +54,7 @@ public class ConfigManager {
 
       boolean flag = config.save(this.directory);
       if (flag) {
-         getGlobalSettings().bJ(config.name());
+         getGlobalSettings().setActiveConfig(config.name());
       }
 
       return flag;
@@ -63,7 +63,7 @@ public class ConfigManager {
    public boolean load(String text) {
       Config config = this.get(text);
       if (config != null && config.load(this.directory)) {
-         getGlobalSettings().bJ(config.name());
+         getGlobalSettings().setActiveConfig(config.name());
          return true;
       } else {
          return false;
@@ -74,8 +74,8 @@ public class ConfigManager {
       Config config = this.get(text);
       if (config != null && config.delete(this.directory)) {
          this.configMap.remove(text);
-         if (text.equals(getGlobalSettings().cB())) {
-            getGlobalSettings().bJ(null);
+         if (text.equals(getGlobalSettings().getActiveConfig())) {
+            getGlobalSettings().setActiveConfig(null);
          }
 
          return true;
@@ -90,7 +90,7 @@ public class ConfigManager {
    }
 
    public String getActiveConfig() {
-      String text = getGlobalSettings().cB();
+      String text = getGlobalSettings().getActiveConfig();
       return text != null && this.configMap.containsKey(text) ? text : null;
    }
 

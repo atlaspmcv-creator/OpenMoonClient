@@ -10,7 +10,7 @@ public class Script {
    private String error;
 
    @Generated
-   public List<Module> xS() {
+   public List<Module> getModules() {
       return this.KL;
    }
 
@@ -20,34 +20,34 @@ public class Script {
    }
 
    @Generated
-   public String xT() {
+   public String getSource() {
       return this.KN;
    }
 
    @Generated
-   public boolean pG() {
+   public boolean isEnabled() {
       return this.enabled;
    }
 
    @Generated
-   public String xU() {
+   public String getError() {
       return this.error;
    }
 
    @Generated
-   public Script aW(String text) {
+   public Script setSource(String text) {
       this.KN = text;
       return this;
    }
 
    @Generated
-   public Script aj(boolean flag) {
+   public Script setEnabled(boolean flag) {
       this.enabled = flag;
       return this;
    }
 
    @Generated
-   public Script aX(String text) {
+   public Script setError(String text) {
       this.error = text;
       return this;
    }

@@ -15,14 +15,14 @@ public class InvalidAutoBlock extends AutoBlockHandler {
    @Override
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         if (this.isHoldingSword() && this.killAura.eZ().getTarget() != null) {
+         if (this.isHoldingSword() && this.killAura.getTargetSelector().getTarget() != null) {
             if (!this.blocking) {
                minecraft.thePlayer.sendQueue.m(new C08PacketPlayerBlockPlacement(null));
                this.lastPlaceTick = minecraft.thePlayer.ticksExisted;
             }
 
             this.blocking = true;
-         } else if ((!this.isHoldingSword() || this.killAura.eZ().getTarget() == null) && this.blocking) {
+         } else if ((!this.isHoldingSword() || this.killAura.getTargetSelector().getTarget() == null) && this.blocking) {
             minecraft.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.DOWN));
             this.blocking = false;
          }

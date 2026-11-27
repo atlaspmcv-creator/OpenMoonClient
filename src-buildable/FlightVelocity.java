@@ -36,7 +36,7 @@ public class FlightVelocity extends ModuleReference<Flight> {
    public void onPacket(PacketEvent packetEvent) {
       if (!packetEvent.isOutgoing()) {
          if (this.velocity == null) {
-            if (packetEvent.getPacket() instanceof S12PacketEntityVelocity s12PacketEntityVelocity && s12PacketEntityVelocity.getEntityID() == ek.thePlayer.getEntityId()) {
+            if (packetEvent.getPacket() instanceof S12PacketEntityVelocity s12PacketEntityVelocity && s12PacketEntityVelocity.getEntityID() == minecraft.thePlayer.getEntityId()) {
                MutableVector3d mutableVector3d = new MutableVector3d(s12PacketEntityVelocity.getMotionX() / 8000.0, s12PacketEntityVelocity.getMotionY() / 8000.0, s12PacketEntityVelocity.getMotionZ() / 8000.0);
                double doubleValue = mutableVector3d.magnitude();
                if (doubleValue > 0.05) {
@@ -60,7 +60,7 @@ public class FlightVelocity extends ModuleReference<Flight> {
    public void onRenderTick(RenderTickEvent renderTickEvent) {
       if (renderTickEvent.getPhase() == RenderTickEvent.Phase.PRE) {
          if (!this.packetQueue.isEmpty()) {
-            if (ek.thePlayer == null || ek.thePlayer.ticksExisted <= 1 || ek.thePlayer.isDead) {
+            if (minecraft.thePlayer == null || minecraft.thePlayer.ticksExisted <= 1 || minecraft.thePlayer.isDead) {
                this.module().toggle();
             }
 
@@ -80,8 +80,8 @@ public class FlightVelocity extends ModuleReference<Flight> {
             break;
          }
 
-         if (ek.getNetHandler() != null) {
-            ek.k(packet);
+         if (minecraft.getNetHandler() != null) {
+            minecraft.k(packet);
          }
 
          this.packetQueue.poll();
@@ -92,9 +92,9 @@ public class FlightVelocity extends ModuleReference<Flight> {
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
          if (this.velocity != null) {
-            S12PacketEntityVelocity s12PacketEntityVelocity = new S12PacketEntityVelocity(ek.thePlayer.getEntityId(), this.velocity.getX(), this.velocity.getY(), this.velocity.getZ());
-            if (ek.getNetHandler() != null) {
-               ek.k(s12PacketEntityVelocity);
+            S12PacketEntityVelocity s12PacketEntityVelocity = new S12PacketEntityVelocity(minecraft.thePlayer.getEntityId(), this.velocity.getX(), this.velocity.getY(), this.velocity.getZ());
+            if (minecraft.getNetHandler() != null) {
+               minecraft.k(s12PacketEntityVelocity);
             }
          }
       }

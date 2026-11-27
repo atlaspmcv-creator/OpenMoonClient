@@ -35,7 +35,7 @@ public final class BlurState {
          int value = GL11.glGetInteger(36006);
          this.regionFramebuffer.deleteFramebuffer();
          this.shadowFramebuffer.deleteFramebuffer();
-         this.kawaseBlur.rV();
+         this.kawaseBlur.dispose();
          OpenGlHelper.glBindFramebuffer(OpenGlHelper.aln, value);
          this.regionFramebuffer = null;
          this.shadowFramebuffer = null;

@@ -95,8 +95,8 @@ public class RewoundBlocks extends Module {
       this.sent.addLast(longValue);
       // Silent swing right before the replayed placement, so NCP's NoSwing
       // check sees a swing even though the original one is long gone.
-      mc.thePlayer.sendQueue.m(new C0APacketAnimation());
-      mc.thePlayer.sendQueue.m(this.queue.pollFirst());
+      minecraft.thePlayer.sendQueue.m(new C0APacketAnimation());
+      minecraft.thePlayer.sendQueue.m(this.queue.pollFirst());
    }
 
    @Subscribe
@@ -127,7 +127,7 @@ public class RewoundBlocks extends Module {
    }
 
    private boolean pacingActive() {
-      return mc.thePlayer != null && (!this.onlyScaffold.getValue() || this.scaffoldEnabled());
+      return minecraft.thePlayer != null && (!this.onlyScaffold.getValue() || this.scaffoldEnabled());
    }
 
    private boolean scaffoldEnabled() {
@@ -186,25 +186,25 @@ public class RewoundBlocks extends Module {
          return;
       }
 
-      this.prevAllowSprinting = scaffoldWalk.ia().getValue();
-      this.prevSprintMode = (ScaffoldWalk.SprintMode)scaffoldWalk.ib().getValue();
-      this.prevCorrectMovement = scaffoldWalk.eA().getValue();
-      this.prevSafeWalkMode = scaffoldWalk.ih().getValue();
-      this.prevSneakEdge = scaffoldWalk.ik().isSelected(ScaffoldWalk.SneakFeature.EDGE);
-      this.prevSneakDelay = scaffoldWalk.ik().isSelected(ScaffoldWalk.SneakFeature.DELAY);
-      this.prevSneakDistance = scaffoldWalk.ik().isSelected(ScaffoldWalk.SneakFeature.DISTANCE);
-      scaffoldWalk.ia().setValue(true);
-      scaffoldWalk.ib().setValue(ScaffoldWalk.SprintMode.NORMAL);
-      scaffoldWalk.eA().setValue(false);
+      this.prevAllowSprinting = scaffoldWalk.getAllowSprinting().getValue();
+      this.prevSprintMode = (ScaffoldWalk.SprintMode)scaffoldWalk.getSprintMode().getValue();
+      this.prevCorrectMovement = scaffoldWalk.getCorrectMovement().getValue();
+      this.prevSafeWalkMode = scaffoldWalk.getSafeWalkMode().getValue();
+      this.prevSneakEdge = scaffoldWalk.getSneakFeatures().isSelected(ScaffoldWalk.SneakFeature.EDGE);
+      this.prevSneakDelay = scaffoldWalk.getSneakFeatures().isSelected(ScaffoldWalk.SneakFeature.DELAY);
+      this.prevSneakDistance = scaffoldWalk.getSneakFeatures().isSelected(ScaffoldWalk.SneakFeature.DISTANCE);
+      scaffoldWalk.getAllowSprinting().setValue(true);
+      scaffoldWalk.getSprintMode().setValue(ScaffoldWalk.SprintMode.NORMAL);
+      scaffoldWalk.getCorrectMovement().setValue(false);
       // Remove the stock throttles that make sprint bridging feel slow: the
       // EDGE sneak pulses hold the sneak key for 1-10 ticks per placement and
       // safe-walk clamps movement at edges. The pacer keeps blocks under the
       // player (the client predicts them instantly), so neither guard is
       // needed while Rewound Blocks is on.
-      scaffoldWalk.ih().setValue(ScaffoldWalk.SafeWalkMode.NONE);
-      scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.EDGE, false);
-      scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.DELAY, false);
-      scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.DISTANCE, false);
+      scaffoldWalk.getSafeWalkMode().setValue(ScaffoldWalk.SafeWalkMode.NONE);
+      scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.EDGE, false);
+      scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.DELAY, false);
+      scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.DISTANCE, false);
    }
 
    private void restoreScaffoldSetup() {
@@ -214,13 +214,13 @@ public class RewoundBlocks extends Module {
 
       ScaffoldWalk scaffoldWalk = this.scaffold();
       if (scaffoldWalk != null) {
-         scaffoldWalk.ia().setValue(this.prevAllowSprinting);
-         scaffoldWalk.ib().setValue(this.prevSprintMode);
-         scaffoldWalk.eA().setValue(this.prevCorrectMovement);
-         scaffoldWalk.ih().setValue(this.prevSafeWalkMode);
-         scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.EDGE, this.prevSneakEdge);
-         scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.DELAY, this.prevSneakDelay);
-         scaffoldWalk.ik().setSelected(ScaffoldWalk.SneakFeature.DISTANCE, this.prevSneakDistance);
+         scaffoldWalk.getAllowSprinting().setValue(this.prevAllowSprinting);
+         scaffoldWalk.getSprintMode().setValue(this.prevSprintMode);
+         scaffoldWalk.getCorrectMovement().setValue(this.prevCorrectMovement);
+         scaffoldWalk.getSafeWalkMode().setValue(this.prevSafeWalkMode);
+         scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.EDGE, this.prevSneakEdge);
+         scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.DELAY, this.prevSneakDelay);
+         scaffoldWalk.getSneakFeatures().setSelected(ScaffoldWalk.SneakFeature.DISTANCE, this.prevSneakDistance);
       }
 
       this.prevAllowSprinting = null;

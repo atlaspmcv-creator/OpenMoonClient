@@ -7,17 +7,17 @@ public class MinecraftAccountProfile {
    private final AccountTokens tokens;
 
    @Generated
-   public UUID bL() {
+   public UUID getUuid() {
       return this.uuid;
    }
 
    @Generated
-   public String aD() {
+   public String getUsername() {
       return this.username;
    }
 
    @Generated
-   public AccountTokens bM() {
+   public AccountTokens getTokens() {
       return this.tokens;
    }
 

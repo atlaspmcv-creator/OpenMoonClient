@@ -30,23 +30,23 @@ public class CustomMinecraft extends Module {
       .build();
    private final BooleanSetting scoreboard = BooleanSetting.builder("scoreboard").defaultValue("Scoreboard", true).build();
    public final BooleanSetting chat = BooleanSetting.builder("chat").defaultValue("Chat", true).onChange((booleanValue, booleanValue2) -> {
-      if (mc.ingameGUI != null) {
-         mc.ingameGUI.getChatGUI().refreshChat();
+      if (minecraft.ingameGUI != null) {
+         minecraft.ingameGUI.getChatGUI().refreshChat();
       }
    }).build();
    private Camera camera;
-   private EffectsManager bg;
-   private boolean qz;
-   private RenderTask qA;
-   private RenderTask qB;
-   private RenderTask qC;
-   private ScoreObjective dx;
-   private int qD;
-   private int qE;
-   private float qF;
-   private float qG;
-   private float qH;
-   private float qI;
+   private EffectsManager effectsManager;
+   private boolean needsUpdate;
+   private RenderTask chatRenderTask;
+   private RenderTask chatBackgroundTask;
+   private RenderTask chatOverlayTask;
+   private ScoreObjective scoreObjective;
+   private int lastVisibleChatLines;
+   private int visibleChatLines;
+   private float lastScoreboardX;
+   private float lastScoreboardY;
+   private float scoreboardX;
+   private float scoreboardY;
 
    public CustomMinecraft(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -54,19 +54,19 @@ public class CustomMinecraft extends Module {
       new Thread(() -> {
          while (true) {
             frameLimiter.C(20);
-            this.qz = true;
+            this.needsUpdate = true;
          }
       }).start();
    }
 
    @Override
    public void onDisable() {
-      this.kU();
+      this.refreshChat();
    }
 
    @Override
    public void onEnable() {
-      this.kU();
+      this.refreshChat();
    }
 
    @Subscribe(priority = Priority.LOWEST)
@@ -75,100 +75,100 @@ public class CustomMinecraft extends Module {
          this.camera = MoonClient.getInstance().getModuleManager().getByClass(Camera.class);
       }
 
-      if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.PRE) {
-         if (this.qz) {
-            Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-            if (this.qA != null) {
-               this.qA.tg().rV();
+      if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.PRE) {
+         if (this.needsUpdate) {
+            Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+            if (this.chatRenderTask != null) {
+               this.chatRenderTask.getState().release();
             }
 
-            if (this.qB != null) {
-               this.qB.tg().rV();
+            if (this.chatBackgroundTask != null) {
+               this.chatBackgroundTask.getState().release();
             }
 
-            if (this.qC != null) {
-               this.qC.tg().rV();
+            if (this.chatOverlayTask != null) {
+               this.chatOverlayTask.getState().release();
             }
 
-            this.qA = RenderTask.tf().b(ShaderType.MSDF).b(font).tl().tj().tm();
-            this.qB = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tl().tj().tm();
-            this.qC = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tl().tj().tm();
+            this.chatRenderTask = RenderTask.builder().shader(ShaderType.MSDF).font(font).pipelineOption().vertexBuffer().build();
+            this.chatBackgroundTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).pipelineOption().vertexBuffer().build();
+            this.chatOverlayTask = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).pipelineOption().vertexBuffer().build();
             if (this.chat.getValue()) {
-               this.z(mc.ingameGUI.getUpdateCounter());
+               this.z(minecraft.ingameGUI.getUpdateCounter());
             }
 
-            if (this.scoreboard.getValue() && this.dx != null) {
-               this.a(this.dx);
+            if (this.scoreboard.getValue() && this.scoreObjective != null) {
+               this.renderScoreboard(this.scoreObjective);
             }
 
-            this.qz = false;
+            this.needsUpdate = false;
          }
-      } else if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.POST && this.kT()) {
-         this.kS();
+      } else if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.POST && this.isChatReady()) {
+         this.renderChat();
       }
    }
 
    @Subscribe(priority = Priority.LOW)
    public void onEffectRender(EffectRenderEvent effectRenderEvent) {
-      if (this.qC != null && (this.chat.getValue() || this.scoreboard.getValue())) {
-         this.qC.render();
+      if (this.chatOverlayTask != null && (this.chat.getValue() || this.scoreboard.getValue())) {
+         this.chatOverlayTask.render();
       }
    }
 
    @Subscribe
-   public void b(Render2DEvent render2DEvent) {
-      if (this.qD != this.qE) {
-         if (this.bg == null) {
-            this.bg = MoonClient.getInstance().getEffectsManager();
+   public void onRender2D(Render2DEvent render2DEvent) {
+      if (this.lastVisibleChatLines != this.visibleChatLines) {
+         if (this.effectsManager == null) {
+            this.effectsManager = MoonClient.getInstance().getEffectsManager();
          }
 
-         this.bg.pw().pJ();
-         this.bg.pv().y(true);
-         this.qD = this.qE;
+         this.effectsManager.getShadowRenderer().invalidate();
+         this.effectsManager.getBlurRenderer().y(true);
+         this.lastVisibleChatLines = this.visibleChatLines;
       }
 
-      if (this.qF != this.qH || this.qG != this.qI) {
-         if (this.bg == null) {
-            this.bg = MoonClient.getInstance().getEffectsManager();
+      if (this.lastScoreboardX != this.scoreboardX || this.lastScoreboardY != this.scoreboardY) {
+         if (this.effectsManager == null) {
+            this.effectsManager = MoonClient.getInstance().getEffectsManager();
          }
 
-         this.bg.pw().pJ();
-         this.bg.pv().y(true);
-         this.qF = this.qH;
-         this.qG = this.qI;
+         this.effectsManager.getShadowRenderer().invalidate();
+         this.effectsManager.getBlurRenderer().y(true);
+         this.lastScoreboardX = this.scoreboardX;
+         this.lastScoreboardY = this.scoreboardY;
       }
    }
 
    @Subscribe
-   public void a(ScoreboardRenderEvent scoreboardRenderEvent) {
+   public void onScoreboardRender(ScoreboardRenderEvent scoreboardRenderEvent) {
       if (this.scoreboard.getValue()) {
          if (this.camera == null) {
             this.camera = MoonClient.getInstance().getModuleManager().getByClass(Camera.class);
          }
 
-         this.dx = scoreboardRenderEvent.getObjective();
+         this.scoreObjective = scoreboardRenderEvent.getObjective();
          scoreboardRenderEvent.setCancelled(true);
       }
    }
 
    @Subscribe
-   public void a(ChatRenderEvent chatRenderEvent) {
+   public void onChatRender(ChatRenderEvent chatRenderEvent) {
       if (this.chat.getValue()) {
          chatRenderEvent.setCancelled(true);
       }
    }
 
    private void z(int value) {
-      GuiNewChat guiNewChat = mc.ingameGUI.getChatGUI();
+      GuiNewChat guiNewChat = minecraft.ingameGUI.getChatGUI();
       float floatValue = 9.0F;
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
       ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
-      if (mc.gameSettings.chatVisibility != EntityPlayer.EnumChatVisibility.HIDDEN) {
+      if (minecraft.gameSettings.chatVisibility != EntityPlayer.EnumChatVisibility.HIDDEN) {
          int value2 = guiNewChat.getLineCount();
          boolean flag = false;
          int value3 = 0;
          int value4 = guiNewChat.MN().size();
-         float floatValue2 = mc.gameSettings.chatOpacity * 0.9F + 0.1F;
+         float floatValue2 = minecraft.gameSettings.chatOpacity * 0.9F + 0.1F;
          int value5 = MathHelper.ceiling_float_int(guiNewChat.getChatWidth());
          if (value4 > 0) {
             if (guiNewChat.getChatOpen()) {
@@ -197,7 +197,7 @@ public class CustomMinecraft extends Module {
                         float floatValue3 = -value6 * font.M(floatValue);
                         String text = chatLine.getChatComponent().azW();
                         float floatValue4 = scaledResolution.getScaledHeight() + (floatValue3 - 8.0F - 27.0F);
-                        font.b(this.qA, text, floatValue, byteValue + 5, floatValue4, -1);
+                        font.drawTextShadowed(this.chatRenderTask, text, floatValue, byteValue + 5, floatValue4, -1);
                      }
                   }
                }
@@ -207,19 +207,19 @@ public class CustomMinecraft extends Module {
                float floatValue5 = value3 * font.M(floatValue) + 5.0F;
                float floatValue6 = scaledResolution.getScaledHeight() - 27 - floatValue5 + 4.5F;
                float floatValue7 = 2.0F;
-               this.qB.a(RoundedRect.a(floatValue7, floatValue6, value5 + 3, floatValue5, 4.0F, Integer.MIN_VALUE));
-               this.qC.a(RoundedRect.a(floatValue7, floatValue6, value5 + 3, floatValue5, 4.0F, java.awt.Color.BLACK.getRGB()));
+               this.chatBackgroundTask.addDrawCommand(RoundedRect.of(floatValue7, floatValue6, value5 + 3, floatValue5, 4.0F, Integer.MIN_VALUE));
+               this.chatOverlayTask.addDrawCommand(RoundedRect.of(floatValue7, floatValue6, value5 + 3, floatValue5, 4.0F, java.awt.Color.BLACK.getRGB()));
             }
          }
 
-         this.qE = value3;
+         this.visibleChatLines = value3;
       }
    }
 
-   private void a(ScoreObjective scoreObjective) {
+   private void renderScoreboard(ScoreObjective scoreObjective) {
       float floatValue = 9.0F;
       float floatValue2 = 6.0F;
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
       ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
       Scoreboard scoreboard2 = scoreObjective.getScoreboard();
       Collection<Score> collection = scoreboard2.getSortedScores(scoreObjective);
@@ -232,12 +232,12 @@ public class CustomMinecraft extends Module {
          collection = list;
       }
 
-      float floatValue3 = font.a(scoreObjective.getDisplayName(), floatValue);
+      float floatValue3 = font.getStringWidth(scoreObjective.getDisplayName(), floatValue);
 
       for (Score score2 : (Iterable<Score>)collection) {
          ScorePlayerTeam scorePlayerTeam = scoreboard2.getPlayersTeam(score2.getPlayerName());
          String text = ScorePlayerTeam.formatPlayerName(scorePlayerTeam, score2.getPlayerName()) + ": " + EnumChatFormatting.RED + score2.getScorePoints();
-         floatValue3 = Math.max(floatValue3, font.a(text, floatValue));
+         floatValue3 = Math.max(floatValue3, font.getStringWidth(text, floatValue));
       }
 
       float floatValue4 = font.M(floatValue);
@@ -259,9 +259,9 @@ public class CustomMinecraft extends Module {
             text2 = "§9§lmoonclient.xyz";
          }
 
-         font.a(this.qA, text2, floatValue, value3, value5, -1, true);
-         if (!this.camera.isEnabled() || !this.camera.kz().getValue()) {
-            font.a(this.qA, text3, floatValue, value6 - font.a(text3, floatValue), value5, -1, true);
+         font.drawTextWithFormatting(this.chatRenderTask, text2, floatValue, value3, value5, -1, true);
+         if (!this.camera.isEnabled() || !this.camera.getHideScoreIndex().getValue()) {
+            font.drawTextWithFormatting(this.chatRenderTask, text3, floatValue, value6 - font.getStringWidth(text3, floatValue), value5, -1, true);
          }
 
          if (value4 == collection.size()) {
@@ -271,118 +271,118 @@ public class CustomMinecraft extends Module {
                text4 = "§9§lmoonclient.xyz";
             }
 
-            font.a(this.qA, text4, floatValue, value3 + floatValue3 / 2.0F - font.a(text4, floatValue) / 2.0F, value5 - floatValue4, -1, true);
+            font.drawTextWithFormatting(this.chatRenderTask, text4, floatValue, value3 + floatValue3 / 2.0F - font.getStringWidth(text4, floatValue) / 2.0F, value5 - floatValue4, -1, true);
          }
       }
 
       float floatValue5 = 3.0F;
-      this.qH = value3 - floatValue5;
-      this.qI = value2 - value4 * floatValue4 - floatValue4 - floatValue5;
-      float floatValue6 = scaledResolution.getScaledWidth() - byteValue + 2 - this.qH - floatValue2 + floatValue5;
+      this.scoreboardX = value3 - floatValue5;
+      this.scoreboardY = value2 - value4 * floatValue4 - floatValue4 - floatValue5;
+      float floatValue6 = scaledResolution.getScaledWidth() - byteValue + 2 - this.scoreboardX - floatValue2 + floatValue5;
       float floatValue7 = (collection.size() + 1) * floatValue4 + floatValue5 * 2.0F;
-      this.qB.a(RoundedRect.a(this.qH, this.qI, floatValue6, floatValue7, 4.0F, Integer.MIN_VALUE));
-      this.qC.a(RoundedRect.a(this.qH, this.qI, floatValue6, floatValue7, 4.0F, java.awt.Color.BLACK.getRGB()));
+      this.chatBackgroundTask.addDrawCommand(RoundedRect.of(this.scoreboardX, this.scoreboardY, floatValue6, floatValue7, 4.0F, Integer.MIN_VALUE));
+      this.chatOverlayTask.addDrawCommand(RoundedRect.of(this.scoreboardX, this.scoreboardY, floatValue6, floatValue7, 4.0F, java.awt.Color.BLACK.getRGB()));
    }
 
-   private void kS() {
+   private void renderChat() {
       GlStateManager.RH();
-      this.qB.render();
-      this.qA.render();
+      this.chatBackgroundTask.render();
+      this.chatRenderTask.render();
       GlStateManager.RG();
    }
 
-   private boolean kT() {
-      return this.qA != null && this.qB != null;
+   private boolean isChatReady() {
+      return this.chatRenderTask != null && this.chatBackgroundTask != null;
    }
 
-   private void kU() {
-      if (mc.ingameGUI != null) {
-         mc.ingameGUI.getChatGUI().refreshChat();
+   private void refreshChat() {
+      if (minecraft.ingameGUI != null) {
+         minecraft.ingameGUI.getChatGUI().refreshChat();
       }
    }
 
    @Generated
-   public BooleanSetting kV() {
+   public BooleanSetting getReplaceIps() {
       return this.replaceIps;
    }
 
    @Generated
-   public ModularListSetting kW() {
+   public ModularListSetting getDetectionStrings() {
       return this.detectionStrings;
    }
 
    @Generated
-   public BooleanSetting kX() {
+   public BooleanSetting getScoreboard() {
       return this.scoreboard;
    }
 
    @Generated
-   public BooleanSetting kY() {
+   public BooleanSetting getChat() {
       return this.chat;
    }
 
    @Generated
-   public Camera kZ() {
+   public Camera getCamera() {
       return this.camera;
    }
 
    @Generated
-   public EffectsManager aH() {
-      return this.bg;
+   public EffectsManager getEffectsManager() {
+      return this.effectsManager;
    }
 
    @Generated
-   public boolean la() {
-      return this.qz;
+   public boolean isChatDirty() {
+      return this.needsUpdate;
    }
 
    @Generated
-   public RenderTask lb() {
-      return this.qA;
+   public RenderTask getChatRenderTask() {
+      return this.chatRenderTask;
    }
 
    @Generated
-   public RenderTask lc() {
-      return this.qB;
+   public RenderTask getChatBackgroundTask() {
+      return this.chatBackgroundTask;
    }
 
    @Generated
-   public RenderTask ld() {
-      return this.qC;
+   public RenderTask getChatOverlayTask() {
+      return this.chatOverlayTask;
    }
 
    @Generated
-   public ScoreObjective dy() {
-      return this.dx;
+   public ScoreObjective getScoreObjective() {
+      return this.scoreObjective;
    }
 
    @Generated
-   public int le() {
-      return this.qD;
+   public int getLastVisibleChatLines() {
+      return this.lastVisibleChatLines;
    }
 
    @Generated
-   public int lf() {
-      return this.qE;
+   public int getVisibleChatLines() {
+      return this.visibleChatLines;
    }
 
    @Generated
-   public float lg() {
-      return this.qF;
+   public float getLastScoreboardX() {
+      return this.lastScoreboardX;
    }
 
    @Generated
-   public float lh() {
-      return this.qG;
+   public float getLastScoreboardY() {
+      return this.lastScoreboardY;
    }
 
    @Generated
-   public float li() {
-      return this.qH;
+   public float getScoreboardX() {
+      return this.scoreboardX;
    }
 
    @Generated
-   public float lj() {
-      return this.qI;
+   public float getScoreboardY() {
+      return this.scoreboardY;
    }
 }

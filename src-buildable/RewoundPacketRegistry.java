@@ -9,10 +9,10 @@ import org.jetbrains.annotations.ApiStatus.Internal;
 
 @Internal
 public class RewoundPacketRegistry {
-   private final Map<String, RewoundPacketRegistry.Registration> o = new ConcurrentHashMap<>();
-   private final Map<Class<? extends RewoundPacket>, String> p = new ConcurrentHashMap<>();
+   private final Map<String, RewoundPacketRegistry.Registration> registrations = new ConcurrentHashMap<>();
+   private final Map<Class<? extends RewoundPacket>, String> namesByClass = new ConcurrentHashMap<>();
 
-   private void a(
+   private void register(
       String text,
       int value,
       Class<? extends ClientboundRewoundPacket> clazz,
@@ -20,22 +20,22 @@ public class RewoundPacketRegistry {
       Class<? extends RewoundPacket> clazz2,
       Function<RewoundPacketBuffer, ? extends RewoundPacket> function2
    ) {
-      this.o.put(text, new RewoundPacketRegistry.Registration(value, clazz, function, clazz2, function2));
+      this.registrations.put(text, new RewoundPacketRegistry.Registration(value, clazz, function, clazz2, function2));
       if (clazz != null) {
-         this.p.put(clazz, text);
+         this.namesByClass.put(clazz, text);
       }
 
       if (clazz2 != null) {
-         this.p.put(clazz2, text);
+         this.namesByClass.put(clazz2, text);
       }
    }
 
-   public RewoundPacketRegistry.RegistrationBuilder b(String text) {
+   public RewoundPacketRegistry.RegistrationBuilder registrationBuilder(String text) {
       return new RewoundPacketRegistry.RegistrationBuilder(this, text);
    }
 
-   private RewoundPacketRegistry.Registration c(String text) {
-      RewoundPacketRegistry.Registration registration = this.o.get(text);
+   private RewoundPacketRegistry.Registration registration(String text) {
+      RewoundPacketRegistry.Registration registration = this.registrations.get(text);
       if (registration == null) {
          throw new IllegalArgumentException("Unknown packet identifier: " + text);
       } else {
@@ -43,50 +43,50 @@ public class RewoundPacketRegistry {
       }
    }
 
-   Collection<RewoundPacketRegistry.Registration> j() {
-      return this.o.values();
+   Collection<RewoundPacketRegistry.Registration> allRegistrations() {
+      return this.registrations.values();
    }
 
-   public ClientboundRewoundPacket b(String text, RewoundPacketBuffer rewoundPacketBuffer) {
-      return this.c(text).v.apply(rewoundPacketBuffer);
+   public ClientboundRewoundPacket createClientbound(String text, RewoundPacketBuffer rewoundPacketBuffer) {
+      return this.registration(text).clientboundFactory.apply(rewoundPacketBuffer);
    }
 
-   public RewoundPacket c(String text, RewoundPacketBuffer rewoundPacketBuffer) {
-      return this.c(text).B.apply(rewoundPacketBuffer);
+   public RewoundPacket createServerbound(String text, RewoundPacketBuffer rewoundPacketBuffer) {
+      return this.registration(text).B.apply(rewoundPacketBuffer);
    }
 
-   public boolean d(String text) {
-      return this.o.containsKey(text);
+   public boolean contains(String text) {
+      return this.registrations.containsKey(text);
    }
 
-   public String b(Class<? extends RewoundPacket> clazz) {
-      return this.p.get(clazz);
+   public String nameFor(Class<? extends RewoundPacket> clazz) {
+      return this.namesByClass.get(clazz);
    }
 
-   public Set<String> k() {
-      return Collections.unmodifiableSet(this.o.keySet());
+   public Set<String> packetNames() {
+      return Collections.unmodifiableSet(this.registrations.keySet());
    }
 
-   public Set<String> l() {
+   public Set<String> clientboundPacketNames() {
       return Collections.unmodifiableSet(
-         this.o.values().stream().filter(registration -> registration.o() != null).map(registration2 -> this.p.get(registration2.o())).collect(Collectors.toSet())
+         this.registrations.values().stream().filter(registration -> registration.getClientboundClass() != null).map(registration2 -> this.namesByClass.get(registration2.getClientboundClass())).collect(Collectors.toSet())
       );
    }
 
-   public Set<String> m() {
+   public Set<String> serverboundPacketNames() {
       return Collections.unmodifiableSet(
-         this.o.values().stream().filter(registration -> registration.p() != null).map(registration2 -> this.p.get(registration2.p())).collect(Collectors.toSet())
+         this.registrations.values().stream().filter(registration -> registration.getServerboundClass() != null).map(registration2 -> this.namesByClass.get(registration2.getServerboundClass())).collect(Collectors.toSet())
       );
    }
 
-   public Map<String, Integer> a(Set<String> set) {
-      return set.stream().filter(this::d).filter(text -> this.c(text).n() > 0).collect(Collectors.toMap(Function.identity(), text2 -> this.c(text2).n()));
+   public Map<String, Integer> versionMapFor(Set<String> set) {
+      return set.stream().filter(this::contains).filter(text -> this.registration(text).getVersion() > 0).collect(Collectors.toMap(Function.identity(), text2 -> this.registration(text2).getVersion()));
    }
 
    static final class Registration {
       private final int version;
-      private final Class<? extends ClientboundRewoundPacket> u;
-      private final Function<RewoundPacketBuffer, ? extends ClientboundRewoundPacket> v;
+      private final Class<? extends ClientboundRewoundPacket> clientboundClass;
+      private final Function<RewoundPacketBuffer, ? extends ClientboundRewoundPacket> clientboundFactory;
       private final Class<? extends RewoundPacket> A;
       private final Function<RewoundPacketBuffer, ? extends RewoundPacket> B;
 
@@ -98,35 +98,35 @@ public class RewoundPacketRegistry {
          Function<RewoundPacketBuffer, ? extends RewoundPacket> function2
       ) {
          this.version = value;
-         this.u = clazz;
-         this.v = function;
+         this.clientboundClass = clazz;
+         this.clientboundFactory = function;
          this.A = clazz2;
          this.B = function2;
       }
 
-      int n() {
+      int getVersion() {
          return this.version;
       }
 
-      Class<? extends ClientboundRewoundPacket> o() {
-         return this.u;
+      Class<? extends ClientboundRewoundPacket> getClientboundClass() {
+         return this.clientboundClass;
       }
 
-      Class<? extends RewoundPacket> p() {
+      Class<? extends RewoundPacket> getServerboundClass() {
          return this.A;
       }
 
       @Override
       public String toString() {
-         return "Registration{clientboundClazz=" + this.u + ", serverboundClazz=" + this.A + "}";
+         return "Registration{clientboundClazz=" + this.clientboundClass + ", serverboundClazz=" + this.A + "}";
       }
    }
 
    public static final class RegistrationBuilder {
       private final RewoundPacketRegistry C;
       private final String D;
-      private Class<? extends ClientboundRewoundPacket> u;
-      private Function<RewoundPacketBuffer, ? extends ClientboundRewoundPacket> v;
+      private Class<? extends ClientboundRewoundPacket> clientboundClass;
+      private Function<RewoundPacketBuffer, ? extends ClientboundRewoundPacket> clientboundFactory;
       private Class<? extends RewoundPacket> A;
       private Function<RewoundPacketBuffer, ? extends RewoundPacket> B;
       private int version = 0;
@@ -136,27 +136,27 @@ public class RewoundPacketRegistry {
          this.D = text;
       }
 
-      public <T extends ClientboundRewoundPacket> RewoundPacketRegistry.RegistrationBuilder a(int value, Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
+      public <T extends ClientboundRewoundPacket> RewoundPacketRegistry.RegistrationBuilder versionedClientbound(int value, Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
          this.version = value;
-         this.u = clazz;
-         this.v = function;
+         this.clientboundClass = clazz;
+         this.clientboundFactory = function;
          return this;
       }
 
-      public <T extends ClientboundRewoundPacket> RewoundPacketRegistry.RegistrationBuilder a(Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
-         this.u = clazz;
-         this.v = function;
+      public <T extends ClientboundRewoundPacket> RewoundPacketRegistry.RegistrationBuilder clientbound(Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
+         this.clientboundClass = clazz;
+         this.clientboundFactory = function;
          return this;
       }
 
-      public <T extends RewoundPacket> RewoundPacketRegistry.RegistrationBuilder b(Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
+      public <T extends RewoundPacket> RewoundPacketRegistry.RegistrationBuilder serverbound(Class<T> clazz, Function<RewoundPacketBuffer, T> function) {
          this.A = clazz;
          this.B = function;
          return this;
       }
 
-      public void q() {
-         this.C.a(this.D, this.version, this.u, this.v, this.A, this.B);
+      public void register() {
+         this.C.register(this.D, this.version, this.clientboundClass, this.clientboundFactory, this.A, this.B);
       }
    }
 }

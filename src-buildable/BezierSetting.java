@@ -4,8 +4,8 @@ import java.util.function.Supplier;
 import lombok.Generated;
 
 public class BezierSetting extends Setting<Float> {
-   private float ch;
-   private float ci;
+   private float curveStart;
+   private float curveEnd;
    private float begin;
    private float end;
    private float[][] points;
@@ -51,13 +51,13 @@ public class BezierSetting extends Setting<Float> {
       }
    }
 
-   public void bn(float floatValue) {
-      this.ch = floatValue;
+   public void setCurveStart(float floatValue) {
+      this.curveStart = floatValue;
       this.rebuildTable();
    }
 
-   public void bo(float floatValue) {
-      this.ci = floatValue;
+   public void setCurveEnd(float floatValue) {
+      this.curveEnd = floatValue;
       this.rebuildTable();
    }
 
@@ -116,13 +116,13 @@ public class BezierSetting extends Setting<Float> {
    }
 
    @Generated
-   public float yD() {
-      return this.ch;
+   public float getCurveStart() {
+      return this.curveStart;
    }
 
    @Generated
-   public float yE() {
-      return this.ci;
+   public float getCurveEnd() {
+      return this.curveEnd;
    }
 
    @Generated

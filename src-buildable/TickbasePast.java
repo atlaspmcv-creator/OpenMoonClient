@@ -19,8 +19,8 @@ public class TickbasePast extends ModuleReference<Tickbase> {
 
    @Subscribe
    public void onTimer(TimerEvent timerEvent) {
-      if (ek.thePlayer != null && ek.thePlayer.ticksExisted > 1) {
-         if (ek.timer.timerSpeed == 1.0) {
+      if (minecraft.thePlayer != null && minecraft.thePlayer.ticksExisted > 1) {
+         if (minecraft.timer.timerSpeed == 1.0) {
             if (this.pendingOffset > 0.0) {
                this.queued = true;
                timerEvent.setPauseTicks(this.pendingOffset);
@@ -37,7 +37,7 @@ public class TickbasePast extends ModuleReference<Tickbase> {
    @Subscribe
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
-         if (ek.timer.timerSpeed != 1.0) {
+         if (minecraft.timer.timerSpeed != 1.0) {
             return;
          }
 
@@ -51,17 +51,17 @@ public class TickbasePast extends ModuleReference<Tickbase> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.BEFORE) {
-         if (ek.timer.timerSpeed != 1.0) {
+         if (minecraft.timer.timerSpeed != 1.0) {
             return;
          }
 
-         float floatValue = ek.thePlayer.rotationPitch;
-         float floatValue2 = ek.thePlayer.rotationYaw;
+         float floatValue = minecraft.thePlayer.rotationPitch;
+         float floatValue2 = minecraft.thePlayer.rotationYaw;
          RotationEvent rotationEvent = new RotationEvent(floatValue2, floatValue);
          MoonClient.getInstance().getEventBus().publish(rotationEvent);
          floatValue2 = rotationEvent.getYaw();
          floatValue = rotationEvent.getPitch();
-         Vec3 vec = ek.thePlayer.getPositionEyes(1.0F);
+         Vec3 vec = minecraft.thePlayer.getPositionEyes(1.0F);
          MovingObjectPosition movingObjectPosition = RayTraceUtils.rayTraceFromEyes(floatValue2, floatValue, 10.0F, 1.0F);
          if (movingObjectPosition != null && movingObjectPosition.entityHit != null && movingObjectPosition.entityHit instanceof EntityLivingBase entity) {
             double doubleValue = movingObjectPosition.hitVec.distanceTo(vec);
@@ -72,11 +72,11 @@ public class TickbasePast extends ModuleReference<Tickbase> {
             }
          }
 
-         if (this.target != null && !this.queued && ek.thePlayer.onGround) {
-            int value = this.module().gz().getValue();
+         if (this.target != null && !this.queued && minecraft.thePlayer.onGround) {
+            int value = this.module().getMaxTicks().getValue();
 
             for (int value2 = 1; value2 < value + 1; value2++) {
-               MovementPredictor movementPredictor = new MovementPredictor(ek.thePlayer, ek.thePlayer.moveForward, ek.thePlayer.moveStrafing);
+               MovementPredictor movementPredictor = new MovementPredictor(minecraft.thePlayer, minecraft.thePlayer.moveForward, minecraft.thePlayer.moveStrafing);
                MovementPredictor movementPredictor2 = new MovementPredictor(this.target);
                Vec3 vec2 = movementPredictor.predictPosition(value2 - 1);
                float floatValue3 = this.target.width;
@@ -87,7 +87,7 @@ public class TickbasePast extends ModuleReference<Tickbase> {
                      vec3.xCoord - floatValue5, vec3.yCoord, vec3.zCoord - floatValue5, vec3.xCoord + floatValue5, vec3.yCoord + floatValue4, vec3.zCoord + floatValue5
                   )
                   .expand(0.1, 0.1, 0.1);
-               Vec3 vec4 = vec2.addVector(0.0, ek.thePlayer.getEyeHeight(), 0.0);
+               Vec3 vec4 = vec2.addVector(0.0, minecraft.thePlayer.getEyeHeight(), 0.0);
                Vec3 vec5 = this.lookVector(floatValue, floatValue2);
                Vec3 vec6 = vec4.addVector(vec5.xCoord * 20.0, vec5.yCoord * 20.0, vec5.zCoord * 20.0);
                MovingObjectPosition movingObjectPosition2 = box.calculateIntercept(vec4, vec6);
@@ -122,8 +122,8 @@ public class TickbasePast extends ModuleReference<Tickbase> {
 
    @Override
    public void onDisable() {
-      if (ek.thePlayer != null) {
-         ek.timer.timerSpeed = 1.0F;
+      if (minecraft.thePlayer != null) {
+         minecraft.timer.timerSpeed = 1.0F;
       }
    }
 }

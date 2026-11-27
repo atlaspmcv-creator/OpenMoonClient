@@ -21,10 +21,10 @@ public class GlyphQuad implements DrawCommand {
       float floatValue5 = this.ED / floatValue2;
       float floatValue6 = this.EF / floatValue2;
       float floatValue7 = this.EM / floatValue;
-      vertexWriter.h(floatValue4 + floatValue7, floatValue5).i(this.EI, this.EH).al(this.EK).al(this.EL).aa(this.EN);
-      vertexWriter.h(floatValue3 + floatValue7, floatValue5).i(this.EG, this.EH).al(this.EK).al(this.EL).aa(this.EN);
-      vertexWriter.h(floatValue3 - floatValue7, floatValue6).i(this.EG, this.EJ).al(this.EK).al(this.EL).aa(this.EN);
-      vertexWriter.h(floatValue4 - floatValue7, floatValue6).i(this.EI, this.EJ).al(this.EK).al(this.EL).aa(this.EN);
+      vertexWriter.position2(floatValue4 + floatValue7, floatValue5).vec2(this.EI, this.EH).pushFloat(this.EK).pushFloat(this.EL).pushColor(this.EN);
+      vertexWriter.position2(floatValue3 + floatValue7, floatValue5).vec2(this.EG, this.EH).pushFloat(this.EK).pushFloat(this.EL).pushColor(this.EN);
+      vertexWriter.position2(floatValue3 - floatValue7, floatValue6).vec2(this.EG, this.EJ).pushFloat(this.EK).pushFloat(this.EL).pushColor(this.EN);
+      vertexWriter.position2(floatValue4 - floatValue7, floatValue6).vec2(this.EI, this.EJ).pushFloat(this.EK).pushFloat(this.EL).pushColor(this.EN);
       return 4;
    }
 
@@ -52,7 +52,7 @@ public class GlyphQuad implements DrawCommand {
    }
 
    @Generated
-   public static GlyphQuad a(
+   public static GlyphQuad create(
       float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, int value
    ) {
       return new GlyphQuad(floatValue, floatValue2, floatValue3, floatValue4, floatValue5, floatValue6, floatValue7, floatValue8, floatValue9, floatValue10, floatValue11, value);

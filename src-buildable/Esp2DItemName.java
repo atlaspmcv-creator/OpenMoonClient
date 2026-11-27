@@ -22,10 +22,10 @@ public class Esp2DItemName extends Esp2DElement {
          float floatValue4 = m.yG;
          float floatValue5 = floatValue3 - floatValue;
          float floatValue6 = floatValue4 - floatValue2;
-         if (this.getEsp().lJ().getValue() && entity instanceof EntityPlayer player && player.getHeldItem() != null) {
+         if (this.getEsp().getTwoDItemName().getValue() && entity instanceof EntityPlayer player && player.getHeldItem() != null) {
             String text = formatCodePattern.matcher(colorCodePattern.matcher(player.getHeldItem().getDisplayName().toUpperCase()).replaceAll("")).replaceAll("");
             float floatValue7 = floatValue + floatValue5 / 2.0F - bitmapFont.getWidth(text) / 2.0F;
-            float floatValue8 = floatValue2 + floatValue6 + this.inset * 2.0F + (this.getEsp().lD().getValue() ? 2.5F : 0.0F);
+            float floatValue8 = floatValue2 + floatValue6 + this.inset * 2.0F + (this.getEsp().getTwoDArmorEnabled().getValue() ? 2.5F : 0.0F);
             bitmapFont.drawOutline(this.textTask, text, floatValue7, floatValue8, 1.0F, -1);
          }
       }
@@ -33,6 +33,6 @@ public class Esp2DItemName extends Esp2DElement {
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lI().getValue() && entity instanceof EntityPlayer;
+      return this.getEsp().getTwoDItemEnabled().getValue() && entity instanceof EntityPlayer;
    }
 }

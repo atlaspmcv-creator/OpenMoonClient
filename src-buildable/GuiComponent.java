@@ -2,17 +2,17 @@ import lombok.Generated;
 import net.minecraft.client.Minecraft;
 
 public class GuiComponent {
-   protected static final Minecraft Yv = Minecraft.getMinecraft();
+   protected static final Minecraft mc = Minecraft.getMinecraft();
    private float x;
    private float y;
    private float width;
    private float height;
-   private float Yw;
-   private float Yx;
-   private float Yy;
-   private float Yz;
+   private float cachedX;
+   private float cachedY;
+   private float cachedWidth;
+   private float cachedHeight;
    private boolean YA;
-   private EffectsManager bg;
+   private EffectsManager effectsManager;
    private boolean YB;
    private boolean YC;
 
@@ -24,53 +24,53 @@ public class GuiComponent {
    }
 
    public void init() {
-      this.eo();
+      this.initEffects();
    }
 
    public void AC() {
    }
 
-   public void t(int value, int value2) {
+   public void render(int value, int value2) {
    }
 
-   public void u(int value, int value2) {
+   public void renderHighlight(int value, int value2) {
    }
 
-   public void ao(boolean flag) {
+   public void renderBackground(boolean flag) {
    }
 
-   public void v(int value, int value2) {
+   public void mouseDragged(int value, int value2) {
    }
 
-   public void b(int value, int value2, int value3) {
+   public void mouseClicked(int value, int value2, int value3) {
    }
 
-   public void l(int value, int value2, int value3) {
+   public void mouseReleased(int value, int value2, int value3) {
    }
 
-   public void a(char character, int value) {
+   public void keyTyped(char character, int value) {
    }
 
    public boolean AD() {
       return false;
    }
 
-   public boolean a(int value, int value2) {
-      return this.a(value, value2, this.x, this.y, this.width, this.height);
+   public boolean isMouseOver(int value, int value2) {
+      return this.isInside(value, value2, this.x, this.y, this.width, this.height);
    }
 
-   protected boolean a(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   protected boolean isInside(int value, int value2, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       return value >= floatValue && value <= floatValue + floatValue3 && value2 >= floatValue2 && value2 <= floatValue2 + floatValue4;
    }
 
-   protected boolean Dz() {
-      this.eo();
-      return this.bg.pr();
+   protected boolean isBlurEnabled() {
+      this.initEffects();
+      return this.effectsManager.isBlurEnabled();
    }
 
-   private void eo() {
-      if (this.bg == null) {
-         this.bg = MoonClient.getInstance().getEffectsManager();
+   private void initEffects() {
+      if (this.effectsManager == null) {
+         this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
    }
 
@@ -96,22 +96,22 @@ public class GuiComponent {
 
    @Generated
    public float DA() {
-      return this.Yw;
+      return this.cachedX;
    }
 
    @Generated
    public float DB() {
-      return this.Yx;
+      return this.cachedY;
    }
 
    @Generated
    public float DC() {
-      return this.Yy;
+      return this.cachedWidth;
    }
 
    @Generated
    public float DD() {
-      return this.Yz;
+      return this.cachedHeight;
    }
 
    @Generated
@@ -120,8 +120,8 @@ public class GuiComponent {
    }
 
    @Generated
-   public EffectsManager aH() {
-      return this.bg;
+   public EffectsManager getEffectsManager() {
+      return this.effectsManager;
    }
 
    @Generated
@@ -135,73 +135,73 @@ public class GuiComponent {
    }
 
    @Generated
-   public GuiComponent cb(float floatValue) {
+   public GuiComponent setX(float floatValue) {
       this.x = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent cc(float floatValue) {
+   public GuiComponent setY(float floatValue) {
       this.y = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent cd(float floatValue) {
+   public GuiComponent setWidth(float floatValue) {
       this.width = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent ce(float floatValue) {
+   public GuiComponent setHeight(float floatValue) {
       this.height = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent cf(float floatValue) {
-      this.Yw = floatValue;
+   public GuiComponent setCachedX(float floatValue) {
+      this.cachedX = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent cg(float floatValue) {
-      this.Yx = floatValue;
+   public GuiComponent setCachedY(float floatValue) {
+      this.cachedY = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent ch(float floatValue) {
-      this.Yy = floatValue;
+   public GuiComponent setCachedWidth(float floatValue) {
+      this.cachedWidth = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent ci(float floatValue) {
-      this.Yz = floatValue;
+   public GuiComponent setCachedHeight(float floatValue) {
+      this.cachedHeight = floatValue;
       return this;
    }
 
    @Generated
-   public GuiComponent as(boolean flag) {
+   public GuiComponent setInitialized(boolean flag) {
       this.YA = flag;
       return this;
    }
 
    @Generated
-   public GuiComponent b(EffectsManager effectsManager) {
-      this.bg = effectsManager;
+   public GuiComponent setEffectsManager(EffectsManager effectsManager) {
+      this.effectsManager = effectsManager;
       return this;
    }
 
    @Generated
-   public GuiComponent at(boolean flag) {
+   public GuiComponent setMoved(boolean flag) {
       this.YB = flag;
       return this;
    }
 
    @Generated
-   public GuiComponent au(boolean flag) {
+   public GuiComponent setHovered(boolean flag) {
       this.YC = flag;
       return this;
    }

@@ -29,12 +29,12 @@ public class Blink extends Module {
       .defaultValue("Ignore w-tap", true)
       .visibility(() -> this.flushActions.isSelected(Blink.FlushAction.EXIT_TARGET_RANGE))
       .build();
-   private final ServerPlayerState hQ = new ServerPlayerState();
-   private final BlinkTargetPlayer hR = new BlinkTargetPlayer();
-   private final BlinkRangeTracker hS = new BlinkRangeTracker(this.hQ, this.hR);
-   private final LinkedList<Tuple<Packet<?>, Long>> hT = new LinkedList<>();
-   private long hy;
-   private double hU;
+   private final ServerPlayerState serverState = new ServerPlayerState();
+   private final BlinkTargetPlayer targetPlayer = new BlinkTargetPlayer();
+   private final BlinkRangeTracker rangeTracker = new BlinkRangeTracker(this.serverState, this.targetPlayer);
+   private final LinkedList<Tuple<Packet<?>, Long>> packetQueue = new LinkedList<>();
+   private long lastFlushTime;
+   private double currentDelay;
 
    public Blink(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -42,22 +42,22 @@ public class Blink extends Module {
 
    @Override
    public void onDisable() {
-      this.f(0L);
+      this.flushPackets(0L);
    }
 
    @Override
    public void onEnable() {
-      this.hQ.updateFromPlayer(mc.thePlayer);
-      this.hR.clear();
+      this.serverState.updateFromPlayer(minecraft.thePlayer);
+      this.targetPlayer.clear();
    }
 
-   private long gt() {
-      return (long)this.hU;
+   private long getCurrentDelay() {
+      return (long)this.currentDelay;
    }
 
-   private void gu() {
+   private void increaseDelay() {
       double doubleValue = this.delay.getValue().intValue() * (this.smoothIncreasePercentage.getValue().intValue() / 100.0);
-      this.hU = Math.min(this.delay.getValue().intValue(), this.hU + doubleValue);
+      this.currentDelay = Math.min(this.delay.getValue().intValue(), this.currentDelay + doubleValue);
    }
 
    @Subscribe(priority = Priority.LOW)
@@ -65,38 +65,38 @@ public class Blink extends Module {
       Packet packet = packetEvent.getPacket();
       if (!packetEvent.isOutgoing()) {
          if (packet instanceof S12PacketEntityVelocity s12PacketEntityVelocity) {
-            if (s12PacketEntityVelocity.getEntityID() != mc.thePlayer.getEntityId()) {
+            if (s12PacketEntityVelocity.getEntityID() != minecraft.thePlayer.getEntityId()) {
                return;
             }
 
-            this.hS.markKnockback();
+            this.rangeTracker.markKnockback();
          }
       } else if (!packetEvent.isCancelled()) {
          long longValue = System.currentTimeMillis();
          Tuple tuple = new Tuple<>(packet, longValue);
-         this.hT.add(tuple);
+         this.packetQueue.add(tuple);
          packetEvent.setCancelled(true);
-         if (packet instanceof C02PacketUseEntity c02PacketUseEntity && c02PacketUseEntity.getEntityFromWorld(mc.theWorld) instanceof EntityPlayer player) {
-            this.hR.setTarget(player);
-            this.hS.markAttack();
+         if (packet instanceof C02PacketUseEntity c02PacketUseEntity && c02PacketUseEntity.getEntityFromWorld(minecraft.theWorld) instanceof EntityPlayer player) {
+            this.targetPlayer.setTarget(player);
+            this.rangeTracker.markAttack();
          }
 
          if (packet instanceof C07PacketPlayerDigging && this.flushActions.isSelected(Blink.FlushAction.DIGGING)
             || packet instanceof C08PacketPlayerBlockPlacement && this.flushActions.isSelected(Blink.FlushAction.RIGHT_CLICK)) {
-            this.hS.markFlush();
+            this.rangeTracker.markFlush();
          }
 
          if (packet instanceof C03PacketPlayer) {
             if (this.flushActions.isSelected(Blink.FlushAction.ATTACK_DAMAGE)) {
-               this.hS.checkAttackDamage();
+               this.rangeTracker.checkAttackDamage();
             }
 
             if (this.flushActions.isSelected(Blink.FlushAction.EXIT_TARGET_RANGE)) {
-               this.hS.checkRange(mc.thePlayer, this.exitIgnoreWtap.getValue());
+               this.rangeTracker.checkRange(minecraft.thePlayer, this.exitIgnoreWtap.getValue());
             }
 
-            if (this.hS.consumeFlush()) {
-               this.f(0L);
+            if (this.rangeTracker.consumeFlush()) {
+               this.flushPackets(0L);
             }
          }
       }
@@ -105,52 +105,52 @@ public class Blink extends Module {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         this.gu();
+         this.increaseDelay();
       }
    }
 
    @Subscribe
-   public void a(RenderTickEvent renderTickEvent) {
+   public void onRenderTick(RenderTickEvent renderTickEvent) {
       if (renderTickEvent.getPhase() == RenderTickEvent.Phase.PRE) {
          this.setSuffix(this.sortingType.getValue().displayName());
-         if (mc.thePlayer != null && !mc.thePlayer.isDead) {
+         if (minecraft.thePlayer != null && !minecraft.thePlayer.isDead) {
             long longValue = System.currentTimeMillis();
             switch ((Blink.Mode)this.sortingType.getValue()) {
                case PULSE:
-                  if (longValue - this.hy > this.gt()) {
-                     this.f(0L);
+                  if (longValue - this.lastFlushTime > this.getCurrentDelay()) {
+                     this.flushPackets(0L);
                   }
                   break;
                case DELAY:
-                  this.f(this.gt());
+                  this.flushPackets(this.getCurrentDelay());
             }
          } else {
-            this.f(0L);
+            this.flushPackets(0L);
          }
       }
    }
 
-   private void f(long longValue) {
-      if (!this.hT.isEmpty()) {
+   private void flushPackets(long longValue) {
+      if (!this.packetQueue.isEmpty()) {
          long longValue2 = System.currentTimeMillis();
 
          Tuple tuple;
-         while ((tuple = this.hT.peek()) != null) {
+         while ((tuple = this.packetQueue.peek()) != null) {
             Packet packet = (Packet)tuple.getFirst();
             long longValue3 = (Long)tuple.getSecond();
             if (longValue2 - longValue3 < longValue) {
                break;
             }
 
-            if (mc.getNetHandler() != null) {
-               mc.getNetHandler().m(packet);
-               this.hQ.handlePacket(packet);
+            if (minecraft.getNetHandler() != null) {
+               minecraft.getNetHandler().m(packet);
+               this.serverState.handlePacket(packet);
             }
 
-            this.hT.poll();
+            this.packetQueue.poll();
          }
 
-         this.hy = longValue2;
+         this.lastFlushTime = longValue2;
       }
    }
 

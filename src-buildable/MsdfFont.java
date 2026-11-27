@@ -4,27 +4,27 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 public class MsdfFont extends Font {
-   private final TextMetrics Jj;
-   private final MsdfFontProvider Jk = new MsdfFontProvider();
-   private final float Jl;
-   private final float Jm;
-   private final float Jn;
-   public boolean Jo;
+   private final TextMetrics metrics;
+   private final MsdfFontProvider provider = new MsdfFontProvider();
+   private final float smoothness;
+   private final float boldModifier;
+   private final float baseWeight;
+   public boolean reloadRequested;
 
    public MsdfFont(String text, float floatValue, float floatValue2, float floatValue3) {
-      this.Jl = floatValue;
-      this.Jm = floatValue2;
-      this.Jn = floatValue3;
-      this.Jk.aR(text);
-      this.Jj = new CachedTextMetrics(this.Jk.xn());
+      this.smoothness = floatValue;
+      this.boldModifier = floatValue2;
+      this.baseWeight = floatValue3;
+      this.provider.load(text);
+      this.metrics = new CachedTextMetrics(this.provider.getGlyphProvider());
    }
 
-   public void a(RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value, boolean flag, boolean flag2, float floatValue4, float floatValue5) {
+   public void renderText(RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value, boolean flag, boolean flag2, float floatValue4, float floatValue5) {
       char[] characterArray = text.toCharArray();
-      GlyphProvider glyphProvider = this.Jk.xn();
-      FontRenderContext fontRenderContext = FontRenderContext.wv().a(characterArray).an(value).ah(flag).wB();
-      FontData fontData = this.Jk.xp();
-      float floatValue6 = fontData.wJ().wR() * floatValue;
+      GlyphProvider glyphProvider = this.provider.getGlyphProvider();
+      FontRenderContext fontRenderContext = FontRenderContext.builder().characters(characterArray).initialColor(value).applyColorCodes(flag).build();
+      FontData fontData = this.provider.getFontData();
+      float floatValue6 = fontData.getMetrics().getLineHeight() * floatValue;
       float floatValue7 = 0.0F;
       char character = 0;
 
@@ -32,57 +32,57 @@ public class MsdfFont extends Font {
          char character2 = characterArray[value2];
          boolean flag3 = character != 0;
          if (character2 != '\n' && character2 != '\r' && character2 != '\t') {
-            if (fontRenderContext.am(value2)) {
+            if (fontRenderContext.isColorCode(value2)) {
                value2++;
             } else {
-               FontColorState fontColorState = fontRenderContext.ww();
-               Glyph glyph = glyphProvider.b(character2);
+               FontColorState fontColorState = fontRenderContext.getColorState();
+               Glyph glyph = glyphProvider.getGlyph(character2);
                if (glyph != null) {
-                  glyph.aO(floatValue);
-                  float floatValue8 = flag3 ? glyphProvider.a(character, character2) : 0.0F;
-                  if (fontColorState.ws() && glyph.wI().xd() != null) {
+                  glyph.setSize(floatValue);
+                  float floatValue8 = flag3 ? glyphProvider.getKerning(character, character2) : 0.0F;
+                  if (fontColorState.isObfuscated() && glyph.getGlyphData().getPlaneBounds() != null) {
                      Glyph glyph2 = glyph;
-                     glyph = glyphProvider.a(glyph2);
+                     glyph = glyphProvider.randomVariant(glyph2);
 
                      while (glyph == null) {
-                        glyph = glyphProvider.a(glyph2);
+                        glyph = glyphProvider.randomVariant(glyph2);
                      }
 
-                     floatValue8 = flag3 ? glyphProvider.a(character, (char)glyph.wI().xc()) : 0.0F;
-                     glyph.aO(floatValue);
+                     floatValue8 = flag3 ? glyphProvider.getKerning(character, (char)glyph.getGlyphData().getUnicode()) : 0.0F;
+                     glyph.setSize(floatValue);
                   }
 
-                  if (flag2 && fontRenderContext.wA()) {
-                     fontRenderContext.ag(false);
-                     task.a(glyph.a(floatValue2 + floatValue7 + floatValue8 * floatValue + 0.5F, floatValue3 + 0.5F, this.Jl + floatValue5, this.Jm, floatValue4, this.Jn, true, fontRenderContext));
-                     fontRenderContext.ag(true);
+                  if (flag2 && fontRenderContext.isApplyColorCodes()) {
+                     fontRenderContext.setApplyColorCodes(false);
+                     task.addDrawCommand(glyph.createQuad(floatValue2 + floatValue7 + floatValue8 * floatValue + 0.5F, floatValue3 + 0.5F, this.smoothness + floatValue5, this.boldModifier, floatValue4, this.baseWeight, true, fontRenderContext));
+                     fontRenderContext.setApplyColorCodes(true);
                   }
 
-                  task.a(glyph.a(floatValue2 + floatValue7 + floatValue8 * floatValue, floatValue3, this.Jl + floatValue5, this.Jm, floatValue4, this.Jn, false, fontRenderContext));
-                  boolean flag4 = glyph.wI().xd() == null;
-                  float floatValue9 = value2 == characterArray.length - 1 ? glyph.wO() * floatValue : (glyph.wO() + floatValue8) * floatValue;
+                  task.addDrawCommand(glyph.createQuad(floatValue2 + floatValue7 + floatValue8 * floatValue, floatValue3, this.smoothness + floatValue5, this.boldModifier, floatValue4, this.baseWeight, false, fontRenderContext));
+                  boolean flag4 = glyph.getGlyphData().getPlaneBounds() == null;
+                  float floatValue9 = value2 == characterArray.length - 1 ? glyph.getAdvance() * floatValue : (glyph.getAdvance() + floatValue8) * floatValue;
                   if (!flag4) {
-                     float floatValue10 = fontData.wJ().xm() * floatValue;
+                     float floatValue10 = fontData.getMetrics().getUnderlineThickness() * floatValue;
                      float floatValue11 = floatValue2 + floatValue7;
-                     if (fontColorState.wt()) {
+                     if (fontColorState.isStrikethrough()) {
                         float floatValue12 = floatValue3 + floatValue6 / 2.0F;
-                        if (flag2 && fontRenderContext.wA()) {
-                           fontRenderContext.ag(false);
-                           task.a(TextDecorationRect.create(floatValue11 + 0.5F, floatValue12 + 0.5F, floatValue11 + floatValue9, floatValue12 + floatValue10, Integer.MIN_VALUE));
-                           fontRenderContext.ag(true);
+                        if (flag2 && fontRenderContext.isApplyColorCodes()) {
+                           fontRenderContext.setApplyColorCodes(false);
+                           task.addDrawCommand(TextDecorationRect.create(floatValue11 + 0.5F, floatValue12 + 0.5F, floatValue11 + floatValue9, floatValue12 + floatValue10, Integer.MIN_VALUE));
+                           fontRenderContext.setApplyColorCodes(true);
                         }
 
-                        task.a(TextDecorationRect.create(floatValue11, floatValue12, floatValue11 + floatValue9, floatValue12 + floatValue10, fontRenderContext.wz()));
-                     } else if (fontColorState.wu()) {
-                        float floatValue13 = fontData.wJ().xl() * floatValue;
+                        task.addDrawCommand(TextDecorationRect.create(floatValue11, floatValue12, floatValue11 + floatValue9, floatValue12 + floatValue10, fontRenderContext.getRenderedColor()));
+                     } else if (fontColorState.isUnderlined()) {
+                        float floatValue13 = fontData.getMetrics().getUnderlineY() * floatValue;
                         float floatValue14 = floatValue3 + floatValue6 + floatValue13 * 2.0F;
-                        if (flag2 && fontRenderContext.wA()) {
-                           fontRenderContext.ag(false);
-                           task.a(TextDecorationRect.create(floatValue11 + 0.5F, floatValue14 + 0.5F, floatValue11 + floatValue9, floatValue14 + floatValue10, Integer.MIN_VALUE));
-                           fontRenderContext.ag(true);
+                        if (flag2 && fontRenderContext.isApplyColorCodes()) {
+                           fontRenderContext.setApplyColorCodes(false);
+                           task.addDrawCommand(TextDecorationRect.create(floatValue11 + 0.5F, floatValue14 + 0.5F, floatValue11 + floatValue9, floatValue14 + floatValue10, Integer.MIN_VALUE));
+                           fontRenderContext.setApplyColorCodes(true);
                         }
 
-                        task.a(TextDecorationRect.create(floatValue11, floatValue14, floatValue11 + floatValue9, floatValue14 + floatValue10, fontRenderContext.wz()));
+                        task.addDrawCommand(TextDecorationRect.create(floatValue11, floatValue14, floatValue11 + floatValue9, floatValue14 + floatValue10, fontRenderContext.getRenderedColor()));
                      }
                   }
 
@@ -95,63 +95,63 @@ public class MsdfFont extends Font {
    }
 
    @Override
-   public void a(RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value, boolean flag, boolean flag2, float floatValue4) {
-      this.a(task, text, floatValue, floatValue2, floatValue3, value, flag, flag2, floatValue4, 0.0F);
+   public void renderText(RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value, boolean flag, boolean flag2, float floatValue4) {
+      this.renderText(task, text, floatValue, floatValue2, floatValue3, value, flag, flag2, floatValue4, 0.0F);
    }
 
    @Override
-   public void wC() {
-      ResourceLocation location = this.Jk.xo();
+   public void reloadTexture() {
+      ResourceLocation location = this.provider.getTexture();
       Minecraft.getMinecraft().getTextureManager().f(location);
-      if (this.Jo) {
+      if (this.reloadRequested) {
          GL11.glTexParameterf(3553, 10240, 9729.0F);
          GL11.glTexParameterf(3553, 10241, 9729.0F);
-         this.Jo = false;
+         this.reloadRequested = false;
       }
    }
 
    @Override
-   public float a(String text, float floatValue) {
-      return this.Jj.aN(text) * floatValue;
+   public float getStringWidth(String text, float floatValue) {
+      return this.metrics.width(text) * floatValue;
    }
 
    @Override
-   public float b(String text, float floatValue) {
-      return this.wS().aO(text) * floatValue;
+   public float getStringHeight(String text, float floatValue) {
+      return this.getMetrics().height(text) * floatValue;
    }
 
    @Override
    public float M(float floatValue) {
-      return this.Jj.wp() * floatValue;
+      return this.metrics.lineHeight() * floatValue;
    }
 
    @Generated
-   public TextMetrics wS() {
-      return this.Jj;
+   public TextMetrics getMetrics() {
+      return this.metrics;
    }
 
    @Generated
-   public MsdfFontProvider wT() {
-      return this.Jk;
+   public MsdfFontProvider getProvider() {
+      return this.provider;
    }
 
    @Generated
    public float smoothness() {
-      return this.Jl;
+      return this.smoothness;
    }
 
    @Generated
-   public float wU() {
-      return this.Jm;
+   public float getBoldModifier() {
+      return this.boldModifier;
    }
 
    @Generated
    public float baseWeight() {
-      return this.Jn;
+      return this.baseWeight;
    }
 
    @Generated
-   public boolean wV() {
-      return this.Jo;
+   public boolean isReloadRequested() {
+      return this.reloadRequested;
    }
 }

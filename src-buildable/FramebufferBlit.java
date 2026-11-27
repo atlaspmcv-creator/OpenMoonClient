@@ -6,30 +6,30 @@ import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 
 public final class FramebufferBlit {
-   public static void a(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   public static void blitToScreen(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       ScaledResolution scaledResolution = new ScaledResolution(Minecraft.getMinecraft());
-      a(value, 0.0F, 0.0F, (float)scaledResolution.getScaledWidth_double(), (float)scaledResolution.getScaledHeight_double(), floatValue, floatValue2, floatValue3, floatValue4);
+      blitRegion(value, 0.0F, 0.0F, (float)scaledResolution.getScaledWidth_double(), (float)scaledResolution.getScaledHeight_double(), floatValue, floatValue2, floatValue3, floatValue4);
    }
 
-   public static void b(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   public static void blitWithIdentity(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       GlStateManager.matrixMode(5889);
       GlStateManager.pushMatrix();
       GlStateManager.loadIdentity();
       GlStateManager.matrixMode(5888);
       GlStateManager.pushMatrix();
       GlStateManager.loadIdentity();
-      a(value, -1.0F, 1.0F, 1.0F, -1.0F, floatValue, floatValue2, floatValue3, floatValue4);
+      blitRegion(value, -1.0F, 1.0F, 1.0F, -1.0F, floatValue, floatValue2, floatValue3, floatValue4);
       GlStateManager.matrixMode(5889);
       GlStateManager.popMatrix();
       GlStateManager.matrixMode(5888);
       GlStateManager.popMatrix();
    }
 
-   public static void a(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8) {
-      a(value, floatValue, floatValue2, floatValue3, floatValue4, 0.0F, 0.0F, 1.0F, 1.0F, floatValue5, floatValue6, floatValue7, floatValue8);
+   public static void blitRegion(int value, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8) {
+      blit(value, floatValue, floatValue2, floatValue3, floatValue4, 0.0F, 0.0F, 1.0F, 1.0F, floatValue5, floatValue6, floatValue7, floatValue8);
    }
 
-   public static void a(
+   public static void blit(
       int value,
       float floatValue,
       float floatValue2,

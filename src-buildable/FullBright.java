@@ -9,14 +9,14 @@ public class FullBright extends Module {
 
    @Override
    public void onDisable() {
-      if (mc.thePlayer != null && mc.thePlayer.isPotionActive(Potion.nightVision)) {
-         mc.thePlayer.removePotionEffect(Potion.nightVision.id);
+      if (minecraft.thePlayer != null && minecraft.thePlayer.isPotionActive(Potion.nightVision)) {
+         minecraft.thePlayer.removePotionEffect(Potion.nightVision.id);
       }
    }
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       PotionEffect potionEffect = new PotionEffect(Potion.nightVision.id, 16350, 1336);
-      mc.thePlayer.addPotionEffect(potionEffect);
+      minecraft.thePlayer.addPotionEffect(potionEffect);
    }
 }

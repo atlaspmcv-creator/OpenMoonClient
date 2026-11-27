@@ -15,12 +15,12 @@ public class Criticals extends Module {
    }
 
    @Generated
-   public ModeSetting<Criticals.Mode> ek() {
+   public ModeSetting<Criticals.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public IntegerSetting el() {
+   public IntegerSetting getDelay() {
       return this.delay;
    }
 

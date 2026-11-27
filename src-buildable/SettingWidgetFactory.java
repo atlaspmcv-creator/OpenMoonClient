@@ -1,5 +1,5 @@
 public final class SettingWidgetFactory {
-   public static SettingComponent a(Expandable expandable, Setting setting, float floatValue, float floatValue2, float floatValue3) {
+   public static SettingComponent create(Expandable expandable, Setting setting, float floatValue, float floatValue2, float floatValue3) {
       SettingComponent settingComponent = switch (setting.getType()) {
          case BOOLEAN -> new BooleanSettingWidget(expandable, (BooleanSetting)setting, floatValue, floatValue2, floatValue3, 18.5F);
          case INTEGER -> new IntegerSettingWidget(expandable, (IntegerSetting)setting, floatValue, floatValue2, floatValue3, 22.0F);
@@ -21,7 +21,7 @@ public final class SettingWidgetFactory {
       }
 
       if (setting.getTooltip() != null) {
-         settingComponent.a(new SettingTooltip(settingComponent));
+         settingComponent.setTooltip(new SettingTooltip(settingComponent));
       }
 
       settingComponent.init();

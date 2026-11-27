@@ -48,7 +48,7 @@ public class ScaffoldBlockInventory {
 
    public ScaffoldBlockSlot findBlockSlot() {
       ScaffoldBlockSlot scaffoldBlockSlot = new ScaffoldBlockSlot();
-      InventoryLayoutSetting inventoryLayoutSetting = Settings.zp().zF();
+      InventoryLayoutSetting inventoryLayoutSetting = Settings.getInventory().getLayout();
 
       for (int value = 0; value < 9; value++) {
          if (inventoryLayoutSetting.getSlot(value) == InventoryItemType.BLOCKS) {

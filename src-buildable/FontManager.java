@@ -4,12 +4,12 @@ import java.util.Map;
 public class FontManager {
    private final Map<FontType, Font> IU = new HashMap<>();
 
-   public Font a(FontType fontType) {
-      this.b(fontType);
+   public Font getFont(FontType fontType) {
+      this.loadFont(fontType);
       return this.IU.get(fontType);
    }
 
-   public void b(FontType fontType) {
+   public void loadFont(FontType fontType) {
       this.IU.computeIfAbsent(fontType, fontType2 -> {
          return switch (fontType.renderingType()) {
             case MSDF -> new MsdfFont(fontType.path(), fontType.smoothness(), fontType.boldModifier(), fontType.baseWeight());
@@ -18,10 +18,10 @@ public class FontManager {
       });
    }
 
-   public void wD() {
+   public void markDirty() {
       this.IU.values().stream().filter(font -> font instanceof MsdfFont).forEach(font2 -> {
          MsdfFont msdfFont = (MsdfFont)font2;
-         msdfFont.Jo = true;
+         msdfFont.reloadRequested = true;
       });
    }
 }

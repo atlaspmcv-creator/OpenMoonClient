@@ -1,7 +1,7 @@
 public interface TextMetrics {
-   float aN(String text);
+   float width(String text);
 
-   float aO(String text);
+   float height(String text);
 
-   float wp();
+   float lineHeight();
 }

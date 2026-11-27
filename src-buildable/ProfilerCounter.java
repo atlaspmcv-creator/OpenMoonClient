@@ -11,12 +11,12 @@ public final class ProfilerCounter {
       this.CB = unit2;
    }
 
-   public void ss() {
-      this.h(1L);
+   public void increment() {
+      this.add(1L);
    }
 
-   public void h(long longValue) {
-      if (Profiler.su()) {
+   public void add(long longValue) {
+      if (Profiler.isRecording()) {
          this.CD += longValue;
       }
    }
@@ -29,7 +29,7 @@ public final class ProfilerCounter {
       return this.CB;
    }
 
-   long[] st() {
+   long[] samples() {
       return this.CC;
    }
 

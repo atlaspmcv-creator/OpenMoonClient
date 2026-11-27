@@ -17,78 +17,78 @@ public class RewoundChannel implements RewoundMod {
    private static final String KE = "rewound:";
    private static final String KF = "rewound:hello";
    private static final String KG = "rewound";
-   private final RewoundAPI KH = RewoundAPI.a();
+   private final RewoundAPI KH = RewoundAPI.getInstance();
    private NetHandlerPlayClient KI;
    private NetHandlerPlayClient KJ;
    private volatile ClientboundPitEventsPacket KK;
 
    public void init() {
-      this.KH.a(this);
-      this.KH.b(ClientboundHelloPacket.class, clientboundHelloPacket -> this.KK = null);
-      this.KH.b(ClientboundPitEventsPacket.class, clientboundPitEventsPacket -> this.KK = clientboundPitEventsPacket);
-      this.KH.a(ClientboundPitEventsPacket.class);
+      this.KH.setModImplementation(this);
+      this.KH.subscribe(ClientboundHelloPacket.class, clientboundHelloPacket -> this.KK = null);
+      this.KH.subscribe(ClientboundPitEventsPacket.class, clientboundPitEventsPacket -> this.KK = clientboundPitEventsPacket);
+      this.KH.requirePacket(ClientboundPitEventsPacket.class);
    }
 
    @Override
-   public void f() {
+   public void onRegistered() {
    }
 
    @Override
-   public boolean a(RewoundPacket rewoundPacket) {
+   public boolean send(RewoundPacket rewoundPacket) {
       NetHandlerPlayClient netHandlerPlayClient = KD.getNetHandler();
       if (netHandlerPlayClient == null) {
          return false;
       }
 
       PacketBuffer packetBuffer = new PacketBuffer(Unpooled.buffer());
-      rewoundPacket.a(new RewoundPacketBuffer(packetBuffer));
-      netHandlerPlayClient.addToSendQueue(new C17PacketCustomPayload(rewoundPacket.h(), packetBuffer));
+      rewoundPacket.write(new RewoundPacketBuffer(packetBuffer));
+      netHandlerPlayClient.addToSendQueue(new C17PacketCustomPayload(rewoundPacket.getRegistryName(), packetBuffer));
       return true;
    }
 
    @Override
-   public boolean g() {
+   public boolean isAvailable() {
       NetHandlerPlayClient netHandlerPlayClient = KD.getNetHandler();
-      return netHandlerPlayClient != null && (netHandlerPlayClient == this.KI || this.xQ());
+      return netHandlerPlayClient != null && (netHandlerPlayClient == this.KI || this.isRewoundServer());
    }
 
    @Subscribe
-   public void a(PacketEvent packetEvent) {
+   public void onPacketReceive(PacketEvent packetEvent) {
       if (!packetEvent.isOutgoing() && packetEvent.getPacket() instanceof S3FPacketCustomPayload s3FPacketCustomPayload) {
          String text = s3FPacketCustomPayload.getChannelName();
          if (text != null && text.startsWith("rewound:")) {
             ByteBuf byteBuf = Unpooled.copiedBuffer(s3FPacketCustomPayload.getBufferData());
-            KD.addScheduledTask(() -> this.a(text, byteBuf));
+            KD.addScheduledTask(() -> this.handlePacket(text, byteBuf));
          }
       }
    }
 
    @Subscribe
-   public void b(TickEvent tickEvent) {
+   public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
          NetHandlerPlayClient netHandlerPlayClient = KD.getNetHandler();
          if (netHandlerPlayClient != this.KJ) {
             this.KJ = netHandlerPlayClient;
             this.KK = null;
-            if (netHandlerPlayClient != null && this.g()) {
-               String text = String.join("\u0000", this.KH.e().l());
+            if (netHandlerPlayClient != null && this.isAvailable()) {
+               String text = String.join("\u0000", this.KH.getPacketRegistry().clientboundPacketNames());
                netHandlerPlayClient.addToSendQueue(new C17PacketCustomPayload("REGISTER", new PacketBuffer(Unpooled.wrappedBuffer(text.getBytes(StandardCharsets.UTF_8)))));
                if (netHandlerPlayClient != this.KI) {
-                  String text2 = this.KH.e().b(ClientboundPitEventsPacket.class);
-                  this.KH.a(new ServerboundRegisterPacket(this.KH.e(), Set.of(text2)));
+                  String text2 = this.KH.getPacketRegistry().nameFor(ClientboundPitEventsPacket.class);
+                  this.KH.sendPacket(new ServerboundRegisterPacket(this.KH.getPacketRegistry(), Set.of(text2)));
                }
             }
          }
       }
    }
 
-   private void a(String text, ByteBuf byteBuf) {
+   private void handlePacket(String text, ByteBuf byteBuf) {
       try {
          if ("rewound:hello".equals(text)) {
             this.KI = KD.getNetHandler();
          }
 
-         this.KH.a(text, new RewoundPacketBuffer(byteBuf));
+         this.KH.handleIncoming(text, new RewoundPacketBuffer(byteBuf));
       } catch (RuntimeException runtimeException) {
          MoonClient.getInstance().getLogger().error(runtimeException, "Failed to handle Rewound packet on {}", new Object[]{text});
       } finally {
@@ -96,13 +96,13 @@ public class RewoundChannel implements RewoundMod {
       }
    }
 
-   private boolean xQ() {
+   private boolean isRewoundServer() {
       ServerData serverData = KD.getCurrentServerData();
       return serverData != null && serverData.serverIP != null && serverData.serverIP.toLowerCase(Locale.ROOT).contains("rewound");
    }
 
    @Generated
-   public ClientboundPitEventsPacket xR() {
+   public ClientboundPitEventsPacket getPitEvents() {
       return this.KK;
    }
 }

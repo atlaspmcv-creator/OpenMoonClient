@@ -16,14 +16,14 @@ public class NoSlowDownWatchdog extends ModuleReference<NoSlowDown> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       this.resolveKillAura();
-      EntityLivingBase entity = this.killAura.eZ().getTarget();
-      if (ek.thePlayer.Lx() && ek.thePlayer.isUsingItem() && (entity == null || !this.killAura.isEnabled())) {
-         int value = ek.thePlayer.inventory.currentItem;
-         if (ek.thePlayer.isBlocking() && this.module().features.isSelected(NoSlowDown.Feature.SWORDS)) {
+      EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
+      if (minecraft.thePlayer.Lx() && minecraft.thePlayer.isUsingItem() && (entity == null || !this.killAura.isEnabled())) {
+         int value = minecraft.thePlayer.inventory.currentItem;
+         if (minecraft.thePlayer.isBlocking() && this.module().features.isSelected(NoSlowDown.Feature.SWORDS)) {
             if (updateEvent.getPhase() == UpdateEvent.Phase.POST) {
             }
          } else {
-            Item item = ek.thePlayer.getHeldItem().getItem();
+            Item item = minecraft.thePlayer.getHeldItem().getItem();
             boolean flag = false;
             if (item instanceof ItemSword) {
                return;
@@ -36,7 +36,7 @@ public class NoSlowDownWatchdog extends ModuleReference<NoSlowDown> {
             }
 
             if (updateEvent.getPhase() == UpdateEvent.Phase.POST && flag) {
-               ek.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(ek.thePlayer.getCurrentEquippedItem()));
+               minecraft.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(minecraft.thePlayer.getCurrentEquippedItem()));
             }
          }
 

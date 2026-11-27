@@ -23,10 +23,10 @@ public class StepWatchdog extends ModuleReference<Step> {
       this.x = moveEvent.getX();
       this.y = moveEvent.getY();
       this.z = moveEvent.getZ();
-      if (this.stepActive && ek.thePlayer.Lx()) {
+      if (this.stepActive && minecraft.thePlayer.Lx()) {
          if (this.airTicks >= 3.0) {
             MoveUtils.setSpeed(0.26);
-            ek.thePlayer.motionY -= 0.042;
+            minecraft.thePlayer.motionY -= 0.042;
             this.stepActive = false;
             this.jumped = false;
             this.shouldJump = false;
@@ -45,24 +45,24 @@ public class StepWatchdog extends ModuleReference<Step> {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (ek.thePlayer != null && tickEvent.getPhase() != TickEvent.a.POST) {
+      if (minecraft.thePlayer != null && tickEvent.getPhase() != TickEvent.a.POST) {
          ModuleManager moduleManager = MoonClient.getInstance().getModuleManager();
          if (!moduleManager.<Module>getByClass(ScaffoldWalk.class).isEnabled()
             && !moduleManager.<Module>getByClass(Speed.class).isEnabled()
             && !moduleManager.<Module>getByClass(Flight.class).isEnabled()) {
             if (this.stepActive) {
                if (this.shouldJump) {
-                  if (ek.thePlayer.onGround) {
-                     ek.thePlayer.jump();
-                     ek.thePlayer.motionY = 0.41983;
+                  if (minecraft.thePlayer.onGround) {
+                     minecraft.thePlayer.jump();
+                     minecraft.thePlayer.motionY = 0.41983;
                      this.jumped = true;
                      this.shouldJump = false;
                      this.airTicks = 0.0;
                      MoveUtils.setSpeed(0.0);
                   }
-               } else if (!ek.thePlayer.onGround) {
-                  if (++this.airTicks == 3.0 && ek.thePlayer.Lx()) {
-                     ek.thePlayer.motionY = 0.0;
+               } else if (!minecraft.thePlayer.onGround) {
+                  if (++this.airTicks == 3.0 && minecraft.thePlayer.Lx()) {
+                     minecraft.thePlayer.motionY = 0.0;
                   }
 
                   this.jumped = false;
@@ -90,52 +90,52 @@ public class StepWatchdog extends ModuleReference<Step> {
          && !moduleManager.<Module>getByClass(Flight.class).isEnabled()) {
          if (this.stepActive) {
             stepEvent.setHeight(0.6F);
-         } else if (stepEvent.isOnGround() && !ek.thePlayer.onGround) {
+         } else if (stepEvent.isOnGround() && !minecraft.thePlayer.onGround) {
             stepEvent.setHeight(0.6F);
          } else {
-            if (stepEvent.isOnGround() && ek.thePlayer.isCollidedVertically && !ek.thePlayer.isOnLadder() && ek.thePlayer.onGround && ek.thePlayer.jumpTicks != 10) {
-               this.lastBoundingBox = ek.thePlayer.getEntityBoundingBox();
+            if (stepEvent.isOnGround() && minecraft.thePlayer.isCollidedVertically && !minecraft.thePlayer.isOnLadder() && minecraft.thePlayer.onGround && minecraft.thePlayer.jumpTicks != 10) {
+               this.lastBoundingBox = minecraft.thePlayer.getEntityBoundingBox();
                stepEvent.setHeight(1.0F);
             }
 
-            double doubleValue = ek.thePlayer.getEntityBoundingBox().minY - ek.thePlayer.posY;
+            double doubleValue = minecraft.thePlayer.getEntityBoundingBox().minY - minecraft.thePlayer.posY;
             boolean flag = doubleValue > 0.6;
             if (flag) {
                double doubleValue2 = this.x;
                double doubleValue3 = this.y;
                double doubleValue4 = this.z;
                double doubleValue5 = 0.6;
-               ek.thePlayer.setEntityBoundingBox(this.lastBoundingBox);
-               List list = ek.theWorld.getCollidingBoundingBoxes(ek.thePlayer, ek.thePlayer.getEntityBoundingBox().addCoord(this.x, this.y, this.z));
-               AxisAlignedBB box = ek.thePlayer.getEntityBoundingBox();
+               minecraft.thePlayer.setEntityBoundingBox(this.lastBoundingBox);
+               List list = minecraft.theWorld.getCollidingBoundingBoxes(minecraft.thePlayer, minecraft.thePlayer.getEntityBoundingBox().addCoord(this.x, this.y, this.z));
+               AxisAlignedBB box = minecraft.thePlayer.getEntityBoundingBox();
 
                for (AxisAlignedBB box2 : (Iterable<AxisAlignedBB>)list) {
-                  this.y = box2.calculateYOffset(ek.thePlayer.getEntityBoundingBox(), this.y);
+                  this.y = box2.calculateYOffset(minecraft.thePlayer.getEntityBoundingBox(), this.y);
                }
 
-               ek.thePlayer.setEntityBoundingBox(ek.thePlayer.getEntityBoundingBox().offset(0.0, this.y, 0.0));
-               boolean flag2 = ek.thePlayer.onGround || doubleValue3 != this.y && doubleValue3 < 0.0;
+               minecraft.thePlayer.setEntityBoundingBox(minecraft.thePlayer.getEntityBoundingBox().offset(0.0, this.y, 0.0));
+               boolean flag2 = minecraft.thePlayer.onGround || doubleValue3 != this.y && doubleValue3 < 0.0;
 
                for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)list) {
-                  this.x = box3.calculateXOffset(ek.thePlayer.getEntityBoundingBox(), this.x);
+                  this.x = box3.calculateXOffset(minecraft.thePlayer.getEntityBoundingBox(), this.x);
                }
 
-               ek.thePlayer.setEntityBoundingBox(ek.thePlayer.getEntityBoundingBox().offset(this.x, 0.0, 0.0));
+               minecraft.thePlayer.setEntityBoundingBox(minecraft.thePlayer.getEntityBoundingBox().offset(this.x, 0.0, 0.0));
 
                for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)list) {
-                  this.z = box4.calculateZOffset(ek.thePlayer.getEntityBoundingBox(), this.z);
+                  this.z = box4.calculateZOffset(minecraft.thePlayer.getEntityBoundingBox(), this.z);
                }
 
-               ek.thePlayer.setEntityBoundingBox(ek.thePlayer.getEntityBoundingBox().offset(0.0, 0.0, this.z));
+               minecraft.thePlayer.setEntityBoundingBox(minecraft.thePlayer.getEntityBoundingBox().offset(0.0, 0.0, this.z));
                if (flag2 && (doubleValue2 != this.x || doubleValue4 != this.z)) {
                   double doubleValue6 = this.x;
                   double doubleValue7 = this.y;
                   double doubleValue8 = this.z;
-                  AxisAlignedBB box5 = ek.thePlayer.getEntityBoundingBox();
-                  ek.thePlayer.setEntityBoundingBox(box);
+                  AxisAlignedBB box5 = minecraft.thePlayer.getEntityBoundingBox();
+                  minecraft.thePlayer.setEntityBoundingBox(box);
                   this.y = doubleValue5;
-                  List list2 = ek.thePlayer.worldObj.getCollidingBoundingBoxes(ek.thePlayer, ek.thePlayer.getEntityBoundingBox().addCoord(doubleValue2, this.y, doubleValue4));
-                  AxisAlignedBB box6 = ek.thePlayer.getEntityBoundingBox();
+                  List list2 = minecraft.thePlayer.worldObj.getCollidingBoundingBoxes(minecraft.thePlayer, minecraft.thePlayer.getEntityBoundingBox().addCoord(doubleValue2, this.y, doubleValue4));
+                  AxisAlignedBB box6 = minecraft.thePlayer.getEntityBoundingBox();
                   AxisAlignedBB box7 = box6.addCoord(doubleValue2, 0.0, doubleValue4);
                   double doubleValue9 = this.y;
 
@@ -158,7 +158,7 @@ public class StepWatchdog extends ModuleReference<Step> {
                   }
 
                   box6 = box6.offset(0.0, 0.0, doubleValue11);
-                  AxisAlignedBB box11 = ek.thePlayer.getEntityBoundingBox();
+                  AxisAlignedBB box11 = minecraft.thePlayer.getEntityBoundingBox();
                   double doubleValue12 = this.y;
 
                   for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)list2) {
@@ -186,24 +186,24 @@ public class StepWatchdog extends ModuleReference<Step> {
                      this.x = doubleValue10;
                      this.z = doubleValue11;
                      this.y = -doubleValue9;
-                     ek.thePlayer.setEntityBoundingBox(box6);
+                     minecraft.thePlayer.setEntityBoundingBox(box6);
                   } else {
                      this.x = doubleValue13;
                      this.z = doubleValue14;
                      this.y = -doubleValue12;
-                     ek.thePlayer.setEntityBoundingBox(box11);
+                     minecraft.thePlayer.setEntityBoundingBox(box11);
                   }
 
                   for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)list2) {
-                     this.y = box15.calculateYOffset(ek.thePlayer.getEntityBoundingBox(), this.y);
+                     this.y = box15.calculateYOffset(minecraft.thePlayer.getEntityBoundingBox(), this.y);
                   }
 
-                  ek.thePlayer.setEntityBoundingBox(ek.thePlayer.getEntityBoundingBox().offset(0.0, this.y, 0.0));
+                  minecraft.thePlayer.setEntityBoundingBox(minecraft.thePlayer.getEntityBoundingBox().offset(0.0, this.y, 0.0));
                   if (doubleValue6 * doubleValue6 + doubleValue8 * doubleValue8 >= this.x * this.x + this.z * this.z) {
                      this.x = doubleValue6;
                      this.y = doubleValue7;
                      this.z = doubleValue8;
-                     ek.thePlayer.setEntityBoundingBox(box5);
+                     minecraft.thePlayer.setEntityBoundingBox(box5);
                   }
                }
 

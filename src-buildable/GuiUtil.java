@@ -7,13 +7,13 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 
 public final class GuiUtil {
-   public static void k(File file) {
+   public static void openFile(File file) {
       if (file != null) {
          Thread thread = new Thread(() -> {
             try {
                FileDialogUtils.openFile(file);
             } catch (Exception exception) {
-               Minecraft.getMinecraft().addScheduledTask(() -> a("Files", "Unable to open " + file.getName(), NotificationType.ERROR));
+               Minecraft.getMinecraft().addScheduledTask(() -> notify("Files", "Unable to open " + file.getName(), NotificationType.ERROR));
             }
          }, "Moon File Opener");
          thread.setDaemon(true);
@@ -21,7 +21,7 @@ public final class GuiUtil {
       }
    }
 
-   public static String r(long longValue) {
+   public static String formatLastSeen(long longValue) {
       if (longValue <= 0L) {
          return "Unknown";
       } else {
@@ -41,7 +41,7 @@ public final class GuiUtil {
       }
    }
 
-   public static String s(long longValue) {
+   public static String formatTimeAgoShort(long longValue) {
       if (longValue <= 0L) {
          return "?";
       } else {
@@ -58,11 +58,11 @@ public final class GuiUtil {
       }
    }
 
-   public static void a(String text, String text2, NotificationType notificationType) {
-      MoonClient.getInstance().getNotifications().a(Notification.rK().ar(text).as(text2).a(notificationType).j(3000L).rT());
+   public static void notify(String text, String text2, NotificationType notificationType) {
+      MoonClient.getInstance().getNotifications().add(Notification.builder().title(text).message(text2).type(notificationType).duration(3000L).build());
    }
 
-   public static List<String> a(Font font, String text, float floatValue, float floatValue2, int value) {
+   public static List<String> wrapText(Font font, String text, float floatValue, float floatValue2, int value) {
       ArrayList list = new ArrayList();
       if (text == null) {
          return list;
@@ -73,7 +73,7 @@ public final class GuiUtil {
 
          for (String text3 : text2.split(" ")) {
             String text4 = stringBuilder.length() == 0 ? text3 : stringBuilder + " " + text3;
-            if (font.a(text4, floatValue) <= floatValue2) {
+            if (font.getStringWidth(text4, floatValue) <= floatValue2) {
                stringBuilder = new StringBuilder(text4);
             } else {
                if (stringBuilder.length() > 0) {
@@ -82,8 +82,8 @@ public final class GuiUtil {
 
                String text5 = text3;
 
-               while (font.a(text5, floatValue) > floatValue2 && text5.length() > 1) {
-                  String text6 = font.a(text5, (int)floatValue2, floatValue, false);
+               while (font.getStringWidth(text5, floatValue) > floatValue2 && text5.length() > 1) {
+                  String text6 = font.trimToWidth(text5, (int)floatValue2, floatValue, false);
                   if (text6.isEmpty()) {
                      text6 = text5.substring(0, 1);
                   }
@@ -102,18 +102,18 @@ public final class GuiUtil {
       if (list.size() > value) {
          ArrayList list2 = new ArrayList(list.subList(0, value));
          String text7 = (String)list2.get(value - 1);
-         list2.set(value - 1, font.a(text7, (int)(floatValue2 - font.a("...", floatValue)), floatValue, false) + "...");
+         list2.set(value - 1, font.trimToWidth(text7, (int)(floatValue2 - font.getStringWidth("...", floatValue)), floatValue, false) + "...");
          return list2;
       } else {
          return list;
       }
    }
 
-   public static void c(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
-      font.c(task, text, floatValue, floatValue2, TextUtil.a(font, floatValue, floatValue3), value);
+   public static void drawText(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
+      font.drawText(task, text, floatValue, floatValue2, TextUtil.centerY(font, floatValue, floatValue3), value);
    }
 
-   public static void d(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
-      font.c(task, text, floatValue, floatValue2, TextUtil.a(font, text, floatValue, floatValue3), value);
+   public static void drawTextCentered(Font font, RenderTask task, String text, float floatValue, float floatValue2, float floatValue3, int value) {
+      font.drawText(task, text, floatValue, floatValue2, TextUtil.centerYForText(font, text, floatValue, floatValue3), value);
    }
 }

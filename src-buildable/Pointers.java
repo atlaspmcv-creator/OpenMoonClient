@@ -36,58 +36,58 @@ public class Pointers extends Module {
    private final BooleanSetting distance = BooleanSetting.builder("distance").defaultValue("Distance", true).build();
    private final BooleanSetting health = BooleanSetting.builder("health").defaultValue("Health", true).build();
    private final SettingGroup infoSettings = SettingGroup.builder().settings("Info Settings", this.box, this.name, this.health, this.distance).build();
-   private final FrameLimiter tZ = new FrameLimiter();
-   private boolean ua = true;
-   private RenderTask ub;
-   private RenderTask uc;
-   private RenderTask qA;
-   private final Cache<EntityLivingBase, Double> ud = CacheBuilder.newBuilder().expireAfterWrite(Duration.ofMinutes(2L)).build();
+   private final FrameLimiter frameLimiter = new FrameLimiter();
+   private boolean dirty = true;
+   private RenderTask rectTask;
+   private RenderTask triangleTask;
+   private RenderTask textTask;
+   private final Cache<EntityLivingBase, Double> healthCache = CacheBuilder.newBuilder().expireAfterWrite(Duration.ofMinutes(2L)).build();
 
    public Pointers(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
       new Thread(() -> {
          while (true) {
-            this.ua = true;
-            this.tZ.C(this.oF());
+            this.dirty = true;
+            this.frameLimiter.C(this.getTargetFramerate());
          }
       }, "Moon Offscreen Ticking").start();
    }
 
    @Subscribe
    public void onOverlayRender(OverlayRenderEvent overlayRenderEvent) {
-      if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.PRE) {
-         Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.VERDANA);
+      if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.PRE) {
+         Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.VERDANA);
          GlStateManager.RH();
-         if (this.ua || mc.gameSettings.limitFramerate != 260.0F || mc.gameSettings.enableVsync || Minecraft.IC() < this.oF()) {
-            if (this.ub != null) {
-               this.ub.tg().rV();
+         if (this.dirty || minecraft.gameSettings.limitFramerate != 260.0F || minecraft.gameSettings.enableVsync || Minecraft.IC() < this.getTargetFramerate()) {
+            if (this.rectTask != null) {
+               this.rectTask.getState().release();
             }
 
-            if (this.uc != null) {
-               this.uc.tg().rV();
+            if (this.triangleTask != null) {
+               this.triangleTask.getState().release();
             }
 
-            if (this.qA != null) {
-               this.qA.tg().rV();
+            if (this.textTask != null) {
+               this.textTask.getState().release();
             }
 
             float floatValue = this.size.getValue();
-            this.uc = RenderTask.tf().b(ShaderType.TRIANGLE).tj().tl().tm();
-            this.ub = RenderTask.tf().b(ShaderType.RECTANGLE).tj().tl().tm();
-            this.qA = RenderTask.tf().b(ShaderType.MSDF).tj().b(font).tl().tm();
+            this.triangleTask = RenderTask.builder().shader(ShaderType.TRIANGLE).vertexBuffer().pipelineOption().build();
+            this.rectTask = RenderTask.builder().shader(ShaderType.RECTANGLE).vertexBuffer().pipelineOption().build();
+            this.textTask = RenderTask.builder().shader(ShaderType.MSDF).vertexBuffer().font(font).pipelineOption().build();
 
-            for (Entity entity : mc.theWorld.loadedEntityList) {
-               if (entity instanceof EntityLivingBase entity2 && this.j(entity) && !FrustumUtils.isEntityVisible(entity)) {
-                  int value = new Color(this.distanceColored.getValue() ? this.f(entity2) : this.color.getValue()).cs(this.opacity.getValue()).getRGB();
-                  double doubleValue = Render2DUtils.lerp(entity2.posX, entity2.lastTickPosX, mc.timer.renderPartialTicks);
-                  double doubleValue2 = Render2DUtils.lerp(entity2.posY, entity2.lastTickPosY, mc.timer.renderPartialTicks);
-                  double doubleValue3 = Render2DUtils.lerp(entity2.posZ, entity2.lastTickPosZ, mc.timer.renderPartialTicks);
-                  double doubleValue4 = Render2DUtils.lerp(mc.thePlayer.posX, mc.thePlayer.lastTickPosX, mc.timer.renderPartialTicks);
-                  double doubleValue5 = Render2DUtils.lerp(mc.thePlayer.posY, mc.thePlayer.lastTickPosY, mc.timer.renderPartialTicks);
-                  double doubleValue6 = Render2DUtils.lerp(mc.thePlayer.posZ, mc.thePlayer.lastTickPosZ, mc.timer.renderPartialTicks);
+            for (Entity entity : minecraft.theWorld.loadedEntityList) {
+               if (entity instanceof EntityLivingBase entity2 && this.isValidTarget(entity) && !FrustumUtils.isEntityVisible(entity)) {
+                  int value = new Color(this.distanceColored.getValue() ? this.distanceColor(entity2) : this.color.getValue()).withAlphaFloat(this.opacity.getValue()).getRGB();
+                  double doubleValue = Render2DUtils.lerp(entity2.posX, entity2.lastTickPosX, minecraft.timer.renderPartialTicks);
+                  double doubleValue2 = Render2DUtils.lerp(entity2.posY, entity2.lastTickPosY, minecraft.timer.renderPartialTicks);
+                  double doubleValue3 = Render2DUtils.lerp(entity2.posZ, entity2.lastTickPosZ, minecraft.timer.renderPartialTicks);
+                  double doubleValue4 = Render2DUtils.lerp(minecraft.thePlayer.posX, minecraft.thePlayer.lastTickPosX, minecraft.timer.renderPartialTicks);
+                  double doubleValue5 = Render2DUtils.lerp(minecraft.thePlayer.posY, minecraft.thePlayer.lastTickPosY, minecraft.timer.renderPartialTicks);
+                  double doubleValue6 = Render2DUtils.lerp(minecraft.thePlayer.posZ, minecraft.thePlayer.lastTickPosZ, minecraft.timer.renderPartialTicks);
                   l l = new l((float)(doubleValue3 - doubleValue6), (float)(doubleValue - doubleValue4), (float)(doubleValue2 - doubleValue5));
-                  l = this.c(l);
-                  l l2 = this.a(l);
+                  l = this.normalize(l);
+                  l l2 = this.projectToScreen(l);
                   org.lwjgl.util.vector.k k = new org.lwjgl.util.vector.k(l2.x, l2.y);
                   org.lwjgl.util.vector.k k2 = new org.lwjgl.util.vector.k(l2.x + floatValue / 2.0F, l2.y + floatValue / 2.0F);
                   org.lwjgl.util.vector.k k3 = new org.lwjgl.util.vector.k(l2.x - floatValue / 2.0F, l2.y + floatValue / 2.0F);
@@ -97,10 +97,10 @@ public class Pointers extends Module {
                   double doubleValue7 = Math.asin(floatValue / floatValue2);
                   float floatValue3 = (float)(floatValue2 / (2.0 * Math.sin(doubleValue7)));
                   float floatValue4 = l2.z;
-                  org.lwjgl.util.vector.k k6 = this.a(k, k4, floatValue4);
-                  org.lwjgl.util.vector.k k7 = this.a(k, k3, floatValue4);
-                  org.lwjgl.util.vector.k k8 = this.a(k, k2, floatValue4);
-                  this.uc.a(Triangle.create(k6.x, k6.y, k7.x, k7.y, k8.x, k8.y, value));
+                  org.lwjgl.util.vector.k k6 = this.rotateAround(k, k4, floatValue4);
+                  org.lwjgl.util.vector.k k7 = this.rotateAround(k, k3, floatValue4);
+                  org.lwjgl.util.vector.k k8 = this.rotateAround(k, k2, floatValue4);
+                  this.triangleTask.addDrawCommand(Triangle.create(k6.x, k6.y, k7.x, k7.y, k8.x, k8.y, value));
                   float floatValue5 = k7.x;
                   float floatValue6 = k7.y;
                   float floatValue7 = k8.x;
@@ -123,82 +123,82 @@ public class Pointers extends Module {
                   if (this.box.getValue()) {
                      int value2 = java.awt.Color.BLACK.getRGB();
                      int value3 = java.awt.Color.WHITE.getRGB();
-                     this.ub.a(Rect.b(floatValue14, floatValue15, floatValue13, 1.5F, value2));
-                     this.ub.a(Rect.b(floatValue14, floatValue15, 1.5F, floatValue13, value2));
-                     this.ub.a(Rect.b(floatValue16 - floatValue13, floatValue15, floatValue13, 1.5F, value2));
-                     this.ub.a(Rect.b(floatValue16 - 1.5F, floatValue15, 1.5F, floatValue13, value2));
-                     this.ub.a(Rect.b(floatValue14, floatValue17 - 1.5F, floatValue13, 1.5F, value2));
-                     this.ub.a(Rect.b(floatValue14, floatValue17 - floatValue13, 1.5F, floatValue13, value2));
-                     this.ub.a(Rect.b(floatValue16 - floatValue13, floatValue17 - 1.5F, floatValue13, 1.5F, value2));
-                     this.ub.a(Rect.b(floatValue16 - 1.5F, floatValue17 - floatValue13, 1.5F, floatValue13, value2));
-                     this.ub.a(Rect.b(floatValue14 + 0.5F, floatValue15 + 0.5F, floatValue13 - 1.0F, 0.5F, value3));
-                     this.ub.a(Rect.b(floatValue14 + 0.5F, floatValue15 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
-                     this.ub.a(Rect.b(floatValue16 - floatValue13 + 0.5F, floatValue15 + 0.5F, floatValue13 - 1.0F, 0.5F, value3));
-                     this.ub.a(Rect.b(floatValue16 - 1.0F, floatValue15 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
-                     this.ub.a(Rect.b(floatValue14 + 0.5F, floatValue17 - 1.0F, floatValue13 - 1.0F, 0.5F, value3));
-                     this.ub.a(Rect.b(floatValue14 + 0.5F, floatValue17 - floatValue13 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
-                     this.ub.a(Rect.b(floatValue16 - floatValue13 + 0.5F, floatValue17 - 1.0F, floatValue13 - 1.0F, 0.5F, value3));
-                     this.ub.a(Rect.b(floatValue16 - 1.0F, floatValue17 - floatValue13 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14, floatValue15, floatValue13, 1.5F, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14, floatValue15, 1.5F, floatValue13, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - floatValue13, floatValue15, floatValue13, 1.5F, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - 1.5F, floatValue15, 1.5F, floatValue13, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14, floatValue17 - 1.5F, floatValue13, 1.5F, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14, floatValue17 - floatValue13, 1.5F, floatValue13, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - floatValue13, floatValue17 - 1.5F, floatValue13, 1.5F, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - 1.5F, floatValue17 - floatValue13, 1.5F, floatValue13, value2));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14 + 0.5F, floatValue15 + 0.5F, floatValue13 - 1.0F, 0.5F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14 + 0.5F, floatValue15 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - floatValue13 + 0.5F, floatValue15 + 0.5F, floatValue13 - 1.0F, 0.5F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - 1.0F, floatValue15 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14 + 0.5F, floatValue17 - 1.0F, floatValue13 - 1.0F, 0.5F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue14 + 0.5F, floatValue17 - floatValue13 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - floatValue13 + 0.5F, floatValue17 - 1.0F, floatValue13 - 1.0F, 0.5F, value3));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue16 - 1.0F, floatValue17 - floatValue13 + 0.5F, 0.5F, floatValue13 - 1.0F, value3));
                   }
 
                   if (this.health.getValue()) {
                      float floatValue18 = 0.5F;
-                     float floatValue19 = this.e(entity2);
-                     int value4 = this.d(entity2);
+                     float floatValue19 = this.smoothedHealth(entity2);
+                     int value4 = this.healthColor(entity2);
                      float floatValue20 = 2.0F;
                      float floatValue21 = floatValue14 - floatValue20 - floatValue18;
                      float floatValue22 = floatValue19 * floatValue13;
-                     this.ub.a(Rect.b(floatValue21, floatValue15, 0.5F, floatValue13, Integer.MIN_VALUE));
-                     this.ub.a(Rect.b(floatValue21, floatValue15, floatValue20, 0.5F, Integer.MIN_VALUE));
-                     this.ub.a(Rect.b(floatValue21 + floatValue20 - floatValue18, floatValue15, 0.5F, floatValue13, Integer.MIN_VALUE));
-                     this.ub.a(Rect.b(floatValue21, floatValue15 + floatValue13 - floatValue18, floatValue20, 0.5F, Integer.MIN_VALUE));
-                     this.ub.a(Rect.b(floatValue21, floatValue15, floatValue20, floatValue13, Integer.MIN_VALUE));
-                     this.ub.a(Rect.b(floatValue21 + floatValue18, floatValue15 + floatValue18 + (floatValue13 - floatValue22), floatValue20 - floatValue18 * 2.0F, floatValue22 - floatValue18 * 2.0F, value4));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21, floatValue15, 0.5F, floatValue13, Integer.MIN_VALUE));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21, floatValue15, floatValue20, 0.5F, Integer.MIN_VALUE));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21 + floatValue20 - floatValue18, floatValue15, 0.5F, floatValue13, Integer.MIN_VALUE));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21, floatValue15 + floatValue13 - floatValue18, floatValue20, 0.5F, Integer.MIN_VALUE));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21, floatValue15, floatValue20, floatValue13, Integer.MIN_VALUE));
+                     this.rectTask.addDrawCommand(Rect.create(floatValue21 + floatValue18, floatValue15 + floatValue18 + (floatValue13 - floatValue22), floatValue20 - floatValue18 * 2.0F, floatValue22 - floatValue18 * 2.0F, value4));
                   }
 
                   if (this.name.getValue()) {
-                     font.b(this.qA, entity.getName(), 6.0F, floatValue14 + floatValue13 / 2.0F - font.a(entity.getName(), 6.0F) / 2.0F, floatValue15 - font.M(6.0F), -1);
+                     font.drawTextShadowed(this.textTask, entity.getName(), 6.0F, floatValue14 + floatValue13 / 2.0F - font.getStringWidth(entity.getName(), 6.0F) / 2.0F, floatValue15 - font.M(6.0F), -1);
                   }
 
                   if (this.distance.getValue()) {
-                     String text = Math.round(mc.thePlayer.getDistanceToEntity(entity)) + "m";
-                     font.b(this.qA, text, 6.0F, floatValue14 + floatValue13 / 2.0F - font.a(text, 6.0F) / 2.0F, floatValue15 + floatValue13, -1);
+                     String text = Math.round(minecraft.thePlayer.getDistanceToEntity(entity)) + "m";
+                     font.drawTextShadowed(this.textTask, text, 6.0F, floatValue14 + floatValue13 / 2.0F - font.getStringWidth(text, 6.0F) / 2.0F, floatValue15 + floatValue13, -1);
                   }
                }
             }
          }
 
-         if (this.uc != null) {
+         if (this.triangleTask != null) {
             GL11.glEnable(2881);
-            this.uc.render();
+            this.triangleTask.render();
             GL11.glDisable(2881);
          }
 
-         if (this.ub != null) {
-            this.ub.render();
+         if (this.rectTask != null) {
+            this.rectTask.render();
          }
 
-         if (this.qA != null) {
-            this.qA.render();
+         if (this.textTask != null) {
+            this.textTask.render();
          }
 
-         this.ua = false;
+         this.dirty = false;
       }
    }
 
-   private l a(l l) {
+   private l projectToScreen(l l) {
       ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
       float floatValue = scaledResolution.getScaledWidth();
       float floatValue2 = scaledResolution.getScaledHeight();
       float floatValue3 = this.radius.getValue() * (floatValue2 / 480.0F);
-      l l2 = new l(0.0F, 360.0F - MathHelper.wrapAngleTo180_float(mc.thePlayer.rotationYaw), 0.0F);
+      l l2 = new l(0.0F, 360.0F - MathHelper.wrapAngleTo180_float(minecraft.thePlayer.rotationYaw), 0.0F);
       l l3 = new l(0.0F, 0.0F, 1.0F);
-      l l4 = this.b(l2);
+      l l4 = this.rotationToVector(l2);
       l4.fH(0.0F);
-      l4 = this.c(l4);
-      l l5 = this.b(l3, l4);
-      float floatValue4 = this.a(l, l4);
-      float floatValue5 = this.a(l, l5);
+      l4 = this.normalize(l4);
+      l l5 = this.cross(l3, l4);
+      float floatValue4 = this.dot(l, l4);
+      float floatValue5 = this.dot(l, l5);
       org.lwjgl.util.vector.k k = new org.lwjgl.util.vector.k(floatValue3 * -floatValue5, floatValue3 * -floatValue4);
       float floatValue6 = (float)Math.toDegrees(Math.atan2(k.x, k.y) + Math.PI);
       float floatValue7 = (float)(-Math.toRadians(floatValue6));
@@ -209,15 +209,15 @@ public class Pointers extends Module {
       return new l(k.x, k.y, -floatValue6);
    }
 
-   private float a(l l, l l2) {
+   private float dot(l l, l l2) {
       return l.x * l2.x + l.y * l2.y + l.z * l2.z;
    }
 
-   private l b(l l, l l2) {
+   private l cross(l l, l l2) {
       return new l(l.y * l2.z - l.z * l2.y, l.z * l2.x - l.x * l2.z, l.x * l2.y - l.y * l2.x);
    }
 
-   private l b(l l) {
+   private l rotationToVector(l l) {
       float floatValue = (float)Math.toRadians(l.aBz());
       float floatValue2 = (float)Math.toRadians(l.aBA());
       float floatValue3 = (float)Math.cos(floatValue);
@@ -227,49 +227,49 @@ public class Pointers extends Module {
       return new l(floatValue3 * floatValue5, floatValue3 * floatValue6, -floatValue4);
    }
 
-   private l c(l l) {
-      float floatValue = this.d(l);
+   private l normalize(l l) {
+      float floatValue = this.length(l);
       return new l(l.x / floatValue, l.y / floatValue, l.z / floatValue);
    }
 
-   private float d(l l) {
+   private float length(l l) {
       return (float)Math.sqrt(l.x * l.x + l.y * l.y + l.z * l.z);
    }
 
-   private int d(EntityLivingBase entity) {
+   private int healthColor(EntityLivingBase entity) {
       return java.awt.Color.HSBtoRGB(Math.max(0.0F, Math.min(entity.getHealth(), entity.getMaxHealth()) / entity.getMaxHealth()) / 3.0F, 1.0F, 1.0F) | 0xFF000000;
    }
 
-   private float e(EntityLivingBase entity) {
-      Double doubleValue = (Double)this.ud.getIfPresent(entity);
+   private float smoothedHealth(EntityLivingBase entity) {
+      Double doubleValue = (Double)this.healthCache.getIfPresent(entity);
       double doubleValue2 = Math.min(entity.getHealth() / entity.getMaxHealth(), 1.0F);
       if (doubleValue == null) {
          doubleValue = doubleValue2;
       }
 
       double doubleValue3 = Render2DUtils.lerp(doubleValue2, doubleValue, 0.1F);
-      this.ud.put(entity, doubleValue3);
+      this.healthCache.put(entity, doubleValue3);
       return (float)doubleValue3;
    }
 
-   private int f(EntityLivingBase entity) {
-      float floatValue = mc.thePlayer.getDistanceToEntity(entity);
+   private int distanceColor(EntityLivingBase entity) {
+      float floatValue = minecraft.thePlayer.getDistanceToEntity(entity);
       float floatValue2 = 40.0F;
       float floatValue3 = Math.max(0.0F, Math.min(floatValue, floatValue2) / floatValue2);
       java.awt.Color color2 = new java.awt.Color(java.awt.Color.HSBtoRGB(floatValue3 / 3.0F, 1.0F, 1.0F) | 0xFF000000);
       return color2.getRGB();
    }
 
-   private float g(EntityLivingBase entity) {
-      double doubleValue = Render2DUtils.lerp(entity.posX, entity.lastTickPosX, mc.timer.renderPartialTicks)
-         - Render2DUtils.lerp(mc.thePlayer.posX, mc.thePlayer.lastTickPosX, mc.timer.renderPartialTicks);
-      double doubleValue2 = Render2DUtils.lerp(entity.posZ, entity.lastTickPosZ, mc.timer.renderPartialTicks)
-         - Render2DUtils.lerp(mc.thePlayer.posZ, mc.thePlayer.lastTickPosZ, mc.timer.renderPartialTicks);
+   private float angleTo(EntityLivingBase entity) {
+      double doubleValue = Render2DUtils.lerp(entity.posX, entity.lastTickPosX, minecraft.timer.renderPartialTicks)
+         - Render2DUtils.lerp(minecraft.thePlayer.posX, minecraft.thePlayer.lastTickPosX, minecraft.timer.renderPartialTicks);
+      double doubleValue2 = Render2DUtils.lerp(entity.posZ, entity.lastTickPosZ, minecraft.timer.renderPartialTicks)
+         - Render2DUtils.lerp(minecraft.thePlayer.posZ, minecraft.thePlayer.lastTickPosZ, minecraft.timer.renderPartialTicks);
       return (float)(-(Math.atan2(doubleValue, doubleValue2) * 180.0 / Math.PI));
    }
 
-   public boolean j(Entity entity) {
-      if (entity == mc.thePlayer) {
+   public boolean isValidTarget(Entity entity) {
+      if (entity == minecraft.thePlayer) {
          return false;
       } else if (entity.getEntityId() == -84 || entity.getEntityId() == -42) {
          return false;
@@ -285,11 +285,11 @@ public class Pointers extends Module {
       }
    }
 
-   private int oF() {
+   private int getTargetFramerate() {
       return Math.min(Math.max(Minecraft.IC() / 3, g.awX().aTa()), 240);
    }
 
-   private org.lwjgl.util.vector.k a(org.lwjgl.util.vector.k k, org.lwjgl.util.vector.k k2, float floatValue) {
+   private org.lwjgl.util.vector.k rotateAround(org.lwjgl.util.vector.k k, org.lwjgl.util.vector.k k2, float floatValue) {
       double doubleValue = Math.toRadians(floatValue);
       float floatValue2 = (float)Math.cos(doubleValue);
       float floatValue3 = (float)Math.sin(doubleValue);

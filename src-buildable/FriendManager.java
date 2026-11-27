@@ -29,8 +29,8 @@ public class FriendManager {
       } else {
          try (FileReader fileReader = new FileReader(file3)) {
             FriendStore friendStore = (FriendStore)gson.fromJson(fileReader, FriendStore.class);
-            if (friendStore != null && friendStore.dV() != null) {
-               for (Friend friend : friendStore.dV()) {
+            if (friendStore != null && friendStore.getFriends() != null) {
+               for (Friend friend : friendStore.getFriends()) {
                   if (friend != null && friend.name() != null) {
                      this.friendsByName.put(friend.name(), friend);
                   }
@@ -66,7 +66,7 @@ public class FriendManager {
       } else {
          Friend friend = new Friend(text);
          if (!text2.isEmpty()) {
-            friend.af(text2);
+            friend.setAlias(text2);
          }
 
          this.friendsByName.put(text, friend);

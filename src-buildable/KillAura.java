@@ -14,7 +14,7 @@ public class KillAura extends Module {
    private final FloatSetting aimReach = FloatSetting.builder("aim-reach").range("Aiming Reach", 3.0F, 3.0F, 7.0F, 0.1F).build();
    private final FloatSetting reach = FloatSetting.builder("reach")
       .range("Attack Reach", 3.0F, 3.0F, 6.0F, 0.1F)
-      .onChange((floatValue, floatValue2) -> this.aimReach.bu(floatValue2))
+      .onChange((floatValue, floatValue2) -> this.aimReach.setMinBound(floatValue2))
       .build();
    private final IntegerSetting cps = IntegerSetting.builder("cps").range("CPS", 8, 1, 20, 1).build();
    private final BooleanSetting velocityAttackSync = BooleanSetting.builder("velocity-attack-sync").defaultValue("Attack sync with velocity", false).build();
@@ -132,11 +132,11 @@ public class KillAura extends Module {
       .defaultValue("Allow with Scaffold", false)
       .tooltip("Attacks between block placements while Scaffold is enabled")
       .build();
-   private final TargetSelector fB = new TargetSelector(this);
-   private final RotationManager fC = new RotationManager(this);
-   private final ClickScheduler fD = new ClickScheduler(this);
-   private ScaffoldWalk fE;
-   private boolean fF;
+   private final TargetSelector targetSelector = new TargetSelector(this);
+   private final RotationManager rotationManager = new RotationManager(this);
+   private final ClickScheduler clickScheduler = new ClickScheduler(this);
+   private ScaffoldWalk scaffoldWalk;
+   private boolean scaffoldWalkActive;
 
    public KillAura(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -144,59 +144,59 @@ public class KillAura extends Module {
 
    @Override
    public void onEnable() {
-      if (this.em()) {
-         this.en().reset();
+      if (this.isAutoBlockEnabled()) {
+         this.getAutoBlockHandler().reset();
       }
 
-      this.fC.reset();
-      this.fB.reset();
+      this.rotationManager.reset();
+      this.targetSelector.reset();
       super.onEnable();
    }
 
    @Override
    public void onDisable() {
-      if (this.em()) {
-         this.en().disable();
+      if (this.isAutoBlockEnabled()) {
+         this.getAutoBlockHandler().disable();
       }
 
-      this.fC.disable();
-      this.fB.disable();
+      this.rotationManager.disable();
+      this.targetSelector.disable();
       super.onDisable();
    }
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      this.aimReach.bu(this.reach.getValue());
-      if (tickEvent.getPhase() == TickEvent.a.PRE && mc.thePlayer != null && mc.theWorld != null) {
-         if (!this.ep()) {
-            this.fB.updateTarget();
-            this.fC.updateRotation(this.fB.getTarget());
+      this.aimReach.setMinBound(this.reach.getValue());
+      if (tickEvent.getPhase() == TickEvent.a.PRE && minecraft.thePlayer != null && minecraft.theWorld != null) {
+         if (!this.isAuraCheckCancelled()) {
+            this.targetSelector.updateTarget();
+            this.rotationManager.updateRotation(this.targetSelector.getTarget());
          }
       }
    }
 
    @Subscribe
-   public void a(InputMoveEvent inputMoveEvent) {
-      if (!this.ep()) {
-         if (this.correctMovement.getValue() && this.silentlyCorrect.getValue() && mc.thePlayer.Lx()) {
-            float floatValue = this.fC.getTargetRotation().aBz();
-            float[] floatValueArray = RotationUtils.getMovementInput(mc.thePlayer.rotationYaw, floatValue);
+   public void onInputMove(InputMoveEvent inputMoveEvent) {
+      if (!this.isAuraCheckCancelled()) {
+         if (this.correctMovement.getValue() && this.silentlyCorrect.getValue() && minecraft.thePlayer.Lx()) {
+            float floatValue = this.rotationManager.getTargetRotation().aBz();
+            float[] floatValueArray = RotationUtils.getMovementInput(minecraft.thePlayer.rotationYaw, floatValue);
             inputMoveEvent.setForward(floatValueArray[0]);
          }
       }
    }
 
    @Subscribe
-   public void a(StrafeEvent strafeEvent) {
-      if (!this.ep()) {
-         if (this.fC.hasTargetRotation() && this.correctMovement.getValue()) {
+   public void onStrafe(StrafeEvent strafeEvent) {
+      if (!this.isAuraCheckCancelled()) {
+         if (this.rotationManager.hasTargetRotation() && this.correctMovement.getValue()) {
             float floatValue = strafeEvent.getForward() * strafeEvent.getForward() + strafeEvent.getStrafe() * strafeEvent.getStrafe();
-            float floatValue2 = this.fC.getTargetRotation().aBz();
+            float floatValue2 = this.rotationManager.getTargetRotation().aBz();
             if (this.silentlyCorrect.getValue()) {
                if (floatValue > 1.0E-6F) {
-                  float[] floatValueArray = RotationUtils.getMovementInput(mc.thePlayer.rotationYaw, floatValue2);
+                  float[] floatValueArray = RotationUtils.getMovementInput(minecraft.thePlayer.rotationYaw, floatValue2);
                   float floatValue3 = 0.98F;
-                  if (mc.thePlayer.isUsingItem()) {
+                  if (minecraft.thePlayer.isUsingItem()) {
                      NoSlowDownEvent noSlowDownEvent = new NoSlowDownEvent(NoSlowDownEvent.Cause.ITEM);
                      MoonClient.getInstance().getEventBus().publish(noSlowDownEvent);
                      if (!noSlowDownEvent.isCancelled()) {
@@ -204,7 +204,7 @@ public class KillAura extends Module {
                      }
                   }
 
-                  if (mc.thePlayer.isSneaking()) {
+                  if (minecraft.thePlayer.isSneaking()) {
                      NoSlowDownEvent noSlowDownEvent2 = new NoSlowDownEvent(NoSlowDownEvent.Cause.SNEAKING);
                      MoonClient.getInstance().getEventBus().publish(noSlowDownEvent2);
                      if (!noSlowDownEvent2.isCancelled()) {
@@ -224,54 +224,54 @@ public class KillAura extends Module {
    }
 
    @Subscribe
-   public void a(TickbaseEvent tickbaseEvent) {
-      if (this.forceClickOnTickbase.getValue() && this.fB.hasTarget()) {
-         this.fD.doClick();
-         this.fD.setElapsedTicks(0);
-         this.fD.setSkipScheduling(true);
+   public void onTickbase(TickbaseEvent tickbaseEvent) {
+      if (this.forceClickOnTickbase.getValue() && this.targetSelector.hasTarget()) {
+         this.clickScheduler.doClick();
+         this.clickScheduler.setElapsedTicks(0);
+         this.clickScheduler.setSkipScheduling(true);
       }
    }
 
    @Subscribe
-   public void a(KeyStateEvent keyStateEvent) {
+   public void onKeyState(KeyStateEvent keyStateEvent) {
    }
 
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
-      if (!this.ep()) {
-         if (this.em()) {
-            this.en().onPacket(packetEvent);
+      if (!this.isAuraCheckCancelled()) {
+         if (this.isAutoBlockEnabled()) {
+            this.getAutoBlockHandler().onPacket(packetEvent);
          }
       }
    }
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      if (!this.ep()) {
+      if (!this.isAuraCheckCancelled()) {
          this.setSuffix(this.selectionMode.getValue().displayName);
-         if (this.em()) {
-            this.en().onUpdate(updateEvent);
+         if (this.isAutoBlockEnabled()) {
+            this.getAutoBlockHandler().onUpdate(updateEvent);
          }
 
-         if (this.fC.hasTargetRotation() && updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-            org.lwjgl.util.vector.k k = this.fC.getTargetRotation();
+         if (this.rotationManager.hasTargetRotation() && updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
+            org.lwjgl.util.vector.k k = this.rotationManager.getTargetRotation();
             if (this.rotate.getValue()) {
                updateEvent.setYaw(k.aBz());
                updateEvent.setPitch(k.aBA());
             }
 
-            if (this.fB.hasTarget()) {
-               this.fD.update();
+            if (this.targetSelector.hasTarget()) {
+               this.clickScheduler.update();
             }
          }
       }
    }
 
    @Subscribe
-   public void a(RotationEvent rotationEvent) {
-      if (!this.ep()) {
-         if (this.fC.hasTargetRotation()) {
-            org.lwjgl.util.vector.k k = this.fC.getTargetRotation();
+   public void onRotation(RotationEvent rotationEvent) {
+      if (!this.isAuraCheckCancelled()) {
+         if (this.rotationManager.hasTargetRotation()) {
+            org.lwjgl.util.vector.k k = this.rotationManager.getTargetRotation();
             rotationEvent.setYaw(k.aBz());
             rotationEvent.setPitch(k.aBA());
          }
@@ -279,257 +279,257 @@ public class KillAura extends Module {
    }
 
    @Subscribe
-   public void a(MovementYawEvent movementYawEvent) {
-      if (!this.ep()) {
-         if (this.fC.hasTargetRotation() && this.correctMovement.getValue()) {
-            movementYawEvent.setYaw(this.fC.getTargetRotation().aBz());
+   public void onMovementYaw(MovementYawEvent movementYawEvent) {
+      if (!this.isAuraCheckCancelled()) {
+         if (this.rotationManager.hasTargetRotation() && this.correctMovement.getValue()) {
+            movementYawEvent.setYaw(this.rotationManager.getTargetRotation().aBz());
          }
       }
    }
 
    @Subscribe
-   public void a(ItemUseRenderEvent itemUseRenderEvent) {
-      if (!this.ep()) {
-         if (this.em() && mc.thePlayer.getHeldItem() != null && mc.thePlayer.getHeldItem().getItem() instanceof ItemSword && this.fB.hasTarget()) {
+   public void onItemUseRender(ItemUseRenderEvent itemUseRenderEvent) {
+      if (!this.isAuraCheckCancelled()) {
+         if (this.isAutoBlockEnabled() && minecraft.thePlayer.getHeldItem() != null && minecraft.thePlayer.getHeldItem().getItem() instanceof ItemSword && this.targetSelector.hasTarget()) {
             itemUseRenderEvent.setCancelled(true);
          }
       }
    }
 
    @Subscribe
-   public void a(ReachEvent reachEvent) {
+   public void onReach(ReachEvent reachEvent) {
       if (this.realClick.getValue()) {
          reachEvent.setReach(this.reach.getValue().floatValue());
       }
    }
 
    @Subscribe
-   public void a(BlockingAttackEvent blockingAttackEvent) {
-      if (this.ignoreBlocking.getValue() && this.fB.hasTarget()) {
+   public void onBlockingAttack(BlockingAttackEvent blockingAttackEvent) {
+      if (this.ignoreBlocking.getValue() && this.targetSelector.hasTarget()) {
          blockingAttackEvent.setCancelled(true);
       }
    }
 
-   public boolean em() {
+   public boolean isAutoBlockEnabled() {
       return this.autoBlock.getValue();
    }
 
-   public AutoBlockHandler en() {
+   public AutoBlockHandler getAutoBlockHandler() {
       AutoBlockHandler autoBlockHandler = this.clickAutoBlock.getValue() ? this.clickAutoBlockMode.getValue().template() : this.autoBlockMode.getValue().template();
       autoBlockHandler.setKillAura(this);
       return autoBlockHandler;
    }
 
-   private void eo() {
-      if (this.fE == null) {
-         this.fE = MoonClient.getInstance().getModuleManager().getByClass(ScaffoldWalk.class);
+   private void initScaffoldWalk() {
+      if (this.scaffoldWalk == null) {
+         this.scaffoldWalk = MoonClient.getInstance().getModuleManager().getByClass(ScaffoldWalk.class);
       }
    }
 
-   private boolean ep() {
+   private boolean isAuraCheckCancelled() {
       AuraCheckEvent auraCheckEvent = new AuraCheckEvent();
       MoonClient.getInstance().getEventBus().publish(auraCheckEvent);
       return auraCheckEvent.isCancelled();
    }
 
    @Generated
-   public FloatSetting eq() {
+   public FloatSetting getAimReach() {
       return this.aimReach;
    }
 
    @Generated
-   public FloatSetting er() {
+   public FloatSetting getReach() {
       return this.reach;
    }
 
    @Generated
-   public IntegerSetting es() {
+   public IntegerSetting getCps() {
       return this.cps;
    }
 
    @Generated
-   public BooleanSetting et() {
+   public BooleanSetting getVelocityAttackSync() {
       return this.velocityAttackSync;
    }
 
    @Generated
-   public MultiSelectSetting<KillAura.TargetType> eu() {
+   public MultiSelectSetting<KillAura.TargetType> getTargets() {
       return this.targets;
    }
 
    @Generated
-   public EnumSetting<KillAura.SelectionMode> ev() {
+   public EnumSetting<KillAura.SelectionMode> getSelectionMode() {
       return this.selectionMode;
    }
 
    @Generated
-   public IntegerSetting ew() {
+   public IntegerSetting getSwitchDelay() {
       return this.switchDelay;
    }
 
    @Generated
-   public EnumSetting<KillAura.SortingType> ex() {
+   public EnumSetting<KillAura.SortingType> getSortingType() {
       return this.sortingType;
    }
 
    @Generated
-   public SettingGroup ey() {
+   public SettingGroup getTargetSettings() {
       return this.targetSettings;
    }
 
    @Generated
-   public BooleanSetting ez() {
+   public BooleanSetting getRotate() {
       return this.rotate;
    }
 
    @Generated
-   public BooleanSetting eA() {
+   public BooleanSetting getCorrectMovement() {
       return this.correctMovement;
    }
 
    @Generated
-   public BooleanSetting eB() {
+   public BooleanSetting getSilentlyCorrect() {
       return this.silentlyCorrect;
    }
 
    @Generated
-   public FloatSetting eC() {
+   public FloatSetting getRotationSpeed() {
       return this.rotationSpeed;
    }
 
    @Generated
-   public BooleanSetting eD() {
+   public BooleanSetting getOnlyRotateWhenNeeded() {
       return this.onlyRotateWhenNeeded;
    }
 
    @Generated
-   public BooleanSetting eE() {
+   public BooleanSetting getDontRotateInHitbox() {
       return this.dontRotateInHitbox;
    }
 
    @Generated
-   public BooleanSetting eF() {
+   public BooleanSetting getPreventBackSnap() {
       return this.preventBackSnap;
    }
 
    @Generated
-   public MultiSelectSetting<KillAura.RandomizationType> eG() {
+   public MultiSelectSetting<KillAura.RandomizationType> getRandomizationTypes() {
       return this.randomizationTypes;
    }
 
    @Generated
-   public FloatSetting eH() {
+   public FloatSetting getCircularSpeed() {
       return this.circularSpeed;
    }
 
    @Generated
-   public FloatSetting eI() {
+   public FloatSetting getRandomizationAmount() {
       return this.randomizationAmount;
    }
 
    @Generated
-   public SettingGroup eJ() {
+   public SettingGroup getRotationSettings() {
       return this.rotationSettings;
    }
 
    @Generated
-   public EnumSetting<KillAura.ClickPattern> eK() {
+   public EnumSetting<KillAura.ClickPattern> getClickPattern() {
       return this.clickPattern;
    }
 
    @Generated
-   public BooleanSetting eL() {
+   public BooleanSetting getDoubleValue() {
       return this.doubleValue;
    }
 
    @Generated
-   public BooleanSetting eM() {
+   public BooleanSetting getForceBalancedDeviation() {
       return this.forceBalancedDeviation;
    }
 
    @Generated
-   public BooleanSetting eN() {
+   public BooleanSetting getForceClickOnTickbase() {
       return this.forceClickOnTickbase;
    }
 
    @Generated
-   public BooleanSetting eO() {
+   public BooleanSetting getRealClick() {
       return this.realClick;
    }
 
    @Generated
-   public BooleanSetting eP() {
+   public BooleanSetting getIgnoreBlocking() {
       return this.ignoreBlocking;
    }
 
    @Generated
-   public SettingGroup eQ() {
+   public SettingGroup getAttackSettings() {
       return this.attackSettings;
    }
 
    @Generated
-   public BooleanSetting eR() {
+   public BooleanSetting getAutoBlock() {
       return this.autoBlock;
    }
 
    @Generated
-   public BooleanSetting eS() {
+   public BooleanSetting getClickAutoBlock() {
       return this.clickAutoBlock;
    }
 
    @Generated
-   public BooleanSetting eT() {
+   public BooleanSetting getUnblockOnAttack() {
       return this.unblockOnAttack;
    }
 
    @Generated
-   public EnumSetting<KillAura.AutoBlockMode> eU() {
+   public EnumSetting<KillAura.AutoBlockMode> getAutoBlockMode() {
       return this.autoBlockMode;
    }
 
    @Generated
-   public EnumSetting<KillAura.ClickAutoBlockMode> eV() {
+   public EnumSetting<KillAura.ClickAutoBlockMode> getClickAutoBlockMode() {
       return this.clickAutoBlockMode;
    }
 
    @Generated
-   public BooleanSetting eW() {
+   public BooleanSetting getWatchdogAlternative() {
       return this.watchdogAlternative;
    }
 
    @Generated
-   public SettingGroup eX() {
+   public SettingGroup getBlockSettings() {
       return this.blockSettings;
    }
 
    @Generated
-   public BooleanSetting eY() {
+   public BooleanSetting getAllowWithScaffold() {
       return this.allowWithScaffold;
    }
 
    @Generated
-   public TargetSelector eZ() {
-      return this.fB;
+   public TargetSelector getTargetSelector() {
+      return this.targetSelector;
    }
 
    @Generated
-   public RotationManager fa() {
-      return this.fC;
+   public RotationManager getRotationManager() {
+      return this.rotationManager;
    }
 
    @Generated
-   public ClickScheduler fb() {
-      return this.fD;
+   public ClickScheduler getClickScheduler() {
+      return this.clickScheduler;
    }
 
    @Generated
-   public ScaffoldWalk fc() {
-      return this.fE;
+   public ScaffoldWalk getScaffoldWalk() {
+      return this.scaffoldWalk;
    }
 
    @Generated
-   public boolean fd() {
-      return this.fF;
+   public boolean isScaffoldWalkActive() {
+      return this.scaffoldWalkActive;
    }
 
    public enum AutoBlockMode implements DisplayNameProvider {

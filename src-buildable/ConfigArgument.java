@@ -4,7 +4,7 @@ import me.xdrop.fuzzywuzzy.FuzzySearch;
 import net.minecraft.util.Tuple;
 
 public class ConfigArgument extends CommandArgument<String> {
-   public static ConfigArgumentBuilder cn() {
+   public static ConfigArgumentBuilder builder() {
       return new ConfigArgumentBuilder();
    }
 

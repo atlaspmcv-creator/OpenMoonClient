@@ -3,9 +3,9 @@ import lombok.Generated;
 public class ModernOverlayContent {
    protected float x;
    protected float y;
-   protected float yG;
-   protected float yH;
-   protected ClickGuiScreen Xk;
+   protected float width;
+   protected float height;
+   protected ClickGuiScreen screen;
 
    public void init() {
    }
@@ -19,36 +19,36 @@ public class ModernOverlayContent {
    public void mouseReleased(int value, int value2, int value3) {
    }
 
-   public void a(char character, int value) {
+   public void charTyped(char character, int value) {
    }
 
    @Generated
-   public ModernOverlayContent bN(float floatValue) {
+   public ModernOverlayContent setX(float floatValue) {
       this.x = floatValue;
       return this;
    }
 
    @Generated
-   public ModernOverlayContent bO(float floatValue) {
+   public ModernOverlayContent setY(float floatValue) {
       this.y = floatValue;
       return this;
    }
 
    @Generated
-   public ModernOverlayContent bP(float floatValue) {
-      this.yG = floatValue;
+   public ModernOverlayContent setWidth(float floatValue) {
+      this.width = floatValue;
       return this;
    }
 
    @Generated
-   public ModernOverlayContent bQ(float floatValue) {
-      this.yH = floatValue;
+   public ModernOverlayContent setHeight(float floatValue) {
+      this.height = floatValue;
       return this;
    }
 
    @Generated
-   public ModernOverlayContent c(ClickGuiScreen clickGuiScreen) {
-      this.Xk = clickGuiScreen;
+   public ModernOverlayContent setScreen(ClickGuiScreen clickGuiScreen) {
+      this.screen = clickGuiScreen;
       return this;
    }
 
@@ -63,17 +63,17 @@ public class ModernOverlayContent {
    }
 
    @Generated
-   public float qN() {
-      return this.yG;
+   public float getWidth() {
+      return this.width;
    }
 
    @Generated
-   public float qO() {
-      return this.yH;
+   public float getHeight() {
+      return this.height;
    }
 
    @Generated
-   public ClickGuiScreen Cx() {
-      return this.Xk;
+   public ClickGuiScreen getScreen() {
+      return this.screen;
    }
 }

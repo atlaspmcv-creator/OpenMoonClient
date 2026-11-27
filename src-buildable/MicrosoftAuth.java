@@ -30,24 +30,24 @@ import org.htmlunit.http.Cookie;
 import org.jetbrains.annotations.NotNull;
 
 public class MicrosoftAuth {
-   private static final String bF = "54fd49e4-2103-4044-9603-2b028c814ec3";
-   private static final String bG = "http://localhost:42000";
-   private static final Gson bH = new GsonBuilder().create();
-   private static final CookieManager bI = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
-   public static final HttpClient bJ = HttpClient.newBuilder().version(Version.HTTP_1_1).build();
-   private static final String bK = "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36";
-   private static final String bL = "https://login.live.com/oauth20_authorize.srf?redirect_uri=https://sisu.xboxlive.com/connect/oauth/XboxLive&response_type=code&state=LAAAAAEB2OQKA4AphougPWXz6j8KrT_KxS1BLPFjAd7VgjpBw60PmPFt0diwZWZkMzMwZmY5ZjgzNDU2YWEzZTdiMWYyYmQ4NWNkMWMx&client_id=000000004420578E&scope=XboxLive.Signin&lw=1&fl=dob,easi2&xsup=1&cobrandid=8058f65d-ce06-4c30-9559-473c9275a65d";
-   private static final String bM = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
-   public static final String bN = "https://login.live.com/oauth20_desktop.srf";
-   public static final String bO = "000000004C12AE6F";
-   public static final String bP = "service::user.auth.xboxlive.com::MBI_SSL";
+   private static final String clientId = "54fd49e4-2103-4044-9603-2b028c814ec3";
+   private static final String redirectUri = "http://localhost:42000";
+   private static final Gson gson = new GsonBuilder().create();
+   private static final CookieManager cookieManager = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
+   public static final HttpClient httpClient = HttpClient.newBuilder().version(Version.HTTP_1_1).build();
+   private static final String userAgent = "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36";
+   private static final String liveAuthorizeUrl = "https://login.live.com/oauth20_authorize.srf?redirect_uri=https://sisu.xboxlive.com/connect/oauth/XboxLive&response_type=code&state=LAAAAAEB2OQKA4AphougPWXz6j8KrT_KxS1BLPFjAd7VgjpBw60PmPFt0diwZWZkMzMwZmY5ZjgzNDU2YWEzZTdiMWYyYmQ4NWNkMWMx&client_id=000000004420578E&scope=XboxLive.Signin&lw=1&fl=dob,easi2&xsup=1&cobrandid=8058f65d-ce06-4c30-9559-473c9275a65d";
+   private static final String microsoftAuthorizeUrl = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
+   public static final String liveDesktopUrl = "https://login.live.com/oauth20_desktop.srf";
+   public static final String liveClientId = "000000004C12AE6F";
+   public static final String liveScope = "service::user.auth.xboxlive.com::MBI_SSL";
 
-   public static void a(CookieData cookieData) throws IOException, InterruptedException {
-      o(cookieData.bo());
-      b(cookieData);
+   public static void loginWithCookie(CookieData cookieData) throws IOException, InterruptedException {
+      requestLiveLogin(cookieData.toCookieHeader());
+      browserCookieLogin(cookieData);
    }
 
-   public static void o(String text) throws IOException, InterruptedException {
+   public static void requestLiveLogin(String text) throws IOException, InterruptedException {
       Builder builder = HttpRequest.newBuilder(
          URI.create(
             "https://login.live.com/oauth20_authorize.srf?redirect_uri=https://sisu.xboxlive.com/connect/oauth/XboxLive&response_type=code&state=LAAAAAEB2OQKA4AphougPWXz6j8KrT_KxS1BLPFjAd7VgjpBw60PmPFt0diwZWZkMzMwZmY5ZjgzNDU2YWEzZTdiMWYyYmQ4NWNkMWMx&client_id=000000004420578E&scope=XboxLive.Signin&lw=1&fl=dob,easi2&xsup=1&cobrandid=8058f65d-ce06-4c30-9559-473c9275a65d"
@@ -65,14 +65,14 @@ public class MicrosoftAuth {
       builder.setHeader("Sec-Fetch-User", "?1");
       builder.setHeader("Upgrade-Insecure-Requests", "1");
       builder.setHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:105.0) Gecko/20100101 Firefox/105.0");
-      HttpResponse httpResponse = bJ.send(builder.build(), BodyHandlers.ofString());
+      HttpResponse httpResponse = httpClient.send(builder.build(), BodyHandlers.ofString());
       Optional optional = httpResponse.headers().firstValue("location");
       if (optional.isPresent() && httpResponse.statusCode() == 302) {
-         a((String)optional.get(), httpResponse, text);
+         followRedirects((String)optional.get(), httpResponse, text);
       }
    }
 
-   public static void b(CookieData cookieData) {
+   public static void browserCookieLogin(CookieData cookieData) {
       String text = "https://login.live.com/oauth20_authorize.srf?client_id=54fd49e4-2103-4044-9603-2b028c814ec3&response_type=code&scope=XboxLive.signin%20XboxLive.offline_access&redirect_uri=http://localhost:42000";
 
       try {
@@ -81,7 +81,7 @@ public class MicrosoftAuth {
          label40: {
             try {
                org.htmlunit.CookieManager cookieManager = new org.htmlunit.CookieManager();
-               cookieData.bp().forEach((text2, text3) -> cookieManager.addCookie(new Cookie(".live.com", text2, text3)));
+               cookieData.getCookies().forEach((text2, text3) -> cookieManager.addCookie(new Cookie(".live.com", text2, text3)));
                webClient.setCookieManager(cookieManager);
                HtmlPage htmlPage = (HtmlPage)webClient.getPage(text);
                DomElement domElement = htmlPage.getElementById("idBtn_Accept");
@@ -93,13 +93,13 @@ public class MicrosoftAuth {
                MoonClient.getInstance().getLogger().info("Got page title while logging into cookie account: " + htmlPage.getTitleText());
                MoonClient.getInstance()
                   .getNotifications()
-                  .a(
-                     Notification.rK()
-                        .ar("Account Manager")
-                        .as("The account you provided might be locked, cannot log in")
-                        .a(NotificationType.ERROR)
-                        .j(4000L)
-                        .rT()
+                  .add(
+                     Notification.builder()
+                        .title("Account Manager")
+                        .message("The account you provided might be locked, cannot log in")
+                        .type(NotificationType.ERROR)
+                        .duration(4000L)
+                        .build()
                   );
             } catch (Throwable throwable) {
                try {
@@ -122,27 +122,27 @@ public class MicrosoftAuth {
          MoonClient.getInstance().getLogger().error(exception);
          MoonClient.getInstance()
             .getNotifications()
-            .a(
-               Notification.rK()
-                  .ar("Account Manager")
-                  .as("Unable to create cookie login auth flow, please create a ticket")
-                  .a(NotificationType.ERROR)
-                  .j(4000L)
-                  .rT()
+            .add(
+               Notification.builder()
+                  .title("Account Manager")
+                  .message("Unable to create cookie login auth flow, please create a ticket")
+                  .type(NotificationType.ERROR)
+                  .duration(4000L)
+                  .build()
             );
       }
    }
 
-   public static OAuthTokenResponse p(String text) throws IOException, InterruptedException {
-      return a(text, "authorization_code");
+   public static OAuthTokenResponse exchangeCode(String text) throws IOException, InterruptedException {
+      return requestOAuthToken(text, "authorization_code");
    }
 
-   public static OAuthTokenResponse q(String text) throws IOException, InterruptedException {
-      return a(text, "refresh_token");
+   public static OAuthTokenResponse refreshAccessToken(String text) throws IOException, InterruptedException {
+      return requestOAuthToken(text, "refresh_token");
    }
 
-   private static OAuthTokenResponse a(String text, String text2) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   private static OAuthTokenResponse requestOAuthToken(String text, String text2) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
       HttpRequest httpRequest = HttpRequest.newBuilder()
          .uri(URI.create("https://login.live.com/oauth20_token.srf"))
          .headers("Content-Type", "application/x-www-form-urlencoded")
@@ -150,140 +150,140 @@ public class MicrosoftAuth {
          .POST(
             BodyPublishers.ofString(
                new OAuthTokenRequest("54fd49e4-2103-4044-9603-2b028c814ec3", text, text2, "http://localhost:42000", "XboxLive.signin%20XboxLive.offline_access")
-                  .bB()
+                  .toFormUrlEncoded()
             )
          )
          .build();
-      HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-      if (h(httpResponse.statusCode())) {
+      HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+      if (isErrorStatus(httpResponse.statusCode())) {
          throw new IllegalStateException("OAuth token request for Microsoft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
       }
 
       String text3 = (String)httpResponse.body();
-      return (OAuthTokenResponse)bH.fromJson(text3, OAuthTokenResponse.class);
+      return (OAuthTokenResponse)gson.fromJson(text3, OAuthTokenResponse.class);
    }
 
-   public static XboxUserTokenResponse a(OAuthTokenResponse oAuthTokenResponse, boolean flag) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   public static XboxUserTokenResponse requestXboxUserToken(OAuthTokenResponse oAuthTokenResponse, boolean flag) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
       HttpRequest httpRequest = HttpRequest.newBuilder()
          .uri(URI.create("https://user.auth.xboxlive.com/user/authenticate"))
          .headers("Content-Type", "application/json", "Accept", "application/json")
          .timeout(Duration.ofSeconds(15L))
          .POST(
             BodyPublishers.ofString(
-               bH.toJson(
+               gson.toJson(
                   new XboxAuthRequest(
-                     new XboxAuthRequest.Properties("RPS", "user.auth.xboxlive.com", (flag ? "" : "d=") + oAuthTokenResponse.aX()), "http://auth.xboxlive.com", "JWT"
+                     new XboxAuthRequest.Properties("RPS", "user.auth.xboxlive.com", (flag ? "" : "d=") + oAuthTokenResponse.getAccessToken()), "http://auth.xboxlive.com", "JWT"
                   )
                )
             )
          )
          .build();
-      HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-      if (h(httpResponse.statusCode())) {
+      HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+      if (isErrorStatus(httpResponse.statusCode())) {
          throw new IllegalStateException("Xbl token request for Microsoft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
       }
 
       String text = (String)httpResponse.body();
-      return (XboxUserTokenResponse)bH.fromJson(text, XboxUserTokenResponse.class);
+      return (XboxUserTokenResponse)gson.fromJson(text, XboxUserTokenResponse.class);
    }
 
-   public static XstsTokenResponse a(@NotNull XboxUserTokenResponse xboxUserTokenResponse) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   public static XstsTokenResponse requestXstsToken(@NotNull XboxUserTokenResponse xboxUserTokenResponse) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
       HttpRequest httpRequest = HttpRequest.newBuilder()
          .uri(URI.create("https://xsts.auth.xboxlive.com/xsts/authorize"))
          .headers("Content-Type", "application/json", "Accept", "application/json")
          .timeout(Duration.ofSeconds(15L))
          .POST(
             BodyPublishers.ofString(
-               bH.toJson(new XstsAuthRequest(new XstsAuthRequest.Properties(new String[]{xboxUserTokenResponse.bH()}, "RETAIL"), "rp://api.minecraftservices.com/", "JWT"))
+               gson.toJson(new XstsAuthRequest(new XstsAuthRequest.Properties(new String[]{xboxUserTokenResponse.getToken()}, "RETAIL"), "rp://api.minecraftservices.com/", "JWT"))
             )
          )
          .build();
-      HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-      if (h(httpResponse.statusCode())) {
+      HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+      if (isErrorStatus(httpResponse.statusCode())) {
          throw new IllegalStateException("XstsXuiUhs token request for Microsoft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
       }
 
       String text = (String)httpResponse.body();
-      return (XstsTokenResponse)bH.fromJson(text, XstsTokenResponse.class);
+      return (XstsTokenResponse)gson.fromJson(text, XstsTokenResponse.class);
    }
 
-   public static MinecraftAccessTokenResponse b(String text, String text2) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   public static MinecraftAccessTokenResponse requestMinecraftAccessToken(String text, String text2) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
       HttpRequest httpRequest = HttpRequest.newBuilder()
          .uri(URI.create("https://api.minecraftservices.com/authentication/login_with_xbox"))
          .headers("Content-Type", "application/json", "Accept", "application/json")
          .timeout(Duration.ofSeconds(15L))
-         .POST(BodyPublishers.ofString(bH.toJson(new MinecraftLoginRequest("XBL3.0 x=" + text + ";" + text2))))
+         .POST(BodyPublishers.ofString(gson.toJson(new MinecraftLoginRequest("XBL3.0 x=" + text + ";" + text2))))
          .build();
-      HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-      if (h(httpResponse.statusCode())) {
+      HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+      if (isErrorStatus(httpResponse.statusCode())) {
          throw new IllegalStateException("Access token request for Minecraft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
       }
 
       String text3 = (String)httpResponse.body();
-      return (MinecraftAccessTokenResponse)bH.fromJson(text3, MinecraftAccessTokenResponse.class);
+      return (MinecraftAccessTokenResponse)gson.fromJson(text3, MinecraftAccessTokenResponse.class);
    }
 
-   public static MinecraftAccountProfile a(@NotNull AccountTokens accountTokens) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   public static MinecraftAccountProfile requestMinecraftProfile(@NotNull AccountTokens accountTokens) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
       HttpRequest httpRequest = HttpRequest.newBuilder()
          .uri(URI.create("https://api.minecraftservices.com/minecraft/profile"))
-         .header("Authorization", "Bearer " + accountTokens.aX())
+         .header("Authorization", "Bearer " + accountTokens.getAccessToken())
          .timeout(Duration.ofSeconds(15L))
          .GET()
          .build();
-      HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-      if (h(httpResponse.statusCode())) {
+      HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+      if (isErrorStatus(httpResponse.statusCode())) {
          throw new IllegalStateException("Profile request to Minecraft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
       }
 
       String text = (String)httpResponse.body();
-      MinecraftProfile minecraftProfile = (MinecraftProfile)bH.fromJson(text, MinecraftProfile.class);
-      return new MinecraftAccountProfile(r(minecraftProfile.bG()), minecraftProfile.name(), accountTokens);
+      MinecraftProfile minecraftProfile = (MinecraftProfile)gson.fromJson(text, MinecraftProfile.class);
+      return new MinecraftAccountProfile(parseUuid(minecraftProfile.getId()), minecraftProfile.name(), accountTokens);
    }
 
-   public static void a(@NotNull AccountTokens accountTokens, String text) throws IOException, InterruptedException {
-      bI.getCookieStore().removeAll();
+   public static void setProfileName(@NotNull AccountTokens accountTokens, String text) throws IOException, InterruptedException {
+      cookieManager.getCookieStore().removeAll();
 
       try {
          HttpRequest httpRequest = HttpRequest.newBuilder()
             .uri(URI.create("https://api.minecraftservices.com/entitlements/mcstore"))
-            .header("Authorization", "Bearer " + accountTokens.aX())
+            .header("Authorization", "Bearer " + accountTokens.getAccessToken())
             .header("User-Agent", "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36")
             .header("Accept", "*/*")
             .header("Accept-Encoding", "gzip, deflate")
             .GET()
             .build();
-         HttpResponse httpResponse = bJ.send(httpRequest, BodyHandlers.ofString());
-         if (h(httpResponse.statusCode())) {
+         HttpResponse httpResponse = httpClient.send(httpRequest, BodyHandlers.ofString());
+         if (isErrorStatus(httpResponse.statusCode())) {
             throw new IllegalStateException("Profile set request to Minecraft failed (" + httpResponse.statusCode() + " / " + (String)httpResponse.body() + ")");
          }
 
          HttpRequest httpRequest2 = HttpRequest.newBuilder()
             .uri(URI.create("https://api.minecraftservices.com/minecraft/profile/name/" + text + "/available"))
-            .header("Authorization", "Bearer " + accountTokens.aX())
+            .header("Authorization", "Bearer " + accountTokens.getAccessToken())
             .header("User-Agent", "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36")
             .header("Accept", "*/*")
             .header("Accept-Encoding", "gzip, deflate")
             .GET()
             .build();
-         HttpResponse httpResponse2 = bJ.send(httpRequest2, BodyHandlers.ofString());
-         if (h(httpResponse2.statusCode())) {
+         HttpResponse httpResponse2 = httpClient.send(httpRequest2, BodyHandlers.ofString());
+         if (isErrorStatus(httpResponse2.statusCode())) {
             throw new IllegalStateException("Profile set request to Minecraft failed (" + httpResponse2.statusCode() + " / " + (String)httpResponse2.body() + ")");
          }
 
          HttpRequest httpRequest3 = HttpRequest.newBuilder()
             .uri(URI.create("https://api.minecraftservices.com/minecraft/profile"))
-            .header("Authorization", "Bearer " + accountTokens.aX())
+            .header("Authorization", "Bearer " + accountTokens.getAccessToken())
             .header("User-Agent", "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36")
             .header("Accept", "*/*")
             .header("Accept-Encoding", "gzip, deflate")
-            .POST(BodyPublishers.ofString(bH.toJson(new ProfileNameRequest(text))))
+            .POST(BodyPublishers.ofString(gson.toJson(new ProfileNameRequest(text))))
             .build();
-         HttpResponse httpResponse3 = bJ.send(httpRequest3, BodyHandlers.ofString());
-         if (h(httpResponse3.statusCode())) {
+         HttpResponse httpResponse3 = httpClient.send(httpRequest3, BodyHandlers.ofString());
+         if (isErrorStatus(httpResponse3.statusCode())) {
             throw new IllegalStateException("Profile set request to Minecraft failed (" + httpResponse3.statusCode() + " / " + (String)httpResponse3.body() + ")");
          }
       } catch (Exception exception) {
@@ -291,15 +291,15 @@ public class MicrosoftAuth {
       }
    }
 
-   private static boolean h(int value) {
+   private static boolean isErrorStatus(int value) {
       return value < 200 || value > 299;
    }
 
-   private static UUID r(String text) {
+   private static UUID parseUuid(String text) {
       return UUID.fromString(text.replaceFirst("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5"));
    }
 
-   private static Tuple<String, HttpResponse<String>> a(String text, HttpResponse<String> httpResponse, String text2) throws IOException, InterruptedException {
+   private static Tuple<String, HttpResponse<String>> followRedirects(String text, HttpResponse<String> httpResponse, String text2) throws IOException, InterruptedException {
       Optional optional = httpResponse.headers().firstValue("Location");
       if (optional.isPresent()) {
          String text3 = (String)optional.get();
@@ -308,19 +308,19 @@ public class MicrosoftAuth {
             .header("User-Agent", "Mozilla/5.0 (XboxReplay; XboxLiveAuth/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36")
             .header("Cookie", text2)
             .build();
-         HttpResponse httpResponse2 = bJ.send(httpRequest, BodyHandlers.ofString());
-         return a(text3, httpResponse2, text2);
+         HttpResponse httpResponse2 = httpClient.send(httpRequest, BodyHandlers.ofString());
+         return followRedirects(text3, httpResponse2, text2);
       } else {
          return new Tuple<>(text, httpResponse);
       }
    }
 
-   private static String c(String text, String text2) {
+   private static String extractGroup(String text, String text2) {
       Matcher matcher = Pattern.compile(text).matcher(text2);
       return !matcher.find() ? null : matcher.group(1);
    }
 
-   private static String b(Map<String, String> map) {
+   private static String encodeForm(Map<String, String> map) {
       StringBuilder stringBuilder = new StringBuilder();
       map.forEach((text, text2) -> {
          if (stringBuilder.length() > 0) {
@@ -332,8 +332,8 @@ public class MicrosoftAuth {
       return stringBuilder.toString();
    }
 
-   private static String d(String text, String text2) throws IllegalStateException {
-      String text3 = c(text2 + "=([^&]*)", text);
+   private static String extractParameter(String text, String text2) throws IllegalStateException {
+      String text3 = extractGroup(text2 + "=([^&]*)", text);
       if (text3 == null) {
          throw new IllegalStateException("Invalid credentials or tokens");
       }

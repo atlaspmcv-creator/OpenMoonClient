@@ -82,39 +82,39 @@ public class MultiSelectSetting<T extends Enum<T> & DisplayNameProvider> extends
    }
 
    public static class a<U extends Enum<U> & DisplayNameProvider> {
-      private final MultiSelectSetting<U> Pv;
+      private final MultiSelectSetting<U> setting;
 
       public a(String text, Class<U> clazz) {
-         this.Pv = new MultiSelectSetting<>(text, clazz);
+         this.setting = new MultiSelectSetting<>(text, clazz);
       }
 
       public MultiSelectSetting.a<U> defaults(String text, U... enumArray) {
-         this.Pv.displayName(text);
+         this.setting.displayName(text);
 
          for (Enum enumValue : enumArray) {
-            this.Pv.setSelected((U)enumValue, true);
+            this.setting.setSelected((U)enumValue, true);
          }
 
          return this;
       }
 
       public MultiSelectSetting.a<U> onChange(SettingChangeListener<Map<U, Boolean>> settingChangeListener) {
-         this.Pv.onChange(settingChangeListener);
+         this.setting.onChange(settingChangeListener);
          return this;
       }
 
       public MultiSelectSetting.a<U> visibility(Supplier<Boolean> supplier) {
-         this.Pv.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public MultiSelectSetting.a tooltip(String text) {
-         this.Pv.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public MultiSelectSetting<U> build() {
-         return this.Pv;
+         return this.setting;
       }
    }
 }

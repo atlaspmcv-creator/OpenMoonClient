@@ -7,7 +7,7 @@ public class FontColorState {
    private boolean IJ;
    private boolean IK;
 
-   public void si() {
+   public void reset() {
       this.IG = false;
       this.IH = false;
       this.II = false;
@@ -16,56 +16,56 @@ public class FontColorState {
    }
 
    @Generated
-   public boolean wq() {
+   public boolean isBold() {
       return this.IG;
    }
 
    @Generated
-   public boolean wr() {
+   public boolean isItalic() {
       return this.IH;
    }
 
    @Generated
-   public boolean ws() {
+   public boolean isObfuscated() {
       return this.II;
    }
 
    @Generated
-   public boolean wt() {
+   public boolean isStrikethrough() {
       return this.IJ;
    }
 
    @Generated
-   public boolean wu() {
+   public boolean isUnderlined() {
       return this.IK;
    }
 
    @Generated
-   public FontColorState ab(boolean flag) {
+   public FontColorState setBold(boolean flag) {
       this.IG = flag;
       return this;
    }
 
    @Generated
-   public FontColorState ac(boolean flag) {
+   public FontColorState setItalic(boolean flag) {
       this.IH = flag;
       return this;
    }
 
    @Generated
-   public FontColorState ad(boolean flag) {
+   public FontColorState setObfuscated(boolean flag) {
       this.II = flag;
       return this;
    }
 
    @Generated
-   public FontColorState ae(boolean flag) {
+   public FontColorState setStrikethrough(boolean flag) {
       this.IJ = flag;
       return this;
    }
 
    @Generated
-   public FontColorState af(boolean flag) {
+   public FontColorState setUnderlined(boolean flag) {
       this.IK = flag;
       return this;
    }
@@ -77,21 +77,21 @@ public class FontColorState {
          return true;
       } else if (!(object instanceof FontColorState fontColorState)) {
          return false;
-      } else if (!fontColorState.b(this)) {
+      } else if (!fontColorState.canEqual(this)) {
          return false;
-      } else if (this.wq() != fontColorState.wq()) {
+      } else if (this.isBold() != fontColorState.isBold()) {
          return false;
-      } else if (this.wr() != fontColorState.wr()) {
+      } else if (this.isItalic() != fontColorState.isItalic()) {
          return false;
-      } else if (this.ws() != fontColorState.ws()) {
+      } else if (this.isObfuscated() != fontColorState.isObfuscated()) {
          return false;
       } else {
-         return this.wt() != fontColorState.wt() ? false : this.wu() == fontColorState.wu();
+         return this.isStrikethrough() != fontColorState.isStrikethrough() ? false : this.isUnderlined() == fontColorState.isUnderlined();
       }
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof FontColorState;
    }
 
@@ -100,26 +100,26 @@ public class FontColorState {
    public int hashCode() {
       byte byteValue = 59;
       int value = 1;
-      value = value * 59 + (this.wq() ? 79 : 97);
-      value = value * 59 + (this.wr() ? 79 : 97);
-      value = value * 59 + (this.ws() ? 79 : 97);
-      value = value * 59 + (this.wt() ? 79 : 97);
-      return value * 59 + (this.wu() ? 79 : 97);
+      value = value * 59 + (this.isBold() ? 79 : 97);
+      value = value * 59 + (this.isItalic() ? 79 : 97);
+      value = value * 59 + (this.isObfuscated() ? 79 : 97);
+      value = value * 59 + (this.isStrikethrough() ? 79 : 97);
+      return value * 59 + (this.isUnderlined() ? 79 : 97);
    }
 
    @Generated
    @Override
    public String toString() {
       return "FontColorState(bold="
-         + this.wq()
+         + this.isBold()
          + ", italic="
-         + this.wr()
+         + this.isItalic()
          + ", obfuscated="
-         + this.ws()
+         + this.isObfuscated()
          + ", strikethrough="
-         + this.wt()
+         + this.isStrikethrough()
          + ", underlined="
-         + this.wu()
+         + this.isUnderlined()
          + ")";
    }
 }

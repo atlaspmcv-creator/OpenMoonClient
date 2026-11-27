@@ -17,7 +17,7 @@ public class CategoryPanel extends Panel {
 
    public void CG() {
       this.CH();
-      this.bQ(ClickGuiState.RI);
+      this.setSearchQuery(ClickGuiState.RI);
    }
 
    private void CH() {
@@ -57,8 +57,8 @@ public class CategoryPanel extends Panel {
    }
 
    @Override
-   protected void bL(float floatValue) {
-      this.bX(floatValue);
+   protected void layoutChildren(float floatValue) {
+      this.repositionButtons(floatValue);
    }
 
    @Override
@@ -82,30 +82,30 @@ public class CategoryPanel extends Panel {
       }
 
       if (this.XD) {
-         Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-         RenderTask task = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
+         Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+         RenderTask task = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
          String text = "No matches";
-         font.c(task, text, 7.0F, this.x() + this.width() / 2.0F - font.a(text, 7.0F) / 2.0F, this.y() + 32.0F + 10.0F - font.b(text, 7.0F) / 2.0F, -9539986);
+         font.drawText(task, text, 7.0F, this.x() + this.width() / 2.0F - font.getStringWidth(text, 7.0F) / 2.0F, this.y() + 32.0F + 10.0F - font.getStringHeight(text, 7.0F) / 2.0F, -9539986);
          task.render();
       }
    }
 
    @Override
-   protected void n(int value, int value2, int value3) {
+   protected void onContentClicked(int value, int value2, int value3) {
       for (ModuleButton moduleButton : this.XB) {
          moduleButton.mouseClicked(value, value2, value3);
       }
    }
 
    @Override
-   protected void o(int value, int value2, int value3) {
+   protected void onContentReleased(int value, int value2, int value3) {
       for (ModuleButton moduleButton : this.XB) {
          moduleButton.mouseReleased(value, value2, value3);
       }
    }
 
    @Override
-   protected void d(char character, int value) {
+   protected void onContentKeyTyped(char character, int value) {
       for (ModuleButton moduleButton : this.XB) {
          moduleButton.keyTyped(character, value);
       }
@@ -116,11 +116,11 @@ public class CategoryPanel extends Panel {
       return this.XB.stream().anyMatch(ModuleButton::isCapturingInput);
    }
 
-   public void bQ(String text) {
+   public void setSearchQuery(String text) {
       int value = 0;
 
       for (ModuleButton moduleButton : this.XB) {
-         if (moduleButton.bP(text)) {
+         if (moduleButton.matchesSearch(text)) {
             value++;
          }
       }
@@ -150,7 +150,7 @@ public class CategoryPanel extends Panel {
       return floatValue;
    }
 
-   private void bX(float floatValue) {
+   private void repositionButtons(float floatValue) {
       float floatValue2 = floatValue;
 
       for (ModuleButton moduleButton : this.XB) {
@@ -161,12 +161,12 @@ public class CategoryPanel extends Panel {
    }
 
    @Generated
-   public List<ModuleButton> rk() {
+   public List<ModuleButton> getButtons() {
       return this.XB;
    }
 
    @Generated
-   public ModuleCategory cP() {
+   public ModuleCategory getCategory() {
       return this.XC;
    }
 

@@ -17,7 +17,7 @@ public class InventorySection extends SettingsSection {
    }
 
    @Generated
-   public InventoryLayoutSetting zF() {
+   public InventoryLayoutSetting getLayout() {
       return this.layout;
    }
 }

@@ -25,25 +25,25 @@ public class Esp2DArmorBar extends Esp2DElement {
          float floatValue7 = 2.0F;
          float floatValue8 = floatValue2 + floatValue6 + this.inset;
          float floatValue9 = floatValue5;
-         this.rectTask.a(Rect.b(floatValue, floatValue8, floatValue9, 0.5F, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue, floatValue8, 0.5F, floatValue7, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue + floatValue9 - this.inset, floatValue8, 0.5F, floatValue7, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue, floatValue8 + floatValue7 - this.inset, floatValue9, 0.5F, Integer.MIN_VALUE));
-         this.rectTask.a(Rect.b(floatValue, floatValue8, floatValue9, floatValue7, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue8, floatValue9, 0.5F, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue8, 0.5F, floatValue7, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue + floatValue9 - this.inset, floatValue8, 0.5F, floatValue7, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue8 + floatValue7 - this.inset, floatValue9, 0.5F, Integer.MIN_VALUE));
+         this.rectTask.addDrawCommand(Rect.create(floatValue, floatValue8, floatValue9, floatValue7, Integer.MIN_VALUE));
          float floatValue10 = this.getInterpolatedArmor(entity2, true);
          float floatValue11 = floatValue9 * floatValue10;
-         if (this.getEsp().lE().getValue() != ESP.ArmorColorType.GRADIENT) {
-            this.rectTask.a(Rect.b(floatValue + this.inset, floatValue8 + this.inset, floatValue11 - this.inset * 2.0F, floatValue7 - this.inset * 2.0F, this.getEsp().lF().getValue()));
+         if (this.getEsp().getTwoDArmorColorType().getValue() != ESP.ArmorColorType.GRADIENT) {
+            this.rectTask.addDrawCommand(Rect.create(floatValue + this.inset, floatValue8 + this.inset, floatValue11 - this.inset * 2.0F, floatValue7 - this.inset * 2.0F, this.getEsp().getTwoDArmorColorOne().getValue()));
          } else {
             this.roundedRectTask
-               .a(
-                  GradientRect.a(
+               .addDrawCommand(
+                  GradientRect.of(
                      floatValue + this.inset,
                      floatValue8 + this.inset,
                      floatValue11 - this.inset * 2.0F,
                      floatValue7 - this.inset * 2.0F,
-                     this.getEsp().lF().getValue(),
-                     this.getEsp().lG().getValue(),
+                     this.getEsp().getTwoDArmorColorOne().getValue(),
+                     this.getEsp().getTwoDArmorColorTwo().getValue(),
                      false
                   )
                );
@@ -53,7 +53,7 @@ public class Esp2DArmorBar extends Esp2DElement {
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lD().getValue() && entity instanceof EntityLivingBase;
+      return this.getEsp().getTwoDArmorEnabled().getValue() && entity instanceof EntityLivingBase;
    }
 
    private float getInterpolatedArmor(EntityLivingBase entity, boolean flag) {

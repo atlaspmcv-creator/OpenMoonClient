@@ -7,12 +7,12 @@ public class ScriptStore {
    private List<ScriptEntry> scripts;
 
    @Generated
-   public List<ScriptEntry> yj() {
+   public List<ScriptEntry> getScripts() {
       return this.scripts;
    }
 
    @Generated
-   public ScriptStore g(List<ScriptEntry> list) {
+   public ScriptStore setScripts(List<ScriptEntry> list) {
       this.scripts = list;
       return this;
    }

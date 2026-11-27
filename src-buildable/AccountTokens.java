@@ -6,17 +6,17 @@ public class AccountTokens {
    private String refreshToken;
 
    @Generated
-   public String bN() {
+   public String getXAccessToken() {
       return this.xAccessToken;
    }
 
    @Generated
-   public String aX() {
+   public String getAccessToken() {
       return this.accessToken;
    }
 
    @Generated
-   public String aW() {
+   public String getRefreshToken() {
       return this.refreshToken;
    }
 

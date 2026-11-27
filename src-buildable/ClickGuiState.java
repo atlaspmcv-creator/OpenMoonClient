@@ -6,7 +6,7 @@ public class ClickGuiState {
    public static boolean RH;
    public static String RI = "";
 
-   public static float Az() {
+   public static float getGuiWidth() {
       ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
       return scaledResolution.getScaledWidth() / AB();
    }

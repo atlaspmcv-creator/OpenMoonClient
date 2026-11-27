@@ -8,8 +8,8 @@ import lombok.Generated;
 
 public class ModularListSetting extends Setting<String> {
    private final List<String> availableValues = new CopyOnWriteArrayList<>();
-   private Consumer<String> Ps;
-   private Consumer<String> Pt;
+   private Consumer<String> changeListener;
+   private Consumer<String> modificationListener;
 
    protected ModularListSetting(String text) {
       super(text, SettingType.MODULAR_LIST);
@@ -20,16 +20,16 @@ public class ModularListSetting extends Setting<String> {
    }
 
    public void remove(String text) {
-      if (this.availableValues.remove(text) && this.Pt != null) {
-         this.Pt.accept(text);
+      if (this.availableValues.remove(text) && this.modificationListener != null) {
+         this.modificationListener.accept(text);
       }
    }
 
    public void add(String text) {
       if (!this.availableValues.contains(text)) {
          this.availableValues.add(text);
-         if (this.Pt != null) {
-            this.Pt.accept(text);
+         if (this.modificationListener != null) {
+            this.modificationListener.accept(text);
          }
       }
    }
@@ -71,36 +71,36 @@ public class ModularListSetting extends Setting<String> {
    }
 
    @Generated
-   public Consumer<String> zf() {
-      return this.Ps;
+   public Consumer<String> getChangeConsumer() {
+      return this.changeListener;
    }
 
    @Generated
-   public Consumer<String> zg() {
-      return this.Pt;
+   public Consumer<String> getModificationListener() {
+      return this.modificationListener;
    }
 
    public static class a {
-      private final ModularListSetting Pu;
+      private final ModularListSetting setting;
 
       public a(String text) {
-         this.Pu = new ModularListSetting(text);
+         this.setting = new ModularListSetting(text);
       }
 
       public ModularListSetting.a defaultValue(String text, String text2) {
-         this.Pu.displayName(text);
-         if (!this.Pu.availableValues.contains(text2)) {
-            this.Pu.availableValues.add(text2);
+         this.setting.displayName(text);
+         if (!this.setting.availableValues.contains(text2)) {
+            this.setting.availableValues.add(text2);
          }
 
-         this.Pu.setValue(text2);
+         this.setting.setValue(text2);
          return this;
       }
 
       public ModularListSetting.a values(List<String> list) {
-         for (String text : this.Pu.availableValues) {
-            if (!this.Pu.availableValues.contains(text)) {
-               this.Pu.availableValues.add(text);
+         for (String text : this.setting.availableValues) {
+            if (!this.setting.availableValues.contains(text)) {
+               this.setting.availableValues.add(text);
             }
          }
 
@@ -108,32 +108,32 @@ public class ModularListSetting extends Setting<String> {
       }
 
       public ModularListSetting.a onChange(SettingChangeListener<String> settingChangeListener) {
-         this.Pu.onChange(settingChangeListener);
+         this.setting.onChange(settingChangeListener);
          return this;
       }
 
-      public ModularListSetting.a d(Consumer<String> consumer) {
-         this.Pu.Pt = consumer;
+      public ModularListSetting.a onChange(Consumer<String> consumer) {
+         this.setting.modificationListener = consumer;
          return this;
       }
 
-      public ModularListSetting.a e(Consumer<String> consumer) {
-         this.Pu.Ps = consumer;
+      public ModularListSetting.a onValueRequest(Consumer<String> consumer) {
+         this.setting.changeListener = consumer;
          return this;
       }
 
       public ModularListSetting.a visibility(Supplier<Boolean> supplier) {
-         this.Pu.visibility(supplier);
+         this.setting.visibility(supplier);
          return this;
       }
 
       public ModularListSetting.a tooltip(String text) {
-         this.Pu.tooltip(text);
+         this.setting.tooltip(text);
          return this;
       }
 
       public ModularListSetting build() {
-         return this.Pu;
+         return this.setting;
       }
    }
 }

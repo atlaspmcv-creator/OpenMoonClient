@@ -1,5 +1,5 @@
 public class StringArgument extends CommandArgument<String> {
-   public static StringArgumentBuilder ct() {
+   public static StringArgumentBuilder builder() {
       return new StringArgumentBuilder();
    }
 

@@ -69,7 +69,7 @@ public class Flight extends Module {
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.POST) {
          if (this.viewBobbing.getValue()) {
-            mc.thePlayer.cameraYaw = 0.081F;
+            minecraft.thePlayer.cameraYaw = 0.081F;
          }
 
          this.setSuffix(this.mode.getValue().displayName());
@@ -77,82 +77,82 @@ public class Flight extends Module {
    }
 
    @Generated
-   public ModeSetting<Flight.Mode> fn() {
+   public ModeSetting<Flight.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public FloatSetting gM() {
+   public FloatSetting getVanillaVerticalSpeed() {
       return this.vanillaVerticalSpeed;
    }
 
    @Generated
-   public FloatSetting gN() {
+   public FloatSetting getVanillaHorizontalSpeed() {
       return this.vanillaHorizontalSpeed;
    }
 
    @Generated
-   public FloatSetting gO() {
+   public FloatSetting getFuncraftSpeed() {
       return this.funcraftSpeed;
    }
 
    @Generated
-   public BooleanSetting gP() {
+   public BooleanSetting getVerusDelayTransactions() {
       return this.verusDelayTransactions;
    }
 
    @Generated
-   public IntegerSetting gQ() {
+   public IntegerSetting getVerusDelayTicks() {
       return this.verusDelayTicks;
    }
 
    @Generated
-   public BooleanSetting gR() {
+   public BooleanSetting getVerusWaitForDelay() {
       return this.verusWaitForDelay;
    }
 
    @Generated
-   public BooleanSetting gS() {
+   public BooleanSetting getWatchdogBoost() {
       return this.watchdogBoost;
    }
 
    @Generated
-   public BooleanSetting gT() {
+   public BooleanSetting getWatchdogWaitForDamage() {
       return this.watchdogWaitForDamage;
    }
 
    @Generated
-   public FloatSetting gU() {
+   public FloatSetting getWatchdogSpeed() {
       return this.watchdogSpeed;
    }
 
    @Generated
-   public BooleanSetting gV() {
+   public BooleanSetting getWatchdogDropFly() {
       return this.watchdogDropFly;
    }
 
    @Generated
-   public FloatSetting gW() {
+   public FloatSetting getWatchdogDropFlySpeed() {
       return this.watchdogDropFlySpeed;
    }
 
    @Generated
-   public BooleanSetting gX() {
+   public BooleanSetting getWatchdogTimerBoost() {
       return this.watchdogTimerBoost;
    }
 
    @Generated
-   public FloatSetting gY() {
+   public FloatSetting getWatchdogTimerAmount() {
       return this.watchdogTimerAmount;
    }
 
    @Generated
-   public IntegerSetting gZ() {
+   public IntegerSetting getWatchdogTimerDuration() {
       return this.watchdogTimerDuration;
    }
 
    @Generated
-   public BooleanSetting ha() {
+   public BooleanSetting getViewBobbing() {
       return this.viewBobbing;
    }
 

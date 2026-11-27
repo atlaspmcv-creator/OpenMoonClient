@@ -12,7 +12,7 @@ public final class Profiler {
    private static final Map<String, DispatcherStats> CI = new LinkedHashMap<>();
    private static final GpuTimerQueryPool CJ = new GpuTimerQueryPool();
    private static final long[] CK = new long[240];
-   private static final RenderProfiler$Scope CL = Profiler::sx;
+   private static final RenderProfiler$Scope CL = Profiler::endScope;
    private static final RenderProfiler$Scope CM = () -> {};
    private static boolean enabled;
    private static boolean gpuTiming = true;
@@ -22,27 +22,27 @@ public final class Profiler {
    private static long BY;
    private static long CQ;
 
-   public static ProfilerSection au(String text) {
+   public static ProfilerSection section(String text) {
       return new ProfilerSection(text, false);
    }
 
-   public static ProfilerSection av(String text) {
+   public static ProfilerSection gpuSection(String text) {
       return new ProfilerSection(text, true);
    }
 
-   public static ProfilerCounter aw(String text) {
-      return a(text, ProfilerCounter.Unit.COUNT);
+   public static ProfilerCounter counter(String text) {
+      return counter(text, ProfilerCounter.Unit.COUNT);
    }
 
-   public static ProfilerCounter a(String text, ProfilerCounter.Unit unit) {
+   public static ProfilerCounter counter(String text, ProfilerCounter.Unit unit) {
       return CH.computeIfAbsent(text, text2 -> new ProfilerCounter(text2, unit));
    }
 
-   public static DispatcherStats ax(String text) {
+   public static DispatcherStats dispatcherStats(String text) {
       return CI.computeIfAbsent(text, DispatcherStats::new);
    }
 
-   public static boolean pG() {
+   public static boolean isEnabled() {
       return enabled;
    }
 
@@ -63,34 +63,34 @@ public final class Profiler {
       gpuTiming = flag;
    }
 
-   public static void si() {
+   public static void requestReset() {
       CN = true;
    }
 
-   public static boolean su() {
+   public static boolean isRecording() {
       return CO;
    }
 
-   public static long aK() {
+   public static long nanoTime() {
       return CO ? System.nanoTime() : 0L;
    }
 
-   public static void a(DispatcherStats dispatcherStats, long longValue, long longValue2) {
+   public static void recordDispatcher(DispatcherStats dispatcherStats, long longValue, long longValue2) {
       if (CO) {
          dispatcherStats.add(longValue, System.nanoTime() - longValue2);
          CP.addDrawCall(longValue);
       }
    }
 
-   public static void sv() {
+   public static void beginFrame() {
       if (CN) {
-         sy();
+         reset();
       }
 
       if (enabled) {
          long longValue = System.nanoTime();
          if (CQ != 0L) {
-            CK[o(BY)] = longValue - CQ;
+            CK[frameIndex(BY)] = longValue - CQ;
          }
 
          CQ = longValue;
@@ -101,10 +101,10 @@ public final class Profiler {
       }
    }
 
-   public static void sw() {
+   public static void endFrame() {
       if (CO) {
          while (CP != CG) {
-            sx();
+            endScope();
          }
 
          int value = CG.getGpuQueryId() >= 0 ? CJ.beginQuery() : -1;
@@ -113,7 +113,7 @@ public final class Profiler {
          }
 
          CG.end(System.nanoTime());
-         int value2 = o(BY);
+         int value2 = frameIndex(BY);
          CG.commitFrame(value2);
 
          for (ProfilerCounter profilerCounter : CH.values()) {
@@ -138,44 +138,44 @@ public final class Profiler {
       boolean flag = gpuTiming && CJ.isSupported();
       int value3 = flag ? (int)Math.max(0L, Math.min(value2, longValue3)) : 0;
       ArrayList list = new ArrayList();
-      a(CG, longValue, value2, longValue2, value3, list);
+      appendSection(CG, longValue, value2, longValue2, value3, list);
       ArrayList list2 = new ArrayList();
 
       for (ProfilerCounter profilerCounter : CH.values()) {
-         list2.add(new ProfilerReport.CounterEntry(profilerCounter.name(), profilerCounter.unit(), a(profilerCounter.st(), longValue, value2), b(profilerCounter.st(), longValue, value2)));
+         list2.add(new ProfilerReport.CounterEntry(profilerCounter.name(), profilerCounter.unit(), average(profilerCounter.samples(), longValue, value2), max(profilerCounter.samples(), longValue, value2)));
       }
 
       ArrayList<ProfilerReport.DispatcherEntry> list3 = new ArrayList<>();
 
       for (DispatcherStats dispatcherStats : CI.values()) {
-         double doubleValue = a(dispatcherStats.getCountHistory(), longValue, value2);
+         double doubleValue = average(dispatcherStats.getCountHistory(), longValue, value2);
          if (!(doubleValue <= 0.0)) {
-            list3.add(new ProfilerReport.DispatcherEntry(dispatcherStats.name(), doubleValue, a(dispatcherStats.getVertexHistory(), longValue, value2), a(dispatcherStats.getTimeHistory(), longValue, value2) / 1000000.0));
+            list3.add(new ProfilerReport.DispatcherEntry(dispatcherStats.name(), doubleValue, average(dispatcherStats.getVertexHistory(), longValue, value2), average(dispatcherStats.getTimeHistory(), longValue, value2) / 1000000.0));
          }
       }
 
       list3.sort((dispatcherEntry, dispatcherEntry2) -> Double.compare(dispatcherEntry2.cpuMillis(), dispatcherEntry.cpuMillis()));
-      double doubleValue2 = a(CK, longValue, value2) / 1000000.0;
-      double doubleValue3 = b(CK, longValue, value2) / 1000000.0;
+      double doubleValue2 = average(CK, longValue, value2) / 1000000.0;
+      double doubleValue3 = max(CK, longValue, value2) / 1000000.0;
       return new ProfilerReport(value2, value3, flag, doubleValue2, doubleValue3, list, list2, list3);
    }
 
-   static int o(long longValue) {
+   static int frameIndex(long longValue) {
       return (int)Math.floorMod(longValue, 240L);
    }
 
-   static RenderProfiler$Scope c(ProfilerSection profilerSection) {
+   static RenderProfiler$Scope beginScope(ProfilerSection profilerSection) {
       if (!CO) {
          return CM;
       }
 
       ProfilerNode profilerNode = CP.getOrCreateChild(profilerSection);
-      profilerNode.begin(System.nanoTime(), profilerSection.sq() && gpuTiming ? CJ.beginQuery() : -1);
+      profilerNode.begin(System.nanoTime(), profilerSection.isGpuEnabled() && gpuTiming ? CJ.beginQuery() : -1);
       CP = profilerNode;
       return CL;
    }
 
-   private static void sx() {
+   private static void endScope() {
       if (CO && CP != CG) {
          ProfilerNode profilerNode = CP;
          int value = profilerNode.getGpuQueryId();
@@ -191,7 +191,7 @@ public final class Profiler {
       }
    }
 
-   private static void sy() {
+   private static void reset() {
       CN = false;
       CO = false;
       CP = CG;
@@ -204,44 +204,44 @@ public final class Profiler {
       CQ = 0L;
    }
 
-   private static void a(ProfilerNode profilerNode, long longValue, int value, long longValue2, int value2, List<ProfilerReport.SectionEntry> list) {
-      double doubleValue = a(profilerNode.getCallCounts(), longValue, value);
+   private static void appendSection(ProfilerNode profilerNode, long longValue, int value, long longValue2, int value2, List<ProfilerReport.SectionEntry> list) {
+      double doubleValue = average(profilerNode.getCallCounts(), longValue, value);
       if (profilerNode == CG || !(doubleValue <= 0.0)) {
-         double doubleValue2 = a(profilerNode.getCpuTimes(), longValue, value);
+         double doubleValue2 = average(profilerNode.getCpuTimes(), longValue, value);
          double doubleValue3 = 0.0;
 
          for (ProfilerNode profilerNode2 : profilerNode.getChildren()) {
-            doubleValue3 += a(profilerNode2.getCpuTimes(), longValue, value);
+            doubleValue3 += average(profilerNode2.getCpuTimes(), longValue, value);
          }
 
-         boolean flag = profilerNode.getSection().sq() && value2 > 0;
+         boolean flag = profilerNode.getSection().isGpuEnabled() && value2 > 0;
          list.add(
             new ProfilerReport.SectionEntry(
                profilerNode.getSection().name(),
                profilerNode.depth(),
                doubleValue2 / 1000000.0,
                Math.max(0.0, doubleValue2 - doubleValue3) / 1000000.0,
-               b(profilerNode.getCpuMaxTimes(), longValue, value) / 1000000.0,
-               flag ? a(profilerNode.getGpuTimes(), longValue2, value2) / 1000000.0 : -1.0,
-               flag ? b(profilerNode.getGpuTimes(), longValue2, value2) / 1000000.0 : -1.0,
+               max(profilerNode.getCpuMaxTimes(), longValue, value) / 1000000.0,
+               flag ? average(profilerNode.getGpuTimes(), longValue2, value2) / 1000000.0 : -1.0,
+               flag ? max(profilerNode.getGpuTimes(), longValue2, value2) / 1000000.0 : -1.0,
                doubleValue,
-               a(profilerNode.getDrawCounts(), longValue, value),
-               a(profilerNode.getVertexCounts(), longValue, value)
+               average(profilerNode.getDrawCounts(), longValue, value),
+               average(profilerNode.getVertexCounts(), longValue, value)
             )
          );
 
          for (ProfilerNode profilerNode3 : profilerNode.getChildren()) {
-            a(profilerNode3, longValue, value, longValue2, value2, list);
+            appendSection(profilerNode3, longValue, value, longValue2, value2, list);
          }
       }
    }
 
-   private static double a(long[] longValueArray, long longValue, int value) {
+   private static double average(long[] longValueArray, long longValue, int value) {
       if (value > 0 && longValue >= 0L) {
          long longValue2 = 0L;
 
          for (int value2 = 0; value2 < value; value2++) {
-            longValue2 += longValueArray[o(longValue - value2)];
+            longValue2 += longValueArray[frameIndex(longValue - value2)];
          }
 
          return (double)longValue2 / value;
@@ -250,12 +250,12 @@ public final class Profiler {
       }
    }
 
-   private static long b(long[] longValueArray, long longValue, int value) {
+   private static long max(long[] longValueArray, long longValue, int value) {
       if (value > 0 && longValue >= 0L) {
          long longValue2 = 0L;
 
          for (int value2 = 0; value2 < value; value2++) {
-            longValue2 = Math.max(longValue2, longValueArray[o(longValue - value2)]);
+            longValue2 = Math.max(longValue2, longValueArray[frameIndex(longValue - value2)]);
          }
 
          return longValue2;

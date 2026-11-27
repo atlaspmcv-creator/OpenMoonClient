@@ -15,10 +15,10 @@ public class ModulesFunctionsLua implements ModulesFunctions {
          ColorSetting colorSetting = ColorSetting.builder("individual-module-color")
             .defaultValue("Arraylist Color", -1)
             .visibility(new IndividualModuleColorPredicate(hUD))
-            .onChange(new IndividualModuleColorResetListener(hUD, hUD.ov()))
+            .onChange(new IndividualModuleColorResetListener(hUD, hUD.getModuleListComponent()))
             .build();
          list.add(colorSetting);
-         MoonClient.getInstance().getBindableManager().a(scriptModule);
+         MoonClient.getInstance().getBindableManager().add(scriptModule);
          moduleManager.add(scriptModule);
          this.refreshClickGui();
       }
@@ -156,8 +156,8 @@ public class ModulesFunctionsLua implements ModulesFunctions {
       ModuleManager moduleManager = MoonClient.getInstance().getModuleManager();
       ClickGUI clickGUI = moduleManager.getByClass(ClickGUI.class);
       Minecraft.getMinecraft().addScheduledTask(() -> {
-         if (clickGUI.kL() != null) {
-            clickGUI.kL().Ar().CG();
+         if (clickGUI.getClickGuiScreen() != null) {
+            clickGUI.getClickGuiScreen().getScriptsPanel().CG();
          }
       });
    }

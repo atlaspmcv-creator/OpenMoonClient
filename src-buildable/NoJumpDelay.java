@@ -7,6 +7,6 @@ public class NoJumpDelay extends Module {
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      mc.thePlayer.jumpTicks = 0;
+      minecraft.thePlayer.jumpTicks = 0;
    }
 }

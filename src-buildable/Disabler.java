@@ -32,27 +32,27 @@ public class Disabler extends Module {
    }
 
    @Generated
-   public ModeSetting<Disabler.Mode> fn() {
+   public ModeSetting<Disabler.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public BooleanSetting gv() {
+   public BooleanSetting getVulcanStrafeJump() {
       return this.vulcanStrafeJump;
    }
 
    @Generated
-   public BooleanSetting gw() {
+   public BooleanSetting getVulcanScaffold() {
       return this.vulcanScaffold;
    }
 
    @Generated
-   public BooleanSetting gx() {
+   public BooleanSetting getVulcanVelocity() {
       return this.vulcanVelocity;
    }
 
    @Generated
-   public IntegerSetting gy() {
+   public IntegerSetting getTeleportDelay() {
       return this.teleportDelay;
    }
 

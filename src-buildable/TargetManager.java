@@ -30,7 +30,7 @@ public class TargetManager {
          try {
             TargetStore targetStore = (TargetStore)gson.fromJson(new FileReader(file3), TargetStore.class);
 
-            for (Target target : targetStore.zN()) {
+            for (Target target : targetStore.getTargets()) {
                this.targetsByName.put(target.name(), target);
             }
          } catch (Exception exception) {

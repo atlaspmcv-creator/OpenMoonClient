@@ -1,12 +1,12 @@
 public class FloatArgumentBuilder extends CommandArgumentBuilder<FloatArgument> {
    public FloatArgumentBuilder() {
-      this.cb = new FloatArgument();
-      this.cb.c(Float.class);
+      this.argument = new FloatArgument();
+      this.argument.setType(Float.class);
    }
 
-   public FloatArgumentBuilder b(float floatValue, float floatValue2) {
-      this.cb.a(floatValue);
-      this.cb.b(floatValue2);
+   public FloatArgumentBuilder range(float floatValue, float floatValue2) {
+      this.argument.setMin(floatValue);
+      this.argument.setMax(floatValue2);
       return this;
    }
 }

@@ -9,7 +9,7 @@ public class CachedTextMetrics implements TextMetrics {
    private final GlyphProvider IZ;
 
    @Override
-   public float aN(String text) {
+   public float width(String text) {
       this.IX.computeIfAbsent(text, text2 -> {
          char[] characterArray = text.toCharArray();
          float floatValue = 0.0F;
@@ -26,10 +26,10 @@ public class CachedTextMetrics implements TextMetrics {
 
                   value++;
                } else {
-                  Glyph glyph = this.IZ.b(character2);
+                  Glyph glyph = this.IZ.getGlyph(character2);
                   if (glyph != null) {
-                     float floatValue2 = flag ? this.IZ.a(character, character2) : 0.0F;
-                     floatValue += glyph.wO() + floatValue2;
+                     float floatValue2 = flag ? this.IZ.getKerning(character, character2) : 0.0F;
+                     floatValue += glyph.getAdvance() + floatValue2;
                      character = character2;
                   }
                }
@@ -42,7 +42,7 @@ public class CachedTextMetrics implements TextMetrics {
    }
 
    @Override
-   public float aO(String text) {
+   public float height(String text) {
       this.IY.computeIfAbsent(text, text2 -> {
          char[] characterArray = text.toCharArray();
          float floatValue = 0.0F;
@@ -57,7 +57,7 @@ public class CachedTextMetrics implements TextMetrics {
 
                   value++;
                } else {
-                  Glyph glyph = this.IZ.b(character);
+                  Glyph glyph = this.IZ.getGlyph(character);
                   if (glyph != null && glyph.height() > floatValue) {
                      floatValue = glyph.height();
                   }
@@ -67,26 +67,26 @@ public class CachedTextMetrics implements TextMetrics {
 
          return floatValue;
       });
-      return this.IY.get(text) + this.IZ.xs().xp().wJ().xk();
+      return this.IY.get(text) + this.IZ.getFontProvider().getFontData().getMetrics().getDescender();
    }
 
    @Override
-   public float wp() {
-      return this.IZ.xs().xp().wJ().wR();
+   public float lineHeight() {
+      return this.IZ.getFontProvider().getFontData().getMetrics().getLineHeight();
    }
 
    @Generated
-   public Map<String, Float> wE() {
+   public Map<String, Float> getWidthCache() {
       return this.IX;
    }
 
    @Generated
-   public Map<String, Float> wF() {
+   public Map<String, Float> getHeightCache() {
       return this.IY;
    }
 
    @Generated
-   public GlyphProvider wG() {
+   public GlyphProvider getGlyphProvider() {
       return this.IZ;
    }
 

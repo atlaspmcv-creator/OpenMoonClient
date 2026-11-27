@@ -1,16 +1,16 @@
 import lombok.Generated;
 
 public class IndividualModuleColorResetListener implements SettingChangeListener<Integer> {
-   private final HUD pz;
-   private final HudModuleList pA;
+   private final HUD hud;
+   private final HudModuleList moduleList;
 
    public void accept(Integer integerValue, Integer integerValue2) {
-      this.pz.a(this.pA);
+      this.hud.clearComponents(this.moduleList);
    }
 
    @Generated
    public IndividualModuleColorResetListener(HUD hUD, HudModuleList hudModuleList) {
-      this.pz = hUD;
-      this.pA = hudModuleList;
+      this.hud = hUD;
+      this.moduleList = hudModuleList;
    }
 }

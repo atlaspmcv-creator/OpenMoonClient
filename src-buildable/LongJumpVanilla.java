@@ -7,10 +7,10 @@ public class LongJumpVanilla extends ModuleReference<LongJump> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.onGround) {
-         moveEvent.setY(ek.thePlayer.motionY = this.module().hf().getValue().floatValue());
+      if (minecraft.thePlayer.onGround) {
+         moveEvent.setY(minecraft.thePlayer.motionY = this.module().getVanillaHeightSetting().getValue().floatValue());
       }
 
-      moveEvent.setDirection(ek.thePlayer.Lx() ? this.module().hg().getValue().floatValue() : 0.0);
+      moveEvent.setDirection(minecraft.thePlayer.Lx() ? this.module().getVanillaSpeedSetting().getValue().floatValue() : 0.0);
    }
 }

@@ -37,7 +37,7 @@ public class VelocityWatchdogMode extends ModuleReference<Velocity> {
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE && this.velocityActive) {
          if (this.ticksSinceVelocity == 3 && !MoonClient.getInstance().getModuleManager().<Module>getByClass(Speed.class).isEnabled()) {
-            ek.thePlayer.motionY = -0.0784;
+            minecraft.thePlayer.motionY = -0.0784;
          }
 
          this.ticksSinceVelocity++;

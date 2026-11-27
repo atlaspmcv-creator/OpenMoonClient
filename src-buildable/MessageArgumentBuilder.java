@@ -1,6 +1,6 @@
 public class MessageArgumentBuilder extends CommandArgumentBuilder<MessageArgument> {
    public MessageArgumentBuilder() {
-      this.cb = new MessageArgument();
-      this.cb.c(String.class);
+      this.argument = new MessageArgument();
+      this.argument.setType(String.class);
    }
 }

@@ -15,72 +15,72 @@ public class FontMetrics {
    @SerializedName("underlineThickness")
    private float underlineThickness;
 
-   public float xh() {
+   public float getLineBottom() {
       return this.lineHeight + this.descender + this.underlineY / 2.0F;
    }
 
    @Generated
-   public float xi() {
+   public float getEmSize() {
       return this.emSize;
    }
 
    @Generated
-   public float wR() {
+   public float getLineHeight() {
       return this.lineHeight;
    }
 
    @Generated
-   public float xj() {
+   public float getAscender() {
       return this.ascender;
    }
 
    @Generated
-   public float xk() {
+   public float getDescender() {
       return this.descender;
    }
 
    @Generated
-   public float xl() {
+   public float getUnderlineY() {
       return this.underlineY;
    }
 
    @Generated
-   public float xm() {
+   public float getUnderlineThickness() {
       return this.underlineThickness;
    }
 
    @Generated
-   public FontMetrics bb(float floatValue) {
+   public FontMetrics setEmSize(float floatValue) {
       this.emSize = floatValue;
       return this;
    }
 
    @Generated
-   public FontMetrics bc(float floatValue) {
+   public FontMetrics setLineHeight(float floatValue) {
       this.lineHeight = floatValue;
       return this;
    }
 
    @Generated
-   public FontMetrics bd(float floatValue) {
+   public FontMetrics setAscender(float floatValue) {
       this.ascender = floatValue;
       return this;
    }
 
    @Generated
-   public FontMetrics be(float floatValue) {
+   public FontMetrics setDescender(float floatValue) {
       this.descender = floatValue;
       return this;
    }
 
    @Generated
-   public FontMetrics bf(float floatValue) {
+   public FontMetrics setUnderlineY(float floatValue) {
       this.underlineY = floatValue;
       return this;
    }
 
    @Generated
-   public FontMetrics bg(float floatValue) {
+   public FontMetrics setUnderlineThickness(float floatValue) {
       this.underlineThickness = floatValue;
       return this;
    }

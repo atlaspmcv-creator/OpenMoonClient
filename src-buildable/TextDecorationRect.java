@@ -13,10 +13,10 @@ public class TextDecorationRect implements DrawCommand {
       float floatValue4 = this.maxX / floatValue;
       float floatValue5 = this.minY / floatValue2;
       float floatValue6 = this.maxY / floatValue2;
-      vertexWriter.h(floatValue4, floatValue5).i(-1.0F, -1.0F).al(1.0F).al(1.0F).aa(this.color);
-      vertexWriter.h(floatValue3, floatValue5).i(-1.0F, -1.0F).al(1.0F).al(1.0F).aa(this.color);
-      vertexWriter.h(floatValue3, floatValue6).i(-1.0F, -1.0F).al(1.0F).al(1.0F).aa(this.color);
-      vertexWriter.h(floatValue4, floatValue6).i(-1.0F, -1.0F).al(1.0F).al(1.0F).aa(this.color);
+      vertexWriter.position2(floatValue4, floatValue5).vec2(-1.0F, -1.0F).pushFloat(1.0F).pushFloat(1.0F).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue5).vec2(-1.0F, -1.0F).pushFloat(1.0F).pushFloat(1.0F).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue6).vec2(-1.0F, -1.0F).pushFloat(1.0F).pushFloat(1.0F).pushColor(this.color);
+      vertexWriter.position2(floatValue4, floatValue6).vec2(-1.0F, -1.0F).pushFloat(1.0F).pushFloat(1.0F).pushColor(this.color);
       return 4;
    }
 

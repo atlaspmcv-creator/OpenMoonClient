@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class BloomUpDispatcher extends BloomDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().aI("kawase").aK("kawase_down").aJ("bloom_up").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("kawase").setVertex("kawase_down").setFragment("bloom_up").build();
 
    @Generated
    @Override

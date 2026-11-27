@@ -8,14 +8,14 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public abstract class Command {
-   protected static final Minecraft mc = Minecraft.getMinecraft();
+   protected static final Minecraft minecraft = Minecraft.getMinecraft();
    private static final TaggedLogger logger = Logger.tag("command");
    private final String name;
    private final String description;
    private final String[] aliases;
    private final List<CommandArgument<?>> arguments = new ArrayList<>();
 
-   public abstract CommandExecutionResult bS();
+   public abstract CommandExecutionResult execute();
 
    public void initArguments() {
       for (Field field : this.getClass().getDeclaredFields()) {
@@ -31,7 +31,7 @@ public abstract class Command {
    }
 
    public List<CommandArgument<?>> getRequiredArguments() {
-      return this.arguments.stream().filter(CommandArgument::ch).collect(Collectors.toList());
+      return this.arguments.stream().filter(CommandArgument::isRequired).collect(Collectors.toList());
    }
 
    @Generated

@@ -1,22 +1,22 @@
 import net.minecraft.client.Minecraft;
 
 public class ModuleReference<T extends Module> {
-   protected static final Minecraft ek = Minecraft.getMinecraft();
-   private T cV;
-   private final Class<? extends Module> el;
+   protected static final Minecraft minecraft = Minecraft.getMinecraft();
+   private T instance;
+   private final Class<? extends Module> moduleClass;
 
    public ModuleReference(Class<? extends Module> clazz) {
-      this.el = clazz;
+      this.moduleClass = clazz;
    }
 
    public T module() {
-      this.eb();
-      return this.cV;
+      this.resolve();
+      return this.instance;
    }
 
-   private void eb() {
-      if (this.cV == null) {
-         this.cV = MoonClient.getInstance().getModuleManager().getByClass(this.el);
+   private void resolve() {
+      if (this.instance == null) {
+         this.instance = MoonClient.getInstance().getModuleManager().getByClass(this.moduleClass);
       }
    }
 

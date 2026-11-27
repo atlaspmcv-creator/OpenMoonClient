@@ -12,7 +12,7 @@ public class CriticalsVerusMode extends ModuleReference<Criticals> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         if (ek.thePlayer.onGround && this.criticalJump) {
+         if (minecraft.thePlayer.onGround && this.criticalJump) {
             this.jumpPhase++;
             switch (this.jumpPhase) {
                case 1:
@@ -39,13 +39,13 @@ public class CriticalsVerusMode extends ModuleReference<Criticals> {
 
    @Subscribe
    public void onAttack(AttackEvent attackEvent) {
-      if (ek.thePlayer.onGround && !ek.thePlayer.isOnLadder() && this.stopwatch.checkAndReset(this.module().el().getValue().intValue())) {
+      if (minecraft.thePlayer.onGround && !minecraft.thePlayer.isOnLadder() && this.stopwatch.checkAndReset(this.module().getDelay().getValue().intValue())) {
          if (attackEvent.getTarget().isDead) {
             return;
          }
 
          this.criticalJump = true;
-         ek.thePlayer.onCriticalHit(attackEvent.getTarget());
+         minecraft.thePlayer.onCriticalHit(attackEvent.getTarget());
       }
    }
 }

@@ -1,7 +1,7 @@
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class ClientboundGameStartPacket extends ClientboundGameEventPacket {
-   public static final int ae = 1;
+   public static final int packetVersion = 1;
 
    @Internal
    public ClientboundGameStartPacket(String text, String text2, String text3, String text4) {
@@ -14,7 +14,7 @@ public class ClientboundGameStartPacket extends ClientboundGameEventPacket {
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 }

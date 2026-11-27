@@ -19,7 +19,7 @@ public class Reach extends Module {
    }
 
    @Subscribe
-   public void a(ReachEvent reachEvent) {
+   public void onReach(ReachEvent reachEvent) {
       if (!this.targetHurtTimeSync.getValue() || reachEvent.getPointedEntity() == null || reachEvent.getPointedEntity().hurtResistantTime < 12) {
          reachEvent.setReach(MathUtil.randomFloat(this.minReach.getValue(), this.maxReach.getValue()));
       }

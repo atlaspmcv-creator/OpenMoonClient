@@ -13,7 +13,7 @@ public class SpeedVerus extends ModuleReference<Speed> {
 
    @Override
    public void onEnable() {
-      this.lastGroundY = ek.thePlayer.posY;
+      this.lastGroundY = minecraft.thePlayer.posY;
    }
 
    @Override
@@ -29,14 +29,14 @@ public class SpeedVerus extends ModuleReference<Speed> {
 
    @Subscribe
    public void onCameraPosition(CameraPositionEvent cameraPositionEvent) {
-      if (this.module().hk().getValue() == Speed.VerusMode.GROUND) {
+      if (this.module().getVerusModeSetting().getValue() == Speed.VerusMode.GROUND) {
          cameraPositionEvent.setY(this.lastGroundY);
       }
    }
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      switch ((Speed.VerusMode)this.module().hk().getValue()) {
+      switch ((Speed.VerusMode)this.module().getVerusModeSetting().getValue()) {
          case GROUND:
             if (this.sprintTicks > 10.0) {
                if (this.airTicks <= 8.0 && this.airTicks > 0.0) {
@@ -45,7 +45,7 @@ public class SpeedVerus extends ModuleReference<Speed> {
                   this.speed = MoveUtils.getBaseSpeed() * 1.3F;
                }
 
-               boolean flag = ek.thePlayer.isSprinting();
+               boolean flag = minecraft.thePlayer.isSprinting();
                if (!flag) {
                   this.speed *= 0.8;
                }
@@ -54,10 +54,10 @@ public class SpeedVerus extends ModuleReference<Speed> {
             }
             break;
          case HOP:
-            if (ek.thePlayer.Lx() && ++this.sprintTicks >= 2.0) {
-               double doubleValue = ek.thePlayer.onGround ? MoveUtils.getBaseSpeed() * 2.38F : MoveUtils.getBaseSpeed() * 1.4F;
+            if (minecraft.thePlayer.Lx() && ++this.sprintTicks >= 2.0) {
+               double doubleValue = minecraft.thePlayer.onGround ? MoveUtils.getBaseSpeed() * 2.38F : MoveUtils.getBaseSpeed() * 1.4F;
                moveEvent.setDirection(doubleValue);
-            } else if (!ek.thePlayer.Lx()) {
+            } else if (!minecraft.thePlayer.Lx()) {
                this.sprintTicks = 0.0;
             }
       }
@@ -65,20 +65,20 @@ public class SpeedVerus extends ModuleReference<Speed> {
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
-      switch ((Speed.VerusMode)this.module().hk().getValue()) {
+      switch ((Speed.VerusMode)this.module().getVerusModeSetting().getValue()) {
          case GROUND:
             if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-               if (ek.thePlayer.posY % 0.015625 == 0.0) {
-                  this.lastGroundY = ek.thePlayer.posY;
+               if (minecraft.thePlayer.posY % 0.015625 == 0.0) {
+                  this.lastGroundY = minecraft.thePlayer.posY;
                }
 
-               if (ek.thePlayer.Lx()) {
+               if (minecraft.thePlayer.Lx()) {
                   this.sprintTicks++;
-                  if (ek.thePlayer.onGround) {
-                     ek.thePlayer.motionY = 0.42F;
+                  if (minecraft.thePlayer.onGround) {
+                     minecraft.thePlayer.motionY = 0.42F;
                      this.airTicks = 1.0;
                   } else if (++this.airTicks <= 10.0) {
-                     ek.thePlayer.motionY = 0.0;
+                     minecraft.thePlayer.motionY = 0.0;
                      updateEvent.setOnGround(true);
                   }
                } else {
@@ -88,13 +88,13 @@ public class SpeedVerus extends ModuleReference<Speed> {
             break;
          case HOP:
             if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-               if (ek.thePlayer.onGround && ek.thePlayer.Lx()) {
-                  ek.thePlayer.motionY = 0.42F;
+               if (minecraft.thePlayer.onGround && minecraft.thePlayer.Lx()) {
+                  minecraft.thePlayer.motionY = 0.42F;
                   this.hopTicks = 0.0;
                }
 
-               if (!ek.thePlayer.onGround && this.hopTicks == 0.0) {
-                  ek.thePlayer.motionY = -0.0784000015258789;
+               if (!minecraft.thePlayer.onGround && this.hopTicks == 0.0) {
+                  minecraft.thePlayer.motionY = -0.0784000015258789;
                   this.hopTicks++;
                }
             }

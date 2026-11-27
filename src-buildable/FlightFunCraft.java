@@ -23,12 +23,12 @@ public class FlightFunCraft extends ModuleReference<Flight> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         double doubleValue = ek.thePlayer.posX - ek.thePlayer.prevPosX;
-         double doubleValue2 = ek.thePlayer.posZ - ek.thePlayer.prevPosZ;
+         double doubleValue = minecraft.thePlayer.posX - minecraft.thePlayer.prevPosX;
+         double doubleValue2 = minecraft.thePlayer.posZ - minecraft.thePlayer.prevPosZ;
          this.lastSpeed = Math.sqrt(doubleValue * doubleValue + doubleValue2 * doubleValue2);
-         if (!ek.thePlayer.onGround) {
-            updateEvent.setY(ek.thePlayer.posY - 0.005);
-            ek.thePlayer.motionY = 0.0;
+         if (!minecraft.thePlayer.onGround) {
+            updateEvent.setY(minecraft.thePlayer.posY - 0.005);
+            minecraft.thePlayer.motionY = 0.0;
          }
 
          updateEvent.setOnGround(true);
@@ -37,9 +37,9 @@ public class FlightFunCraft extends ModuleReference<Flight> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      if (ek.thePlayer.onGround) {
+      if (minecraft.thePlayer.onGround) {
          if (this.wasOnGround) {
-            moveEvent.setY(ek.thePlayer.motionY = 0.42F);
+            moveEvent.setY(minecraft.thePlayer.motionY = 0.42F);
             this.moveSpeed *= 2.145F;
          } else {
             this.moveSpeed = 0.287F * this.module().funcraftSpeed.getValue();
@@ -48,13 +48,13 @@ public class FlightFunCraft extends ModuleReference<Flight> {
          this.moveSpeed = this.lastSpeed - 0.72 * (this.lastSpeed - MoveUtils.getBaseSpeed());
       } else {
          this.moveSpeed = this.lastSpeed - this.lastSpeed / 159.0;
-         if (ek.thePlayer.isCollidedHorizontally || ek.thePlayer.isCollidedVertically) {
+         if (minecraft.thePlayer.isCollidedHorizontally || minecraft.thePlayer.isCollidedVertically) {
             this.moveSpeed = MoveUtils.getBaseSpeed();
          }
       }
 
       this.moveSpeed = Math.max(this.moveSpeed, MoveUtils.getBaseSpeed());
-      this.wasOnGround = ek.thePlayer.onGround;
+      this.wasOnGround = minecraft.thePlayer.onGround;
       moveEvent.setDirection(this.moveSpeed);
    }
 }

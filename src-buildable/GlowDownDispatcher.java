@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class GlowDownDispatcher extends KawaseDispatcher {
-   private final ShaderDefinition definition = ShaderDefinition.uZ().aI("kawase").aK("glow_down").aJ("glow_down").vg();
+   private final ShaderDefinition definition = ShaderDefinition.builder().setAttributes("kawase").setVertex("glow_down").setFragment("glow_down").build();
 
    @Override
    protected void updateUniforms() {

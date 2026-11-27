@@ -1,14 +1,14 @@
 import lombok.Generated;
 
 public class KawaseStencilDispatcher extends KawaseDispatcher {
-   protected final Uniform stencilUniform = Uniform.xJ().aV("kawaseStencil.stencil").b(() -> this.shader).xL();
-   protected final Uniform textureUniform = Uniform.xJ().aV("kawaseStencil.texture").b(() -> this.shader).xL();
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().aI("kawase").aK("kawase_stencil").aJ("kawase_stencil").vg();
+   protected final Uniform stencilUniform = Uniform.builder().name("kawaseStencil.stencil").shader(() -> this.shader).build();
+   protected final Uniform textureUniform = Uniform.builder().name("kawaseStencil.texture").shader(() -> this.shader).build();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("kawase").setVertex("kawase_stencil").setFragment("kawase_stencil").build();
 
    @Override
    protected void setupUniforms() {
-      this.stencilUniform.tU();
-      this.textureUniform.tU();
+      this.stencilUniform.link();
+      this.textureUniform.link();
    }
 
    @Override

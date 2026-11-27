@@ -7,16 +7,16 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class ClientboundPitEventsPacket extends VersionedClientboundPacket implements RequiredRewoundPacket {
-   public static final int ai = 1;
+   public static final int packetVersion = 1;
    @Nullable
-   private ClientboundPitEventsPacket.PitEvent aj;
-   private List<ClientboundPitEventsPacket.PitEvent> ak;
+   private ClientboundPitEventsPacket.PitEvent currentEvent;
+   private List<ClientboundPitEventsPacket.PitEvent> upcomingEvents;
 
    @Internal
    public ClientboundPitEventsPacket(@Nullable ClientboundPitEventsPacket.PitEvent pitEvent, List<ClientboundPitEventsPacket.PitEvent> list) {
       super(1);
-      this.aj = pitEvent;
-      this.ak = Collections.unmodifiableList(new ArrayList<>(list));
+      this.currentEvent = pitEvent;
+      this.upcomingEvents = Collections.unmodifiableList(new ArrayList<>(list));
    }
 
    @Internal
@@ -25,49 +25,49 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
-      this.aj = rewoundPacketBuffer.b(ClientboundPitEventsPacket.PitEvent::c);
-      int value = rewoundPacketBuffer.aa();
+      this.currentEvent = rewoundPacketBuffer.readNullable(ClientboundPitEventsPacket.PitEvent::readFull);
+      int value = rewoundPacketBuffer.readVarInt();
       ArrayList list = new ArrayList(Math.max(0, Math.min(value, 16)));
 
       for (int value2 = 0; value2 < value; value2++) {
-         list.add(ClientboundPitEventsPacket.PitEvent.d(rewoundPacketBuffer));
+         list.add(ClientboundPitEventsPacket.PitEvent.readPartial(rewoundPacketBuffer));
       }
 
-      this.ak = Collections.unmodifiableList(list);
+      this.upcomingEvents = Collections.unmodifiableList(list);
       return true;
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
-      rewoundPacketBuffer.a(this.aj, (rewoundPacketBuffer2, pitEvent) -> pitEvent.e(rewoundPacketBuffer2));
-      rewoundPacketBuffer.b(this.ak.size());
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
+      rewoundPacketBuffer.writeNullable(this.currentEvent, (rewoundPacketBuffer2, pitEvent) -> pitEvent.writeFull(rewoundPacketBuffer2));
+      rewoundPacketBuffer.writeVarInt(this.upcomingEvents.size());
 
-      for (ClientboundPitEventsPacket.PitEvent pitEvent2 : this.ak) {
-         pitEvent2.f(rewoundPacketBuffer);
+      for (ClientboundPitEventsPacket.PitEvent pitEvent2 : this.upcomingEvents) {
+         pitEvent2.writePartial(rewoundPacketBuffer);
       }
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 1;
    }
 
    public Optional<ClientboundPitEventsPacket.PitEvent> T() {
-      return Optional.ofNullable(this.aj);
+      return Optional.ofNullable(this.currentEvent);
    }
 
    public List<ClientboundPitEventsPacket.PitEvent> U() {
-      return this.ak;
+      return this.upcomingEvents;
    }
 
-   public Optional<ClientboundPitEventsPacket.PitEvent> b(boolean flag) {
-      for (ClientboundPitEventsPacket.PitEvent pitEvent : this.ak) {
+   public Optional<ClientboundPitEventsPacket.PitEvent> findEvent(boolean flag) {
+      for (ClientboundPitEventsPacket.PitEvent pitEvent : this.upcomingEvents) {
          if (pitEvent.W() == flag) {
             return Optional.of(pitEvent);
          }
@@ -78,51 +78,51 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
 
    @Override
    public String toString() {
-      return "ClientboundPitEventsPacket{current=" + this.aj + ", upcoming=" + this.ak + "} " + super.toString();
+      return "ClientboundPitEventsPacket{current=" + this.currentEvent + ", upcoming=" + this.upcomingEvents + "} " + super.toString();
    }
 
    public static final class PitEvent {
       private final String id;
       private final String name;
-      private final boolean al;
+      private final boolean major;
       private final long startTime;
       private final long endTime;
 
       public PitEvent(String text, String text2, boolean flag, long longValue, long longValue2) {
          this.id = text;
          this.name = text2;
-         this.al = flag;
+         this.major = flag;
          this.startTime = longValue;
          this.endTime = longValue2;
       }
 
-      static ClientboundPitEventsPacket.PitEvent c(RewoundPacketBuffer rewoundPacketBuffer) {
-         String text = rewoundPacketBuffer.ab();
-         String text2 = rewoundPacketBuffer.ab();
+      static ClientboundPitEventsPacket.PitEvent readFull(RewoundPacketBuffer rewoundPacketBuffer) {
+         String text = rewoundPacketBuffer.readString();
+         String text2 = rewoundPacketBuffer.readString();
          boolean flag = rewoundPacketBuffer.readBoolean();
          long longValue = rewoundPacketBuffer.readLong();
          long longValue2 = rewoundPacketBuffer.readLong();
          return new ClientboundPitEventsPacket.PitEvent(text, text2, flag, longValue, longValue2);
       }
 
-      static ClientboundPitEventsPacket.PitEvent d(RewoundPacketBuffer rewoundPacketBuffer) {
-         String text = rewoundPacketBuffer.ab();
-         String text2 = rewoundPacketBuffer.ab();
+      static ClientboundPitEventsPacket.PitEvent readPartial(RewoundPacketBuffer rewoundPacketBuffer) {
+         String text = rewoundPacketBuffer.readString();
+         String text2 = rewoundPacketBuffer.readString();
          boolean flag = rewoundPacketBuffer.readBoolean();
          long longValue = rewoundPacketBuffer.readLong();
          return new ClientboundPitEventsPacket.PitEvent(text, text2, flag, longValue, 0L);
       }
 
-      void e(RewoundPacketBuffer rewoundPacketBuffer) {
-         this.f(rewoundPacketBuffer);
-         rewoundPacketBuffer.a(this.endTime);
+      void writeFull(RewoundPacketBuffer rewoundPacketBuffer) {
+         this.writePartial(rewoundPacketBuffer);
+         rewoundPacketBuffer.writeLong(this.endTime);
       }
 
-      void f(RewoundPacketBuffer rewoundPacketBuffer) {
-         rewoundPacketBuffer.g(this.id);
-         rewoundPacketBuffer.g(this.name);
-         rewoundPacketBuffer.c(this.al);
-         rewoundPacketBuffer.a(this.startTime);
+      void writePartial(RewoundPacketBuffer rewoundPacketBuffer) {
+         rewoundPacketBuffer.writeString(this.id);
+         rewoundPacketBuffer.writeString(this.name);
+         rewoundPacketBuffer.writeBoolean(this.major);
+         rewoundPacketBuffer.writeLong(this.startTime);
       }
 
       public String V() {
@@ -134,7 +134,7 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
       }
 
       public boolean W() {
-         return this.al;
+         return this.major;
       }
 
       public long X() {
@@ -151,7 +151,7 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
             return true;
          } else if (object != null && this.getClass() == object.getClass()) {
             ClientboundPitEventsPacket.PitEvent pitEvent = (ClientboundPitEventsPacket.PitEvent)object;
-            return this.al == pitEvent.al
+            return this.major == pitEvent.major
                && this.startTime == pitEvent.startTime
                && this.endTime == pitEvent.endTime
                && Objects.equals(this.id, pitEvent.id)
@@ -163,7 +163,7 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
 
       @Override
       public int hashCode() {
-         return Objects.hash(this.id, this.name, this.al, this.startTime, this.endTime);
+         return Objects.hash(this.id, this.name, this.major, this.startTime, this.endTime);
       }
 
       @Override
@@ -173,7 +173,7 @@ public class ClientboundPitEventsPacket extends VersionedClientboundPacket imple
             + "', name='"
             + this.name
             + "', major="
-            + this.al
+            + this.major
             + ", startTime="
             + this.startTime
             + ", endTime="

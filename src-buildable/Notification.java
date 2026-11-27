@@ -2,16 +2,16 @@ import lombok.Generated;
 import net.minecraft.client.gui.ScaledResolution;
 
 public class Notification {
-   private static final float Aq = 8.5F;
-   private static final float Ar = 7.25F;
-   private static final float As = 11.0F;
-   private static final float At = 7.0F;
-   private static final float Au = 22.0F;
-   private static final float Av = 7.0F;
-   private static final float Aw = 2.0F;
-   private static final float Ax = 90.0F;
-   private static final float Ay = 8.0F;
-   private static final float Az = 6.0F;
+   private static final float titleFontSize = 8.5F;
+   private static final float messageFontSize = 7.25F;
+   private static final float iconFontSize = 11.0F;
+   private static final float padding = 7.0F;
+   private static final float iconBoxSize = 22.0F;
+   private static final float contentGap = 7.0F;
+   private static final float lineGap = 2.0F;
+   private static final float minWidth = 90.0F;
+   private static final float cornerRadius = 8.0F;
+   private static final float verticalMargin = 6.0F;
    private static final float AA = 6.0F;
    private final String AB;
    private final String AC;
@@ -28,68 +28,68 @@ public class Notification {
    private final Animation AI = new Animation(300L, Easing.EASE_IN_OUT_CUBIC);
    private final BlurState AJ = new BlurState();
 
-   public void rF() {
-      this.rJ();
-      this.rI();
+   public void show() {
+      this.updateHeight();
+      this.updateWidth();
       this.AF = this.width + 6.0F;
       this.AG = System.currentTimeMillis() + this.AE;
    }
 
-   public void a(RenderTask task, RenderTask task2, RenderTask task3, RenderTask task4, RenderTask task5, RenderTask task6, float floatValue, boolean flag) {
+   public void render(RenderTask task, RenderTask task2, RenderTask task3, RenderTask task4, RenderTask task5, RenderTask task6, float floatValue, boolean flag) {
       ScaledResolution scaledResolution = ScaledResolutionManager.getScaledResolution();
       float floatValue2 = this.AI.EE();
       float floatValue3 = flag ? 1.0F : floatValue2;
       this.y = scaledResolution.getScaledHeight() - this.height - 6.0F + floatValue;
       this.x = scaledResolution.getScaledWidth() - this.AF * floatValue3;
-      int value = this.rG();
-      int value2 = this.AD == NotificationType.ERROR ? -27246 : GuiColors.aE(value);
-      task.a(RoundedRect.a(this.x, this.y, this.width, this.height, 8.0F, GuiColors.a(-870704614, 0.8F * floatValue3)));
-      task2.a(RoundedOutline.a(this.x - 0.5F, this.y - 0.5F, this.width + 1.0F, this.height + 1.0F, 8.0F, 0.25F, GuiColors.a(-12763843, floatValue3)));
+      int value = this.getAccentColor();
+      int value2 = this.AD == NotificationType.ERROR ? -27246 : GuiColors.lighten(value);
+      task.addDrawCommand(RoundedRect.of(this.x, this.y, this.width, this.height, 8.0F, GuiColors.withAlpha(-870704614, 0.8F * floatValue3)));
+      task2.addDrawCommand(RoundedOutline.create(this.x - 0.5F, this.y - 0.5F, this.width + 1.0F, this.height + 1.0F, 8.0F, 0.25F, GuiColors.withAlpha(-12763843, floatValue3)));
       float floatValue4 = this.x + 7.0F;
       float floatValue5 = this.y + this.height / 2.0F - 11.0F;
-      task.a(RoundedRect.a(floatValue4, floatValue5, 22.0F, 22.0F, 6.0F, GuiColors.a(value, 0.2F * floatValue3)));
+      task.addDrawCommand(RoundedRect.of(floatValue4, floatValue5, 22.0F, 22.0F, 6.0F, GuiColors.withAlpha(value, 0.2F * floatValue3)));
       String text = this.AD.icon();
       NotificationRenderer.AO
-         .c(
+         .drawText(
             task3,
             text,
             11.0F,
-            floatValue4 + 11.0F - NotificationRenderer.AO.a(text, 11.0F) / 2.0F,
-            TextUtil.a(NotificationRenderer.AO, text, 11.0F, floatValue5 + 11.0F),
-            GuiColors.a(value2, floatValue3)
+            floatValue4 + 11.0F - NotificationRenderer.AO.getStringWidth(text, 11.0F) / 2.0F,
+            TextUtil.centerYForText(NotificationRenderer.AO, text, 11.0F, floatValue5 + 11.0F),
+            GuiColors.withAlpha(value2, floatValue3)
          );
       float floatValue6 = floatValue4 + 22.0F + 7.0F;
-      float floatValue7 = this.y + this.height / 2.0F - this.rH() / 2.0F;
-      NotificationRenderer.AN.c(task4, this.AB, 8.5F, floatValue6, floatValue7, GuiColors.a(-1, floatValue3));
+      float floatValue7 = this.y + this.height / 2.0F - this.getContentHeight() / 2.0F;
+      NotificationRenderer.AN.drawText(task4, this.AB, 8.5F, floatValue6, floatValue7, GuiColors.withAlpha(-1, floatValue3));
       floatValue7 += NotificationRenderer.AN.M(8.5F) + 2.0F;
-      NotificationRenderer.AM.c(task5, this.AC, 7.25F, floatValue6, floatValue7, GuiColors.a(-6052957, floatValue3));
-      task6.a(RoundedRect.a(this.x, this.y, this.width, this.height, 8.0F, GuiColors.a(-16777216, floatValue3)));
-      this.AI.a(0.0F, 1.0F, !this.AH);
+      NotificationRenderer.AM.drawText(task5, this.AC, 7.25F, floatValue6, floatValue7, GuiColors.withAlpha(-6052957, floatValue3));
+      task6.addDrawCommand(RoundedRect.of(this.x, this.y, this.width, this.height, 8.0F, GuiColors.withAlpha(-16777216, floatValue3)));
+      this.AI.animateTo(0.0F, 1.0F, !this.AH);
       if (this.AH && floatValue2 == 0.0F) {
          this.finished = true;
       }
    }
 
-   private int rG() {
-      return this.AD == NotificationType.ERROR ? -1750963 : Settings.zm().zK();
+   private int getAccentColor() {
+      return this.AD == NotificationType.ERROR ? -1750963 : Settings.getTheme().getAccentColor();
    }
 
-   private float rH() {
+   private float getContentHeight() {
       return NotificationRenderer.AN.M(8.5F) + 2.0F + NotificationRenderer.AM.M(7.25F);
    }
 
-   private void rI() {
-      float floatValue = NotificationRenderer.AN.a(this.AB, 8.5F);
-      float floatValue2 = NotificationRenderer.AM.a(this.AC, 7.25F);
+   private void updateWidth() {
+      float floatValue = NotificationRenderer.AN.getStringWidth(this.AB, 8.5F);
+      float floatValue2 = NotificationRenderer.AM.getStringWidth(this.AC, 7.25F);
       float floatValue3 = Math.max(90.0F, Math.max(floatValue, floatValue2));
       this.width = Math.round(36.0F + floatValue3 + 7.0F);
    }
 
-   private void rJ() {
-      this.height = Math.round(Math.max(22.0F, this.rH()) + 14.0F);
+   private void updateHeight() {
+      this.height = Math.round(Math.max(22.0F, this.getContentHeight()) + 14.0F);
    }
 
-   public float jX() {
+   public float getVisibleHeight() {
       return this.height * this.AI.EE();
    }
 
@@ -123,7 +123,7 @@ public class Notification {
    }
 
    @Generated
-   public static Notification.a rK() {
+   public static Notification.a builder() {
       return new Notification.a();
    }
 
@@ -133,17 +133,17 @@ public class Notification {
    }
 
    @Generated
-   public String cH() {
+   public String getMessage() {
       return this.AC;
    }
 
    @Generated
-   public NotificationType rL() {
+   public NotificationType getType() {
       return this.AD;
    }
 
    @Generated
-   public long rM() {
+   public long getDuration() {
       return this.AE;
    }
 
@@ -168,32 +168,32 @@ public class Notification {
    }
 
    @Generated
-   public float rN() {
+   public float getScreenOffset() {
       return this.AF;
    }
 
    @Generated
-   public long rO() {
+   public long getExpirationTime() {
       return this.AG;
    }
 
    @Generated
-   public boolean rP() {
+   public boolean isExpired() {
       return this.AH;
    }
 
    @Generated
-   public boolean rQ() {
+   public boolean isFinished() {
       return this.finished;
    }
 
    @Generated
-   public Animation rR() {
+   public Animation getAnimation() {
       return this.AI;
    }
 
    @Generated
-   public BlurState rS() {
+   public BlurState getBlurState() {
       return this.AJ;
    }
 
@@ -241,25 +241,25 @@ public class Notification {
       }
 
       @Generated
-      public Notification.a ar(String text) {
+      public Notification.a title(String text) {
          this.title = text;
          return this;
       }
 
       @Generated
-      public Notification.a as(String text) {
+      public Notification.a message(String text) {
          this.message = text;
          return this;
       }
 
       @Generated
-      public Notification.a a(NotificationType notificationType) {
+      public Notification.a type(NotificationType notificationType) {
          this.AD = notificationType;
          return this;
       }
 
       @Generated
-      public Notification.a j(long longValue) {
+      public Notification.a duration(long longValue) {
          this.AE = longValue;
          return this;
       }
@@ -295,7 +295,7 @@ public class Notification {
       }
 
       @Generated
-      public Notification.a k(long longValue) {
+      public Notification.a expirationTime(long longValue) {
          this.AG = longValue;
          return this;
       }
@@ -313,7 +313,7 @@ public class Notification {
       }
 
       @Generated
-      public Notification rT() {
+      public Notification build() {
          return new Notification(this.title, this.message, this.AD, this.AE, this.x, this.y, this.width, this.height, this.AF, this.AG, this.AH, this.finished);
       }
 

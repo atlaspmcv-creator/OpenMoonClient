@@ -60,7 +60,7 @@ final class GpuTimerQueryPool {
             }
          }
 
-         int value2 = Profiler.o(timerQueryEntry.timestamp);
+         int value2 = Profiler.frameIndex(timerQueryEntry.timestamp);
 
          for (int value3 = 0; value3 < timerQueryEntry.queryRangeCount; value3++) {
             long longValue = GL33.glGetQueryObjecti64(timerQueryEntry.startQueryIds[value3], 34918);

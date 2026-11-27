@@ -1,10 +1,10 @@
 import net.minecraft.client.Minecraft;
 
 public abstract class RenderLayer {
-   protected static final Minecraft vD = Minecraft.getMinecraft();
+   protected static final Minecraft mc = Minecraft.getMinecraft();
 
-   public abstract void pn();
+   public abstract void renderLayer();
 
-   public void pl() {
+   public void prepareLayer() {
    }
 }

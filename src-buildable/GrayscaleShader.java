@@ -1,12 +1,12 @@
 import lombok.Generated;
 
 public class GrayscaleShader extends KawaseDispatcher {
-   private final ShaderDefinition Hh = ShaderDefinition.uZ().aI("kawase").aK("kawase_down").aJ("grayscale").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("kawase").setVertex("kawase_down").setFragment("grayscale").build();
 
    @Override
    protected void setupUniforms() {
-      this.Hq.tU();
-      this.Ht.tU();
+      this.textureUniform.link();
+      this.alphaUniform.link();
    }
 
    @Override
@@ -16,6 +16,6 @@ public class GrayscaleShader extends KawaseDispatcher {
    @Generated
    @Override
    public ShaderDefinition getDefinition() {
-      return this.Hh;
+      return this.shaderDefinition;
    }
 }

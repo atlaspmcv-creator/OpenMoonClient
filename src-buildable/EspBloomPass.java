@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class EspBloomPass {
-   private static final ProfilerSection profiler = Profiler.av("ESP glow bloom");
+   private static final ProfilerSection profiler = Profiler.gpuSection("ESP glow bloom");
    private static final Minecraft minecraft = Minecraft.getMinecraft();
    private static final int maxMipLevels = 8;
    private static final int minFramebufferSize = 2;
@@ -18,18 +18,18 @@ public class EspBloomPass {
    private final Map<ShaderType, RenderTask> renderTasks = new EnumMap<>(ShaderType.class);
 
    public void render(MoonFramebuffer moonFramebuffer, MoonFramebuffer moonFramebuffer2) {
-      try (RenderProfiler$Scope renderProfiler$Scope = profiler.sr()) {
+      try (RenderProfiler$Scope renderProfiler$Scope = profiler.scope()) {
          int value = minecraft.displayWidth;
          int value2 = minecraft.displayHeight;
          int value3 = this.getMipLevels(value, value2);
-         float floatValue = this.esp.lY().getValue();
+         float floatValue = this.esp.getGlowBloomSpread().getValue();
          float floatValue2 = 0.0F;
 
          for (int value4 = 0; value4 < value3; value4++) {
             floatValue2 += (float)Math.pow(floatValue, value4);
          }
 
-         float floatValue3 = this.esp.lZ().getValue() * 60.0F / floatValue2;
+         float floatValue3 = this.esp.getGlowBloomIntensity().getValue() * 60.0F / floatValue2;
          if (this.compositeFramebuffer.resize(value, value2)) {
             this.compositeFramebuffer.setFramebufferFilter(9729);
          }
@@ -51,10 +51,10 @@ public class EspBloomPass {
             boolean flag = value6 == 1;
             MoonFramebuffer moonFramebuffer3 = flag ? moonFramebuffer2 : this.downFramebuffers[value6 - 1];
             this.runPass(ShaderType.BLOOM_DOWN, this.downFramebuffers[value6], bloomDispatcher -> {
-               bloomDispatcher.getTextureUniform().at(TextureUnits.getTextureUnit0());
+               bloomDispatcher.getTextureUniform().setInt(TextureUnits.getTextureUnit0());
                bindTexture(TextureUnits.getTextureUnit0(), moonFramebuffer3.framebufferTexture);
-               bloomDispatcher.getTexelSizeUniform().k(1.0F / moonFramebuffer3.framebufferWidth, 1.0F / moonFramebuffer3.framebufferHeight);
-               bloomDispatcher.getPremultiplyUniform().ai(flag);
+               bloomDispatcher.getTexelSizeUniform().set2f(1.0F / moonFramebuffer3.framebufferWidth, 1.0F / moonFramebuffer3.framebufferHeight);
+               bloomDispatcher.getPremultiplyUniform().setBoolean(flag);
             });
          }
 
@@ -62,30 +62,30 @@ public class EspBloomPass {
             MoonFramebuffer moonFramebuffer4 = value7 == value3 - 1 ? this.downFramebuffers[value3] : this.upFramebuffers[value7 + 1];
             MoonFramebuffer moonFramebuffer5 = this.downFramebuffers[value7];
             this.runPass(ShaderType.BLOOM_UP, this.upFramebuffers[value7], bloomDispatcher2 -> {
-               bloomDispatcher2.getTextureUniform().at(TextureUnits.getTextureUnit0());
+               bloomDispatcher2.getTextureUniform().setInt(TextureUnits.getTextureUnit0());
                bindTexture(TextureUnits.getTextureUnit0(), moonFramebuffer4.framebufferTexture);
-               bloomDispatcher2.getBaseUniform().at(TextureUnits.getTextureUnit1());
+               bloomDispatcher2.getBaseUniform().setInt(TextureUnits.getTextureUnit1());
                bindTexture(TextureUnits.getTextureUnit1(), moonFramebuffer5.framebufferTexture);
-               bloomDispatcher2.getTexelSizeUniform().k(1.0F / moonFramebuffer4.framebufferWidth, 1.0F / moonFramebuffer4.framebufferHeight);
-               bloomDispatcher2.getRadiusUniform().bk(1.0F);
-               bloomDispatcher2.getSpreadUniform().bk(floatValue);
+               bloomDispatcher2.getTexelSizeUniform().set2f(1.0F / moonFramebuffer4.framebufferWidth, 1.0F / moonFramebuffer4.framebufferHeight);
+               bloomDispatcher2.getRadiusUniform().set1f(1.0F);
+               bloomDispatcher2.getSpreadUniform().set1f(floatValue);
             });
          }
 
          MoonFramebuffer moonFramebuffer6 = value3 == 1 ? this.downFramebuffers[1] : this.upFramebuffers[1];
-         boolean flag2 = this.esp.mb().getValue();
+         boolean flag2 = this.esp.getGlowCutInside().getValue();
          this.runPass(ShaderType.BLOOM_COMPOSITE, this.compositeFramebuffer, bloomDispatcher3 -> {
-            bloomDispatcher3.getTextureUniform().at(TextureUnits.getTextureUnit0());
+            bloomDispatcher3.getTextureUniform().setInt(TextureUnits.getTextureUnit0());
             bindTexture(TextureUnits.getTextureUnit0(), moonFramebuffer6.framebufferTexture);
-            bloomDispatcher3.getBaseUniform().at(TextureUnits.getTextureUnit1());
+            bloomDispatcher3.getBaseUniform().setInt(TextureUnits.getTextureUnit1());
             bindTexture(TextureUnits.getTextureUnit1(), moonFramebuffer2.framebufferTexture);
-            bloomDispatcher3.getStencilUniform().at(TextureUnits.getTextureUnit2());
+            bloomDispatcher3.getStencilUniform().setInt(TextureUnits.getTextureUnit2());
             bindTexture(TextureUnits.getTextureUnit2(), moonFramebuffer.framebufferTexture);
-            bloomDispatcher3.getDoStencilUniform().ai(flag2);
-            bloomDispatcher3.getTexelSizeUniform().k(1.0F / moonFramebuffer6.framebufferWidth, 1.0F / moonFramebuffer6.framebufferHeight);
-            bloomDispatcher3.getRadiusUniform().bk(1.0F);
-            bloomDispatcher3.getIntensityUniform().bk(floatValue3);
-            bloomDispatcher3.getOpacityUniform().bk(this.esp.ma().getValue());
+            bloomDispatcher3.getDoStencilUniform().setBoolean(flag2);
+            bloomDispatcher3.getTexelSizeUniform().set2f(1.0F / moonFramebuffer6.framebufferWidth, 1.0F / moonFramebuffer6.framebufferHeight);
+            bloomDispatcher3.getRadiusUniform().set1f(1.0F);
+            bloomDispatcher3.getIntensityUniform().set1f(floatValue3);
+            bloomDispatcher3.getOpacityUniform().set1f(this.esp.getGlowBloomOpacity().getValue());
          });
          bindTexture(TextureUnits.getTextureUnit2(), 0);
          bindTexture(TextureUnits.getTextureUnit1(), 0);
@@ -96,7 +96,7 @@ public class EspBloomPass {
    }
 
    private int getMipLevels(int value, int value2) {
-      int value3 = Math.clamp(this.esp.lX().getValue().intValue(), 1, 8);
+      int value3 = Math.clamp(this.esp.getGlowBloomLevels().getValue().intValue(), 1, 8);
 
       while (value3 > 1 && Math.min(value, value2) >> value3 < 2) {
          value3--;
@@ -106,10 +106,10 @@ public class EspBloomPass {
    }
 
    private void runPass(ShaderType shaderType, MoonFramebuffer moonFramebuffer, EspBloomPass.PassConfigurator passConfigurator) {
-      RenderTask task = this.renderTasks.computeIfAbsent(shaderType, shaderType2 -> RenderTask.tf().b(shaderType2).tl().tm());
-      task.tg().ty().ab(0);
-      if (task.th() instanceof BloomDispatcher bloomDispatcher) {
-         bloomDispatcher.tX().xH();
+      RenderTask task = this.renderTasks.computeIfAbsent(shaderType, shaderType2 -> RenderTask.builder().shader(shaderType2).pipelineOption().build());
+      task.getState().getVertexWriter().setOffset(0);
+      if (task.getDispatcher() instanceof BloomDispatcher bloomDispatcher) {
+         bloomDispatcher.getShaderProgram().use();
          moonFramebuffer.bindFramebuffer(true);
          FramebufferUtils.clear();
          passConfigurator.define(bloomDispatcher);

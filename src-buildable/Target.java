@@ -6,7 +6,7 @@ public class Target {
    @SerializedName("name")
    private final String name;
 
-   public boolean a(EntityPlayer player) {
+   public boolean matches(EntityPlayer player) {
       return player.getName().equals(this.name);
    }
 

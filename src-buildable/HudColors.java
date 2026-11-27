@@ -1,37 +1,37 @@
 public final class HudColors {
-   private static HUD pr;
+   private static HUD hud;
 
-   public static HUD qM() {
-      if (pr == null) {
-         pr = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
+   public static HUD getHud() {
+      if (hud == null) {
+         hud = MoonClient.getInstance().getModuleManager().getByClass(HUD.class);
       }
 
-      return pr;
+      return hud;
    }
 
-   public static int qV() {
-      return qM().nl().getValue() ? Settings.zm().zK() : qM().nm().getValue();
+   public static int getPrimaryColor() {
+      return getHud().getAlClickguiColor().getValue() ? Settings.getTheme().getAccentColor() : getHud().getAlColorOne().getValue();
    }
 
-   public static int qW() {
-      return qM().nn().getValue();
+   public static int getSecondaryColor() {
+      return getHud().getAlColorTwo().getValue();
    }
 
-   public static HUD.TextColorMode qX() {
-      return qM().nk().getValue();
+   public static HUD.TextColorMode getTextColorMode() {
+      return getHud().getAlTextColor().getValue();
    }
 
-   public static float qY() {
-      return qM().no().getValue();
+   public static float getFadeOffset() {
+      return getHud().getAlFadeOffset().getValue();
    }
 
    public static int L(float floatValue) {
-      int value = qV();
-      int value2 = qW();
+      int value = getPrimaryColor();
+      int value2 = getSecondaryColor();
       long longValue = 6750L;
       double doubleValue = (float)((System.currentTimeMillis() + (int)floatValue * -100L) % longValue) / ((float)longValue / 2.0F);
 
-      return switch (qX()) {
+      return switch (getTextColorMode()) {
          case GRADIENT -> ColorUtils.getGradientColor(new int[]{value, value2, value, value2, value, value2, value}, doubleValue);
          case PULSING -> {
             int value3 = new java.awt.Color(value).darker().darker().getRGB();

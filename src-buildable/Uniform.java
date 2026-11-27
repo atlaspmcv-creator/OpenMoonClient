@@ -8,90 +8,90 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class Uniform {
-   private static final TaggedLogger Kp = Logger.tag("engine/shaders");
-   private final String Kq;
-   private final Supplier<ShaderProgram> Kr;
+   private static final TaggedLogger logger = Logger.tag("engine/shaders");
+   private final String uniformName;
+   private final Supplier<ShaderProgram> shaderSupplier;
    private int location;
 
-   public void tU() {
-      if (this.Kr.get() == null) {
-         Kp.error("Failed to link uniform location, Shader is null! (Did the shader compile successfully?)");
+   public void link() {
+      if (this.shaderSupplier.get() == null) {
+         logger.error("Failed to link uniform location, Shader is null! (Did the shader compile successfully?)");
       } else {
-         this.location = GL20.glGetUniformLocation(this.Kr.get().xI(), this.Kq);
+         this.location = GL20.glGetUniformLocation(this.shaderSupplier.get().getProgramId(), this.uniformName);
          int value = GL11.glGetError();
          if (value != 0) {
             switch (value) {
                case 1281:
-                  Kp.error("Failed to link uniform location as the associated shader program is not known by OpenGL");
+                  logger.error("Failed to link uniform location as the associated shader program is not known by OpenGL");
                   break;
                case 1282:
-                  Kp.error(
+                  logger.error(
                      "Failed to link uniform location as the associated shader program does not contain this uniform or the program did not compile successfully!"
                   );
             }
          } else {
-            Kp.info("Successfully linked uniform location with name: {}", new Object[]{this.Kq});
+            logger.info("Successfully linked uniform location with name: {}", new Object[]{this.uniformName});
          }
       }
    }
 
-   public void a(boolean flag, FloatBuffer floatBuffer) {
+   public void setMatrix4(boolean flag, FloatBuffer floatBuffer) {
       GL30.glUniformMatrix4fv(this.location, flag, floatBuffer);
    }
 
-   public void a(float[] floatValueArray) {
+   public void setFloatArray(float[] floatValueArray) {
       GL30.glUniform1fv(this.location, floatValueArray);
    }
 
-   public void e(float floatValue, float floatValue2, float floatValue3, float floatValue4) {
+   public void set4f(float floatValue, float floatValue2, float floatValue3, float floatValue4) {
       GL30.glUniform4f(this.location, floatValue, floatValue2, floatValue3, floatValue4);
    }
 
-   public void k(float floatValue, float floatValue2) {
+   public void set2f(float floatValue, float floatValue2) {
       GL30.glUniform2f(this.location, floatValue, floatValue2);
    }
 
-   public void bk(float floatValue) {
+   public void set1f(float floatValue) {
       GL30.glUniform1f(this.location, floatValue);
    }
 
-   public void at(int value) {
+   public void setInt(int value) {
       GL30.glUniform1i(this.location, value);
    }
 
-   public void ai(boolean flag) {
+   public void setBoolean(boolean flag) {
       GL30.glUniform1i(this.location, flag ? 1 : 0);
    }
 
    @Generated
    Uniform(String text, Supplier<ShaderProgram> supplier, int value) {
-      this.Kq = text;
-      this.Kr = supplier;
+      this.uniformName = text;
+      this.shaderSupplier = supplier;
       this.location = value;
    }
 
    @Generated
-   public static Uniform.UniformBuilder xJ() {
+   public static Uniform.UniformBuilder builder() {
       return new Uniform.UniformBuilder();
    }
 
    @Generated
    public String name() {
-      return this.Kq;
+      return this.uniformName;
    }
 
    @Generated
-   public Supplier<ShaderProgram> xK() {
-      return this.Kr;
+   public Supplier<ShaderProgram> getShaderSupplier() {
+      return this.shaderSupplier;
    }
 
    @Generated
-   public int uc() {
+   public int getLocation() {
       return this.location;
    }
 
    @Generated
-   public Uniform au(int value) {
+   public Uniform withLocation(int value) {
       this.location = value;
       return this;
    }
@@ -101,7 +101,7 @@ public class Uniform {
       @Generated
       private String name;
       @Generated
-      private Supplier<ShaderProgram> Kr;
+      private Supplier<ShaderProgram> shader;
       @Generated
       private int location;
 
@@ -110,32 +110,32 @@ public class Uniform {
       }
 
       @Generated
-      public Uniform.UniformBuilder aV(String text) {
+      public Uniform.UniformBuilder name(String text) {
          this.name = text;
          return this;
       }
 
       @Generated
-      public Uniform.UniformBuilder b(Supplier<ShaderProgram> supplier) {
-         this.Kr = supplier;
+      public Uniform.UniformBuilder shader(Supplier<ShaderProgram> supplier) {
+         this.shader = supplier;
          return this;
       }
 
       @Generated
-      public Uniform.UniformBuilder av(int value) {
+      public Uniform.UniformBuilder location(int value) {
          this.location = value;
          return this;
       }
 
       @Generated
-      public Uniform xL() {
-         return new Uniform(this.name, this.Kr, this.location);
+      public Uniform build() {
+         return new Uniform(this.name, this.shader, this.location);
       }
 
       @Generated
       @Override
       public String toString() {
-         return "Uniform.UniformBuilder(name=" + this.name + ", shader=" + this.Kr + ", location=" + this.location + ")";
+         return "Uniform.UniformBuilder(name=" + this.name + ", shader=" + this.shader + ", location=" + this.location + ")";
       }
    }
 }

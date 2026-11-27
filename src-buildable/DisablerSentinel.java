@@ -11,9 +11,9 @@ public class DisablerSentinel extends ModuleReference<Disabler> {
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
       if (packetEvent.getPacket() instanceof C03PacketPlayer c03PacketPlayer) {
-         double doubleValue = Math.round(ek.thePlayer.posY / 0.015625) * 0.015625;
-         BlockPos pos = new BlockPos(ek.thePlayer.posX, 255.0, ek.thePlayer.posZ);
-         ek.thePlayer.sendQueue.m(new C08PacketPlayerBlockPlacement(pos, 4, null, 0.0F, 1.0F, 0.0F));
+         double doubleValue = Math.round(minecraft.thePlayer.posY / 0.015625) * 0.015625;
+         BlockPos pos = new BlockPos(minecraft.thePlayer.posX, 255.0, minecraft.thePlayer.posZ);
+         minecraft.thePlayer.sendQueue.m(new C08PacketPlayerBlockPlacement(pos, 4, null, 0.0F, 1.0F, 0.0F));
          c03PacketPlayer.Y(doubleValue);
          c03PacketPlayer.da(true);
       }

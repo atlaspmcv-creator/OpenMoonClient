@@ -8,6 +8,6 @@ public class FlightCollision extends ModuleReference<Flight> {
 
    @Subscribe
    public void onCollisionBox(CollisionBoxEvent collisionBoxEvent) {
-      collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(ek.thePlayer.posX, Math.floor(ek.thePlayer.posY), ek.thePlayer.posZ));
+      collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(minecraft.thePlayer.posX, Math.floor(minecraft.thePlayer.posY), minecraft.thePlayer.posZ));
    }
 }

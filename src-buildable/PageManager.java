@@ -27,15 +27,15 @@ public class PageManager {
    private final ConfigsPage UX;
    private final ScriptsPage UY;
    private boolean UZ;
-   private String Va = "";
-   private Page Vb;
-   private boolean Vc;
-   private Page Vd;
+   private String searchQuery = "";
+   private Page selectedPage;
+   private boolean layoutPending;
+   private Page searchResultPage;
 
    public PageManager(List<GuiComponent> list) {
       this.UT = list;
 
-      for (SettingsSection settingsSection : Settings.zs().sections()) {
+      for (SettingsSection settingsSection : Settings.getGlobalSettings().sections()) {
          this.UU.add(new ModuleSettingsPage(this, settingsSection));
       }
 
@@ -47,43 +47,43 @@ public class PageManager {
 
       for (Page page : this.UU) {
          page.init();
-         page.Dd().bK(0.0F);
+         page.getExpandAnimation().setValue(0.0F);
       }
    }
 
-   public void dX() {
+   public void toggleSearch() {
       if (this.UZ) {
-         this.Bl();
+         this.closeSearch();
       } else {
-         this.b(null);
+         this.openSearchResult(null);
       }
    }
 
-   public void b(SearchResult searchResult) {
+   public void openSearchResult(SearchResult searchResult) {
       if (!this.UZ) {
          this.UZ = true;
 
          for (GuiComponent guiComponent : this.UT) {
             if (guiComponent instanceof Panel panel) {
-               panel.Dd().a(0.0F, 0L, 120L);
+               panel.getExpandAnimation().animateTo(0.0F, 0L, 120L);
                panel.CQ();
-               panel.aq(false);
+               panel.setSelected(false);
             }
          }
 
          for (int value = 0; value < this.UU.size(); value++) {
             Page page = this.UU.get(value);
-            page.Dd().a(1.0F, 100L + 25L * value, 160L);
+            page.getExpandAnimation().animateTo(1.0F, 100L + 25L * value, 160L);
             page.BB();
          }
 
-         this.Vc = true;
+         this.layoutPending = true;
       }
 
       if (searchResult != null) {
-         this.Vd = searchResult.panel();
-         this.Vb = searchResult.panel();
-         searchResult.panel().ap(false);
+         this.searchResultPage = searchResult.panel();
+         this.selectedPage = searchResult.panel();
+         searchResult.panel().setExpanded(false);
          searchResult.panel().CO();
          searchResult.panel().CP();
          this.UW.remove(searchResult.panel());
@@ -91,53 +91,53 @@ public class PageManager {
       }
    }
 
-   public void Bl() {
+   public void closeSearch() {
       if (this.UZ) {
          this.UZ = false;
 
          for (Page page : this.UU) {
-            page.Bn();
-            page.Dd().a(0.0F, 0L, 120L);
+            page.reset();
+            page.getExpandAnimation().animateTo(0.0F, 0L, 120L);
          }
 
          for (int value = 0; value < this.UT.size(); value++) {
             if (this.UT.get(value) instanceof Panel panel) {
-               panel.Dd().a(1.0F, 100L + 25L * value, 160L);
+               panel.getExpandAnimation().animateTo(1.0F, 100L + 25L * value, 160L);
             }
          }
 
-         this.Vb = null;
+         this.selectedPage = null;
       }
    }
 
-   public void si() {
+   public void reset() {
       this.UZ = false;
-      this.Vd = null;
-      this.Vb = null;
+      this.searchResultPage = null;
+      this.selectedPage = null;
 
       for (Page page : this.UU) {
-         page.Bn();
-         page.Dd().bK(0.0F);
+         page.reset();
+         page.getExpandAnimation().setValue(0.0F);
       }
 
       for (GuiComponent guiComponent : this.UT) {
          if (guiComponent instanceof Panel panel) {
-            panel.Dd().bK(1.0F);
+            panel.getExpandAnimation().setValue(1.0F);
          }
       }
 
-      this.bQ("");
+      this.setSearchQuery("");
    }
 
-   public boolean Bm() {
+   public boolean isAnimating() {
       for (Page page : this.UU) {
-         if (!page.Dd().Bx()) {
+         if (!page.getExpandAnimation().isFinished()) {
             return true;
          }
       }
 
       for (GuiComponent guiComponent : this.UT) {
-         if (guiComponent instanceof Panel panel && !panel.Dd().Bx()) {
+         if (guiComponent instanceof Panel panel && !panel.getExpandAnimation().isFinished()) {
             return true;
          }
       }
@@ -145,19 +145,19 @@ public class PageManager {
       return false;
    }
 
-   public void bQ(String text) {
-      this.Va = text;
+   public void setSearchQuery(String text) {
+      this.searchQuery = text;
 
       for (Page page : this.UU) {
-         page.bQ(text);
+         page.setSearchQuery(text);
       }
    }
 
-   public SearchResult bR(String text) {
+   public SearchResult search(String text) {
       SearchResult searchResult = null;
 
       for (Page page : this.UU) {
-         SearchResult searchResult2 = page.bR(text);
+         SearchResult searchResult2 = page.search(text);
          if (searchResult2 != null) {
             if (!searchResult2.carryQuery()) {
                return searchResult2;
@@ -186,32 +186,32 @@ public class PageManager {
       return false;
    }
 
-   public void Bn() {
+   public void hidePages() {
       for (Page page : this.UU) {
-         page.Bn();
+         page.reset();
       }
    }
 
-   public void zV() {
+   public void refreshPageOrder() {
       this.UW.clear();
       this.UW.addAll(this.UU);
 
       for (Page page : this.UU) {
-         page.at(false);
+         page.setMoved(false);
       }
    }
 
-   public void Bo() {
+   public void updatePages() {
       if (!this.UZ) {
          for (Page page : this.UU) {
-            if (page.Dd().Bx()) {
-               page.Bo();
+            if (page.getExpandAnimation().isFinished()) {
+               page.refresh();
             }
          }
       }
    }
 
-   public void i(float floatValue, float floatValue2, float floatValue3) {
+   public void layoutColumns(float floatValue, float floatValue2, float floatValue3) {
       int value = Math.clamp((int)Math.floor((floatValue - 5.0F) / 145.0F), 1, US.length);
       int[][] valueArray = US[value - 1];
       float floatValue4 = floatValue2 - floatValue3 - 8.0F;
@@ -221,34 +221,34 @@ public class PageManager {
 
          for (int value3 : valueArray[value2]) {
             Page page = this.UU.get(Math.min(value3, this.UU.size() - 1));
-            if (this.Vc && value <= 2 && page != this.Vd) {
-               page.ap(value3 != valueArray[value2][0]);
+            if (this.layoutPending && value <= 2 && page != this.searchResultPage) {
+               page.setExpanded(value3 != valueArray[value2][0]);
             }
 
             if (page.DE()) {
-               page.ca(-1.0F);
+               page.setCustomHeight(-1.0F);
             } else {
                list.add(page);
             }
          }
 
-         float[] floatValueArray = a(list, floatValue4);
+         float[] floatValueArray = distributeWidths(list, floatValue4);
          float floatValue5 = floatValue3;
 
          for (int value4 = 0; value4 < list.size(); value4++) {
             Page page2 = (Page)list.get(value4);
-            page2.ca(floatValueArray[value4]);
-            page2.cb(5.0F + 145.0F * value2);
-            page2.cc(floatValue5);
+            page2.setCustomHeight(floatValueArray[value4]);
+            page2.setX(5.0F + 145.0F * value2);
+            page2.setY(floatValue5);
             floatValue5 += page2.height() + 5.0F;
          }
       }
 
-      this.Vc = false;
-      this.Vd = null;
+      this.layoutPending = false;
+      this.searchResultPage = null;
    }
 
-   private static float[] a(List<Page> list, float floatValue) {
+   private static float[] distributeWidths(List<Page> list, float floatValue) {
       int value = list.size();
       float[] floatValueArray = new float[value];
       if (value == 0) {
@@ -303,43 +303,43 @@ public class PageManager {
    }
 
    @Generated
-   public List<Page> Bp() {
+   public List<Page> getPages() {
       return this.UU;
    }
 
    @Generated
-   public List<Page> Bq() {
+   public List<Page> getSortedPages() {
       return this.UW;
    }
 
    @Generated
-   public ConfigsPage Br() {
+   public ConfigsPage getConfigsPage() {
       return this.UX;
    }
 
    @Generated
-   public ScriptsPage Bs() {
+   public ScriptsPage getScriptsPage() {
       return this.UY;
    }
 
    @Generated
-   public boolean Bt() {
+   public boolean isSearchOpen() {
       return this.UZ;
    }
 
    @Generated
-   public String Bu() {
-      return this.Va;
+   public String getSearchQuery() {
+      return this.searchQuery;
    }
 
    @Generated
-   public Page Bv() {
-      return this.Vb;
+   public Page getSelectedPage() {
+      return this.selectedPage;
    }
 
    @Generated
-   public PageManager a(Page page) {
-      this.Vb = page;
+   public PageManager setSelectedPage(Page page) {
+      this.selectedPage = page;
       return this;
    }
 }

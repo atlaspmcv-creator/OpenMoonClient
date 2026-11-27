@@ -26,18 +26,18 @@ public class TextRenderBatch extends RenderBatch {
             if (renderTemplate2 instanceof TextTemplate textTemplate) {
                if (font == null) {
                   FontType fontType = FontTypeConverter.convert(textTemplate.font_type);
-                  font = MoonClient.getInstance().getMsdfFonts().a(fontType);
+                  font = MoonClient.getInstance().getMsdfFonts().getFont(fontType);
                }
 
                if (textTemplate.shadow) {
-                  font.b(task, textTemplate.text, textTemplate.size, textTemplate.x, textTemplate.y, textTemplate.color);
+                  font.drawTextShadowed(task, textTemplate.text, textTemplate.size, textTemplate.x, textTemplate.y, textTemplate.color);
                } else {
-                  font.c(task, textTemplate.text, textTemplate.size, textTemplate.x, textTemplate.y, textTemplate.color);
+                  font.drawText(task, textTemplate.text, textTemplate.size, textTemplate.x, textTemplate.y, textTemplate.color);
                }
             } else {
                DrawCommand drawCommand = RenderTemplateRegistry.toDrawCommand(renderTemplate2);
                if (drawCommand != null) {
-                  task.a(drawCommand);
+                  task.addDrawCommand(drawCommand);
                }
             }
          }
@@ -49,10 +49,10 @@ public class TextRenderBatch extends RenderBatch {
    private RenderTask createRenderTask(RenderTemplate renderTemplate) {
       if (renderTemplate instanceof TextTemplate textTemplate) {
          FontType fontType = FontTypeConverter.convert(textTemplate.font_type);
-         Font font = MoonClient.getInstance().getMsdfFonts().a(fontType);
-         return RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
+         Font font = MoonClient.getInstance().getMsdfFonts().getFont(fontType);
+         return RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
       } else {
-         return RenderTask.tf().b(this.shaderType).tm();
+         return RenderTask.builder().shader(this.shaderType).build();
       }
    }
 }

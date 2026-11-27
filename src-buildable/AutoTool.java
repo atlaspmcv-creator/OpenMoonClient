@@ -6,13 +6,13 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.world.WorldSettings;
 
 public class AutoTool extends Module {
-   public static final int la = 36;
-   public static final int lb = 45;
+   public static final int hotbarStartSlot = 36;
+   public static final int hotbarEndSlot = 45;
    private final BooleanSetting silent = BooleanSetting.builder("silent").defaultValue("Silent", false).build();
-   private BlockPos ld;
-   private boolean le = false;
-   private static int lf = -1;
-   private int lg = lf;
+   private BlockPos minedBlockPos;
+   private boolean restorePending = false;
+   private static int noSlot = -1;
+   private int previousSlot = noSlot;
 
    public AutoTool(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -20,39 +20,39 @@ public class AutoTool extends Module {
 
    @Override
    public void onDisable() {
-      this.lg = lf;
+      this.previousSlot = noSlot;
    }
 
    @Override
    public void onEnable() {
-      this.ld = null;
-      this.lg = lf;
+      this.minedBlockPos = null;
+      this.previousSlot = noSlot;
    }
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (tickEvent.getPhase() == TickEvent.a.PRE && mc.thePlayer != null && mc.thePlayer.ticksExisted <= 2) {
-         this.lg = lf;
+      if (tickEvent.getPhase() == TickEvent.a.PRE && minecraft.thePlayer != null && minecraft.thePlayer.ticksExisted <= 2) {
+         this.previousSlot = noSlot;
       }
    }
 
    @Subscribe
-   public void a(CurrentItemEvent currentItemEvent) {
-      if (this.silent.getValue() && this.lg != lf && mc.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
-         currentItemEvent.setCurrentItem(this.lg);
+   public void onCurrentItem(CurrentItemEvent currentItemEvent) {
+      if (this.silent.getValue() && this.previousSlot != noSlot && minecraft.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
+         currentItemEvent.setCurrentItem(this.previousSlot);
       }
    }
 
    @Subscribe
-   public void a(CurrentSlotEvent currentSlotEvent) {
-      if (this.silent.getValue() && this.lg != lf && mc.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
-         currentSlotEvent.setSlot(this.lg);
+   public void onCurrentSlot(CurrentSlotEvent currentSlotEvent) {
+      if (this.silent.getValue() && this.previousSlot != noSlot && minecraft.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
+         currentSlotEvent.setSlot(this.previousSlot);
       }
    }
 
    @Subscribe
-   public void a(SlotChangeEvent slotChangeEvent) {
-      if (this.silent.getValue() && mc.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE && this.lg != lf) {
+   public void onSlotChange(SlotChangeEvent slotChangeEvent) {
+      if (this.silent.getValue() && minecraft.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE && this.previousSlot != noSlot) {
          slotChangeEvent.setCancelled(true);
       }
    }
@@ -60,46 +60,46 @@ public class AutoTool extends Module {
    @Subscribe
    public void onPacket(PacketEvent packetEvent) {
       if (packetEvent.isOutgoing()) {
-         if (packetEvent.getPacket() instanceof C07PacketPlayerDigging c07PacketPlayerDigging && mc.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
+         if (packetEvent.getPacket() instanceof C07PacketPlayerDigging c07PacketPlayerDigging && minecraft.playerController.getCurrentGameType() != WorldSettings.GameType.CREATIVE) {
             if (c07PacketPlayerDigging.getStatus() == C07PacketPlayerDigging.Action.START_DESTROY_BLOCK) {
-               this.a(packetEvent, c07PacketPlayerDigging);
+               this.onStartDigging(packetEvent, c07PacketPlayerDigging);
             } else {
-               this.b(packetEvent, c07PacketPlayerDigging);
+               this.onStopDigging(packetEvent, c07PacketPlayerDigging);
             }
          }
       }
    }
 
-   private void a(PacketEvent packetEvent, C07PacketPlayerDigging c07PacketPlayerDigging) {
-      this.ld = c07PacketPlayerDigging.getPosition();
-      this.lg = mc.thePlayer.inventory.currentItem;
-      if (!mc.thePlayer.capabilities.isCreativeMode) {
+   private void onStartDigging(PacketEvent packetEvent, C07PacketPlayerDigging c07PacketPlayerDigging) {
+      this.minedBlockPos = c07PacketPlayerDigging.getPosition();
+      this.previousSlot = minecraft.thePlayer.inventory.currentItem;
+      if (!minecraft.thePlayer.capabilities.isCreativeMode) {
          BlockPos pos = c07PacketPlayerDigging.getPosition();
          if (pos != null) {
-            int value = this.a(pos);
-            mc.thePlayer.itemSearch.selectSlot(value);
-            mc.playerController.syncCurrentPlayItem();
+            int value = this.findBestToolSlot(pos);
+            minecraft.thePlayer.itemSearch.selectSlot(value);
+            minecraft.playerController.syncCurrentPlayItem();
          }
       }
    }
 
-   private void b(PacketEvent packetEvent, C07PacketPlayerDigging c07PacketPlayerDigging) {
-      this.ld = null;
+   private void onStopDigging(PacketEvent packetEvent, C07PacketPlayerDigging c07PacketPlayerDigging) {
+      this.minedBlockPos = null;
       packetEvent.setCancelled(true);
-      mc.thePlayer.sendQueue.m(c07PacketPlayerDigging);
-      mc.thePlayer.itemSearch.selectSlot(this.lg);
-      this.lg = lf;
+      minecraft.thePlayer.sendQueue.m(c07PacketPlayerDigging);
+      minecraft.thePlayer.itemSearch.selectSlot(this.previousSlot);
+      this.previousSlot = noSlot;
    }
 
-   public void hE() {
-      this.ld = null;
-      mc.thePlayer.itemSearch.selectSlot(this.lg);
-      this.lg = lf;
+   public void restoreSlot() {
+      this.minedBlockPos = null;
+      minecraft.thePlayer.itemSearch.selectSlot(this.previousSlot);
+      this.previousSlot = noSlot;
    }
 
-   private int a(BlockPos pos) {
-      int value = mc.thePlayer.inventory.currentItem;
-      Block block = mc.theWorld.getBlockState(pos).getBlock();
+   private int findBestToolSlot(BlockPos pos) {
+      int value = minecraft.thePlayer.inventory.currentItem;
+      Block block = minecraft.theWorld.getBlockState(pos).getBlock();
       if (block == null) {
          return value;
       }
@@ -107,7 +107,7 @@ public class AutoTool extends Module {
       float floatValue = 1.0F;
 
       for (int value2 = 36; value2 < 45; value2++) {
-         ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(value2).getStack();
+         ItemStack stack = minecraft.thePlayer.inventoryContainer.getSlot(value2).getStack();
          if (stack != null) {
             float floatValue2 = stack.getItem().getStrVsBlock(stack, block);
             if (floatValue2 > floatValue) {

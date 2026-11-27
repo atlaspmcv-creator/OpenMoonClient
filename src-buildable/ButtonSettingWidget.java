@@ -13,15 +13,15 @@ public class ButtonSettingWidget extends SettingComponent {
       float floatValue = this.x() + 8.0F;
       float floatValue2 = this.y() + 4.5F;
       float floatValue3 = this.width() - 16.0F;
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.INTER_MEDIUM);
-      RenderTask task = RenderTask.tf().b(ShaderType.ROUNDED_RECTANGLE).tm();
-      RenderTask task2 = RenderTask.tf().b(ShaderType.MSDF).b(font).tm();
-      task.a(RoundedRect.a(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, this.getAccentColor()));
-      task.a(RoundedRect.a(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, new Color(this.getAccentColor()).Eb().cs(this.SE.Ey()).getRGB()));
-      font.c(task2, this.SH.displayName(), 7.5F, floatValue + floatValue3 / 2.0F - font.a(this.SH.displayName(), 7.5F) / 2.0F, floatValue2 + 10.5F - font.M(7.5F) / 2.0F + 0.5F, -1);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.INTER_MEDIUM);
+      RenderTask task = RenderTask.builder().shader(ShaderType.ROUNDED_RECTANGLE).build();
+      RenderTask task2 = RenderTask.builder().shader(ShaderType.MSDF).font(font).build();
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, this.getAccentColor()));
+      task.addDrawCommand(RoundedRect.of(floatValue, floatValue2, floatValue3, 21.0F, 6.0F, new Color(this.getAccentColor()).darkerCopy().withAlphaFloat(this.SE.getValue()).getRGB()));
+      font.drawText(task2, this.SH.displayName(), 7.5F, floatValue + floatValue3 / 2.0F - font.getStringWidth(this.SH.displayName(), 7.5F) / 2.0F, floatValue2 + 10.5F - font.M(7.5F) / 2.0F + 0.5F, -1);
       task.render();
       task2.render();
-      this.SE.d(this.isInside(value, value2, floatValue, floatValue2, floatValue3, 21.0F) ? 1.0F : 0.0F, 0.3F);
+      this.SE.update(this.isInside(value, value2, floatValue, floatValue2, floatValue3, 21.0F) ? 1.0F : 0.0F, 0.3F);
       this.TW = 25.5F;
       super.render(value, value2);
    }
@@ -39,7 +39,7 @@ public class ButtonSettingWidget extends SettingComponent {
    }
 
    @Override
-   public boolean qL() {
+   public boolean isVisible() {
       return this.SH.isVisible();
    }
 

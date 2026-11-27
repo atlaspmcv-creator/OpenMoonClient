@@ -66,72 +66,72 @@ public class Speed extends Module {
    }
 
    @Generated
-   public ModeSetting<Speed.Mode> fn() {
+   public ModeSetting<Speed.Mode> getModeSetting() {
       return this.mode;
    }
 
    @Generated
-   public BooleanSetting hh() {
+   public BooleanSetting getLowerJumpMotionSetting() {
       return this.lowerJumpMotion;
    }
 
    @Generated
-   public BooleanSetting hi() {
+   public BooleanSetting getWdDamageBoostSetting() {
       return this.wdDamageBoost;
    }
 
    @Generated
-   public FloatSetting hj() {
+   public FloatSetting getWdDamageBoostAmountSetting() {
       return this.wdDamageBoostAmount;
    }
 
    @Generated
-   public EnumSetting<Speed.VerusMode> hk() {
+   public EnumSetting<Speed.VerusMode> getVerusModeSetting() {
       return this.verusMode;
    }
 
    @Generated
-   public BooleanSetting hl() {
+   public BooleanSetting getStrafeFastSetting() {
       return this.strafeFast;
    }
 
    @Generated
-   public BooleanSetting hm() {
+   public BooleanSetting getHurtTimeBoostSetting() {
       return this.hurtTimeBoost;
    }
 
    @Generated
-   public FloatSetting hn() {
+   public FloatSetting getHurtTimeBoostAmountSetting() {
       return this.hurtTimeBoostAmount;
    }
 
    @Generated
-   public BooleanSetting ho() {
+   public BooleanSetting getUniversoDamageBoostSetting() {
       return this.universoDamageBoost;
    }
 
    @Generated
-   public FloatSetting hp() {
+   public FloatSetting getUniversoDamageBoostAmountSetting() {
       return this.universoDamageBoostAmount;
    }
 
    @Generated
-   public BooleanSetting hq() {
+   public BooleanSetting getVanillaJumpSetting() {
       return this.vanillaJump;
    }
 
    @Generated
-   public FloatSetting hg() {
+   public FloatSetting getVanillaSpeedSetting() {
       return this.vanillaSpeed;
    }
 
    @Generated
-   public BooleanSetting hr() {
+   public BooleanSetting getOldNcpDamageBoostSetting() {
       return this.oldNcpDamageBoost;
    }
 
    @Generated
-   public FloatSetting hs() {
+   public FloatSetting getOldNcpDamageBoostStrengthSetting() {
       return this.oldNcpDamageBoostStrength;
    }
 

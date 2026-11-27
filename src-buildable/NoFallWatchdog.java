@@ -30,15 +30,15 @@ public class NoFallWatchdog extends ModuleReference<NoFall> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         BlockPos pos = new BlockPos(ek.thePlayer.posX, ek.thePlayer.posY - 0.5, ek.thePlayer.posZ);
-         boolean flag = ek.theWorld.ar(pos);
+         BlockPos pos = new BlockPos(minecraft.thePlayer.posX, minecraft.thePlayer.posY - 0.5, minecraft.thePlayer.posZ);
+         boolean flag = minecraft.theWorld.ar(pos);
          MovingObjectPosition movingObjectPosition = RayTraceUtils.rayTraceFromEyes(90.0F, 90.0F, 255.0F, 1.0F);
-         if (ek.thePlayer.onGround && flag && movingObjectPosition != null) {
+         if (minecraft.thePlayer.onGround && flag && movingObjectPosition != null) {
             BlockPos pos2 = movingObjectPosition.getBlockPos();
             if (movingObjectPosition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK && pos2 != null) {
-               double doubleValue = ek.thePlayer.getDistance(pos2.getX(), pos2.getY() + 1, pos2.getZ());
+               double doubleValue = minecraft.thePlayer.getDistance(pos2.getX(), pos2.getY() + 1, pos2.getZ());
                boolean flag2 = !MoonClient.getInstance().getModuleManager().<Module>getByClass(ScaffoldWalk.class).isEnabled();
-               if (doubleValue > 2.9 && !this.awaitingJump && flag2 && !ek.thePlayer.capabilities.allowFlying && !ek.thePlayer.isSneaking()) {
+               if (doubleValue > 2.9 && !this.awaitingJump && flag2 && !minecraft.thePlayer.capabilities.allowFlying && !minecraft.thePlayer.isSneaking()) {
                   this.awaitingJump = true;
                   this.groundTicks = 0;
                }
@@ -46,12 +46,12 @@ public class NoFallWatchdog extends ModuleReference<NoFall> {
          }
 
          if (this.awaitingJump) {
-            if (ek.thePlayer.fallDistance >= 2.9) {
+            if (minecraft.thePlayer.fallDistance >= 2.9) {
                updateEvent.setOnGround(true);
-               ek.thePlayer.fallDistance = 0.0F;
+               minecraft.thePlayer.fallDistance = 0.0F;
             }
 
-            if (ek.thePlayer.onGround && ++this.groundTicks > 15) {
+            if (minecraft.thePlayer.onGround && ++this.groundTicks > 15) {
                this.awaitingJump = false;
                this.flush();
             }
@@ -77,7 +77,7 @@ public class NoFallWatchdog extends ModuleReference<NoFall> {
 
    @Override
    public void onDisable() {
-      if (this.awaitingJump && ek.thePlayer != null) {
+      if (this.awaitingJump && minecraft.thePlayer != null) {
          this.awaitingJump = false;
          this.flush();
       }
@@ -87,7 +87,7 @@ public class NoFallWatchdog extends ModuleReference<NoFall> {
 
    private void flush() {
       for (Packet packet : this.packets) {
-         ek.thePlayer.sendQueue.m(packet);
+         minecraft.thePlayer.sendQueue.m(packet);
       }
 
       this.packets.clear();

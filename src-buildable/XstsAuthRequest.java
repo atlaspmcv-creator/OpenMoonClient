@@ -10,22 +10,22 @@ public class XstsAuthRequest {
    private String tokenType;
 
    @Generated
-   public XstsAuthRequest.Properties by() {
+   public XstsAuthRequest.Properties getProperties() {
       return this.properties;
    }
 
    @Generated
-   public String bt() {
+   public String getRelyingParty() {
       return this.relyingParty;
    }
 
    @Generated
-   public String bu() {
+   public String getTokenType() {
       return this.tokenType;
    }
 
    @Generated
-   public XstsAuthRequest a(XstsAuthRequest.Properties properties2) {
+   public XstsAuthRequest setProperties(XstsAuthRequest.Properties properties2) {
       this.properties = properties2;
       return this;
    }
@@ -56,17 +56,17 @@ public class XstsAuthRequest {
       private String sandboxId;
 
       @Generated
-      public String[] bz() {
+      public String[] getUserTokens() {
          return this.userTokens;
       }
 
       @Generated
-      public String bA() {
+      public String getSandboxId() {
          return this.sandboxId;
       }
 
       @Generated
-      public XstsAuthRequest.Properties a(String[] textArray) {
+      public XstsAuthRequest.Properties userTokens(String[] textArray) {
          this.userTokens = textArray;
          return this;
       }

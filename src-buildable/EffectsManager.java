@@ -5,71 +5,71 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class EffectsManager {
-   private static final Minecraft vM = Minecraft.getMinecraft();
-   private static final ProfilerSection vN = Profiler.av("Effects");
-   private static final ProfilerSection vO = Profiler.au("Pre-blur hooks");
-   private static final ProfilerSection vP = Profiler.av("ESP");
-   private final EffectsSection vQ;
-   private final BlurRenderer vR;
-   private final ShadowRenderer vS;
-   private final HudLayer vT;
-   private Boolean vU = null;
+   private static final Minecraft mc = Minecraft.getMinecraft();
+   private static final ProfilerSection effectsProfiler = Profiler.gpuSection("Effects");
+   private static final ProfilerSection preBlurProfiler = Profiler.section("Pre-blur hooks");
+   private static final ProfilerSection espProfiler = Profiler.gpuSection("ESP");
+   private final EffectsSection effectsSection;
+   private final BlurRenderer blurRenderer;
+   private final ShadowRenderer shadowRenderer;
+   private final HudLayer hudLayer;
+   private Boolean secretFogging = null;
 
    public EffectsManager(EffectsSection effectsSection) {
-      this.vQ = effectsSection;
-      this.vR = new BlurRenderer(effectsSection.zv().getValue(), effectsSection.zw().getValue());
-      this.vS = new ShadowRenderer(effectsSection.zA().getValue());
-      this.vS.z(effectsSection.zB().getValue());
-      this.vT = new HudLayer(effectsSection);
+      this.effectsSection = effectsSection;
+      this.blurRenderer = new BlurRenderer(effectsSection.getBlurIterations().getValue(), effectsSection.getBlurOffset().getValue());
+      this.shadowRenderer = new ShadowRenderer(effectsSection.getShadowRadius().getValue());
+      this.shadowRenderer.z(effectsSection.getShadowStrength().getValue());
+      this.hudLayer = new HudLayer(effectsSection);
    }
 
-   public boolean pr() {
-      return this.vQ.zu().getValue();
+   public boolean isBlurEnabled() {
+      return this.effectsSection.getBlur().getValue();
    }
 
-   public boolean ps() {
-      return this.vQ.zz().getValue();
+   public boolean isShadowEnabled() {
+      return this.effectsSection.getShadow().getValue();
    }
 
-   public void pt() {
-      this.vR.y(true);
-      this.vS.pJ();
-      this.vT.pt();
+   public void invalidate() {
+      this.blurRenderer.y(true);
+      this.shadowRenderer.invalidate();
+      this.hudLayer.invalidate();
    }
 
    @Subscribe(priority = Priority.HIGH)
-   public void b(TickEvent tickEvent) {
+   public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
-         this.vS.pJ();
+         this.shadowRenderer.invalidate();
       }
    }
 
    @Subscribe
-   public void a(BlurRenderEvent blurRenderEvent) {
-      if (this.pr()) {
-         this.vR.pl();
+   public void onBlurRender(BlurRenderEvent blurRenderEvent) {
+      if (this.isBlurEnabled()) {
+         this.blurRenderer.prepareLayer();
       }
    }
 
    @Subscribe(priority = Priority.HIGH)
-   public void b(OverlayRenderEvent overlayRenderEvent) {
-      if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.PRE) {
-         if (this.vU == null) {
-            this.vU = System.getProperty("UltraSecretFogging") != null;
+   public void onOverlayRenderPre(OverlayRenderEvent overlayRenderEvent) {
+      if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.PRE) {
+         if (this.secretFogging == null) {
+            this.secretFogging = System.getProperty("UltraSecretFogging") != null;
          }
 
-         if (!this.vU) {
-            this.vQ.zx().setValue(false);
+         if (!this.secretFogging) {
+            this.effectsSection.getFogBlur().setValue(false);
          } else {
-            this.vQ.zx().visibility(this::pr);
-            this.vQ.zy().visibility(() -> this.pr() && this.vQ.zx().getValue());
+            this.effectsSection.getFogBlur().visibility(this::isBlurEnabled);
+            this.effectsSection.getFogBlurDistance().visibility(() -> this.isBlurEnabled() && this.effectsSection.getFogBlur().getValue());
          }
 
-         try (RenderProfiler$Scope renderProfiler$Scope = vN.sr()) {
-            try (RenderProfiler$Scope renderProfiler$Scope2 = vO.sr()) {
+         try (RenderProfiler$Scope renderProfiler$Scope = effectsProfiler.scope()) {
+            try (RenderProfiler$Scope renderProfiler$Scope2 = preBlurProfiler.scope()) {
                Render2DEvent render2DEvent = new Render2DEvent();
-               if (vM.currentScreen instanceof ClickGuiScreen clickGuiScreen) {
-                  clickGuiScreen.c(render2DEvent);
+               if (mc.currentScreen instanceof ClickGuiScreen clickGuiScreen) {
+                  clickGuiScreen.onRender2D(render2DEvent);
                }
 
                MoonClient.getInstance().getEventBus().publish(render2DEvent);
@@ -79,18 +79,18 @@ public class EffectsManager {
             GlStateManager.RH();
             GlStateManager.disableDepth();
             GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-            if (this.pr()) {
-               this.vR.pn();
+            if (this.isBlurEnabled()) {
+               this.blurRenderer.renderLayer();
             } else {
-               try (RenderProfiler$Scope renderProfiler$Scope3 = vP.sr()) {
+               try (RenderProfiler$Scope renderProfiler$Scope3 = espProfiler.scope()) {
                   MoonClient.getInstance().getEventBus().publish(new PostBlurRenderEvent());
                }
             }
 
             GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
             GlStateManager.disableDepth();
-            if (this.ps()) {
-               this.vS.pn();
+            if (this.isShadowEnabled()) {
+               this.shadowRenderer.renderLayer();
             }
 
             GlStateManager.enableDepth();
@@ -99,34 +99,34 @@ public class EffectsManager {
    }
 
    @Subscribe(priority = Priority.LOWEST)
-   public void d(OverlayRenderEvent overlayRenderEvent) {
-      if (overlayRenderEvent.dE() == OverlayRenderEvent.Phase.POST) {
-         this.vT.render();
+   public void onOverlayRenderPost(OverlayRenderEvent overlayRenderEvent) {
+      if (overlayRenderEvent.getPhase() == OverlayRenderEvent.Phase.POST) {
+         this.hudLayer.render();
       }
    }
 
    @Generated
-   public EffectsSection pu() {
-      return this.vQ;
+   public EffectsSection getEffectsSection() {
+      return this.effectsSection;
    }
 
    @Generated
-   public BlurRenderer pv() {
-      return this.vR;
+   public BlurRenderer getBlurRenderer() {
+      return this.blurRenderer;
    }
 
    @Generated
-   public ShadowRenderer pw() {
-      return this.vS;
+   public ShadowRenderer getShadowRenderer() {
+      return this.shadowRenderer;
    }
 
    @Generated
-   public HudLayer px() {
-      return this.vT;
+   public HudLayer getHudLayer() {
+      return this.hudLayer;
    }
 
    @Generated
-   public Boolean py() {
-      return this.vU;
+   public Boolean getSecretFogging() {
+      return this.secretFogging;
    }
 }

@@ -1,22 +1,22 @@
 public class CommandArgumentBuilder<T extends CommandArgument<?>> {
-   protected T cb;
+   protected T argument;
 
    public CommandArgumentBuilder<T> U(String text) {
-      this.cb.S(text);
+      this.argument.S(text);
       return this;
    }
 
    public CommandArgumentBuilder<T> V(String text) {
-      this.cb.T(text);
+      this.argument.T(text);
       return this;
    }
 
-   public CommandArgumentBuilder<T> cj() {
-      this.cb.e(true);
+   public CommandArgumentBuilder<T> greedy() {
+      this.argument.setRequired(true);
       return this;
    }
 
-   public T ck() {
-      return this.cb;
+   public T build() {
+      return this.argument;
    }
 }

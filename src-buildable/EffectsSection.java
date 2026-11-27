@@ -8,17 +8,17 @@ public class EffectsSection extends SettingsSection {
    private final BooleanSetting blur = BooleanSetting.builder("blur")
       .defaultValue("Blur", true)
       .tooltip("Blurs the background behind HUD elements and menus")
-      .onChange((booleanValue, booleanValue2) -> f(EffectsManager::pt))
+      .onChange((booleanValue, booleanValue2) -> withEffectsManager(EffectsManager::invalidate))
       .build();
    private final IntegerSetting blurIterations = IntegerSetting.builder("blur-iterations")
       .range("Blur Iterations", 3, 1, 5, 1)
       .visibility(this.blur::getValue)
-      .onChange((integerValue, integerValue2) -> f(effectsManager -> effectsManager.pv().A(integerValue2)))
+      .onChange((integerValue, integerValue2) -> withEffectsManager(effectsManager -> effectsManager.getBlurRenderer().A(integerValue2)))
       .build();
    private final IntegerSetting blurOffset = IntegerSetting.builder("blur-offset")
       .range("Blur Offset", 3, 0, 10, 1)
       .visibility(this.blur::getValue)
-      .onChange((integerValue, integerValue2) -> f(effectsManager -> effectsManager.pv().B(integerValue2)))
+      .onChange((integerValue, integerValue2) -> withEffectsManager(effectsManager -> effectsManager.getBlurRenderer().B(integerValue2)))
       .build();
    private final BooleanSetting fogBlur = BooleanSetting.builder("fog-blur").defaultValue("Blur fog", false).visibility(() -> false).build();
    private final FloatSetting fogBlurDistance = FloatSetting.builder("fog-blur-distance")
@@ -28,23 +28,23 @@ public class EffectsSection extends SettingsSection {
    private final BooleanSetting shadow = BooleanSetting.builder("shadow")
       .defaultValue("Shadow", true)
       .tooltip("Draws a soft drop shadow below HUD elements and menus")
-      .onChange((booleanValue, booleanValue2) -> f(EffectsManager::pt))
+      .onChange((booleanValue, booleanValue2) -> withEffectsManager(EffectsManager::invalidate))
       .build();
    private final FloatSetting shadowRadius = FloatSetting.builder("shadow-radius")
       .range("Shadow Radius", 12.0F, 2.0F, 64.0F, 1.0F)
       .visibility(this.shadow::getValue)
-      .onChange((floatValue, floatValue2) -> f(effectsManager -> effectsManager.pw().y(floatValue2)))
+      .onChange((floatValue, floatValue2) -> withEffectsManager(effectsManager -> effectsManager.getShadowRenderer().y(floatValue2)))
       .build();
    private final FloatSetting shadowStrength = FloatSetting.builder("shadow-alpha")
       .range("Shadow Strength", 1.0F, 0.1F, 4.0F, 0.05F)
       .tooltip("Values above 1 make the shadow denser and spread it further")
       .visibility(this.shadow::getValue)
-      .onChange((floatValue, floatValue2) -> f(effectsManager -> effectsManager.pw().z(floatValue2)))
+      .onChange((floatValue, floatValue2) -> withEffectsManager(effectsManager -> effectsManager.getShadowRenderer().z(floatValue2)))
       .build();
    private final BooleanSetting hudLayer = BooleanSetting.builder("hud-layer")
       .defaultValue("Refresh Rate HUD", true)
       .tooltip("Redraws HUD elements at your monitor's refresh rate and reuses them between frames")
-      .onChange((booleanValue, booleanValue2) -> f(EffectsManager::pt))
+      .onChange((booleanValue, booleanValue2) -> withEffectsManager(EffectsManager::invalidate))
       .build();
    private final BooleanSetting notificationBlurAnimation = BooleanSetting.builder("notification-blur-animation")
       .defaultValue("Blur Animation", false)
@@ -58,13 +58,13 @@ public class EffectsSection extends SettingsSection {
    @Override
    public void init() {
       super.init();
-      this.a(this.blur, "Blur");
-      this.a(this.shadow, "Shadow");
-      this.a(this.hudLayer, "HUD");
-      this.a(this.notificationBlurAnimation, "Notifications");
+      this.setHeading(this.blur, "Blur");
+      this.setHeading(this.shadow, "Shadow");
+      this.setHeading(this.hudLayer, "HUD");
+      this.setHeading(this.notificationBlurAnimation, "Notifications");
    }
 
-   private static void f(Consumer<EffectsManager> consumer) {
+   private static void withEffectsManager(Consumer<EffectsManager> consumer) {
       EffectsManager effectsManager = MoonClient.getInstance().getEffectsManager();
       if (effectsManager != null) {
          consumer.accept(effectsManager);
@@ -72,52 +72,52 @@ public class EffectsSection extends SettingsSection {
    }
 
    @Generated
-   public BooleanSetting zu() {
+   public BooleanSetting getBlur() {
       return this.blur;
    }
 
    @Generated
-   public IntegerSetting zv() {
+   public IntegerSetting getBlurIterations() {
       return this.blurIterations;
    }
 
    @Generated
-   public IntegerSetting zw() {
+   public IntegerSetting getBlurOffset() {
       return this.blurOffset;
    }
 
    @Generated
-   public BooleanSetting zx() {
+   public BooleanSetting getFogBlur() {
       return this.fogBlur;
    }
 
    @Generated
-   public FloatSetting zy() {
+   public FloatSetting getFogBlurDistance() {
       return this.fogBlurDistance;
    }
 
    @Generated
-   public BooleanSetting zz() {
+   public BooleanSetting getShadow() {
       return this.shadow;
    }
 
    @Generated
-   public FloatSetting zA() {
+   public FloatSetting getShadowRadius() {
       return this.shadowRadius;
    }
 
    @Generated
-   public FloatSetting zB() {
+   public FloatSetting getShadowStrength() {
       return this.shadowStrength;
    }
 
    @Generated
-   public BooleanSetting zC() {
+   public BooleanSetting getHudLayer() {
       return this.hudLayer;
    }
 
    @Generated
-   public BooleanSetting zD() {
+   public BooleanSetting getNotificationBlurAnimation() {
       return this.notificationBlurAnimation;
    }
 }

@@ -9,42 +9,42 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class GlyphProvider {
-   private static final TaggedLogger Jv = Logger.tag("engine/font/msdf/provider");
-   private static final Random Jw = new Random();
-   private final Map<Integer, Glyph> Jx = new HashMap<>();
-   private final MsdfFontProvider Jy;
-   private final String Jz;
+   private static final TaggedLogger logger = Logger.tag("engine/font/msdf/provider");
+   private static final Random random = new Random();
+   private final Map<Integer, Glyph> glyphs = new HashMap<>();
+   private final MsdfFontProvider fontProvider;
+   private final String name;
    private int[][] JA;
 
-   public void xq() {
-      FontData fontData = this.Jy.xp();
+   public void buildCache() {
+      FontData fontData = this.fontProvider.getFontData();
       float floatValue = 0.0F;
 
-      for (GlyphData glyphData : fontData.xa()) {
-         Glyph glyph = new Glyph(glyphData, fontData.wZ(), fontData.wJ());
-         float floatValue2 = glyph.wO();
+      for (GlyphData glyphData : fontData.getGlyphs()) {
+         Glyph glyph = new Glyph(glyphData, fontData.getAtlas(), fontData.getMetrics());
+         float floatValue2 = glyph.getAdvance();
          if (floatValue2 > floatValue) {
             floatValue = floatValue2;
          }
 
-         this.Jx.put(glyphData.xc(), glyph);
+         this.glyphs.put(glyphData.getUnicode(), glyph);
       }
 
-      this.bh(floatValue * 100.0F);
-      Jv.info("Successfully created character provider cache for " + this.Jz);
+      this.buildFallbackIndex(floatValue * 100.0F);
+      logger.info("Successfully created character provider cache for " + this.name);
    }
 
-   private void bh(float floatValue) {
+   private void buildFallbackIndex(float floatValue) {
       int value = MathHelper.ceiling_float_int(floatValue);
       this.JA = new int[value][];
 
       for (int value2 = 0; value2 < value; value2++) {
          ArrayList list = new ArrayList();
 
-         for (Entry entry : this.Jx.entrySet()) {
+         for (Entry entry : this.glyphs.entrySet()) {
             Glyph glyph = (Glyph)entry.getValue();
-            boolean flag = glyph.wI().xd() == null;
-            if (Math.abs(glyph.wO() * 100.0F - value2) <= 0.5F && !flag) {
+            boolean flag = glyph.getGlyphData().getPlaneBounds() == null;
+            if (Math.abs(glyph.getAdvance() * 100.0F - value2) <= 0.5F && !flag) {
                int value3 = (Integer)entry.getKey();
                if (value3 != 167) {
                   list.add(value3);
@@ -62,51 +62,51 @@ public class GlyphProvider {
       }
    }
 
-   public Glyph a(Glyph glyph) {
-      int[] valueArray = this.JA[(int)(glyph.wO() * 100.0F)];
-      return valueArray.length == 0 ? glyph : this.b((char)valueArray[Jw.nextInt(valueArray.length)]);
+   public Glyph randomVariant(Glyph glyph) {
+      int[] valueArray = this.JA[(int)(glyph.getAdvance() * 100.0F)];
+      return valueArray.length == 0 ? glyph : this.getGlyph((char)valueArray[random.nextInt(valueArray.length)]);
    }
 
-   public float a(char character, char character2) {
-      FontData fontData = this.Jy.xp();
-      Glyph glyph = this.Jx.get(Integer.valueOf(character2));
-      if (glyph.wH().containsKey(character)) {
-         return glyph.a(character);
+   public float getKerning(char character, char character2) {
+      FontData fontData = this.fontProvider.getFontData();
+      Glyph glyph = this.glyphs.get(Integer.valueOf(character2));
+      if (glyph.getKerningMap().containsKey(character)) {
+         return glyph.getKerning(character);
       }
 
-      KerningPair kerningPair = fontData.xb().stream().filter(kerningPair2 -> kerningPair2.xf() == character && kerningPair2.xg() == character2).findFirst().orElse(new KerningPair());
-      float floatValue = kerningPair.wO();
-      glyph.a(character, floatValue);
+      KerningPair kerningPair = fontData.getKerning().stream().filter(kerningPair2 -> kerningPair2.getGlyphOne() == character && kerningPair2.getGlyphTwo() == character2).findFirst().orElse(new KerningPair());
+      float floatValue = kerningPair.getAdvance();
+      glyph.setKerning(character, floatValue);
       return floatValue;
    }
 
-   public Glyph b(char character) {
-      return this.Jx.get(Integer.valueOf(character));
+   public Glyph getGlyph(char character) {
+      return this.glyphs.get(Integer.valueOf(character));
    }
 
    @Generated
-   public Map<Integer, Glyph> xr() {
-      return this.Jx;
+   public Map<Integer, Glyph> getGlyphs() {
+      return this.glyphs;
    }
 
    @Generated
-   public MsdfFontProvider xs() {
-      return this.Jy;
+   public MsdfFontProvider getFontProvider() {
+      return this.fontProvider;
    }
 
    @Generated
-   public String xt() {
-      return this.Jz;
+   public String getName() {
+      return this.name;
    }
 
    @Generated
-   public int[][] xu() {
+   public int[][] getFallbackTable() {
       return this.JA;
    }
 
    @Generated
    public GlyphProvider(MsdfFontProvider msdfFontProvider, String text) {
-      this.Jy = msdfFontProvider;
-      this.Jz = text;
+      this.fontProvider = msdfFontProvider;
+      this.name = text;
    }
 }

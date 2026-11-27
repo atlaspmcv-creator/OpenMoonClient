@@ -1,22 +1,22 @@
 import lombok.Generated;
 
 public class OutlineRoundedRectangleDispatcher extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ()
-      .g(RoundedOutline.class)
-      .aI("outline_rounded_rectangle")
-      .aK("outline_rounded_rectangle")
-      .aJ("outline_rounded_rectangle")
-      .vg();
-   protected final Uniform smoothnessUniform = Uniform.xJ().aV("smoothness").b(() -> this.shader).xL();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder()
+      .setCommandClass(RoundedOutline.class)
+      .setAttributes("outline_rounded_rectangle")
+      .setVertex("outline_rounded_rectangle")
+      .setFragment("outline_rounded_rectangle")
+      .build();
+   protected final Uniform smoothnessUniform = Uniform.builder().name("smoothness").shader(() -> this.shader).build();
 
    @Override
    protected void setupUniforms() {
-      this.smoothnessUniform.tU();
+      this.smoothnessUniform.link();
    }
 
    @Override
    protected void updateUniforms() {
-      this.smoothnessUniform.bk(0.7F / ScaledResolutionManager.getScaledResolution().getScaleFactor());
+      this.smoothnessUniform.set1f(0.7F / ScaledResolutionManager.getScaledResolution().getScaleFactor());
    }
 
    @Generated

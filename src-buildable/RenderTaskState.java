@@ -9,12 +9,12 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class RenderTaskState {
-   private static final TaggedLogger Du = Logger.tag("engine/task/state");
-   private final VertexWriter Dv = new VertexWriter(2048);
-   private final d Dw = MatrixUtils.scale(1.0F, 1.0F, 1.0F);
-   private final List<DrawCommand> Dx = new ArrayList<>();
-   private final List<UniformBinder> Dy = new ArrayList<>();
-   private BitmapFont Dz;
+   private static final TaggedLogger logger = Logger.tag("engine/task/state");
+   private final VertexWriter vertexWriter = new VertexWriter(2048);
+   private final d transform = MatrixUtils.scale(1.0F, 1.0F, 1.0F);
+   private final List<DrawCommand> drawCommands = new ArrayList<>();
+   private final List<UniformBinder> uniformBinders = new ArrayList<>();
+   private BitmapFont bitmapFont;
    private Font DA;
    private VertexBuffer DB;
    private VertexArrayObject DC;
@@ -36,77 +36,77 @@ public class RenderTaskState {
       this.height = (float)ScaledResolutionManager.getScaledResolution().getScaledHeight_double();
    }
 
-   public void a(DrawCommand drawCommand) {
-      this.Dx.add(drawCommand);
+   public void addDrawCommand(DrawCommand drawCommand) {
+      this.drawCommands.add(drawCommand);
    }
 
-   public void ai(float floatValue) {
-      this.Dv.al(floatValue);
+   public void writeFloat(float floatValue) {
+      this.vertexWriter.pushFloat(floatValue);
       this.DI++;
    }
 
-   public void a(UniformBinder uniformBinder) {
-      this.Dy.add(uniformBinder);
+   public void addUniformBinder(UniformBinder uniformBinder) {
+      this.uniformBinders.add(uniformBinder);
    }
 
-   public void a(ShaderProgram shaderProgram) {
-      for (UniformBinder uniformBinder : this.Dy) {
-         uniformBinder.e(shaderProgram);
-         uniformBinder.j(this.width, this.height);
+   public void applyUniforms(ShaderProgram shaderProgram) {
+      for (UniformBinder uniformBinder : this.uniformBinders) {
+         uniformBinder.setShader(shaderProgram);
+         uniformBinder.apply(this.width, this.height);
       }
    }
 
-   public void tn() {
-      for (UniformBinder uniformBinder : this.Dy) {
-         uniformBinder.xz();
+   public void unbindUniforms() {
+      for (UniformBinder uniformBinder : this.uniformBinders) {
+         uniformBinder.reset();
       }
    }
 
-   public void b(ShaderDispatcher shaderDispatcher) {
+   public void prepareShader(ShaderDispatcher shaderDispatcher) {
    }
 
    public void to() {
-      this.Dz.begin(this.Dw);
+      this.bitmapFont.begin(this.transform);
    }
 
-   public void tp() {
-      this.DA.wC();
+   public void bindFontTexture() {
+      this.DA.reloadTexture();
    }
 
-   public void tq() {
-      this.Dz.end(this.Dw);
+   public void endText() {
+      this.bitmapFont.end(this.transform);
    }
 
-   public void tr() {
+   public void writeVertices() {
       int value = 0;
 
-      for (DrawCommand drawCommand : this.Dx) {
+      for (DrawCommand drawCommand : this.drawCommands) {
          value += drawCommand.bufferSize();
       }
 
-      this.Dv.Z(value);
+      this.vertexWriter.Z(value);
 
-      for (DrawCommand drawCommand2 : this.Dx) {
-         this.DI = this.DI + drawCommand2.writeVertices(this.Dv, this.width, this.height);
+      for (DrawCommand drawCommand2 : this.drawCommands) {
+         this.DI = this.DI + drawCommand2.writeVertices(this.vertexWriter, this.width, this.height);
       }
 
       this.DJ = true;
    }
 
-   public void ts() {
-      if (!this.tt()) {
-         Du.error("Illegal task compilation call, no buffers are being overridden");
+   public void compile() {
+      if (!this.hasBuffers()) {
+         logger.error("Illegal task compilation call, no buffers are being overridden");
       } else if (this.compiled) {
-         Du.error("Illegal task compilation call, task is already compiled");
+         logger.error("Illegal task compilation call, task is already compiled");
       } else {
-         this.DB.aw(OpenGlHelper.amc);
-         this.DB.a(OpenGlHelper.amc, this.Dv.uI(), 35048);
-         this.DB.a(OpenGlHelper.amc, 0L, this.Dv);
+         this.DB.bind(OpenGlHelper.amc);
+         this.DB.allocate(OpenGlHelper.amc, this.vertexWriter.getOffset(), 35048);
+         this.DB.upload(OpenGlHelper.amc, 0L, this.vertexWriter);
          this.compiled = true;
       }
    }
 
-   public boolean c(ShaderDispatcher shaderDispatcher) {
+   public boolean bindShader(ShaderDispatcher shaderDispatcher) {
       if (this.DD != null && this.DD != shaderDispatcher) {
          if (this.DE == null) {
             this.DE = new IdentityHashMap<>(2);
@@ -132,9 +132,9 @@ public class RenderTaskState {
       }
    }
 
-   public void rV() {
-      if (this.tt()) {
-         this.DB.rV();
+   public void release() {
+      if (this.hasBuffers()) {
+         this.DB.dispose();
          this.DC.delete();
          if (this.DE != null) {
             for (VertexArrayObject vertexArrayObject : this.DE.values()) {
@@ -145,96 +145,96 @@ public class RenderTaskState {
          }
       }
 
-      this.Dv.uG();
+      this.vertexWriter.free();
    }
 
-   public boolean tt() {
+   public boolean hasBuffers() {
       return this.DC != null && this.DB != null;
    }
 
-   public boolean tu() {
+   public boolean hasMatrices() {
       return this.DF != null && this.DG != null;
    }
 
-   public boolean tv() {
-      return this.Dz != null;
+   public boolean hasBitmapFont() {
+      return this.bitmapFont != null;
    }
 
-   public boolean tw() {
+   public boolean hasFont() {
       return this.DA != null;
    }
 
-   public boolean tx() {
-      return !this.Dy.isEmpty();
+   public boolean hasUniformBinders() {
+      return !this.uniformBinders.isEmpty();
    }
 
    @Generated
-   public VertexWriter ty() {
-      return this.Dv;
+   public VertexWriter getVertexWriter() {
+      return this.vertexWriter;
    }
 
    @Generated
-   public d tz() {
-      return this.Dw;
+   public d getTransform() {
+      return this.transform;
    }
 
    @Generated
-   public List<DrawCommand> tA() {
-      return this.Dx;
+   public List<DrawCommand> getDrawCommands() {
+      return this.drawCommands;
    }
 
    @Generated
-   public List<UniformBinder> tB() {
-      return this.Dy;
+   public List<UniformBinder> getUniformBinders() {
+      return this.uniformBinders;
    }
 
    @Generated
-   public BitmapFont tC() {
-      return this.Dz;
+   public BitmapFont getBitmapFont() {
+      return this.bitmapFont;
    }
 
    @Generated
-   public Font tD() {
+   public Font getFont() {
       return this.DA;
    }
 
    @Generated
-   public VertexBuffer tE() {
+   public VertexBuffer getVertexBuffer() {
       return this.DB;
    }
 
    @Generated
-   public VertexArrayObject tF() {
+   public VertexArrayObject getVertexArrayObject() {
       return this.DC;
    }
 
    @Generated
-   public ShaderDispatcher tG() {
+   public ShaderDispatcher getShaderDispatcher() {
       return this.DD;
    }
 
    @Generated
-   public Map<ShaderDispatcher, VertexArrayObject> tH() {
+   public Map<ShaderDispatcher, VertexArrayObject> getShaderVertexArrays() {
       return this.DE;
    }
 
    @Generated
-   public d tI() {
+   public d getModelViewMatrix() {
       return this.DF;
    }
 
    @Generated
-   public d tJ() {
+   public d getProjectionMatrix() {
       return this.DG;
    }
 
    @Generated
-   public int tK() {
+   public int getVertexDataSize() {
       return this.DH;
    }
 
    @Generated
-   public int tL() {
+   public int getVertexCount() {
       return this.DI;
    }
 
@@ -249,69 +249,69 @@ public class RenderTaskState {
    }
 
    @Generated
-   public boolean tM() {
+   public boolean isCompiled() {
       return this.compiled;
    }
 
    @Generated
-   public boolean tN() {
+   public boolean hasWrittenVertices() {
       return this.DJ;
    }
 
    @Generated
-   public boolean tO() {
+   public boolean isKeepAlive() {
       return this.DK;
    }
 
    @Generated
-   public int tP() {
+   public int getPrimitiveMode() {
       return this.DL;
    }
 
    @Generated
-   public RenderTaskState b(BitmapFont bitmapFont) {
-      this.Dz = bitmapFont;
+   public RenderTaskState setBitmapFont(BitmapFont bitmapFont) {
+      this.bitmapFont = bitmapFont;
       return this;
    }
 
    @Generated
-   public RenderTaskState c(Font font) {
+   public RenderTaskState setFont(Font font) {
       this.DA = font;
       return this;
    }
 
    @Generated
-   public RenderTaskState a(VertexBuffer vertexBuffer) {
+   public RenderTaskState setVertexBuffer(VertexBuffer vertexBuffer) {
       this.DB = vertexBuffer;
       return this;
    }
 
    @Generated
-   public RenderTaskState a(VertexArrayObject vertexArrayObject) {
+   public RenderTaskState setVertexArrayObject(VertexArrayObject vertexArrayObject) {
       this.DC = vertexArrayObject;
       return this;
    }
 
    @Generated
-   public RenderTaskState d(ShaderDispatcher shaderDispatcher) {
+   public RenderTaskState setShaderDispatcher(ShaderDispatcher shaderDispatcher) {
       this.DD = shaderDispatcher;
       return this;
    }
 
    @Generated
-   public RenderTaskState c(Map<ShaderDispatcher, VertexArrayObject> map) {
+   public RenderTaskState setShaderVertexArrays(Map<ShaderDispatcher, VertexArrayObject> map) {
       this.DE = map;
       return this;
    }
 
    @Generated
-   public RenderTaskState a(d d2) {
+   public RenderTaskState setModelViewMatrix(d d2) {
       this.DF = d2;
       return this;
    }
 
    @Generated
-   public RenderTaskState b(d d2) {
+   public RenderTaskState setProjectionMatrix(d d2) {
       this.DG = d2;
       return this;
    }
@@ -329,13 +329,13 @@ public class RenderTaskState {
    }
 
    @Generated
-   public RenderTaskState aj(float floatValue) {
+   public RenderTaskState setWidth(float floatValue) {
       this.width = floatValue;
       return this;
    }
 
    @Generated
-   public RenderTaskState ak(float floatValue) {
+   public RenderTaskState setHeight(float floatValue) {
       this.height = floatValue;
       return this;
    }

@@ -40,34 +40,34 @@ import org.luaj.vm2.lib.jse.JseOsLib;
 import org.luaj.vm2.lib.jse.LuajavaLib;
 
 public class ScriptEngine {
-   public void c(Script script) {
+   public void runScript(Script script) {
       ModuleManager moduleManager = MoonClient.getInstance().getModuleManager();
       ArrayList list = new ArrayList<>(moduleManager.getRegistry().values());
       Globals globals = new Globals();
-      this.a(globals);
+      this.initGlobals(globals);
       LoadState.install(globals);
       LuaC.install(globals);
-      script.aX(null);
+      script.setError(null);
 
       try {
-         LuaValue luaValue = globals.load(script.xT());
+         LuaValue luaValue = globals.load(script.getSource());
          luaValue.call();
       } catch (LuaError luaError) {
-         script.aX(luaError.getMessage());
+         script.setError(luaError.getMessage());
          ChatUtils.sendMessage("<red>" + luaError.getMessage());
       }
 
       for (Module module : moduleManager.getRegistry().values()) {
          if (!list.contains(module) && module instanceof ScriptModule scriptModule) {
-            scriptModule.j(script);
-            script.xS().add(scriptModule);
+            scriptModule.setScript(script);
+            script.getModules().add(scriptModule);
          }
       }
 
-      script.aj(true);
+      script.setEnabled(true);
    }
 
-   private void a(Globals globals) {
+   private void initGlobals(Globals globals) {
       globals.load(new JseBaseLib());
       globals.load(new PackageLib());
       globals.load(new Bit32Lib());
@@ -115,11 +115,11 @@ public class ScriptEngine {
       renderStateLibrary.compose(luaTable5);
       luaTable2.set("state", luaTable5);
       globals.set("render", luaTable2);
-      globals.set("enums", this.xV());
-      globals.set("types", this.xW());
+      globals.set("enums", this.enumsTable());
+      globals.set("types", this.typesTable());
    }
 
-   private LuaValue xV() {
+   private LuaValue enumsTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set("facing", CoerceJavaToLua.coerce(Facing.class));
       luaTable.set("hittype", CoerceJavaToLua.coerce(HitType.class));
@@ -132,28 +132,28 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaValue xW() {
+   private LuaValue typesTable() {
       LuaTable luaTable = new LuaTable();
-      luaTable.set("vec2f", this.ye());
-      luaTable.set("vec3f", this.yg());
-      luaTable.set("vec3d", this.yf());
-      luaTable.set("vec3i", this.yh());
-      luaTable.set("template", this.xX());
+      luaTable.set("vec2f", this.vec2fTable());
+      luaTable.set("vec3f", this.vec3fTable());
+      luaTable.set("vec3d", this.vec3dTable());
+      luaTable.set("vec3i", this.vec3iTable());
+      luaTable.set("template", this.templateTable());
       return luaTable;
    }
 
-   private LuaTable xX() {
+   private LuaTable templateTable() {
       LuaTable luaTable = new LuaTable();
-      luaTable.set("outlined_rounded_rect", this.xY());
-      luaTable.set("gradient", this.xZ());
-      luaTable.set("rect", this.ya());
-      luaTable.set("rounded_rect", this.yb());
-      luaTable.set("text", this.yc());
-      luaTable.set("triangle", this.yd());
+      luaTable.set("outlined_rounded_rect", this.outlinedRoundedRectTable());
+      luaTable.set("gradient", this.gradientTable());
+      luaTable.set("rect", this.rectTable());
+      luaTable.set("rounded_rect", this.roundedRectTable());
+      luaTable.set("text", this.textTable());
+      luaTable.set("triangle", this.triangleTable());
       return luaTable;
    }
 
-   private LuaTable xY() {
+   private LuaTable outlinedRoundedRectTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -193,7 +193,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable xZ() {
+   private LuaTable gradientTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -231,7 +231,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable ya() {
+   private LuaTable rectTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -261,7 +261,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yb() {
+   private LuaTable roundedRectTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -296,7 +296,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yc() {
+   private LuaTable textTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -340,7 +340,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yd() {
+   private LuaTable triangleTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set(
          "new",
@@ -378,7 +378,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable ye() {
+   private LuaTable vec2fTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set("empty", new ZeroArgFunction() {
          public LuaValue call() {
@@ -395,7 +395,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yf() {
+   private LuaTable vec3dTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set("empty", new ZeroArgFunction() {
          public LuaValue call() {
@@ -413,7 +413,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yg() {
+   private LuaTable vec3fTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set("empty", new ZeroArgFunction() {
          public LuaValue call() {
@@ -431,7 +431,7 @@ public class ScriptEngine {
       return luaTable;
    }
 
-   private LuaTable yh() {
+   private LuaTable vec3iTable() {
       LuaTable luaTable = new LuaTable();
       luaTable.set("empty", new ZeroArgFunction() {
          public LuaValue call() {

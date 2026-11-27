@@ -10,17 +10,17 @@ public abstract class VersionedPacket implements RewoundPacket {
 
    @Internal
    public VersionedPacket(RewoundPacketBuffer rewoundPacketBuffer) {
-      this.b(rewoundPacketBuffer);
+      this.read(rewoundPacketBuffer);
    }
 
-   protected abstract boolean b(RewoundPacketBuffer rewoundPacketBuffer);
+   protected abstract boolean read(RewoundPacketBuffer rewoundPacketBuffer);
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      rewoundPacketBuffer.b(this.version);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      rewoundPacketBuffer.writeVarInt(this.version);
    }
 
-   public int n() {
+   public int getVersion() {
       return this.version;
    }
 

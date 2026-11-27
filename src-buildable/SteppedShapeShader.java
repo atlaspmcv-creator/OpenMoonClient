@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class SteppedShapeShader extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(SteppedShapeTemplate.class).aI("stepped_shape").aK("stepped_shape").aJ("stepped_shape").vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(SteppedShapeTemplate.class).setAttributes("stepped_shape").setVertex("stepped_shape").setFragment("stepped_shape").build();
 
    @Override
    public boolean hasCustomSetup() {

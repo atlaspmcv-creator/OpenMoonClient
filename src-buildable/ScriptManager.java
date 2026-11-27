@@ -22,7 +22,7 @@ public class ScriptManager {
    private File directory;
    private File KR;
 
-   public void a(File file, boolean flag) {
+   public void init(File file, boolean flag) {
       this.directory = new File(file, "scripts");
       this.KR = new File(file, "loaded.json");
       if (!this.directory.exists()) {
@@ -39,7 +39,7 @@ public class ScriptManager {
                   FileInputStream fileInputStream = new FileInputStream(file2);
                   byte[] byteValueArray = fileInputStream.readAllBytes();
                   Script script = new Script(text2);
-                  script.aW(new String(byteValueArray));
+                  script.setSource(new String(byteValueArray));
                   this.KQ.put(text2, script);
                }
             } catch (Exception exception) {
@@ -52,11 +52,11 @@ public class ScriptManager {
          try {
             ScriptStore scriptStore = (ScriptStore)KO.fromJson(new FileReader(this.KR), ScriptStore.class);
 
-            for (ScriptEntry scriptEntry : scriptStore.yj()) {
-               Script script2 = this.ba(scriptEntry.name());
+            for (ScriptEntry scriptEntry : scriptStore.getScripts()) {
+               Script script2 = this.getScript(scriptEntry.name());
                if (script2 != null) {
                   MoonClient.getInstance().getLogger().info("Loading script named " + scriptEntry.name() + " as it was enabled in the previous instance");
-                  this.KP.c(script2);
+                  this.KP.runScript(script2);
                   MoonClient.getInstance().getLogger().info("Loaded script named " + scriptEntry.name() + " as it was enabled in the previous instance");
                }
             }
@@ -66,18 +66,18 @@ public class ScriptManager {
       }
    }
 
-   public void yi() {
+   public void saveEnabledScripts() {
       ScriptStore scriptStore = new ScriptStore();
       ArrayList list = new ArrayList();
 
       for (Script script : this.KQ.values()) {
-         if (script.pG()) {
+         if (script.isEnabled()) {
             String text = script.name();
             list.add(new ScriptEntry(text, text + ".lua"));
          }
       }
 
-      scriptStore.g(list);
+      scriptStore.setScripts(list);
 
       try {
          Files.writeString(this.KR.toPath(), KO.toJson(scriptStore), StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
@@ -86,108 +86,108 @@ public class ScriptManager {
       }
    }
 
-   public List<Script> yj() {
+   public List<Script> getScripts() {
       ArrayList list = new ArrayList<>(this.KQ.values());
       list.sort(Comparator.comparing(Script::name, String.CASE_INSENSITIVE_ORDER));
       return list;
    }
 
-   public void cz() {
-      this.a(MoonClient.getInstance().getDataFolder(), false);
-      this.KQ.values().removeIf(script -> !script.pG() && !this.d(script).exists());
+   public void reload() {
+      this.init(MoonClient.getInstance().getDataFolder(), false);
+      this.KQ.values().removeIf(script -> !script.isEnabled() && !this.getScriptFile(script).exists());
    }
 
-   public File d(Script script) {
+   public File getScriptFile(Script script) {
       return new File(this.directory, script.name() + ".lua");
    }
 
-   public void e(Script script) {
-      this.h(script);
-      this.KP.c(script);
-      this.yk();
+   public void enableScript(Script script) {
+      this.loadScriptSource(script);
+      this.KP.runScript(script);
+      this.refreshClickGui();
    }
 
-   public void f(Script script) {
+   public void disableScript(Script script) {
       ModuleManager moduleManager = MoonClient.getInstance().getModuleManager();
 
-      for (Module module : script.xS()) {
+      for (Module module : script.getModules()) {
          if (module.isEnabled()) {
             module.setEnabled(false);
          }
 
          Minecraft.getMinecraft().addScheduledTask(() -> {
             moduleManager.remove(module);
-            MoonClient.getInstance().getBindableManager().b(module);
+            MoonClient.getInstance().getBindableManager().remove(module);
          });
       }
 
-      script.xS().clear();
-      script.aj(false);
-      script.aX(null);
-      this.yk();
+      script.getModules().clear();
+      script.setEnabled(false);
+      script.setError(null);
+      this.refreshClickGui();
    }
 
-   public void g(Script script) {
-      this.f(script);
-      this.e(script);
+   public void reloadScript(Script script) {
+      this.disableScript(script);
+      this.enableScript(script);
    }
 
-   public void yk() {
+   public void refreshClickGui() {
       Minecraft.getMinecraft().addScheduledTask(() -> {
          ModuleManager moduleManager = MoonClient.getInstance().getModuleManager();
          ClickGUI clickGUI = moduleManager.getByClass(ClickGUI.class);
-         if (clickGUI.kL() != null) {
-            clickGUI.kL().Ar().CG();
+         if (clickGUI.getClickGuiScreen() != null) {
+            clickGUI.getClickGuiScreen().getScriptsPanel().CG();
          }
       });
    }
 
-   public void h(Script script) {
+   public void loadScriptSource(Script script) {
       File file = new File(this.directory, script.name() + ".lua");
       if (file.exists()) {
          try {
             FileInputStream fileInputStream = new FileInputStream(file);
             byte[] byteValueArray = fileInputStream.readAllBytes();
-            script.aW(new String(byteValueArray));
+            script.setSource(new String(byteValueArray));
          } catch (Exception exception) {
             exception.printStackTrace();
          }
       }
    }
 
-   public void aY(String text) {
-      Script script = this.aZ(text);
+   public void removeScript(String text) {
+      Script script = this.loadScript(text);
       if (script != null) {
          this.KQ.remove(text);
       }
    }
 
-   public Script aZ(String text) {
-      this.a(MoonClient.getInstance().getDataFolder(), false);
+   public Script loadScript(String text) {
+      this.init(MoonClient.getInstance().getDataFolder(), false);
       return this.KQ.get(text);
    }
 
-   public Script ba(String text) {
+   public Script getScript(String text) {
       return this.KQ.get(text);
    }
 
    @Generated
-   public ScriptEngine yl() {
+   public ScriptEngine getEngine() {
       return this.KP;
    }
 
    @Generated
-   public Map<String, Script> ym() {
+   public Map<String, Script> getScriptMap() {
       return this.KQ;
    }
 
    @Generated
-   public File cD() {
+   public File getDirectory() {
       return this.directory;
    }
 
    @Generated
-   public File yn() {
+   public File getStateFile() {
       return this.KR;
    }
 }

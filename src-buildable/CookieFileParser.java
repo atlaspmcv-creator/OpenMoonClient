@@ -5,9 +5,9 @@ import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 public class CookieFileParser {
-   private static final TaggedLogger bS = Logger.tag("cookies/parser");
+   private static final TaggedLogger logger = Logger.tag("cookies/parser");
 
-   public static CookieData b(File file) {
+   public static CookieData parse(File file) {
       try {
          CookieData cookieData = new CookieData();
          String text = Files.readString(file.toPath());
@@ -16,18 +16,18 @@ public class CookieFileParser {
          for (String text2 : textArray) {
             String[] textArray2 = text2.split("\t");
             if (textArray2.length != 7) {
-               bS.error("The cookie file provided has an unsupported format!");
+               logger.error("The cookie file provided has an unsupported format!");
                return null;
             }
 
             String text3 = textArray2[5].replaceAll("\n", "");
             String text4 = textArray2[6].replace("\r", "").replace("\n", "");
-            cookieData.bp().put(text3, text4);
+            cookieData.getCookies().put(text3, text4);
          }
 
          return cookieData;
       } catch (IOException iOException) {
-         bS.error(iOException, "Failed to parse cookie alt file");
+         logger.error(iOException, "Failed to parse cookie alt file");
          return null;
       }
    }

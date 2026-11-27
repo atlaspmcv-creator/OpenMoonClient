@@ -17,37 +17,37 @@ public class Animations extends Module {
    }
 
    @Generated
-   public EnumSetting<Animations.Mode> ka() {
+   public EnumSetting<Animations.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public BooleanSetting kb() {
+   public BooleanSetting getSlowAnimationDown() {
       return this.slowAnimationDown;
    }
 
    @Generated
-   public IntegerSetting kc() {
+   public IntegerSetting getSlowDownStrength() {
       return this.slowDownStrength;
    }
 
    @Generated
-   public BooleanSetting kd() {
+   public BooleanSetting getAlwaysTranslate() {
       return this.alwaysTranslate;
    }
 
    @Generated
-   public FloatSetting ke() {
+   public FloatSetting getXPos() {
       return this.xPos;
    }
 
    @Generated
-   public FloatSetting kf() {
+   public FloatSetting getYPos() {
       return this.yPos;
    }
 
    @Generated
-   public FloatSetting kg() {
+   public FloatSetting getScale() {
       return this.scale;
    }
 

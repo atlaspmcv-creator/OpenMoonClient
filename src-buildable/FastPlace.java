@@ -10,10 +10,10 @@ public class FastPlace extends Module {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (mc.thePlayer != null) {
-         boolean flag = !this.blockOnly.getValue() || mc.thePlayer.getHeldItem() != null && mc.thePlayer.getHeldItem().getItem() instanceof ItemBlock;
+      if (minecraft.thePlayer != null) {
+         boolean flag = !this.blockOnly.getValue() || minecraft.thePlayer.getHeldItem() != null && minecraft.thePlayer.getHeldItem().getItem() instanceof ItemBlock;
          if (tickEvent.getPhase() == TickEvent.a.PRE && flag) {
-            mc.rightClickDelayTimer = 0;
+            minecraft.rightClickDelayTimer = 0;
          }
       }
    }

@@ -3,8 +3,8 @@ import lombok.Generated;
 public abstract class CommandArgument<T> {
    private String name;
    private String description;
-   private Class<T> ce;
-   private boolean cf;
+   private Class<T> type;
+   private boolean required;
    protected T value;
 
    public abstract boolean parse(String text);
@@ -25,22 +25,22 @@ public abstract class CommandArgument<T> {
    }
 
    @Generated
-   public String bV() {
+   public String getDescription() {
       return this.description;
    }
 
    @Generated
-   public Class<T> cg() {
-      return this.ce;
+   public Class<T> getType() {
+      return this.type;
    }
 
    @Generated
-   public boolean ch() {
-      return this.cf;
+   public boolean isRequired() {
+      return this.required;
    }
 
    @Generated
-   public T ci() {
+   public T getValue() {
       return this.value;
    }
 
@@ -57,19 +57,19 @@ public abstract class CommandArgument<T> {
    }
 
    @Generated
-   public CommandArgument<T> c(Class<T> clazz) {
-      this.ce = clazz;
+   public CommandArgument<T> setType(Class<T> clazz) {
+      this.type = clazz;
       return this;
    }
 
    @Generated
-   public CommandArgument<T> e(boolean flag) {
-      this.cf = flag;
+   public CommandArgument<T> setRequired(boolean flag) {
+      this.required = flag;
       return this;
    }
 
    @Generated
-   public CommandArgument<T> a(T object) {
+   public CommandArgument<T> setValue(T object) {
       this.value = (T)object;
       return this;
    }

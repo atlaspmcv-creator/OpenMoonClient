@@ -16,14 +16,14 @@ public class WTapLegitMode extends ModuleReference<WTap> {
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE) {
          this.module().setSuffix("Legit");
-         if (ek.thePlayer == null) {
+         if (minecraft.thePlayer == null) {
             return;
          }
 
-         WTap.TapTiming tapTiming = this.module().fp().getValue();
-         int value = this.module().fq().getValue();
-         boolean flag = this.module().fr().getValue();
-         int value2 = flag ? 0 : this.module().fs().getValue();
+         WTap.TapTiming tapTiming = this.module().getTapTiming().getValue();
+         int value = this.module().getTickDelay().getValue();
+         boolean flag = this.module().getRandomizeDelay().getValue();
+         int value2 = flag ? 0 : this.module().getRandomizeAmount().getValue();
          EntityLivingBase entity = this.getTarget();
          if (entity == null) {
             return;
@@ -45,7 +45,7 @@ public class WTapLegitMode extends ModuleReference<WTap> {
                      return;
                   }
 
-                  ek.thePlayer.stopEntityOnAttack = true;
+                  minecraft.thePlayer.stopEntityOnAttack = true;
                   this.delayTicks = MathUtil.randomInt(Math.max(value - value2, 0), Math.min(value + value2, 10));
                   break;
                case HURT_TIME:
@@ -53,7 +53,7 @@ public class WTapLegitMode extends ModuleReference<WTap> {
                      return;
                   }
 
-                  ek.thePlayer.stopEntityOnAttack = true;
+                  minecraft.thePlayer.stopEntityOnAttack = true;
                   this.delayTicks = MathUtil.randomInt(Math.max(value - value2, 0), Math.min(value + value2, 10));
             }
          }
@@ -65,9 +65,9 @@ public class WTapLegitMode extends ModuleReference<WTap> {
          this.killAura = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
       }
 
-      EntityLivingBase entity = this.killAura.eZ().getTarget();
+      EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
       if (entity == null) {
-         MovingObjectPosition movingObjectPosition = ek.objectMouseOver;
+         MovingObjectPosition movingObjectPosition = minecraft.objectMouseOver;
          if (movingObjectPosition != null && movingObjectPosition.entityHit instanceof EntityLivingBase entity2) {
             entity = entity2;
          }

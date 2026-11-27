@@ -164,7 +164,7 @@ public class InventoryHelper {
    }
 
    private InventoryLayoutSetting getLayout() {
-      return Settings.zp().zF();
+      return Settings.getInventory().getLayout();
    }
 
    public int findArmorSlot(int value) {
@@ -249,7 +249,7 @@ public class InventoryHelper {
          return false;
       } else {
          Item item = stack.getItem();
-         InventoryItemType inventoryItemType = InventoryItemType.of(stack);
+         InventoryItemType inventoryItemType = InventoryItemType.fromItemStack(stack);
          if (inventoryItemType != null && this.isManagedType(inventoryItemType)) {
             return slot != this.findBestSlot(inventoryItemType);
          } else if (item instanceof ItemArmor itemArmor) {

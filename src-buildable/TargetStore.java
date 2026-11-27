@@ -14,12 +14,12 @@ public class TargetStore {
       } else if (!(object instanceof TargetStore targetStore)) {
          return false;
       } else {
-         return !targetStore.b(this) ? false : Arrays.deepEquals(this.zN(), targetStore.zN());
+         return !targetStore.canEqual(this) ? false : Arrays.deepEquals(this.getTargets(), targetStore.getTargets());
       }
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof TargetStore;
    }
 
@@ -28,22 +28,22 @@ public class TargetStore {
    public int hashCode() {
       byte byteValue = 59;
       byte byteValue2 = 1;
-      return byteValue2 * 59 + Arrays.deepHashCode(this.zN());
+      return byteValue2 * 59 + Arrays.deepHashCode(this.getTargets());
    }
 
    @Generated
    @Override
    public String toString() {
-      return "TargetStore(targets=" + Arrays.deepToString(this.zN()) + ")";
+      return "TargetStore(targets=" + Arrays.deepToString(this.getTargets()) + ")";
    }
 
    @Generated
-   public Target[] zN() {
+   public Target[] getTargets() {
       return this.targets;
    }
 
    @Generated
-   public TargetStore a(Target[] targetArray) {
+   public TargetStore setTargets(Target[] targetArray) {
       this.targets = targetArray;
       return this;
    }

@@ -13,45 +13,45 @@ public class FontData {
    private List<KerningPair> kerning;
 
    @Generated
-   public FontAtlas wZ() {
+   public FontAtlas getAtlas() {
       return this.atlas;
    }
 
    @Generated
-   public FontMetrics wJ() {
+   public FontMetrics getMetrics() {
       return this.metrics;
    }
 
    @Generated
-   public List<GlyphData> xa() {
+   public List<GlyphData> getGlyphs() {
       return this.glyphs;
    }
 
    @Generated
-   public List<KerningPair> xb() {
+   public List<KerningPair> getKerning() {
       return this.kerning;
    }
 
    @Generated
-   public FontData a(FontAtlas fontAtlas) {
+   public FontData atlas(FontAtlas fontAtlas) {
       this.atlas = fontAtlas;
       return this;
    }
 
    @Generated
-   public FontData b(FontMetrics fontMetrics) {
+   public FontData metrics(FontMetrics fontMetrics) {
       this.metrics = fontMetrics;
       return this;
    }
 
    @Generated
-   public FontData e(List<GlyphData> list) {
+   public FontData glyphs(List<GlyphData> list) {
       this.glyphs = list;
       return this;
    }
 
    @Generated
-   public FontData f(List<KerningPair> list) {
+   public FontData kerning(List<KerningPair> list) {
       this.kerning = list;
       return this;
    }

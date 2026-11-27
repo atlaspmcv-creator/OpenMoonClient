@@ -10,7 +10,7 @@ public class AttributeDataPart {
    }
 
    @Generated
-   public String uf() {
+   public String getName() {
       return this._name;
    }
 
@@ -20,12 +20,12 @@ public class AttributeDataPart {
    }
 
    @Generated
-   public AttributeType ug() {
+   public AttributeType getDataType() {
       return this.dataType;
    }
 
    @Generated
-   public AttributeDataPart aB(String text) {
+   public AttributeDataPart setName(String text) {
       this._name = text;
       return this;
    }
@@ -37,7 +37,7 @@ public class AttributeDataPart {
    }
 
    @Generated
-   public AttributeDataPart b(AttributeType attributeType) {
+   public AttributeDataPart setDataType(AttributeType attributeType) {
       this.dataType = attributeType;
       return this;
    }
@@ -49,16 +49,16 @@ public class AttributeDataPart {
          return true;
       } else if (!(object instanceof AttributeDataPart attributeDataPart)) {
          return false;
-      } else if (!attributeDataPart.b(this)) {
+      } else if (!attributeDataPart.canEqual(this)) {
          return false;
       } else if (this.size() != attributeDataPart.size()) {
          return false;
       } else {
-         String text = this.uf();
-         String text2 = attributeDataPart.uf();
+         String text = this.getName();
+         String text2 = attributeDataPart.getName();
          if (text == null ? text2 == null : text.equals(text2)) {
-            AttributeType attributeType = this.ug();
-            AttributeType attributeType2 = attributeDataPart.ug();
+            AttributeType attributeType = this.getDataType();
+            AttributeType attributeType2 = attributeDataPart.getDataType();
             return attributeType == null ? attributeType2 == null : attributeType.equals(attributeType2);
          } else {
             return false;
@@ -67,7 +67,7 @@ public class AttributeDataPart {
    }
 
    @Generated
-   protected boolean b(Object object) {
+   protected boolean canEqual(Object object) {
       return object instanceof AttributeDataPart;
    }
 
@@ -77,15 +77,15 @@ public class AttributeDataPart {
       byte byteValue = 59;
       int value = 1;
       value = value * 59 + this.size();
-      String text = this.uf();
+      String text = this.getName();
       value = value * 59 + (text == null ? 43 : text.hashCode());
-      AttributeType attributeType = this.ug();
+      AttributeType attributeType = this.getDataType();
       return value * 59 + (attributeType == null ? 43 : attributeType.hashCode());
    }
 
    @Generated
    @Override
    public String toString() {
-      return "AttributeDataPart(_name=" + this.uf() + ", size=" + this.size() + ", dataType=" + this.ug() + ")";
+      return "AttributeDataPart(_name=" + this.getName() + ", size=" + this.size() + ", dataType=" + this.getDataType() + ")";
    }
 }

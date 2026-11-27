@@ -10,13 +10,13 @@ public final class MacOSRelauncher {
    private static final String BC = "-XstartOnFirstThread";
    private static final String BD = "MOON_RELAUNCHED_ON_FIRST_THREAD";
 
-   public static void a(Class<?> clazz, String[] textArray) {
+   public static void relaunchIfNeeded(Class<?> clazz, String[] textArray) {
       if (BB) {
          System.setProperty("java.awt.headless", "true");
-         if (!sa()) {
+         if (!hasFirstThreadArg()) {
             List<String> list = ManagementFactory.getRuntimeMXBean().getInputArguments();
             if (System.getenv("MOON_RELAUNCHED_ON_FIRST_THREAD") == null && !list.stream().anyMatch(text -> text.startsWith("-agentlib:jdwp"))) {
-               System.exit(a(clazz, textArray, list));
+               System.exit(relaunch(clazz, textArray, list));
             } else {
                throw new IllegalStateException("GLFW needs the first thread on macOS, add -XstartOnFirstThread to the JVM arguments");
             }
@@ -24,12 +24,12 @@ public final class MacOSRelauncher {
       }
    }
 
-   private static boolean sa() {
+   private static boolean hasFirstThreadArg() {
       return "1".equals(System.getenv("JAVA_STARTED_ON_FIRST_THREAD_" + ProcessHandle.current().pid()))
          || ManagementFactory.getRuntimeMXBean().getInputArguments().contains("-XstartOnFirstThread");
    }
 
-   private static int a(Class<?> clazz, String[] textArray, List<String> list) {
+   private static int relaunch(Class<?> clazz, String[] textArray, List<String> list) {
       ArrayList list2 = new ArrayList();
       list2.add(System.getProperty("java.home") + File.separator + "bin" + File.separator + "java");
       list2.add("-XstartOnFirstThread");

@@ -7,20 +7,20 @@ public class AntiVoidBoost extends AntiVoidModeBase {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         float floatValue = this.module().gL().getValue();
+         float floatValue = this.module().getFallDistance().getValue();
          if (this.hasGroundBelow()) {
-            this.referenceY = ek.thePlayer.posY;
+            this.referenceY = minecraft.thePlayer.posY;
             return;
          }
 
-         double doubleValue = Math.abs(ek.thePlayer.posY - this.referenceY);
+         double doubleValue = Math.abs(minecraft.thePlayer.posY - this.referenceY);
          if (doubleValue < floatValue) {
             return;
          }
 
-         ek.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer(true));
-         if (ek.thePlayer.hurtTime > 0) {
-            ek.thePlayer.motionY = doubleValue * 0.282F;
+         minecraft.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer(true));
+         if (minecraft.thePlayer.hurtTime > 0) {
+            minecraft.thePlayer.motionY = doubleValue * 0.282F;
          }
       }
    }

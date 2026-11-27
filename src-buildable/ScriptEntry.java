@@ -13,18 +13,18 @@ public class ScriptEntry {
    }
 
    @Generated
-   public String yp() {
+   public String getScriptPath() {
       return this.scriptPath;
    }
 
    @Generated
-   public ScriptEntry bb(String text) {
+   public ScriptEntry setName(String text) {
       this.name = text;
       return this;
    }
 
    @Generated
-   public ScriptEntry bc(String text) {
+   public ScriptEntry setScriptPath(String text) {
       this.scriptPath = text;
       return this;
    }

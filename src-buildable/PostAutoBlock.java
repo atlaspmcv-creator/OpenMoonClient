@@ -11,7 +11,7 @@ public class PostAutoBlock extends AutoBlockHandler {
 
    @Override
    public void onUpdate(UpdateEvent updateEvent) {
-      if (updateEvent.getPhase() == UpdateEvent.Phase.POST && this.killAura.eZ().hasTarget() && this.isHoldingSword()) {
+      if (updateEvent.getPhase() == UpdateEvent.Phase.POST && this.killAura.getTargetSelector().hasTarget() && this.isHoldingSword()) {
          minecraft.playerController.sendUseItem(minecraft.thePlayer, minecraft.theWorld, minecraft.thePlayer.getHeldItem());
          this.blocking = true;
       }
@@ -35,7 +35,7 @@ public class PostAutoBlock extends AutoBlockHandler {
 
    @Override
    public void unblock() {
-      if (this.killAura.eT().getValue() && this.blocking) {
+      if (this.killAura.getUnblockOnAttack().getValue() && this.blocking) {
          minecraft.playerController.syncCurrentPlayItem();
          minecraft.thePlayer
             .sendQueue
@@ -48,7 +48,7 @@ public class PostAutoBlock extends AutoBlockHandler {
 
    @Override
    public void reblock() {
-      if (this.killAura.eT().getValue() && !this.blocking && this.isHoldingSword()) {
+      if (this.killAura.getUnblockOnAttack().getValue() && !this.blocking && this.isHoldingSword()) {
          minecraft.playerController.sendUseItem(minecraft.thePlayer, minecraft.theWorld, minecraft.thePlayer.getHeldItem());
          this.blocking = true;
       }

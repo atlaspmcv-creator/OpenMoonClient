@@ -10,9 +10,9 @@ import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 
 public class ModuleStorage {
-   private static final String ep = "modules.json";
-   private final Gson eq = new GsonBuilder().setPrettyPrinting().create();
-   private final Path er;
+   private static final String fileName = "modules.json";
+   private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+   private final Path storagePath;
 
    public ModuleStorage(Path path) {
       try {
@@ -24,30 +24,30 @@ public class ModuleStorage {
          iOException.printStackTrace();
       }
 
-      this.er = path.resolve("modules.json");
+      this.storagePath = path.resolve("modules.json");
    }
 
-   public void a(Collection<Module> collection) {
+   public void save(Collection<Module> collection) {
       JsonElement[] jsonElementArray = collection.stream().map(Module::toJson).toArray(JsonElement[]::new);
-      String text = this.eq.toJson(jsonElementArray);
+      String text = this.gson.toJson(jsonElementArray);
 
       try {
-         Files.writeString(this.er, text, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
+         Files.writeString(this.storagePath, text, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
       } catch (IOException iOException) {
          MoonClient.getInstance().getLogger().error("Failed to save the module storage to the disk, user configurations purged", new Object[]{iOException});
          iOException.printStackTrace();
       }
    }
 
-   public boolean a(ModuleRegistry moduleRegistry) {
-      if (!Files.exists(this.er)) {
+   public boolean load(ModuleRegistry moduleRegistry) {
+      if (!Files.exists(this.storagePath)) {
          MoonClient.getInstance().getLogger().info("No module storage found on disk, skipping load of user configuration");
          return false;
       }
 
       JsonElement jsonElement;
       try {
-         jsonElement = JsonParser.parseString(Files.readString(this.er));
+         jsonElement = JsonParser.parseString(Files.readString(this.storagePath));
       } catch (IOException iOException) {
          MoonClient.getInstance().getLogger().error("Unable to parse module storage file", new Object[]{iOException});
          iOException.printStackTrace();

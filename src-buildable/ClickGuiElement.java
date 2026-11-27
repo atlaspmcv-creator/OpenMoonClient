@@ -49,7 +49,7 @@ public class ClickGuiElement {
    }
 
    protected int getAccentColor() {
-      return Settings.zm().zL().getValue();
+      return Settings.getTheme().getAccent().getValue();
    }
 
    protected boolean isLowQuality() {

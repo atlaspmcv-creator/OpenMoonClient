@@ -32,25 +32,25 @@ public class Bounds {
    }
 
    @Generated
-   public Bounds aV(float floatValue) {
+   public Bounds setLeft(float floatValue) {
       this.left = floatValue;
       return this;
    }
 
    @Generated
-   public Bounds aW(float floatValue) {
+   public Bounds setTop(float floatValue) {
       this.top = floatValue;
       return this;
    }
 
    @Generated
-   public Bounds aX(float floatValue) {
+   public Bounds setRight(float floatValue) {
       this.right = floatValue;
       return this;
    }
 
    @Generated
-   public Bounds aY(float floatValue) {
+   public Bounds setBottom(float floatValue) {
       this.bottom = floatValue;
       return this;
    }

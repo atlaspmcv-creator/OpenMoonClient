@@ -1,13 +1,13 @@
 public class VClipCommand extends Command {
-   private final FloatArgument cI = FloatArgument.cp().b(-10.0F, 10.0F).U("distance").V("The distance you want to clip").cj().ck();
+   private final FloatArgument distance = FloatArgument.builder().range(-10.0F, 10.0F).U("distance").V("The distance you want to clip").greedy().build();
 
    public VClipCommand(String text, String text2, String[] textArray) {
       super(text, text2, textArray);
    }
 
    @Override
-   public CommandExecutionResult bS() {
-      mc.thePlayer.setPositionAndUpdate(mc.thePlayer.posX, mc.thePlayer.posY + this.cI.ci().floatValue(), mc.thePlayer.posZ);
-      return CommandExecutionResult.bY().d(true).cc();
+   public CommandExecutionResult execute() {
+      minecraft.thePlayer.setPositionAndUpdate(minecraft.thePlayer.posX, minecraft.thePlayer.posY + this.distance.getValue().floatValue(), minecraft.thePlayer.posZ);
+      return CommandExecutionResult.builder().setSuccess(true).build();
    }
 }

@@ -28,7 +28,7 @@ public class Esp2DRenderer extends EspElementRenderer {
 
    @Override
    public void render() {
-      if (this.getEsp().isEnabled() && this.getEsp().lI().getValue() && this.getEsp().lK().getValue()) {
+      if (this.getEsp().isEnabled() && this.getEsp().getTwoDItemEnabled().getValue() && this.getEsp().getTwoDItemTex().getValue()) {
          BitmapFont bitmapFont = MoonClient.getInstance().getBitmapFonts().getDefaultFont();
          Gui.drawRect(0, 0, 0, 0, 0);
          minecraft.getTextureManager().f(TextureMap.locationBlocksTexture);
@@ -56,10 +56,10 @@ public class Esp2DRenderer extends EspElementRenderer {
                if (entity instanceof EntityPlayer player && player.getHeldItem() != null) {
                   ItemStack stack = player.getHeldItem();
                   float floatValue7 = (floatValue + floatValue5 / 2.0F - 4.0F) * 2.0F;
-                  float floatValue8 = (floatValue2 + floatValue6 + 2.0F + (this.getEsp().lJ().getValue() ? bitmapFont.height() + 2.0F : 0.0F)) * 2.0F
-                     + (this.getEsp().lD().getValue() ? 2.5F : 0.0F);
+                  float floatValue8 = (floatValue2 + floatValue6 + 2.0F + (this.getEsp().getTwoDItemName().getValue() ? bitmapFont.height() + 2.0F : 0.0F)) * 2.0F
+                     + (this.getEsp().getTwoDArmorEnabled().getValue() ? 2.5F : 0.0F);
                   this.renderItem(stack, floatValue7 + 1.0F, floatValue8 + 1.0F, Integer.MIN_VALUE);
-                  this.renderItem(stack, floatValue7, floatValue8, this.getEsp().lL().getValue());
+                  this.renderItem(stack, floatValue7, floatValue8, this.getEsp().getTwoDItemColor().getValue());
                }
             }
          }
@@ -94,29 +94,29 @@ public class Esp2DRenderer extends EspElementRenderer {
 
    @Override
    public void buildRenderTasks() {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.VERDANA);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.VERDANA);
       BitmapFont bitmapFont = MoonClient.getInstance().getBitmapFonts().getDefaultFont();
       if (this.rectangleTask != null) {
-         this.rectangleTask.tg().rV();
+         this.rectangleTask.getState().release();
       }
 
       if (this.msdfTask != null) {
-         this.msdfTask.tg().rV();
+         this.msdfTask.getState().release();
       }
 
       if (this.gradientTask != null) {
-         this.gradientTask.tg().rV();
+         this.gradientTask.getState().release();
       }
 
       if (this.textureTask != null) {
-         this.textureTask.tg().rV();
+         this.textureTask.getState().release();
       }
 
-      this.rectangleTask = RenderTask.tf().b(ShaderType.RECTANGLE).tj().tl().tm();
-      this.gradientTask = RenderTask.tf().b(ShaderType.GRADIENT).tj().tl().tm();
-      this.msdfTask = RenderTask.tf().b(ShaderType.MSDF).b(font).tj().tl().tm();
-      this.textureTask = RenderTask.tf().b(ShaderType.TEXTURE).a(bitmapFont).tj().tl().tm();
-      if (this.getEsp().isEnabled() && this.getEsp().ll().getValue()) {
+      this.rectangleTask = RenderTask.builder().shader(ShaderType.RECTANGLE).vertexBuffer().pipelineOption().build();
+      this.gradientTask = RenderTask.builder().shader(ShaderType.GRADIENT).vertexBuffer().pipelineOption().build();
+      this.msdfTask = RenderTask.builder().shader(ShaderType.MSDF).font(font).vertexBuffer().pipelineOption().build();
+      this.textureTask = RenderTask.builder().shader(ShaderType.TEXTURE).bitmapFont(bitmapFont).vertexBuffer().pipelineOption().build();
+      if (this.getEsp().isEnabled() && this.getEsp().getTwoD().getValue()) {
          for (Entity entity : minecraft.theWorld.loadedEntityList) {
             if (this.isTarget(entity) && FrustumUtils.isEntityVisible(entity) && entity.acw() != null) {
                for (Esp2DElement esp2DElement : this.elements) {
@@ -132,7 +132,7 @@ public class Esp2DRenderer extends EspElementRenderer {
          }
       }
 
-      if (this.storageEsp.isEnabled() && this.storageEsp.ll().getValue()) {
+      if (this.storageEsp.isEnabled() && this.storageEsp.getTwoD().getValue()) {
          for (TileEntity tileEntity : minecraft.theWorld.loadedTileEntityList) {
             if (tileEntity.acw() != null && FrustumUtils.isBoundingBoxVisible(tileEntity.getRenderBoundingBox())) {
                for (Esp2DElement esp2DElement2 : this.elements) {

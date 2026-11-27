@@ -19,17 +19,17 @@ public class Tickbase extends Module {
    }
 
    @Generated
-   public ModeSetting<Tickbase.Mode> ek() {
+   public ModeSetting<Tickbase.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public IntegerSetting gz() {
+   public IntegerSetting getMaxTicks() {
       return this.maxTicks;
    }
 
    @Generated
-   public IntegerSetting el() {
+   public IntegerSetting getDelayTicks() {
       return this.delayTicks;
    }
 

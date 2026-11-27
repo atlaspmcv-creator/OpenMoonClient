@@ -20,10 +20,10 @@ public class RoundedTextureRect implements DrawCommand {
       float floatValue6 = this.maxY / floatValue2;
       float floatValue7 = this.maxX - this.minX;
       float floatValue8 = this.maxY - this.minY;
-      vertexWriter.h(floatValue4, floatValue5).i(this.texU2, this.texV1).i(floatValue7, floatValue8).i(floatValue, floatValue2).h(this.minX, this.minY).al(this.radius).aa(this.color);
-      vertexWriter.h(floatValue3, floatValue5).i(this.texU1, this.texV1).i(floatValue7, floatValue8).i(floatValue, floatValue2).h(this.minX, this.minY).al(this.radius).aa(this.color);
-      vertexWriter.h(floatValue3, floatValue6).i(this.texU1, this.texV2).i(floatValue7, floatValue8).i(floatValue, floatValue2).h(this.minX, this.minY).al(this.radius).aa(this.color);
-      vertexWriter.h(floatValue4, floatValue6).i(this.texU2, this.texV2).i(floatValue7, floatValue8).i(floatValue, floatValue2).h(this.minX, this.minY).al(this.radius).aa(this.color);
+      vertexWriter.position2(floatValue4, floatValue5).vec2(this.texU2, this.texV1).vec2(floatValue7, floatValue8).vec2(floatValue, floatValue2).position2(this.minX, this.minY).pushFloat(this.radius).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue5).vec2(this.texU1, this.texV1).vec2(floatValue7, floatValue8).vec2(floatValue, floatValue2).position2(this.minX, this.minY).pushFloat(this.radius).pushColor(this.color);
+      vertexWriter.position2(floatValue3, floatValue6).vec2(this.texU1, this.texV2).vec2(floatValue7, floatValue8).vec2(floatValue, floatValue2).position2(this.minX, this.minY).pushFloat(this.radius).pushColor(this.color);
+      vertexWriter.position2(floatValue4, floatValue6).vec2(this.texU2, this.texV2).vec2(floatValue7, floatValue8).vec2(floatValue, floatValue2).position2(this.minX, this.minY).pushFloat(this.radius).pushColor(this.color);
       return 4;
    }
 

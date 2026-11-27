@@ -5,7 +5,7 @@ public class TooltipRequest {
    private final int mouseX;
    private final int mouseY;
 
-   public void zO() {
+   public void show() {
       this.YH.C(this.mouseX, this.mouseY);
    }
 

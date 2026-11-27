@@ -15,47 +15,47 @@ public class GlyphData {
    private Bounds atlas;
 
    @Generated
-   public int xc() {
+   public int getUnicode() {
       return this.unicode;
    }
 
    @Generated
-   public float wO() {
+   public float getAdvance() {
       return this.advance;
    }
 
    @Nullable
    @Generated
-   public Bounds xd() {
+   public Bounds getPlaneBounds() {
       return this.plane;
    }
 
    @Nullable
    @Generated
-   public Bounds xe() {
+   public Bounds getAtlasBounds() {
       return this.atlas;
    }
 
    @Generated
-   public GlyphData ap(int value) {
+   public GlyphData setUnicode(int value) {
       this.unicode = value;
       return this;
    }
 
    @Generated
-   public GlyphData aZ(float floatValue) {
+   public GlyphData setAdvance(float floatValue) {
       this.advance = floatValue;
       return this;
    }
 
    @Generated
-   public GlyphData a(@Nullable Bounds bounds) {
+   public GlyphData setPlaneBounds(@Nullable Bounds bounds) {
       this.plane = bounds;
       return this;
    }
 
    @Generated
-   public GlyphData b(@Nullable Bounds bounds) {
+   public GlyphData setAtlasBounds(@Nullable Bounds bounds) {
       this.atlas = bounds;
       return this;
    }

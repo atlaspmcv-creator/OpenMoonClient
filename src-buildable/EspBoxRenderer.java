@@ -28,7 +28,7 @@ public class EspBoxRenderer extends EspElementRenderer {
          this.entityBoxTask.render();
       }
 
-      if ((this.getEsp().mx().getValue() || this.storageEsp.mx().getValue()) && this.storageBoxTask != null) {
+      if ((this.getEsp().getBoxOutline().getValue() || this.storageEsp.getBoxOutline().getValue()) && this.storageBoxTask != null) {
          this.storageBoxTask.render();
       }
 
@@ -38,7 +38,7 @@ public class EspBoxRenderer extends EspElementRenderer {
    @Override
    public void buildRenderTasks() {
       this.entityBoxTask = this.buildBoxTask(this.entityBoxTask, false);
-      if (this.getEsp().mx().getValue() || this.storageEsp.mx().getValue()) {
+      if (this.getEsp().getBoxOutline().getValue() || this.storageEsp.getBoxOutline().getValue()) {
          this.storageBoxTask = this.buildBoxTask(this.storageBoxTask, true);
       }
    }
@@ -55,11 +55,11 @@ public class EspBoxRenderer extends EspElementRenderer {
    private RenderTask buildBoxTask(RenderTask task, boolean flag) {
       this.resolveKillAura();
       if (task != null) {
-         task.tg().rV();
+         task.getState().release();
       }
 
-      task = RenderTask.tf().J(flag ? 1 : 7).b(ShaderType.WORLD).tk().tl().tj().tm();
-      if (this.storageEsp.isEnabled() && this.storageEsp.ms().getValue() && (!flag || this.storageEsp.mx().getValue())) {
+      task = RenderTask.builder().J(flag ? 1 : 7).shader(ShaderType.WORLD).matrices().pipelineOption().vertexBuffer().build();
+      if (this.storageEsp.isEnabled() && this.storageEsp.getBox().getValue() && (!flag || this.storageEsp.getBoxOutline().getValue())) {
          for (TileEntity tileEntity : minecraft.theWorld.loadedTileEntityList) {
             if ((tileEntity instanceof TileEntityChest || tileEntity instanceof TileEntityEnderChest) && FrustumUtils.isBoundingBoxVisible(tileEntity.getRenderBoundingBox())) {
                double doubleValue = minecraft.getRenderManager().Vu();
@@ -89,14 +89,14 @@ public class EspBoxRenderer extends EspElementRenderer {
                   }
                }
 
-               task.a(BoxOutline.create(box, new Color(this.getStorageColor(tileEntity)).cs(flag ? 1.0F : this.storageEsp.mw().getValue()).getRGB()));
+               task.addDrawCommand(BoxOutline.create(box, new Color(this.getStorageColor(tileEntity)).withAlphaFloat(flag ? 1.0F : this.storageEsp.getBoxOpacity().getValue()).getRGB()));
             }
          }
       }
 
-      if (this.getEsp().isEnabled() && this.getEsp().ms().getValue() && (!flag || this.getEsp().mx().getValue())) {
-         Color color = new Color(this.getEsp().mt().getValue()).cs(flag ? 1.0F : this.getEsp().mw().getValue());
-         Color color2 = new Color(this.getEsp().mv().getValue()).cs(flag ? 1.0F : this.getEsp().mw().getValue());
+      if (this.getEsp().isEnabled() && this.getEsp().getBox().getValue() && (!flag || this.getEsp().getBoxOutline().getValue())) {
+         Color color = new Color(this.getEsp().getBoxNormalColor().getValue()).withAlphaFloat(flag ? 1.0F : this.getEsp().getBoxOpacity().getValue());
+         Color color2 = new Color(this.getEsp().getBoxTargetColor().getValue()).withAlphaFloat(flag ? 1.0F : this.getEsp().getBoxOpacity().getValue());
 
          for (Entity entity : minecraft.theWorld.loadedEntityList) {
             if (this.isTarget(entity) && FrustumUtils.isEntityVisible(entity)) {
@@ -109,8 +109,8 @@ public class EspBoxRenderer extends EspElementRenderer {
                double doubleValue10 = minecraft.getRenderManager().Vu();
                double doubleValue11 = minecraft.getRenderManager().Vv();
                double doubleValue12 = minecraft.getRenderManager().Vw();
-               FloatSetting floatSetting = this.getEsp().my();
-               FloatSetting floatSetting2 = this.getEsp().mz();
+               FloatSetting floatSetting = this.getEsp().getBoxWidthExpansion();
+               FloatSetting floatSetting2 = this.getEsp().getBoxHeightExpansion();
                AxisAlignedBB box2 = new AxisAlignedBB(
                   doubleValue7 - doubleValue10 - floatValue2 + 0.25 - floatSetting.getValue().floatValue(),
                   doubleValue8 - doubleValue11 - floatSetting2.getValue().floatValue(),
@@ -119,7 +119,7 @@ public class EspBoxRenderer extends EspElementRenderer {
                   doubleValue8 - doubleValue11 + floatValue3 + floatSetting2.getValue().floatValue(),
                   doubleValue9 - doubleValue12 + floatValue2 - 0.25 + floatSetting.getValue().floatValue()
                );
-               task.a(BoxOutline.create(box2, (this.killAura.isEnabled() && this.killAura.eZ().getTarget() == entity ? color2 : color).getRGB()));
+               task.addDrawCommand(BoxOutline.create(box2, (this.killAura.isEnabled() && this.killAura.getTargetSelector().getTarget() == entity ? color2 : color).getRGB()));
             }
          }
       }
@@ -135,9 +135,9 @@ public class EspBoxRenderer extends EspElementRenderer {
 
    public int getStorageColor(TileEntity tileEntity) {
       if (tileEntity instanceof TileEntityChest tileEntityChest) {
-         return tileEntityChest.getChestType() == 1 ? this.storageEsp.oX().getValue() : this.storageEsp.mt().getValue();
+         return tileEntityChest.getChestType() == 1 ? this.storageEsp.getBoxRedColor().getValue() : this.storageEsp.getBoxNormColor().getValue();
       } else {
-         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.oY().getValue() : -1;
+         return tileEntity instanceof TileEntityEnderChest ? this.storageEsp.getBoxEndColor().getValue() : -1;
       }
    }
 }

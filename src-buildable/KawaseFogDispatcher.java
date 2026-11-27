@@ -1,16 +1,16 @@
 import lombok.Generated;
 
 public class KawaseFogDispatcher extends KawaseDispatcher {
-   protected final Uniform depthUniform = Uniform.xJ().aV("kawaseFog.depth").b(() -> this.shader).xL();
-   protected final Uniform blurUniform = Uniform.xJ().aV("kawaseFog.blur").b(() -> this.shader).xL();
-   protected final Uniform distanceUniform = Uniform.xJ().aV("kawaseFog.distance").b(() -> this.shader).xL();
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().aI("kawase").aK("kawase_fog").aJ("kawase_fog").vg();
+   protected final Uniform depthUniform = Uniform.builder().name("kawaseFog.depth").shader(() -> this.shader).build();
+   protected final Uniform blurUniform = Uniform.builder().name("kawaseFog.blur").shader(() -> this.shader).build();
+   protected final Uniform distanceUniform = Uniform.builder().name("kawaseFog.distance").shader(() -> this.shader).build();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setAttributes("kawase").setVertex("kawase_fog").setFragment("kawase_fog").build();
 
    @Override
    protected void setupUniforms() {
-      this.depthUniform.tU();
-      this.blurUniform.tU();
-      this.distanceUniform.tU();
+      this.depthUniform.link();
+      this.blurUniform.link();
+      this.distanceUniform.link();
    }
 
    @Override

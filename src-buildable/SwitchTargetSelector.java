@@ -19,7 +19,7 @@ public class SwitchTargetSelector extends TargetSelectionStrategy {
          list2 = list2.stream().filter(object -> object instanceof EntityPlayer player2 && targetManager.isTarget(player2)).toList();
       }
 
-      if (this.switchStopwatch.checkAndReset(this.killAura.ew().getValue().intValue()) && !list2.isEmpty()) {
+      if (this.switchStopwatch.checkAndReset(this.killAura.getSwitchDelay().getValue().intValue()) && !list2.isEmpty()) {
          this.currentIndex++;
          if (this.currentIndex > list2.size() - 1) {
             this.currentIndex = 0;

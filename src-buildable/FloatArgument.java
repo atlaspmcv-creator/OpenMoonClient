@@ -1,14 +1,14 @@
 import lombok.Generated;
 
 public class FloatArgument extends CommandArgument<Float> {
-   private float ch;
-   private float ci;
+   private float min;
+   private float max;
 
    @Override
    public boolean parse(String text) {
       try {
          float floatValue = Float.parseFloat(text);
-         if (!(floatValue < this.ch) && !(floatValue > this.ci)) {
+         if (!(floatValue < this.min) && !(floatValue > this.max)) {
             this.value = floatValue;
             return true;
          } else {
@@ -21,7 +21,7 @@ public class FloatArgument extends CommandArgument<Float> {
 
    @Override
    public String getUsage(String text) {
-      return "[<" + this.ch + "-" + this.ci + ">]";
+      return "[<" + this.min + "-" + this.max + ">]";
    }
 
    @Override
@@ -34,19 +34,19 @@ public class FloatArgument extends CommandArgument<Float> {
       return false;
    }
 
-   public static FloatArgumentBuilder cp() {
+   public static FloatArgumentBuilder builder() {
       return new FloatArgumentBuilder();
    }
 
    @Generated
-   public FloatArgument a(float floatValue) {
-      this.ch = floatValue;
+   public FloatArgument setMin(float floatValue) {
+      this.min = floatValue;
       return this;
    }
 
    @Generated
-   public FloatArgument b(float floatValue) {
-      this.ci = floatValue;
+   public FloatArgument setMax(float floatValue) {
+      this.max = floatValue;
       return this;
    }
 }

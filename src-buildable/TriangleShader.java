@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class TriangleShader extends ShaderDispatcher {
-   private final ShaderDefinition shaderDefinition = ShaderDefinition.uZ().g(Triangle.class).aI("triangle").aK("rectangle").aJ("rectangle").ad(4).vg();
+   private final ShaderDefinition shaderDefinition = ShaderDefinition.builder().setCommandClass(Triangle.class).setAttributes("triangle").setVertex("rectangle").setFragment("rectangle").setMode(4).build();
 
    @Override
    protected void setupUniforms() {

@@ -5,45 +5,45 @@ import net.minecraft.client.shader.Framebuffer;
 import org.lwjgl.opengl.GL11;
 
 public class ClickGuiLayer {
-   private static final ProfilerSection RA = Profiler.av("ClickGUI layer redraw");
-   private static final ProfilerSection RB = Profiler.av("ClickGUI layer composite");
-   private static final ProfilerCounter RC = Profiler.aw("ClickGUI layer redraws");
+   private static final ProfilerSection RA = Profiler.gpuSection("ClickGUI layer redraw");
+   private static final ProfilerSection RB = Profiler.gpuSection("ClickGUI layer composite");
+   private static final ProfilerCounter RC = Profiler.counter("ClickGUI layer redraws");
    private static volatile boolean wj;
    private final Framebuffer RD = new Framebuffer(1, 1, true);
-   private long vW;
-   private boolean wm = true;
+   private long nextRenderTime;
+   private boolean dirty = true;
 
-   public static boolean ti() {
+   public static boolean isRendering() {
       return wj;
    }
 
-   public void pt() {
-      this.wm = true;
+   public void invalidate() {
+      this.dirty = true;
    }
 
-   public void b(Runnable runnable) {
+   public void render(Runnable runnable) {
       Minecraft mc = Minecraft.getMinecraft();
       if (OpenGlHelper.isFramebufferEnabled() && !GlStateManager.Si()) {
          if (this.RD.aH(mc.displayWidth, mc.displayHeight)) {
             this.RD.setFramebufferColor(0.0F, 0.0F, 0.0F, 0.0F);
             this.RD.setFramebufferFilter(9728);
-            this.wm = true;
+            this.dirty = true;
          }
 
          if (this.RD.framebufferWidth == mc.displayWidth && this.RD.framebufferHeight == mc.displayHeight) {
             long longValue = System.nanoTime();
-            long longValue2 = RefreshRate.tc();
-            if (this.wm || longValue >= this.vW) {
-               if (longValue - this.vW > longValue2) {
-                  this.vW = longValue;
+            long longValue2 = RefreshRate.getFrameTimeNanos();
+            if (this.dirty || longValue >= this.nextRenderTime) {
+               if (longValue - this.nextRenderTime > longValue2) {
+                  this.nextRenderTime = longValue;
                }
 
-               this.vW += longValue2;
-               this.wm = false;
-               this.a(mc, runnable);
+               this.nextRenderTime += longValue2;
+               this.dirty = false;
+               this.renderToFramebuffer(mc, runnable);
             }
 
-            this.oH();
+            this.composite();
          } else {
             runnable.run();
          }
@@ -52,9 +52,9 @@ public class ClickGuiLayer {
       }
    }
 
-   private void a(Minecraft mc, Runnable runnable) {
-      try (RenderProfiler$Scope renderProfiler$Scope = RA.sr()) {
-         RC.ss();
+   private void renderToFramebuffer(Minecraft mc, Runnable runnable) {
+      try (RenderProfiler$Scope renderProfiler$Scope = RA.scope()) {
+         RC.increment();
          Framebuffer framebuffer = mc.getFramebuffer();
          boolean flag = GlStateManager.RI();
          mc.c(this.RD);
@@ -85,15 +85,15 @@ public class ClickGuiLayer {
       }
    }
 
-   private void oH() {
-      try (RenderProfiler$Scope renderProfiler$Scope = RB.sr()) {
+   private void composite() {
+      try (RenderProfiler$Scope renderProfiler$Scope = RB.scope()) {
          GlStateManager.disableDepth();
          GlStateManager.Rz();
          GlStateManager.disableLighting();
          GlStateManager.enableTexture2D();
          GlStateManager.RH();
          GlStateManager.tryBlendFuncSeparate(1, 771, 1, 771);
-         FramebufferBlit.a(this.RD.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
+         FramebufferBlit.blitToScreen(this.RD.framebufferTexture, 1.0F, 1.0F, 1.0F, 1.0F);
          GlStateManager.bindTexture(0);
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
          GlStateManager.LH();

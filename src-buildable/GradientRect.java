@@ -16,10 +16,10 @@ public class GradientRect implements DrawCommand {
       float floatValue5 = this.EP / floatValue2;
       float floatValue6 = (this.EP + this.ER) / floatValue2;
       float floatValue7 = this.EU ? 1.0F : 0.0F;
-      vertexWriter.h(floatValue4, floatValue5).i(this.EQ, this.ER).h(this.EO, this.EP).i(floatValue, floatValue2).al(floatValue7).aa(this.ES).aa(this.ET);
-      vertexWriter.h(floatValue3, floatValue5).i(this.EQ, this.ER).h(this.EO, this.EP).i(floatValue, floatValue2).al(floatValue7).aa(this.ES).aa(this.ET);
-      vertexWriter.h(floatValue3, floatValue6).i(this.EQ, this.ER).h(this.EO, this.EP).i(floatValue, floatValue2).al(floatValue7).aa(this.ES).aa(this.ET);
-      vertexWriter.h(floatValue4, floatValue6).i(this.EQ, this.ER).h(this.EO, this.EP).i(floatValue, floatValue2).al(floatValue7).aa(this.ES).aa(this.ET);
+      vertexWriter.position2(floatValue4, floatValue5).vec2(this.EQ, this.ER).position2(this.EO, this.EP).vec2(floatValue, floatValue2).pushFloat(floatValue7).pushColor(this.ES).pushColor(this.ET);
+      vertexWriter.position2(floatValue3, floatValue5).vec2(this.EQ, this.ER).position2(this.EO, this.EP).vec2(floatValue, floatValue2).pushFloat(floatValue7).pushColor(this.ES).pushColor(this.ET);
+      vertexWriter.position2(floatValue3, floatValue6).vec2(this.EQ, this.ER).position2(this.EO, this.EP).vec2(floatValue, floatValue2).pushFloat(floatValue7).pushColor(this.ES).pushColor(this.ET);
+      vertexWriter.position2(floatValue4, floatValue6).vec2(this.EQ, this.ER).position2(this.EO, this.EP).vec2(floatValue, floatValue2).pushFloat(floatValue7).pushColor(this.ES).pushColor(this.ET);
       return 4;
    }
 
@@ -40,7 +40,7 @@ public class GradientRect implements DrawCommand {
    }
 
    @Generated
-   public static GradientRect a(float floatValue, float floatValue2, float floatValue3, float floatValue4, int value, int value2, boolean flag) {
+   public static GradientRect of(float floatValue, float floatValue2, float floatValue3, float floatValue4, int value, int value2, boolean flag) {
       return new GradientRect(floatValue, floatValue2, floatValue3, floatValue4, value, value2, flag);
    }
 }

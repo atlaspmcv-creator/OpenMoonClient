@@ -23,7 +23,7 @@ public class EspRenderer {
    public EspRenderer(ESP eSP, StorageEsp storageEsp2) {
       this.esp = eSP;
       this.storageEsp = storageEsp2;
-      this.glowEntityPass = new EspGlowEntityPass(eSP, storageEsp2, eSP::j);
+      this.glowEntityPass = new EspGlowEntityPass(eSP, storageEsp2, eSP::isTarget);
       this.glowRenderer = new EspGlowRenderer(eSP, this.glowEntityPass);
       this.outlineRenderer = new EspOutlineRenderer(eSP, this.glowEntityPass);
       this.twoDRenderer = new Esp2DRenderer(eSP, storageEsp2);
@@ -105,19 +105,19 @@ public class EspRenderer {
    }
 
    private boolean isGlowEnabled() {
-      return this.esp.isEnabled() && this.esp.lQ().getValue() || this.storageEsp.isEnabled() && this.storageEsp.lQ().getValue();
+      return this.esp.isEnabled() && this.esp.getGlow().getValue() || this.storageEsp.isEnabled() && this.storageEsp.getGlow().getValue();
    }
 
    private boolean isOutlineEnabled() {
-      return this.esp.isEnabled() && this.esp.mg().getValue() || this.storageEsp.isEnabled() && this.storageEsp.mg().getValue();
+      return this.esp.isEnabled() && this.esp.getOutline().getValue() || this.storageEsp.isEnabled() && this.storageEsp.getOutline().getValue();
    }
 
    private boolean isTwoDEnabled() {
-      return this.esp.isEnabled() && this.esp.ll().getValue() || this.storageEsp.isEnabled() && this.storageEsp.ll().getValue();
+      return this.esp.isEnabled() && this.esp.getTwoD().getValue() || this.storageEsp.isEnabled() && this.storageEsp.getTwoD().getValue();
    }
 
    private boolean isBoxEnabled() {
-      return this.esp.isEnabled() && this.esp.ms().getValue() || this.storageEsp.isEnabled() && this.storageEsp.ms().getValue();
+      return this.esp.isEnabled() && this.esp.getBox().getValue() || this.storageEsp.isEnabled() && this.storageEsp.getBox().getValue();
    }
 
    public int getTargetFramerate() {

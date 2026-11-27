@@ -10,8 +10,8 @@ public class TimeChanger extends Module {
 
    @Subscribe
    public void onTick(TickEvent tickEvent) {
-      if (mc.theWorld != null) {
-         mc.theWorld.setWorldTime(this.time.getValue().intValue());
+      if (minecraft.theWorld != null) {
+         minecraft.theWorld.setWorldTime(this.time.getValue().intValue());
       }
    }
 

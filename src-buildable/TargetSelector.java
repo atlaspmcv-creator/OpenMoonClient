@@ -17,13 +17,13 @@ public class TargetSelector {
    public void reset() {
       this.target = null;
       this.ensureStrategy();
-      this.strategies.get(this.killAura.ev().getValue()).reset();
+      this.strategies.get(this.killAura.getSelectionMode().getValue()).reset();
    }
 
    public void disable() {
       this.target = null;
       this.ensureStrategy();
-      this.strategies.get(this.killAura.ev().getValue()).disable();
+      this.strategies.get(this.killAura.getSelectionMode().getValue()).disable();
    }
 
    public void updateTarget() {
@@ -34,16 +34,16 @@ public class TargetSelector {
          .loadedEntityList
          .stream()
          .filter(
-            entity -> entity.getDistanceToEntity(minecraft.thePlayer) <= this.killAura.eq().getValue()
+            entity -> entity.getDistanceToEntity(minecraft.thePlayer) <= this.killAura.getAimReach().getValue()
                && entity != minecraft.thePlayer
                && entity.getEntityId() != -84
                && entity.getEntityId() != -42
          )
          .filter(entity2 -> {
-            if (!(entity2 instanceof EntityPlayer player && friendManager.isFriend(player)) && !this.antiBot.r(entity2.getEntityId())) {
+            if (!(entity2 instanceof EntityPlayer player && friendManager.isFriend(player)) && !this.antiBot.isBot(entity2.getEntityId())) {
                boolean flag = false;
                boolean flag2 = false;
-               Map map = this.killAura.eu().getValue();
+               Map map = this.killAura.getTargets().getValue();
 
                for (KillAura.TargetType targetType : (Iterable<KillAura.TargetType>)map.keySet()) {
                   boolean flag3 = (Boolean)map.get(targetType);
@@ -56,7 +56,7 @@ public class TargetSelector {
                   }
                }
 
-               if (this.teams.isEnabled() && entity2 instanceof EntityPlayer player2 && this.teams.d(player2)) {
+               if (this.teams.isEnabled() && entity2 instanceof EntityPlayer player2 && this.teams.isSameTeam(player2)) {
                   return false;
                } else if (!flag && entity2.isInvisible()) {
                   return false;
@@ -69,7 +69,7 @@ public class TargetSelector {
          })
          .map(entity3 -> (EntityLivingBase)entity3)
          .toList();
-      this.target = this.strategies.get(this.killAura.ev().getValue()).selectTarget(list);
+      this.target = this.strategies.get(this.killAura.getSelectionMode().getValue()).selectTarget(list);
    }
 
    public boolean hasTarget() {
@@ -84,7 +84,7 @@ public class TargetSelector {
    }
 
    private void ensureStrategy() {
-      this.strategies.computeIfAbsent(this.killAura.ev().getValue(), selectionMode -> {
+      this.strategies.computeIfAbsent(this.killAura.getSelectionMode().getValue(), selectionMode -> {
          return switch (selectionMode) {
             case SINGLE -> new SingleTargetSelector(this.killAura);
             case SWITCH -> new SwitchTargetSelector(this.killAura);

@@ -28,32 +28,32 @@ public class WTap extends Module {
    }
 
    @Generated
-   public ModeSetting<WTap.Mode> fn() {
+   public ModeSetting<WTap.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public BooleanSetting fo() {
+   public BooleanSetting getDoublePacket() {
       return this.doublePacket;
    }
 
    @Generated
-   public EnumSetting<WTap.TapTiming> fp() {
+   public EnumSetting<WTap.TapTiming> getTapTiming() {
       return this.tapTiming;
    }
 
    @Generated
-   public IntegerSetting fq() {
+   public IntegerSetting getTickDelay() {
       return this.tickDelay;
    }
 
    @Generated
-   public BooleanSetting fr() {
+   public BooleanSetting getRandomizeDelay() {
       return this.randomizeDelay;
    }
 
    @Generated
-   public IntegerSetting fs() {
+   public IntegerSetting getRandomizeAmount() {
       return this.randomizeAmount;
    }
 

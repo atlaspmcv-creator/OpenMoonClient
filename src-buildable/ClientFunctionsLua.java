@@ -35,8 +35,8 @@ public class ClientFunctionsLua implements ClientFunctions {
          this.effectsManager = MoonClient.getInstance().getEffectsManager();
       }
 
-      this.effectsManager.pw().pJ();
-      this.effectsManager.pv().y(true);
+      this.effectsManager.getShadowRenderer().invalidate();
+      this.effectsManager.getBlurRenderer().y(true);
    }
 
    public boolean is_key_down(int value) {
@@ -60,7 +60,7 @@ public class ClientFunctionsLua implements ClientFunctions {
          this.killAura = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
       }
 
-      return this.killAura.eZ().getTarget() == null ? -1 : this.killAura.eZ().getTarget().getEntityId();
+      return this.killAura.getTargetSelector().getTarget() == null ? -1 : this.killAura.getTargetSelector().getTarget().getEntityId();
    }
 
    public float get_scaled_width() {

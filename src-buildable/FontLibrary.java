@@ -7,7 +7,7 @@ import org.luaj.vm2.lib.ZeroArgFunction;
 import org.luaj.vm2.lib.jse.CoerceLuaToJava;
 
 public class FontLibrary extends LuaLibrary {
-   private final FontFunctionsImpl Lj = new FontFunctionsImpl();
+   private final FontFunctionsImpl fontFunctions = new FontFunctionsImpl();
 
    public FontLibrary() {
       super("font");
@@ -22,12 +22,12 @@ public class FontLibrary extends LuaLibrary {
             }
 
             String text = luaValue.tojstring();
-            return LuaValue.valueOf(FontLibrary.this.Lj.minecraft_width(text));
+            return LuaValue.valueOf(FontLibrary.this.fontFunctions.minecraft_width(text));
          }
       });
       luaTable.set("minecraft_height", new ZeroArgFunction() {
          public LuaValue call() {
-            return LuaValue.valueOf(FontLibrary.this.Lj.minecraft_height());
+            return LuaValue.valueOf(FontLibrary.this.fontFunctions.minecraft_height());
          }
       });
       luaTable.set(
@@ -44,7 +44,7 @@ public class FontLibrary extends LuaLibrary {
                   } else {
                      return (LuaValue)(!luaValue3.isstring()
                         ? LuaValue.error("Expected type string at 2, got " + luaValue3.typename())
-                        : LuaValue.valueOf(FontLibrary.this.Lj.width(customFontType, luaValue2.tofloat(), luaValue3.tojstring())));
+                        : LuaValue.valueOf(FontLibrary.this.fontFunctions.width(customFontType, luaValue2.tofloat(), luaValue3.tojstring())));
                   }
                } else {
                   return LuaValue.error("Expected type customfonttype at 0, got " + luaValue.typename());
@@ -66,7 +66,7 @@ public class FontLibrary extends LuaLibrary {
                   } else {
                      return (LuaValue)(!luaValue3.isstring()
                         ? LuaValue.error("Expected type string at 2, got " + luaValue.typename())
-                        : LuaValue.valueOf(FontLibrary.this.Lj.height(customFontType, luaValue2.tofloat(), luaValue3.tojstring())));
+                        : LuaValue.valueOf(FontLibrary.this.fontFunctions.height(customFontType, luaValue2.tofloat(), luaValue3.tojstring())));
                   }
                } else {
                   return LuaValue.error("Expected type customfonttype at 0, got " + luaValue.typename());

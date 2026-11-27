@@ -8,23 +8,23 @@ public class MicrosoftAccountData extends AccountData {
    private String accessToken;
 
    @Generated
-   public String aW() {
+   public String getRefreshToken() {
       return this.refreshToken;
    }
 
    @Generated
-   public String aX() {
+   public String getAccessToken() {
       return this.accessToken;
    }
 
    @Generated
-   public MicrosoftAccountData k(String text) {
+   public MicrosoftAccountData setRefreshToken(String text) {
       this.refreshToken = text;
       return this;
    }
 
    @Generated
-   public MicrosoftAccountData l(String text) {
+   public MicrosoftAccountData setAccessToken(String text) {
       this.accessToken = text;
       return this;
    }

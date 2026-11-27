@@ -15,12 +15,12 @@ public class AntiVoid extends Module {
    }
 
    @Generated
-   public ModeSetting<AntiVoid.Mode> ek() {
+   public ModeSetting<AntiVoid.Mode> getMode() {
       return this.mode;
    }
 
    @Generated
-   public FloatSetting gL() {
+   public FloatSetting getFallDistance() {
       return this.fallDistance;
    }
 

@@ -11,30 +11,30 @@ import org.jetbrains.annotations.ApiStatus.Internal;
 
 @Internal
 public class RewoundPacketBuffer {
-   private static final int at = (int)CharsetUtil.getEncoder(CharsetUtil.UTF_8).maxBytesPerChar();
-   private static final int au = 32767;
-   private final ByteBuf av;
+   private static final int maxBytesPerChar = (int)CharsetUtil.getEncoder(CharsetUtil.UTF_8).maxBytesPerChar();
+   private static final int maxStringLength = 32767;
+   private final ByteBuf buffer;
 
    public RewoundPacketBuffer(ByteBuf byteBuf) {
-      this.av = byteBuf;
+      this.buffer = byteBuf;
    }
 
    public boolean readBoolean() {
-      return this.av.readBoolean();
+      return this.buffer.readBoolean();
    }
 
-   public RewoundPacketBuffer c(boolean flag) {
-      this.av.writeBoolean(flag);
+   public RewoundPacketBuffer writeBoolean(boolean flag) {
+      this.buffer.writeBoolean(flag);
       return this;
    }
 
-   public int aa() {
+   public int readVarInt() {
       int value = 0;
       int value2 = 0;
 
       byte byteValue;
       do {
-         byteValue = this.av.readByte();
+         byteValue = this.buffer.readByte();
          value |= (byteValue & 127) << value2++ * 7;
          if (value2 > 5) {
             throw new RuntimeException("VarInt too big");
@@ -44,59 +44,59 @@ public class RewoundPacketBuffer {
       return value;
    }
 
-   public RewoundPacketBuffer b(int value) {
+   public RewoundPacketBuffer writeVarInt(int value) {
       if ((value & -128) == 0) {
-         this.av.writeByte(value);
+         this.buffer.writeByte(value);
       } else if ((value & -16384) == 0) {
-         this.av.writeShort((value & 127 | 128) << 8 | value >>> 7 & 127);
+         this.buffer.writeShort((value & 127 | 128) << 8 | value >>> 7 & 127);
       } else if ((value & -2097152) == 0) {
-         this.av.writeMedium((value & 127 | 128) << 16 | (value >>> 7 & 127 | 128) << 8 | value >>> 14 & 127);
+         this.buffer.writeMedium((value & 127 | 128) << 16 | (value >>> 7 & 127 | 128) << 8 | value >>> 14 & 127);
       } else if ((value & -268435456) == 0) {
-         this.av.writeInt((value & 127 | 128) << 24 | (value >>> 7 & 127 | 128) << 16 | (value >>> 14 & 127 | 128) << 8 | value >>> 21 & 127);
+         this.buffer.writeInt((value & 127 | 128) << 24 | (value >>> 7 & 127 | 128) << 16 | (value >>> 14 & 127 | 128) << 8 | value >>> 21 & 127);
       } else {
-         this.av.writeInt((value & 127 | 128) << 24 | (value >>> 7 & 127 | 128) << 16 | (value >>> 14 & 127 | 128) << 8 | value >>> 21 & 127 | 128);
-         this.av.writeByte(value >>> 28);
+         this.buffer.writeInt((value & 127 | 128) << 24 | (value >>> 7 & 127 | 128) << 16 | (value >>> 14 & 127 | 128) << 8 | value >>> 21 & 127 | 128);
+         this.buffer.writeByte(value >>> 28);
       }
 
       return this;
    }
 
    public long readLong() {
-      return this.av.readLong();
+      return this.buffer.readLong();
    }
 
-   public RewoundPacketBuffer a(long longValue) {
-      this.av.writeLong(longValue);
+   public RewoundPacketBuffer writeLong(long longValue) {
+      this.buffer.writeLong(longValue);
       return this;
    }
 
    public double readDouble() {
-      return this.av.readDouble();
+      return this.buffer.readDouble();
    }
 
-   public RewoundPacketBuffer a(double doubleValue) {
-      this.av.writeDouble(doubleValue);
+   public RewoundPacketBuffer writeDouble(double doubleValue) {
+      this.buffer.writeDouble(doubleValue);
       return this;
    }
 
-   public String ab() {
-      return this.c(32767);
+   public String readString() {
+      return this.readString(32767);
    }
 
-   public String c(int value) {
-      int value2 = value * at;
-      int value3 = this.aa();
+   public String readString(int value) {
+      int value2 = value * maxBytesPerChar;
+      int value3 = this.readVarInt();
       if (value3 > value2) {
          throw new DecoderException("String too long (length " + value3 + ", max " + value2 + ")");
       } else if (value3 < 0) {
          throw new DecoderException("String length is less than zero!");
       } else {
-         int value4 = this.av.readableBytes();
+         int value4 = this.buffer.readableBytes();
          if (value3 > value4) {
             throw new DecoderException("Not enough readable bytes - bytes: " + value4 + " length: " + value3);
          } else {
-            String text = this.av.toString(this.av.readerIndex(), value3, CharsetUtil.UTF_8);
-            this.av.readerIndex(this.av.readerIndex() + value3);
+            String text = this.buffer.toString(this.buffer.readerIndex(), value3, CharsetUtil.UTF_8);
+            this.buffer.readerIndex(this.buffer.readerIndex() + value3);
             if (text.length() > value) {
                throw new DecoderException("String length " + text.length() + " is longer than maximum allowed " + value);
             } else {
@@ -106,51 +106,51 @@ public class RewoundPacketBuffer {
       }
    }
 
-   public RewoundPacketBuffer g(String text) {
-      return this.a(text, 32767);
+   public RewoundPacketBuffer writeString(String text) {
+      return this.writeString(text, 32767);
    }
 
-   public RewoundPacketBuffer a(String text, int value) {
+   public RewoundPacketBuffer writeString(String text, int value) {
       if (text.length() > value) {
          throw new EncoderException("String too long (length " + text.length() + ", max " + value + ")");
       }
 
-      int value2 = value * at;
+      int value2 = value * maxBytesPerChar;
       byte[] byteValueArray = text.getBytes(CharsetUtil.UTF_8);
       if (byteValueArray.length > value2) {
          throw new EncoderException("String too long (bytes " + byteValueArray.length + ", max " + value2 + ")");
       }
 
-      this.b(byteValueArray.length);
-      this.av.writeBytes(byteValueArray);
+      this.writeVarInt(byteValueArray.length);
+      this.buffer.writeBytes(byteValueArray);
       return this;
    }
 
-   public UUID ac() {
-      return new UUID(this.av.readLong(), this.av.readLong());
+   public UUID readUUID() {
+      return new UUID(this.buffer.readLong(), this.buffer.readLong());
    }
 
-   public RewoundPacketBuffer a(UUID uUID) {
-      this.av.writeLong(uUID.getMostSignificantBits());
-      this.av.writeLong(uUID.getLeastSignificantBits());
+   public RewoundPacketBuffer writeUUID(UUID uUID) {
+      this.buffer.writeLong(uUID.getMostSignificantBits());
+      this.buffer.writeLong(uUID.getLeastSignificantBits());
       return this;
    }
 
-   public <T> Optional<T> a(Function<RewoundPacketBuffer, T> function) {
+   public <T> Optional<T> readOptional(Function<RewoundPacketBuffer, T> function) {
       return this.readBoolean() ? Optional.of((T)function.apply(this)) : Optional.empty();
    }
 
    @Nullable
-   public <T> T b(Function<RewoundPacketBuffer, T> function) {
+   public <T> T readNullable(Function<RewoundPacketBuffer, T> function) {
       return (T)(this.readBoolean() ? function.apply(this) : null);
    }
 
-   public <T> RewoundPacketBuffer a(Optional<T> optional, BiConsumer<RewoundPacketBuffer, T> biConsumer) {
-      return this.a(optional.orElse(null), biConsumer);
+   public <T> RewoundPacketBuffer writeOptional(Optional<T> optional, BiConsumer<RewoundPacketBuffer, T> biConsumer) {
+      return this.writeNullable(optional.orElse(null), biConsumer);
    }
 
-   public <T> RewoundPacketBuffer a(@Nullable T object, BiConsumer<RewoundPacketBuffer, T> biConsumer) {
-      this.c(object != null);
+   public <T> RewoundPacketBuffer writeNullable(@Nullable T object, BiConsumer<RewoundPacketBuffer, T> biConsumer) {
+      this.writeBoolean(object != null);
       if (object != null) {
          biConsumer.accept(this, object);
       }
@@ -158,7 +158,7 @@ public class RewoundPacketBuffer {
       return this;
    }
 
-   public void ad() {
-      this.av.readerIndex(this.av.writerIndex());
+   public void skipReadableBytes() {
+      this.buffer.readerIndex(this.buffer.writerIndex());
    }
 }

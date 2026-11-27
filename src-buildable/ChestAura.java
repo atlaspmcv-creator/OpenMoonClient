@@ -79,25 +79,25 @@ public class ChestAura extends Module {
          return;
       }
 
-      EntityPlayerSP player = mc.thePlayer;
-      if (!this.isEnabled() || player == null || mc.theWorld == null || mc.getNetHandler() == null) {
+      EntityPlayerSP player = minecraft.thePlayer;
+      if (!this.isEnabled() || player == null || minecraft.theWorld == null || minecraft.getNetHandler() == null) {
          return;
       }
 
       // World change: forget every chest opened in the previous world.
-      if (mc.theWorld != this.world) {
-         this.world = mc.theWorld;
+      if (minecraft.theWorld != this.world) {
+         this.world = minecraft.theWorld;
          this.opened.clear();
          this.pendingOpenTicks = 0;
       }
 
       // A chest GUI is open: the open succeeded. Wait for it to close (ChestStealer/player).
-      if (mc.currentScreen instanceof GuiChest) {
+      if (minecraft.currentScreen instanceof GuiChest) {
          this.pendingOpenTicks = 0;
          return;
       }
       // One at a time: wait while any other container or screen is open.
-      if (mc.currentScreen != null) {
+      if (minecraft.currentScreen != null) {
          return;
       }
       // A right-click was sent but the GUI has not appeared yet: do not race ahead.
@@ -115,8 +115,8 @@ public class ChestAura extends Module {
             continue;
          }
 
-         boolean clicked = mc.playerController.onPlayerRightClick(
-            player, mc.theWorld, player.getHeldItem(), chest, EnumFacing.DOWN, new Vec3(0.0, 0.0, 0.0)
+         boolean clicked = minecraft.playerController.onPlayerRightClick(
+            player, minecraft.theWorld, player.getHeldItem(), chest, EnumFacing.DOWN, new Vec3(0.0, 0.0, 0.0)
          );
          if (!clicked) {
             // Out of reach or otherwise not activatable: try the next chest instead of
@@ -127,7 +127,7 @@ public class ChestAura extends Module {
          if (this.swing.getValue()) {
             player.swingItem();
          } else {
-            mc.getNetHandler().addToSendQueue(new C0APacketAnimation());
+            minecraft.getNetHandler().addToSendQueue(new C0APacketAnimation());
          }
 
          this.markOpened(chest);
@@ -152,7 +152,7 @@ public class ChestAura extends Module {
                if (player.getDistanceSqToCenter(pos) > radiusSq) {
                   continue;
                }
-               if (!(mc.theWorld.getBlockState(pos).getBlock() instanceof BlockChest)) {
+               if (!(minecraft.theWorld.getBlockState(pos).getBlock() instanceof BlockChest)) {
                   continue;
                }
                chests.add(pos);
@@ -167,7 +167,7 @@ public class ChestAura extends Module {
    private boolean canSee(EntityPlayerSP player, BlockPos chest) {
       Vec3 eyes = new Vec3(player.posX, player.posY + player.getEyeHeight(), player.posZ);
       Vec3 center = new Vec3(chest.getX() + 0.5, chest.getY() + 0.5, chest.getZ() + 0.5);
-      MovingObjectPosition hit = mc.theWorld.rayTraceBlocks(eyes, center, false, true, false);
+      MovingObjectPosition hit = minecraft.theWorld.rayTraceBlocks(eyes, center, false, true, false);
       return hit == null || hit.getBlockPos() == null || hit.getBlockPos().equals(chest);
    }
 
@@ -180,7 +180,7 @@ public class ChestAura extends Module {
       this.opened.add(chest.toLong());
       for (EnumFacing facing : HORIZONTALS) {
          BlockPos neighbour = chest.offset(facing);
-         if (mc.theWorld.getBlockState(neighbour).getBlock() instanceof BlockChest) {
+         if (minecraft.theWorld.getBlockState(neighbour).getBlock() instanceof BlockChest) {
             this.opened.add(neighbour.toLong());
          }
       }

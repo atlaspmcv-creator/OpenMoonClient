@@ -10,41 +10,41 @@ import net.minecraft.util.Session;
 import org.lwjgl.opengl.g;
 
 public final class AccountLoginManager {
-   public static final MicrosoftAuthGateway bl = new MicrosoftAuthGateway();
-   private static final Minecraft bm = Minecraft.getMinecraft();
-   private static final String bn = "https://api.mojang.com/users/profiles/minecraft/%s";
+   public static final MicrosoftAuthGateway microsoftAuthGateway = new MicrosoftAuthGateway();
+   private static final Minecraft minecraft = Minecraft.getMinecraft();
+   private static final String profileUrl = "https://api.mojang.com/users/profiles/minecraft/%s";
 
    private AccountLoginManager() {
    }
 
-   public static void a(String text, boolean flag) {
-      Account account = AccountFactory.i(text);
+   public static void setAccount(String text, boolean flag) {
+      Account account = AccountFactory.createCrackedAccount(text);
       if (flag) {
-         MoonClient.getInstance().getAccountList().b(account);
+         MoonClient.getInstance().getAccountList().add(account);
          MoonClient.getInstance().setAccount(account);
-         a("Successfully added account with name " + text, NotificationType.SUCCESS);
+         notify("Successfully added account with name " + text, NotificationType.SUCCESS);
       } else {
-         account.aN();
+         account.authenticate();
          MoonClient.getInstance().setAccount(null);
       }
    }
 
-   public static void a(String text, boolean flag, Runnable runnable, Runnable runnable2) {
+   public static void loginAccount(String text, boolean flag, Runnable runnable, Runnable runnable2) {
       MoonClient.getInstance().getExecutor().submit(() -> {
-         if (!text.isEmpty() && !m(text)) {
+         if (!text.isEmpty() && !isNameAvailable(text)) {
             runnable.run();
          } else {
-            bl.a(!text.isEmpty(), text, var2xx -> {
-               a(var2xx, flag, "microsoft");
+            microsoftAuthGateway.login(!text.isEmpty(), text, var2xx -> {
+               handleLoginResult(var2xx, flag, "microsoft");
                runnable2.run();
             });
          }
       });
    }
 
-   public static void a(boolean flag, Runnable runnable) {
+   public static void loginWithCookies(boolean flag, Runnable runnable) {
       if (g.aSI()) {
-         bm.toggleFullscreen();
+         minecraft.toggleFullscreen();
       }
 
       Thread thread = new Thread(() -> {
@@ -52,17 +52,17 @@ public final class AccountLoginManager {
          if (fileArray != null && fileArray.length != 0) {
             for (File file : flag ? fileArray : new File[]{fileArray[0]}) {
                try {
-                  CookieData cookieData = CookieFileParser.b(file);
+                  CookieData cookieData = CookieFileParser.parse(file);
                   if (cookieData == null) {
                      runnable.run();
                      return;
                   }
 
-                  bl.a(var2xx -> {
-                     a(var2xx, flag, "account");
+                  microsoftAuthGateway.loginSilently(var2xx -> {
+                     handleLoginResult(var2xx, flag, "account");
                      runnable.run();
                   });
-                  MicrosoftAuth.a(cookieData);
+                  MicrosoftAuth.loginWithCookie(cookieData);
                } catch (IOException | InterruptedException exception) {
                   exception.printStackTrace();
                   runnable.run();
@@ -76,34 +76,34 @@ public final class AccountLoginManager {
       thread.start();
    }
 
-   private static void a(AccountTokens accountTokens, boolean flag, String text) {
+   private static void handleLoginResult(AccountTokens accountTokens, boolean flag, String text) {
       if (accountTokens == null) {
-         a(flag ? "Failed to add account (invalid credentials)" : "Failed to log into account (invalid credentials)", NotificationType.ERROR);
+         notify(flag ? "Failed to add account (invalid credentials)" : "Failed to log into account (invalid credentials)", NotificationType.ERROR);
       } else {
-         Session session = bm.getSession();
+         Session session = minecraft.getSession();
          if (flag) {
-            Account account = AccountFactory.a(session.getUsername(), accountTokens.aX(), accountTokens.aW());
+            Account account = AccountFactory.createMicrosoftAccount(session.getUsername(), accountTokens.getAccessToken(), accountTokens.getRefreshToken());
             MoonClient.getInstance().setAccount(account);
-            MoonClient.getInstance().getAccountList().b(account);
+            MoonClient.getInstance().getAccountList().add(account);
          } else {
             MoonClient.getInstance().setAccount(null);
          }
 
-         a(
+         notify(
             flag ? "Successfully added " + text + " with name " + session.getUsername() : "Successfully logged into account with name " + session.getUsername(),
             NotificationType.SUCCESS
          );
       }
    }
 
-   private static boolean m(String text) {
+   private static boolean isNameAvailable(String text) {
       try {
          HttpRequest httpRequest = HttpRequest.newBuilder()
             .uri(URI.create(String.format("https://api.mojang.com/users/profiles/minecraft/%s", text)))
             .headers("Content-Type", "application/json", "Accept", "application/json")
             .timeout(Duration.ofSeconds(15L))
             .build();
-         HttpResponse httpResponse = MicrosoftAuth.bJ.send(httpRequest, BodyHandlers.ofString());
+         HttpResponse httpResponse = MicrosoftAuth.httpClient.send(httpRequest, BodyHandlers.ofString());
          int value = httpResponse.statusCode();
          return value != 400 && value != 200;
       } catch (Exception exception) {
@@ -111,11 +111,11 @@ public final class AccountLoginManager {
       }
    }
 
-   private static void a(String text, NotificationType notificationType) {
-      MoonClient.getInstance().getNotifications().a(Notification.rK().ar("Account Manager").as(text).a(notificationType).j(3000L).rT());
+   private static void notify(String text, NotificationType notificationType) {
+      MoonClient.getInstance().getNotifications().add(Notification.builder().title("Account Manager").message(text).type(notificationType).duration(3000L).build());
    }
 
    static {
-      bl.bm();
+      microsoftAuthGateway.startGateway();
    }
 }

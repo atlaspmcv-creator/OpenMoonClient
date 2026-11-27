@@ -6,7 +6,7 @@ import org.luaj.vm2.lib.VarArgFunction;
 import org.luaj.vm2.lib.jse.CoerceLuaToJava;
 
 public class ImmediateRenderLibrary extends LuaLibrary {
-   private final ImmediateRenderFunctionsLua Lo = new ImmediateRenderFunctionsLua();
+   private final ImmediateRenderFunctionsLua functions = new ImmediateRenderFunctionsLua();
 
    public ImmediateRenderLibrary() {
       super("render.immediate");
@@ -41,7 +41,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                return LuaValue.error("Expected type number at 4, got " + luaValue5.typename());
             }
 
-            ImmediateRenderLibrary.this.Lo.rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.toint());
+            ImmediateRenderLibrary.this.functions.rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.toint());
             return NIL;
          }
       });
@@ -84,7 +84,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                   return LuaValue.error("Expected type boolean at 6, got " + luaValue7.typename());
                }
 
-               ImmediateRenderLibrary.this.Lo
+               ImmediateRenderLibrary.this.functions
                   .gradient_rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.toint(), luaValue6.toint(), luaValue7.toboolean());
                return NIL;
             }
@@ -122,7 +122,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                return LuaValue.error("Expected type number at 5, got " + luaValue6.typename());
             }
 
-            ImmediateRenderLibrary.this.Lo.rounded_rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.toint());
+            ImmediateRenderLibrary.this.functions.rounded_rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.toint());
             return NIL;
          }
       });
@@ -165,7 +165,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                   return LuaValue.error("Expected type number at 6, got " + luaValue7.typename());
                }
 
-               ImmediateRenderLibrary.this.Lo
+               ImmediateRenderLibrary.this.functions
                   .outline_rounded_rect(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.tofloat(), luaValue7.toint());
                return NIL;
             }
@@ -210,7 +210,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                   return LuaValue.error("Expected type number at 6, got " + luaValue7.typename());
                }
 
-               ImmediateRenderLibrary.this.Lo
+               ImmediateRenderLibrary.this.functions
                   .triangle(luaValue.tofloat(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.tofloat(), luaValue7.toint());
                return NIL;
             }
@@ -243,7 +243,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                return LuaValue.error("Expected type boolean at 4, got " + luaValue5.typename());
             }
 
-            ImmediateRenderLibrary.this.Lo.minecraft_text(luaValue.tojstring(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.toint(), luaValue5.toboolean());
+            ImmediateRenderLibrary.this.functions.minecraft_text(luaValue.tojstring(), luaValue2.tofloat(), luaValue3.tofloat(), luaValue4.toint(), luaValue5.toboolean());
             return NIL;
          }
       });
@@ -285,7 +285,7 @@ public class ImmediateRenderLibrary extends LuaLibrary {
                   return LuaValue.error("Expected type boolean at 6, got " + luaValue7.typename());
                }
 
-               ImmediateRenderLibrary.this.Lo.text(customFontType, luaValue2.tojstring(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.toint(), luaValue7.toboolean());
+               ImmediateRenderLibrary.this.functions.text(customFontType, luaValue2.tojstring(), luaValue3.tofloat(), luaValue4.tofloat(), luaValue5.tofloat(), luaValue6.toint(), luaValue7.toboolean());
                return NIL;
             } else {
                return LuaValue.error("Expected type customfonttype at 0, got " + luaValue.typename());

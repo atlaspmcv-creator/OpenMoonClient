@@ -25,8 +25,8 @@ public class ClickScheduler {
    private boolean skipScheduling;
 
    public void update() {
-      BooleanSetting booleanSetting = this.killAura.eL();
-      float floatValue = this.killAura.es().getValue().intValue();
+      BooleanSetting booleanSetting = this.killAura.getDoubleValue();
+      float floatValue = this.killAura.getCps().getValue().intValue();
       if (this.stopwatch.checkAndReset(this.cpsRefreshDelay) || floatValue != this.lastCpsSetting) {
          double doubleValue = Math.max(1.0F, floatValue - 3.0F);
          double doubleValue2 = Math.min(booleanSetting.getValue() ? 23.0F : 20.0F, floatValue + 4.0F);
@@ -36,20 +36,20 @@ public class ClickScheduler {
       }
 
       boolean flag = !this.skipClick && this.elapsedTicks >= this.nextClickTicks;
-      boolean flag2 = this.killAura.em() && flag;
+      boolean flag2 = this.killAura.isAutoBlockEnabled() && flag;
       if (flag2) {
-         this.killAura.en().unblock();
+         this.killAura.getAutoBlockHandler().unblock();
       }
 
       if (!this.skipScheduling) {
-         if (this.killAura.et().getValue() && minecraft.thePlayer.hurtResistantTime >= 17) {
+         if (this.killAura.getVelocityAttackSync().getValue() && minecraft.thePlayer.hurtResistantTime >= 17) {
             this.nextClickTicks = 0.0;
          }
 
          boolean flag3 = false;
          boolean flag4 = false;
-         if (this.killAura.eK().getValue() == KillAura.ClickPattern.HURT_TIME) {
-            EntityLivingBase entity = this.killAura.eZ().getTarget();
+         if (this.killAura.getClickPattern().getValue() == KillAura.ClickPattern.HURT_TIME) {
+            EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
             boolean flag5 = entity != null;
             boolean flag6 = entity != null && entity.hurtResistantTime != 0 || this.elapsedTicks >= this.nextClickTicks;
             if (flag5 && flag6 && entity.hurtResistantTime <= 14) {
@@ -68,7 +68,7 @@ public class ClickScheduler {
             this.doClick();
             this.lastClickTicks = this.nextClickTicks;
             boolean flag7 = booleanSetting.getValue() && this.lastClickTicks > 0.0 && !flag3;
-            this.nextClickTicks = this.computeClickDelay(this.currentCps, flag7, this.killAura.eM().getValue());
+            this.nextClickTicks = this.computeClickDelay(this.currentCps, flag7, this.killAura.getForceBalancedDeviation().getValue());
             this.elapsedTicks = 0;
             flag3 = false;
          }
@@ -76,7 +76,7 @@ public class ClickScheduler {
 
       this.skipScheduling = false;
       if (flag2) {
-         this.killAura.en().reblock();
+         this.killAura.getAutoBlockHandler().reblock();
       }
 
       this.elapsedTicks++;
@@ -86,11 +86,11 @@ public class ClickScheduler {
       if (this.killAura.realClick.getValue()) {
          this.simulateVanillaClick();
       } else {
-         EntityLivingBase entity = this.killAura.eZ().getTarget();
+         EntityLivingBase entity = this.killAura.getTargetSelector().getTarget();
          if (entity != null) {
             double doubleValue = entity.getDistanceToEntity(minecraft.thePlayer);
             int value = MoonProtocolManager.getInstance().getProtocolVersion();
-            if (doubleValue <= this.killAura.er().getValue().floatValue()) {
+            if (doubleValue <= this.killAura.getReach().getValue().floatValue()) {
                if (value <= 47) {
                   minecraft.thePlayer.swingItem();
                }
@@ -116,7 +116,7 @@ public class ClickScheduler {
    }
 
    private double computeClickDelay(double doubleValue, boolean flag, boolean flag2) {
-      switch ((KillAura.ClickPattern)this.killAura.eK().getValue()) {
+      switch ((KillAura.ClickPattern)this.killAura.getClickPattern().getValue()) {
          case LATEST:
             double doubleValue2 = 4.0;
             if (minecraft.thePlayer.getHeldItem() != null) {
@@ -159,7 +159,7 @@ public class ClickScheduler {
 
             return Math.max(1.0, 1.0 / doubleValue2 * 20.0);
          case BASIC:
-            return Math.max(1L, Math.round(20.0 / this.killAura.es().getValue().intValue()));
+            return Math.max(1L, Math.round(20.0 / this.killAura.getCps().getValue().intValue()));
          case ADVANCED:
          case HURT_TIME:
             double doubleValue3 = Math.max(1.0, doubleValue - 3.0);

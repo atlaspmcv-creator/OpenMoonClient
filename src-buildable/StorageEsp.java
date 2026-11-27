@@ -72,122 +72,122 @@ public class StorageEsp extends Module {
    }
 
    @Generated
-   public BooleanSetting ll() {
+   public BooleanSetting getTwoD() {
       return this.twoD;
    }
 
    @Generated
-   public BooleanSetting lm() {
+   public BooleanSetting getTwoDBoxEnabled() {
       return this.twoDBoxEnabled;
    }
 
    @Generated
-   public BooleanSetting lp() {
+   public BooleanSetting getTwoDBoxCornered() {
       return this.twoDBoxCornered;
    }
 
    @Generated
-   public BooleanSetting lr() {
+   public BooleanSetting getTwoDBoxCorneredRelative() {
       return this.twoDBoxCorneredRelative;
    }
 
    @Generated
-   public FloatSetting lq() {
+   public FloatSetting getTwoDBoxCorneredCornerFactor() {
       return this.twoDBoxCorneredCornerFactor;
    }
 
    @Generated
-   public BooleanSetting lo() {
+   public BooleanSetting getTwoDBoxInfill() {
       return this.twoDBoxInfill;
    }
 
    @Generated
-   public ColorSetting oR() {
+   public ColorSetting getTwoDBoxNormColor() {
       return this.twoDBoxNormColor;
    }
 
    @Generated
-   public ColorSetting oS() {
+   public ColorSetting getTwoDBoxRedColor() {
       return this.twoDBoxRedColor;
    }
 
    @Generated
-   public ColorSetting oT() {
+   public ColorSetting getTwoDBoxEndColor() {
       return this.twoDBoxEndColor;
    }
 
    @Generated
-   public SettingGroup ls() {
+   public SettingGroup getBoxSettings() {
       return this.boxSettings;
    }
 
    @Generated
-   public BooleanSetting lQ() {
+   public BooleanSetting getGlow() {
       return this.glow;
    }
 
    @Generated
-   public ColorSetting oU() {
+   public ColorSetting getGlowNormColor() {
       return this.glowNormColor;
    }
 
    @Generated
-   public ColorSetting oV() {
+   public ColorSetting getGlowRedColor() {
       return this.glowRedColor;
    }
 
    @Generated
-   public ColorSetting oW() {
+   public ColorSetting getGlowEndColor() {
       return this.glowEndColor;
    }
 
    @Generated
-   public BooleanSetting mg() {
+   public BooleanSetting getOutline() {
       return this.outline;
    }
 
    @Generated
-   public SettingGroup mr() {
+   public SettingGroup getColorSettings() {
       return this.colorSettings;
    }
 
    @Generated
-   public BooleanSetting ms() {
+   public BooleanSetting getBox() {
       return this.box;
    }
 
    @Generated
-   public BooleanSetting mx() {
+   public BooleanSetting getBoxOutline() {
       return this.boxOutline;
    }
 
    @Generated
-   public FloatSetting mw() {
+   public FloatSetting getBoxOpacity() {
       return this.boxOpacity;
    }
 
    @Generated
-   public SettingGroup mA() {
+   public SettingGroup getBoxSettings2() {
       return this.boxSettings2;
    }
 
    @Generated
-   public ColorSetting mt() {
+   public ColorSetting getBoxNormColor() {
       return this.boxNormColor;
    }
 
    @Generated
-   public ColorSetting oX() {
+   public ColorSetting getBoxRedColor() {
       return this.boxRedColor;
    }
 
    @Generated
-   public ColorSetting oY() {
+   public ColorSetting getBoxEndColor() {
       return this.boxEndColor;
    }
 
    @Generated
-   public SettingGroup oZ() {
+   public SettingGroup getColorSettings2() {
       return this.colorSettings2;
    }
 }

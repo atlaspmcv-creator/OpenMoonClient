@@ -4,35 +4,35 @@ import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.opengl.g;
 
 public final class RefreshRate {
-   private static final long Dl = 1000000000L;
-   private static final int Dm = 60;
+   private static final long nanosPerSecond = 1000000000L;
+   private static final int defaultRefreshRate = 60;
    private static volatile int xd = 60;
-   private static long Dn;
-   private static boolean Do;
+   private static long lastUpdateNanos;
+   private static boolean initialized;
 
    private RefreshRate() {
    }
 
-   public static int ta() {
+   public static int getRefreshRate() {
       long longValue = System.nanoTime();
-      if (!Do || longValue - Dn >= 1000000000L) {
-         Do = true;
-         Dn = longValue;
-         xd = td();
+      if (!initialized || longValue - lastUpdateNanos >= 1000000000L) {
+         initialized = true;
+         lastUpdateNanos = longValue;
+         xd = detectRefreshRate();
       }
 
       return xd;
    }
 
-   public static int tb() {
+   public static int getCachedRefreshRate() {
       return xd;
    }
 
-   public static long tc() {
-      return 1000000000L / Math.max(1, ta());
+   public static long getFrameTimeNanos() {
+      return 1000000000L / Math.max(1, getRefreshRate());
    }
 
-   private static int td() {
+   private static int detectRefreshRate() {
       long longValue = g.aSy();
       if (longValue == 0L) {
          return xd;
@@ -40,7 +40,7 @@ public final class RefreshRate {
 
       long longValue2 = GLFW.glfwGetWindowMonitor(longValue);
       if (longValue2 == 0L) {
-         longValue2 = p(longValue);
+         longValue2 = findMonitorForWindow(longValue);
       }
 
       if (longValue2 == 0L) {
@@ -55,7 +55,7 @@ public final class RefreshRate {
       return gLFWVidMode != null && gLFWVidMode.refreshRate() > 0 ? gLFWVidMode.refreshRate() : xd;
    }
 
-   private static long p(long longValue) {
+   private static long findMonitorForWindow(long longValue) {
       PointerBuffer pointerBuffer = GLFW.glfwGetMonitors();
       if (pointerBuffer == null) {
          return 0L;

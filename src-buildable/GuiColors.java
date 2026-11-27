@@ -16,15 +16,15 @@ public class GuiColors {
    public static final int RX = -16053492;
    public static final int RY = -1610612736;
    public static final int RZ = -1750963;
-   public static final int Sa = -27246;
-   public static final int Sb = -1644826;
-   public static final int Sc = -4934472;
-   public static final int Sd = -7566190;
-   public static final int Se = 652560461;
-   public static final float Sf = 0.42F;
-   public static final float Sg = 0.08F;
+   public static final int dangerColor = -27246;
+   public static final int lightTextColor = -1644826;
+   public static final int mutedTextColor = -4934472;
+   public static final int darkTextColor = -7566190;
+   public static final int dangerBackground = 652560461;
+   public static final float highlightAlpha = 0.42F;
+   public static final float baseAlpha = 0.08F;
 
-   public static int d(int value, int value2, float floatValue) {
+   public static int lerpColor(int value, int value2, float floatValue) {
       floatValue = Math.max(0.0F, Math.min(1.0F, floatValue));
       int value3 = (int)((value >>> 24 & 0xFF) + ((value2 >>> 24 & 0xFF) - (value >>> 24 & 0xFF)) * floatValue);
       int value4 = (int)((value >> 16 & 0xFF) + ((value2 >> 16 & 0xFF) - (value >> 16 & 0xFF)) * floatValue);
@@ -33,11 +33,11 @@ public class GuiColors {
       return value3 << 24 | value4 << 16 | value5 << 8 | value6;
    }
 
-   public static int aE(int value) {
-      return d(value | 0xFF000000, -1, 0.25F);
+   public static int lighten(int value) {
+      return lerpColor(value | 0xFF000000, -1, 0.25F);
    }
 
-   public static int a(int value, float floatValue) {
+   public static int withAlpha(int value, float floatValue) {
       int value2 = (int)(Math.max(0.0F, Math.min(1.0F, floatValue)) * 255.0F);
       return value2 << 24 | value & 16777215;
    }

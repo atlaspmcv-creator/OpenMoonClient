@@ -1,7 +1,7 @@
 import lombok.Generated;
 
 public class ClickGUI extends Module {
-   private ClickGuiScreen qn = null;
+   private ClickGuiScreen clickGuiScreen = null;
    private final BooleanSetting postProcessing = BooleanSetting.builder("post-processing").defaultValue("Post processing", true).build();
    private final EnumSetting<ClickGUI.ModernAnimation> modernAnimation = EnumSetting.builder("modern-animation", ClickGUI.ModernAnimation.class)
       .defaultValue("Animation", ClickGUI.ModernAnimation.BLUR)
@@ -27,8 +27,8 @@ public class ClickGUI extends Module {
       .displayName("Reset Panel Layout")
       .tooltip("Moves all panels back to their default position")
       .onChange((voidValue, voidValue2) -> {
-         if (this.qn != null) {
-            this.qn.zV();
+         if (this.clickGuiScreen != null) {
+            this.clickGuiScreen.resetLayout();
          }
       })
       .build();
@@ -39,62 +39,62 @@ public class ClickGUI extends Module {
 
    @Override
    public void onEnable() {
-      if (this.qn == null) {
-         this.qn = new ClickGuiScreen();
-         this.qn.init();
+      if (this.clickGuiScreen == null) {
+         this.clickGuiScreen = new ClickGuiScreen();
+         this.clickGuiScreen.init();
       }
 
-      mc.displayGuiScreen(this.qn);
+      minecraft.displayGuiScreen(this.clickGuiScreen);
       this.toggle();
    }
 
-   public ColorSetting kK() {
-      return Settings.zm().zL();
+   public ColorSetting getAccentColor() {
+      return Settings.getTheme().getAccent();
    }
 
    @Generated
-   public ClickGUI a(ClickGuiScreen clickGuiScreen) {
-      this.qn = clickGuiScreen;
+   public ClickGUI setClickGuiScreen(ClickGuiScreen clickGuiScreen) {
+      this.clickGuiScreen = clickGuiScreen;
       return this;
    }
 
    @Generated
-   public ClickGuiScreen kL() {
-      return this.qn;
+   public ClickGuiScreen getClickGuiScreen() {
+      return this.clickGuiScreen;
    }
 
    @Generated
-   public BooleanSetting kM() {
+   public BooleanSetting getPostProcessing() {
       return this.postProcessing;
    }
 
    @Generated
-   public EnumSetting<ClickGUI.ModernAnimation> kN() {
+   public EnumSetting<ClickGUI.ModernAnimation> getModernAnimation() {
       return this.modernAnimation;
    }
 
    @Generated
-   public BooleanSetting kO() {
+   public BooleanSetting getGrayscale() {
       return this.grayscale;
    }
 
    @Generated
-   public BooleanSetting kP() {
+   public BooleanSetting getBlurGame() {
       return this.blurGame;
    }
 
    @Generated
-   public FloatSetting kQ() {
+   public FloatSetting getBlurGameStrength() {
       return this.blurGameStrength;
    }
 
    @Generated
-   public FloatSetting kg() {
+   public FloatSetting getScale() {
       return this.scale;
    }
 
    @Generated
-   public ButtonSetting kR() {
+   public ButtonSetting getResetLayout() {
       return this.resetLayout;
    }
 

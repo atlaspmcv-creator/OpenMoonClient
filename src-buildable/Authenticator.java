@@ -1,3 +1,3 @@
 public interface Authenticator {
-   void c(Account account);
+   void authenticate(Account account);
 }

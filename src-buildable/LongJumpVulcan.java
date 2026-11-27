@@ -27,17 +27,17 @@ public class LongJumpVulcan extends ModuleReference<LongJump> {
       this.boostTicks = 0.0;
       this.timerTicks = 0;
       this.jumpCount = 0;
-      if (ek.thePlayer != null) {
-         this.startTick = ek.thePlayer.ticksExisted;
+      if (minecraft.thePlayer != null) {
+         this.startTick = minecraft.thePlayer.ticksExisted;
          NetworkUtils.sendJumpBypass();
-         ek.timer.timerSpeed = 0.5F;
+         minecraft.timer.timerSpeed = 0.5F;
       }
    }
 
    @Override
    public void onDisable() {
-      if (ek.thePlayer != null) {
-         ek.timer.timerSpeed = 1.0F;
+      if (minecraft.thePlayer != null) {
+         minecraft.timer.timerSpeed = 1.0F;
       }
    }
 
@@ -46,19 +46,19 @@ public class LongJumpVulcan extends ModuleReference<LongJump> {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
          this.boostTicks++;
          if (++this.timerTicks >= 5) {
-            ek.timer.timerSpeed = 1.0F;
+            minecraft.timer.timerSpeed = 1.0F;
          }
       }
    }
 
    @Subscribe
    public void onCollisionBox(CollisionBoxEvent collisionBoxEvent) {
-      if (ek.thePlayer.ticksExisted - this.startTick == 8) {
+      if (minecraft.thePlayer.ticksExisted - this.startTick == 8) {
          this.phaseActive = true;
       }
 
-      if (ek.thePlayer.ticksExisted - this.startTick > 8 && this.phaseActive) {
-         collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(ek.thePlayer.posX, Math.floor(ek.thePlayer.posY), ek.thePlayer.posZ));
+      if (minecraft.thePlayer.ticksExisted - this.startTick > 8 && this.phaseActive) {
+         collisionBoxEvent.getCollisionBoxes().add(new AxisAlignedBB(minecraft.thePlayer.posX, Math.floor(minecraft.thePlayer.posY), minecraft.thePlayer.posZ));
       }
    }
 
@@ -67,8 +67,8 @@ public class LongJumpVulcan extends ModuleReference<LongJump> {
       boolean flag = false;
       if (this.boostActive) {
          double doubleValue = 0.6205;
-         if (ek.thePlayer.isPotionActive(Potion.moveSpeed)) {
-            doubleValue *= 1.0 + 0.15 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+         if (minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
+            doubleValue *= 1.0 + 0.15 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
          }
 
          moveEvent.setDirection(doubleValue);
@@ -79,41 +79,41 @@ public class LongJumpVulcan extends ModuleReference<LongJump> {
          flag = true;
       }
 
-      if (this.jumped && ek.thePlayer.onGround && !this.phaseActive) {
+      if (this.jumped && minecraft.thePlayer.onGround && !this.phaseActive) {
          this.module().setEnabled(false);
       } else {
-         if (ek.thePlayer.onGround && !this.phaseActive) {
-            ek.thePlayer.motionY = 0.82;
+         if (minecraft.thePlayer.onGround && !this.phaseActive) {
+            minecraft.thePlayer.motionY = 0.82;
             moveEvent.setY(9.0);
             moveEvent.setDirection(0.79);
             this.boostActive = true;
             this.jumped = true;
          }
 
-         if (this.phaseActive && ek.thePlayer.onGround) {
-            ek.thePlayer.motionY = 0.15;
+         if (this.phaseActive && minecraft.thePlayer.onGround) {
+            minecraft.thePlayer.motionY = 0.15;
             if (this.groundTicks++ > 0) {
                this.phaseActive = false;
                this.groundTicks = 0;
-               this.startTick = ek.thePlayer.ticksExisted;
+               this.startTick = minecraft.thePlayer.ticksExisted;
                this.jumpCount++;
             }
 
-            if (ek.theWorld.getBlockState(new BlockPos(ek.thePlayer.posX, ek.thePlayer.posY - 1.0, ek.thePlayer.posZ)).getBlock() instanceof BlockAir) {
+            if (minecraft.theWorld.getBlockState(new BlockPos(minecraft.thePlayer.posX, minecraft.thePlayer.posY - 1.0, minecraft.thePlayer.posZ)).getBlock() instanceof BlockAir) {
                double doubleValue2 = 0.605;
-               if (ek.thePlayer.isPotionActive(Potion.moveSpeed)) {
-                  doubleValue2 *= 1.0 + 0.15 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+               if (minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
+                  doubleValue2 *= 1.0 + 0.15 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
                }
 
                moveEvent.setDirection(doubleValue2);
             }
          }
 
-         if (!ek.thePlayer.onGround || this.phaseActive) {
-            if (moveEvent.getY() < 0.0 && ek.thePlayer.ticksExisted % 2 == 0) {
-               moveEvent.setY(ek.thePlayer.motionY = -0.0971);
+         if (!minecraft.thePlayer.onGround || this.phaseActive) {
+            if (moveEvent.getY() < 0.0 && minecraft.thePlayer.ticksExisted % 2 == 0) {
+               moveEvent.setY(minecraft.thePlayer.motionY = -0.0971);
             } else if (moveEvent.getY() <= 0.07) {
-               moveEvent.setY(ek.thePlayer.motionY = -0.148);
+               moveEvent.setY(minecraft.thePlayer.motionY = -0.148);
             }
 
             if (!flag) {

@@ -7,7 +7,7 @@ public class SettingTooltip extends Tooltip {
    }
 
    @Override
-   public boolean Ax() {
+   public boolean shouldShow() {
       return this.YJ.AT();
    }
 }

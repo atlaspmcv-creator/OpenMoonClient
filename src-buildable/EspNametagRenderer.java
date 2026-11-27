@@ -10,7 +10,7 @@ public class EspNametagRenderer extends Esp2DElement {
 
    @Override
    public void render(Entity entity) {
-      Font font = MoonClient.getInstance().getMsdfFonts().a(FontType.VERDANA);
+      Font font = MoonClient.getInstance().getMsdfFonts().getFont(FontType.VERDANA);
       m m = entity.acw();
       float floatValue = m.x;
       float floatValue2 = m.y;
@@ -20,7 +20,7 @@ public class EspNametagRenderer extends Esp2DElement {
       float floatValue6 = floatValue4 - floatValue2;
       if (entity instanceof EntityLivingBase entity2 && entity2.getName() != null) {
          String text = entity2.aci();
-         if (this.getEsp().lu().getValue()) {
+         if (this.getEsp().getTwoDNameCustomColor().getValue()) {
             text = entity2.getName();
          }
 
@@ -28,7 +28,7 @@ public class EspNametagRenderer extends Esp2DElement {
             Friend friend = MoonClient.getInstance().getFriendManager().getFriend(player);
             Target target = MoonClient.getInstance().getTargetManager().getTarget(player);
             if (friend != null) {
-               text = friend.dS().isEmpty() ? "§d§l" + friend.name() : "§d§l" + friend.dS();
+               text = friend.getAlias().isEmpty() ? "§d§l" + friend.name() : "§d§l" + friend.getAlias();
             }
 
             if (target != null) {
@@ -37,15 +37,15 @@ public class EspNametagRenderer extends Esp2DElement {
          }
 
          float floatValue7 = 5.25F;
-         float floatValue8 = font.a(text, floatValue7);
+         float floatValue8 = font.getStringWidth(text, floatValue7);
          float floatValue9 = floatValue + floatValue5 / 2.0F - floatValue8 / 2.0F;
-         float floatValue10 = floatValue2 - font.b(text, floatValue7) - this.inset;
-         font.b(this.boldTextTask, text, floatValue7, floatValue9, floatValue10, this.getEsp().lu().getValue() ? this.getEsp().lv().getValue() : -1);
+         float floatValue10 = floatValue2 - font.getStringHeight(text, floatValue7) - this.inset;
+         font.drawTextShadowed(this.boldTextTask, text, floatValue7, floatValue9, floatValue10, this.getEsp().getTwoDNameCustomColor().getValue() ? this.getEsp().getTwoDNameColor().getValue() : -1);
       }
    }
 
    @Override
    public boolean shouldRender(Entity entity) {
-      return this.getEsp().lt().getValue() && entity instanceof EntityLivingBase;
+      return this.getEsp().getTwoDNameEnabled().getValue() && entity instanceof EntityLivingBase;
    }
 }

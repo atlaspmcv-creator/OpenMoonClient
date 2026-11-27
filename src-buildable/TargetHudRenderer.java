@@ -9,41 +9,41 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 
 public abstract class TargetHudRenderer {
-   protected static final Minecraft Ae = Minecraft.getMinecraft();
-   private TargetHud Af;
-   private KillAura gq;
+   protected static final Minecraft mc = Minecraft.getMinecraft();
+   private TargetHud targetHud;
+   private KillAura killAura;
    protected float width;
    protected float height;
-   protected final BlurTransition.a Ag = new BlurTransition.a();
+   protected final BlurTransition.a blurTransition = new BlurTransition.a();
 
    public abstract void render();
 
    public abstract void E(boolean flag);
 
-   public abstract void ry();
+   public abstract void onRender2D();
 
    protected float x() {
-      return this.Af.ke().getValue();
+      return this.targetHud.getXSetting().getValue();
    }
 
    protected float y() {
-      return this.Af.kf().getValue();
+      return this.targetHud.getYSetting().getValue();
    }
 
-   protected EntityPlayer rz() {
-      this.eo();
-      if (Ae.currentScreen instanceof GuiChat) {
-         return Ae.thePlayer;
+   protected EntityPlayer getTargetPlayer() {
+      this.initKillAura();
+      if (mc.currentScreen instanceof GuiChat) {
+         return mc.thePlayer;
       } else {
-         return this.gq.eZ().getTarget() instanceof EntityPlayer player && this.gq.isEnabled() ? player : null;
+         return this.killAura.getTargetSelector().getTarget() instanceof EntityPlayer player && this.killAura.isEnabled() ? player : null;
       }
    }
 
-   protected boolean rA() {
-      return this.Af != null && this.Af.pe().getValue();
+   protected boolean isVisible() {
+      return this.targetHud != null && this.targetHud.getBlurAnimationSetting().getValue();
    }
 
-   public void a(float floatValue, float floatValue2, int value, float floatValue3, float floatValue4, EntityLivingBase entity) {
+   public void renderEntity(float floatValue, float floatValue2, int value, float floatValue3, float floatValue4, EntityLivingBase entity) {
       GlStateManager.enableColorMaterial();
       GlStateManager.pushMatrix();
       GlStateManager.enableDepth();
@@ -84,20 +84,20 @@ public abstract class TargetHudRenderer {
       GlStateManager.setActiveTexture(OpenGlHelper.alB);
    }
 
-   private void eo() {
-      if (this.gq == null) {
-         this.gq = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
+   private void initKillAura() {
+      if (this.killAura == null) {
+         this.killAura = MoonClient.getInstance().getModuleManager().getByClass(KillAura.class);
       }
    }
 
    @Generated
-   public TargetHud rB() {
-      return this.Af;
+   public TargetHud getTargetHud() {
+      return this.targetHud;
    }
 
    @Generated
-   public KillAura fL() {
-      return this.gq;
+   public KillAura getKillAura() {
+      return this.killAura;
    }
 
    @Generated
@@ -111,19 +111,19 @@ public abstract class TargetHudRenderer {
    }
 
    @Generated
-   public BlurTransition.a rC() {
-      return this.Ag;
+   public BlurTransition.a getBlurTransition() {
+      return this.blurTransition;
    }
 
    @Generated
-   public TargetHudRenderer a(TargetHud targetHud) {
-      this.Af = targetHud;
+   public TargetHudRenderer setTargetHud(TargetHud targetHud) {
+      this.targetHud = targetHud;
       return this;
    }
 
    @Generated
-   public TargetHudRenderer b(KillAura killAura) {
-      this.gq = killAura;
+   public TargetHudRenderer setKillAura(KillAura killAura) {
+      this.killAura = killAura;
       return this;
    }
 

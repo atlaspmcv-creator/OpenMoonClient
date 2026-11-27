@@ -10,9 +10,9 @@ public class NoFallFlag extends ModuleReference<NoFall> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         if (ek.thePlayer.fallDistance > 3.0F) {
+         if (minecraft.thePlayer.fallDistance > 3.0F) {
             this.falling = true;
-         } else if (this.falling && ek.thePlayer.onGround) {
+         } else if (this.falling && minecraft.thePlayer.onGround) {
             updateEvent.setY(updateEvent.getY() - 0.125);
             updateEvent.setOnGround(false);
             this.falling = false;

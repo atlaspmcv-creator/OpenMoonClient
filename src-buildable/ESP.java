@@ -11,7 +11,7 @@ import net.minecraft.util.IChatComponent;
 import org.lwjgl.util.vector.m;
 
 public class ESP extends Module {
-   private final BitmapFont qJ = MoonClient.getInstance().getBitmapFonts().getDefaultFont();
+   private final BitmapFont bitmapFont = MoonClient.getInstance().getBitmapFonts().getDefaultFont();
    private final MultiSelectSetting<ESP.TargetType> targets = MultiSelectSetting.builder("targets", ESP.TargetType.class)
       .defaults("Targets", ESP.TargetType.PLAYER, ESP.TargetType.SELF)
       .build();
@@ -254,27 +254,27 @@ public class ESP extends Module {
       )
       .visibility(() -> this.box.getValue())
       .build();
-   private ThePit sb;
+   private ThePit thePit;
 
    public ESP(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
    }
 
    @Subscribe
-   public void a(EntityRenderEvent entityRenderEvent) {
+   public void onEntityRender(EntityRenderEvent entityRenderEvent) {
       Entity entity = entityRenderEvent.getEntity();
       m m = entity.acw();
-      if (m != null && this.j(entity) && FrustumUtils.isEntityVisible(entity)) {
+      if (m != null && this.isTarget(entity) && FrustumUtils.isEntityVisible(entity)) {
          if (this.twoD.getValue() && this.twoDNameEnabled.getValue()) {
             entityRenderEvent.setCancelled(true);
          }
       }
    }
 
-   public boolean j(Entity entity) {
-      this.eo();
-      if (entity == mc.thePlayer) {
-         return this.targets.isSelected(ESP.TargetType.SELF) && mc.gameSettings.thirdPersonView != 0;
+   public boolean isTarget(Entity entity) {
+      this.ensureThePit();
+      if (entity == minecraft.thePlayer) {
+         return this.targets.isSelected(ESP.TargetType.SELF) && minecraft.gameSettings.thirdPersonView != 0;
       }
 
       if (entity.getEntityId() == -84 || entity.getEntityId() == -42) {
@@ -294,8 +294,8 @@ public class ESP extends Module {
       }
 
       if (entity instanceof EntityPlayer player && this.targets.isSelected(ESP.TargetType.PLAYER)) {
-         boolean flag = this.sb.isEnabled() && this.sb.iY().getValue();
-         NetworkPlayerInfo networkPlayerInfo = mc.getNetHandler().getPlayerInfo(player.getUniqueID());
+         boolean flag = this.thePit.isEnabled() && this.thePit.getHideRewoundBots().getValue();
+         NetworkPlayerInfo networkPlayerInfo = minecraft.getNetHandler().getPlayerInfo(player.getUniqueID());
          if (networkPlayerInfo == null) {
             return true;
          }
@@ -312,365 +312,365 @@ public class ESP extends Module {
       }
    }
 
-   public void eo() {
-      if (this.sb == null) {
-         this.sb = MoonClient.getInstance().getModuleManager().getByClass(ThePit.class);
+   public void ensureThePit() {
+      if (this.thePit == null) {
+         this.thePit = MoonClient.getInstance().getModuleManager().getByClass(ThePit.class);
       }
    }
 
    @Generated
-   public BitmapFont lk() {
-      return this.qJ;
+   public BitmapFont getBitmapFont() {
+      return this.bitmapFont;
    }
 
    @Generated
-   public MultiSelectSetting<ESP.TargetType> eu() {
+   public MultiSelectSetting<ESP.TargetType> getTargets() {
       return this.targets;
    }
 
    @Generated
-   public BooleanSetting ll() {
+   public BooleanSetting getTwoD() {
       return this.twoD;
    }
 
    @Generated
-   public BooleanSetting lm() {
+   public BooleanSetting getTwoDBoxEnabled() {
       return this.twoDBoxEnabled;
    }
 
    @Generated
-   public ColorSetting ln() {
+   public ColorSetting getTwoDBoxColor() {
       return this.twoDBoxColor;
    }
 
    @Generated
-   public BooleanSetting lo() {
+   public BooleanSetting getTwoDBoxInfill() {
       return this.twoDBoxInfill;
    }
 
    @Generated
-   public BooleanSetting lp() {
+   public BooleanSetting getTwoDBoxCornered() {
       return this.twoDBoxCornered;
    }
 
    @Generated
-   public FloatSetting lq() {
+   public FloatSetting getTwoDBoxCorneredCornerFactor() {
       return this.twoDBoxCorneredCornerFactor;
    }
 
    @Generated
-   public BooleanSetting lr() {
+   public BooleanSetting getTwoDBoxCorneredRelative() {
       return this.twoDBoxCorneredRelative;
    }
 
    @Generated
-   public SettingGroup ls() {
+   public SettingGroup getTwoDBox() {
       return this.twoDBox;
    }
 
    @Generated
-   public BooleanSetting lt() {
+   public BooleanSetting getTwoDNameEnabled() {
       return this.twoDNameEnabled;
    }
 
    @Generated
-   public BooleanSetting lu() {
+   public BooleanSetting getTwoDNameCustomColor() {
       return this.twoDNameCustomColor;
    }
 
    @Generated
-   public ColorSetting lv() {
+   public ColorSetting getTwoDNameColor() {
       return this.twoDNameColor;
    }
 
    @Generated
-   public SettingGroup lw() {
+   public SettingGroup getTwoDName() {
       return this.twoDName;
    }
 
    @Generated
-   public BooleanSetting lx() {
+   public BooleanSetting getTwoDHealthEnabled() {
       return this.twoDHealthEnabled;
    }
 
    @Generated
-   public BooleanSetting ly() {
+   public BooleanSetting getTwoDShowHealth() {
       return this.twoDShowHealth;
    }
 
    @Generated
-   public EnumSetting<ESP.HealthColorType> lz() {
+   public EnumSetting<ESP.HealthColorType> getTwoDHealthColorType() {
       return this.twoDHealthColorType;
    }
 
    @Generated
-   public ColorSetting lA() {
+   public ColorSetting getTwoDHealthColorOne() {
       return this.twoDHealthColorOne;
    }
 
    @Generated
-   public ColorSetting lB() {
+   public ColorSetting getTwoDHealthColorTwo() {
       return this.twoDHealthColorTwo;
    }
 
    @Generated
-   public SettingGroup lC() {
+   public SettingGroup getTwoDHealth() {
       return this.twoDHealth;
    }
 
    @Generated
-   public BooleanSetting lD() {
+   public BooleanSetting getTwoDArmorEnabled() {
       return this.twoDArmorEnabled;
    }
 
    @Generated
-   public EnumSetting<ESP.ArmorColorType> lE() {
+   public EnumSetting<ESP.ArmorColorType> getTwoDArmorColorType() {
       return this.twoDArmorColorType;
    }
 
    @Generated
-   public ColorSetting lF() {
+   public ColorSetting getTwoDArmorColorOne() {
       return this.twoDArmorColorOne;
    }
 
    @Generated
-   public ColorSetting lG() {
+   public ColorSetting getTwoDArmorColorTwo() {
       return this.twoDArmorColorTwo;
    }
 
    @Generated
-   public SettingGroup lH() {
+   public SettingGroup getTwoDArmor() {
       return this.twoDArmor;
    }
 
    @Generated
-   public BooleanSetting lI() {
+   public BooleanSetting getTwoDItemEnabled() {
       return this.twoDItemEnabled;
    }
 
    @Generated
-   public BooleanSetting lJ() {
+   public BooleanSetting getTwoDItemName() {
       return this.twoDItemName;
    }
 
    @Generated
-   public BooleanSetting lK() {
+   public BooleanSetting getTwoDItemTex() {
       return this.twoDItemTex;
    }
 
    @Generated
-   public ColorSetting lL() {
+   public ColorSetting getTwoDItemColor() {
       return this.twoDItemColor;
    }
 
    @Generated
-   public SettingGroup lM() {
+   public SettingGroup getTwoDHeldItem() {
       return this.twoDHeldItem;
    }
 
    @Generated
-   public BooleanSetting lN() {
+   public BooleanSetting getTwoDIndicatorEnabled() {
       return this.twoDIndicatorEnabled;
    }
 
    @Generated
-   public MultiSelectSetting<ESP.IndicatorType> lO() {
+   public MultiSelectSetting<ESP.IndicatorType> getTwoDIndicatorTypes() {
       return this.twoDIndicatorTypes;
    }
 
    @Generated
-   public SettingGroup lP() {
+   public SettingGroup getTwoDIndicators() {
       return this.twoDIndicators;
    }
 
    @Generated
-   public BooleanSetting lQ() {
+   public BooleanSetting getGlow() {
       return this.glow;
    }
 
    @Generated
-   public IntegerSetting lR() {
+   public IntegerSetting getGlowOutlineIntensity() {
       return this.glowOutlineIntensity;
    }
 
    @Generated
-   public BezierSetting lS() {
+   public BezierSetting getGlowAlphaBezier() {
       return this.glowAlphaBezier;
    }
 
    @Generated
-   public EnumSetting<ESP.GlowBlurType> lT() {
+   public EnumSetting<ESP.GlowBlurType> getGlowBlurType() {
       return this.glowBlurType;
    }
 
    @Generated
-   public IntegerSetting lU() {
+   public IntegerSetting getGlowIterations() {
       return this.glowIterations;
    }
 
    @Generated
-   public FloatSetting lV() {
+   public FloatSetting getGlowRadius() {
       return this.glowRadius;
    }
 
    @Generated
-   public FloatSetting lW() {
+   public FloatSetting getGlowAlpha() {
       return this.glowAlpha;
    }
 
    @Generated
-   public IntegerSetting lX() {
+   public IntegerSetting getGlowBloomLevels() {
       return this.glowBloomLevels;
    }
 
    @Generated
-   public FloatSetting lY() {
+   public FloatSetting getGlowBloomSpread() {
       return this.glowBloomSpread;
    }
 
    @Generated
-   public FloatSetting lZ() {
+   public FloatSetting getGlowBloomIntensity() {
       return this.glowBloomIntensity;
    }
 
    @Generated
-   public FloatSetting ma() {
+   public FloatSetting getGlowBloomOpacity() {
       return this.glowBloomOpacity;
    }
 
    @Generated
-   public BooleanSetting mb() {
+   public BooleanSetting getGlowCutInside() {
       return this.glowCutInside;
    }
 
    @Generated
-   public BooleanSetting mc() {
+   public BooleanSetting getGlowDistanceScale() {
       return this.glowDistanceScale;
    }
 
    @Generated
-   public FloatSetting md() {
+   public FloatSetting getGlowScaleDistance() {
       return this.glowScaleDistance;
    }
 
    @Generated
-   public IntegerSetting me() {
+   public IntegerSetting getGlowMinRadius() {
       return this.glowMinRadius;
    }
 
    @Generated
-   public SettingGroup mf() {
+   public SettingGroup getGlowSettings() {
       return this.glowSettings;
    }
 
    @Generated
-   public BooleanSetting mg() {
+   public BooleanSetting getOutline() {
       return this.outline;
    }
 
    @Generated
-   public IntegerSetting mh() {
+   public IntegerSetting getOutlineOutlineIntensity() {
       return this.outlineOutlineIntensity;
    }
 
    @Generated
-   public FloatSetting mi() {
+   public FloatSetting getOutlineBrightness() {
       return this.outlineBrightness;
    }
 
    @Generated
-   public FloatSetting mj() {
+   public FloatSetting getOutlineContrast() {
       return this.outlineContrast;
    }
 
    @Generated
-   public FloatSetting mk() {
+   public FloatSetting getOutlineSaturation() {
       return this.outlineSaturation;
    }
 
    @Generated
-   public SettingGroup ml() {
+   public SettingGroup getOutlineSettings() {
       return this.outlineSettings;
    }
 
    @Generated
-   public ColorSetting mm() {
+   public ColorSetting getGlowPlayerColor() {
       return this.glowPlayerColor;
    }
 
    @Generated
-   public ColorSetting mn() {
+   public ColorSetting getGlowAnimalColor() {
       return this.glowAnimalColor;
    }
 
    @Generated
-   public ColorSetting mo() {
+   public ColorSetting getGlowMobsColor() {
       return this.glowMobsColor;
    }
 
    @Generated
-   public ColorSetting mp() {
+   public ColorSetting getGlowHurttimeColor() {
       return this.glowHurttimeColor;
    }
 
    @Generated
-   public BooleanSetting mq() {
+   public BooleanSetting getGlowHurttimeFade() {
       return this.glowHurttimeFade;
    }
 
    @Generated
-   public SettingGroup mr() {
+   public SettingGroup getGlowOutlineColors() {
       return this.glowOutlineColors;
    }
 
    @Generated
-   public BooleanSetting ms() {
+   public BooleanSetting getBox() {
       return this.box;
    }
 
    @Generated
-   public ColorSetting mt() {
+   public ColorSetting getBoxNormalColor() {
       return this.boxNormalColor;
    }
 
    @Generated
-   public BooleanSetting mu() {
+   public BooleanSetting getBoxMarkTarget() {
       return this.boxMarkTarget;
    }
 
    @Generated
-   public ColorSetting mv() {
+   public ColorSetting getBoxTargetColor() {
       return this.boxTargetColor;
    }
 
    @Generated
-   public FloatSetting mw() {
+   public FloatSetting getBoxOpacity() {
       return this.boxOpacity;
    }
 
    @Generated
-   public BooleanSetting mx() {
+   public BooleanSetting getBoxOutline() {
       return this.boxOutline;
    }
 
    @Generated
-   public FloatSetting my() {
+   public FloatSetting getBoxWidthExpansion() {
       return this.boxWidthExpansion;
    }
 
    @Generated
-   public FloatSetting mz() {
+   public FloatSetting getBoxHeightExpansion() {
       return this.boxHeightExpansion;
    }
 
    @Generated
-   public SettingGroup mA() {
+   public SettingGroup getThreeDBoxSettings() {
       return this.threeDBoxSettings;
    }
 
    @Generated
-   public ThePit mB() {
-      return this.sb;
+   public ThePit getThePit() {
+      return this.thePit;
    }
 
    public enum ArmorColorType implements DisplayNameProvider {

@@ -7,15 +7,15 @@ public class TimerNormal extends ModuleReference<Timer> {
 
    @Override
    public void onDisable() {
-      ek.timer.timerSpeed = 1.0F;
+      minecraft.timer.timerSpeed = 1.0F;
    }
 
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         ek.timer.timerSpeed = ek.thePlayer.ticksExisted % this.module().jj().getValue() != 0.0F && this.module().ji().getValue()
+         minecraft.timer.timerSpeed = minecraft.thePlayer.ticksExisted % this.module().getTicks().getValue() != 0.0F && this.module().getTickDelay().getValue()
             ? 1.0F
-            : this.module().jg().getValue();
+            : this.module().getSpeed().getValue();
       }
    }
 }

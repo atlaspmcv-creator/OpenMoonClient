@@ -28,8 +28,8 @@ public class ClientboundPartyInfoPacket extends VersionedClientboundPacket {
    }
 
    @Override
-   protected boolean b(RewoundPacketBuffer rewoundPacketBuffer) {
-      if (!super.b(rewoundPacketBuffer)) {
+   protected boolean read(RewoundPacketBuffer rewoundPacketBuffer) {
+      if (!super.read(rewoundPacketBuffer)) {
          return false;
       }
 
@@ -39,7 +39,7 @@ public class ClientboundPartyInfoPacket extends VersionedClientboundPacket {
          return true;
       }
 
-      int value = rewoundPacketBuffer.aa();
+      int value = rewoundPacketBuffer.readVarInt();
       HashMap map = new HashMap(value);
 
       for (int value2 = 0; value2 < value; value2++) {
@@ -52,44 +52,44 @@ public class ClientboundPartyInfoPacket extends VersionedClientboundPacket {
    }
 
    @Override
-   public void a(RewoundPacketBuffer rewoundPacketBuffer) {
-      super.a(rewoundPacketBuffer);
+   public void write(RewoundPacketBuffer rewoundPacketBuffer) {
+      super.write(rewoundPacketBuffer);
       if (this.version == 1) {
-         Optional optional = this.v();
+         Optional optional = this.getLeaderId();
          if (!optional.isPresent()) {
-            rewoundPacketBuffer.c(false);
+            rewoundPacketBuffer.writeBoolean(false);
          } else {
-            rewoundPacketBuffer.c(true);
-            rewoundPacketBuffer.a((UUID)optional.get());
-            Set set = this.w();
-            rewoundPacketBuffer.b(set.size());
+            rewoundPacketBuffer.writeBoolean(true);
+            rewoundPacketBuffer.writeUUID((UUID)optional.get());
+            Set set = this.getMemberIds();
+            rewoundPacketBuffer.writeVarInt(set.size());
 
             for (UUID uUID : (Iterable<UUID>)set) {
-               rewoundPacketBuffer.a(uUID);
+               rewoundPacketBuffer.writeUUID(uUID);
             }
          }
       } else {
-         rewoundPacketBuffer.c(this.G);
+         rewoundPacketBuffer.writeBoolean(this.G);
          if (this.G) {
-            rewoundPacketBuffer.b(this.H.size());
+            rewoundPacketBuffer.writeVarInt(this.H.size());
 
             for (ClientboundPartyInfoPacket.PartyMember partyMember : this.H.values()) {
-               partyMember.a(rewoundPacketBuffer);
+               partyMember.write(rewoundPacketBuffer);
             }
          }
       }
    }
 
    @Override
-   protected int t() {
+   protected int getProtocolVersion() {
       return 2;
    }
 
-   public boolean u() {
+   public boolean isInParty() {
       return this.G;
    }
 
-   public Optional<UUID> v() {
+   public Optional<UUID> getLeaderId() {
       return !this.G
          ? Optional.empty()
          : this.H
@@ -100,7 +100,7 @@ public class ClientboundPartyInfoPacket extends VersionedClientboundPacket {
             .findFirst();
    }
 
-   public Set<UUID> w() {
+   public Set<UUID> getMemberIds() {
       return this.H.keySet();
    }
 
@@ -125,13 +125,13 @@ public class ClientboundPartyInfoPacket extends VersionedClientboundPacket {
 
       @Internal
       PartyMember(RewoundPacketBuffer rewoundPacketBuffer) {
-         this.I = rewoundPacketBuffer.ac();
-         this.J = ClientboundPartyInfoPacket.PartyRole.VALUES[rewoundPacketBuffer.aa()];
+         this.I = rewoundPacketBuffer.readUUID();
+         this.J = ClientboundPartyInfoPacket.PartyRole.VALUES[rewoundPacketBuffer.readVarInt()];
       }
 
-      void a(RewoundPacketBuffer rewoundPacketBuffer) {
-         rewoundPacketBuffer.a(this.I);
-         rewoundPacketBuffer.b(this.J.ordinal());
+      void write(RewoundPacketBuffer rewoundPacketBuffer) {
+         rewoundPacketBuffer.writeUUID(this.I);
+         rewoundPacketBuffer.writeVarInt(this.J.ordinal());
       }
 
       public UUID B() {

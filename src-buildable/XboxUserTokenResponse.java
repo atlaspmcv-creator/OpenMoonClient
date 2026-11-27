@@ -6,7 +6,7 @@ public class XboxUserTokenResponse {
    private String token;
 
    @Generated
-   public String bH() {
+   public String getToken() {
       return this.token;
    }
 

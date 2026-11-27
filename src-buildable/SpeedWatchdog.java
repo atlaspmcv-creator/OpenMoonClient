@@ -23,7 +23,7 @@ public class SpeedWatchdog extends ModuleReference<Speed> {
 
    @Subscribe
    public void onStrafe(StrafeEvent strafeEvent) {
-      MovementInputEvent movementInputEvent = new MovementInputEvent(ek.thePlayer.moveForward, ek.thePlayer.moveStrafing, ek.thePlayer.rotationYaw);
+      MovementInputEvent movementInputEvent = new MovementInputEvent(minecraft.thePlayer.moveForward, minecraft.thePlayer.moveStrafing, minecraft.thePlayer.rotationYaw);
       MoonClient.getInstance().getEventBus().publish(movementInputEvent);
       strafeEvent.setYaw(movementInputEvent.getYaw());
    }
@@ -31,26 +31,26 @@ public class SpeedWatchdog extends ModuleReference<Speed> {
    @Subscribe
    public void onUpdate(UpdateEvent updateEvent) {
       if (updateEvent.getPhase() == UpdateEvent.Phase.PRE) {
-         this.airTicks = ek.thePlayer.onGround ? 0 : ++this.airTicks;
-         if (ek.thePlayer.Lx()) {
-            boolean flag = !ek.thePlayer.isInWater();
-            if (ek.thePlayer.onGround) {
-               ek.thePlayer.jump();
+         this.airTicks = minecraft.thePlayer.onGround ? 0 : ++this.airTicks;
+         if (minecraft.thePlayer.Lx()) {
+            boolean flag = !minecraft.thePlayer.isInWater();
+            if (minecraft.thePlayer.onGround) {
+               minecraft.thePlayer.jump();
                if (flag) {
-                  boolean flag2 = ek.thePlayer.isPotionActive(Potion.moveSpeed);
+                  boolean flag2 = minecraft.thePlayer.isPotionActive(Potion.moveSpeed);
                   double doubleValue = flag2 ? 1.8 : 1.68;
                   if (flag2) {
-                     int value = ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+                     int value = minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
                      if (value > 0) {
                         doubleValue = 1.6;
                      }
                   }
 
                   if (flag2) {
-                     doubleValue *= 1.0 + 0.07 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+                     doubleValue *= 1.0 + 0.07 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
                   }
 
-                  MovementInputEvent movementInputEvent = new MovementInputEvent(ek.thePlayer.moveForward, ek.thePlayer.moveStrafing, ek.thePlayer.rotationYaw);
+                  MovementInputEvent movementInputEvent = new MovementInputEvent(minecraft.thePlayer.moveForward, minecraft.thePlayer.moveStrafing, minecraft.thePlayer.rotationYaw);
                   MoonClient.getInstance().getEventBus().publish(movementInputEvent);
                   MoveUtils.setMotionFromInput(this.getBaseMoveSpeed() * doubleValue, movementInputEvent.getYaw(), movementInputEvent.getForward(), movementInputEvent.getStrafe());
                }
@@ -63,9 +63,9 @@ public class SpeedWatchdog extends ModuleReference<Speed> {
 
    @Subscribe
    public void onMove(MoveEvent moveEvent) {
-      int value = ek.thePlayer.ticksExisted - this.lastVelocityTick;
+      int value = minecraft.thePlayer.ticksExisted - this.lastVelocityTick;
       this.checkDirectionChange(moveEvent.getForward(), moveEvent.getStrafe(), moveEvent.getYaw());
-      if (value == 1 && !ek.thePlayer.isBurning() && !ek.thePlayer.isInLava() && !ek.thePlayer.isInWater() && this.module().wdDamageBoost.getValue()) {
+      if (value == 1 && !minecraft.thePlayer.isBurning() && !minecraft.thePlayer.isInLava() && !minecraft.thePlayer.isInWater() && this.module().wdDamageBoost.getValue()) {
          moveEvent.setDirection(this.getBaseMoveSpeed() * Math.max(this.module().wdDamageBoostAmount.getValue() - value * 0.08F, 1.0F));
          this.moveSpeed *= 0.8F;
       }
@@ -79,7 +79,7 @@ public class SpeedWatchdog extends ModuleReference<Speed> {
       double doubleValue3 = Math.hypot(doubleValue, doubleValue2);
       if (doubleValue3 > 0.1 && !velocityEvent.isExplosion()) {
          this.moveSpeed = 0.216 + doubleValue3;
-         this.lastVelocityTick = ek.thePlayer.ticksExisted;
+         this.lastVelocityTick = minecraft.thePlayer.ticksExisted;
       }
    }
 
@@ -101,9 +101,9 @@ public class SpeedWatchdog extends ModuleReference<Speed> {
    }
 
    private double getBaseMoveSpeed() {
-      double doubleValue = ek.thePlayer.isSprinting() ? 0.2873 : 0.216;
-      if (ek.thePlayer.isPotionActive(Potion.moveSpeed)) {
-         doubleValue *= 1.0 + 0.2 * ek.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
+      double doubleValue = minecraft.thePlayer.isSprinting() ? 0.2873 : 0.216;
+      if (minecraft.thePlayer.isPotionActive(Potion.moveSpeed)) {
+         doubleValue *= 1.0 + 0.2 * minecraft.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
       }
 
       return doubleValue;

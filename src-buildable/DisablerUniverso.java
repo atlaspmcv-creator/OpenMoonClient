@@ -17,13 +17,13 @@ public class DisablerUniverso extends ModuleReference<Disabler> {
          this.spoofTransactions = true;
       } else if (packetEvent.getPacket() instanceof C02PacketUseEntity) {
          this.spoofTransactions = false;
-      } else if (packetEvent.getPacket() instanceof C03PacketPlayer && ek.thePlayer.ticksExisted <= 10) {
+      } else if (packetEvent.getPacket() instanceof C03PacketPlayer && minecraft.thePlayer.ticksExisted <= 10) {
          this.spoofTransactions = true;
       } else if (packetEvent.getPacket() instanceof C0FPacketConfirmTransaction c0FPacketConfirmTransaction) {
          short shortValue = c0FPacketConfirmTransaction.getUid();
-         boolean flag = this.spoofTransactions && ek.thePlayer.ticksExisted <= 350;
+         boolean flag = this.spoofTransactions && minecraft.thePlayer.ticksExisted <= 350;
          if (flag) {
-            c0FPacketConfirmTransaction.b((short)(ek.thePlayer.ticksExisted % 2 == 0 ? -32768 : 32767));
+            c0FPacketConfirmTransaction.b((short)(minecraft.thePlayer.ticksExisted % 2 == 0 ? -32768 : 32767));
          }
       }
    }

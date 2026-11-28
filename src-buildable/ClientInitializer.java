@@ -76,7 +76,10 @@ public class ClientInitializer {
                      moduleManager.add(new Velocity("Velocity", "Velocity", "Prevents you from receiving Knockback", ModuleCategory.COMBAT));
                      moduleManager.add(new Disabler("Disabler", "Disabler", "Used to disable parts of servers anti-cheats", ModuleCategory.EXPLOIT));
                      moduleManager.add(new RewoundBlocks("RewoundBlocks", "Rewound Blocks", "Paces scaffold placements into NoCheatPlus's limits for ~2x bridging", ModuleCategory.EXPLOIT));
-                     moduleManager.add(new ScaffoldWalk("ScaffoldWalk", "Scaffold Walk", "Automatically places blocks below you", ModuleCategory.PLAYER));
+                     moduleManager.add(new ScaffoldWalk("ScaffoldWalk", "Scaffold Walk", "Adapt Advanced scaffold: rotations, tower/keep-Y and motion (Speed overrides speed)", ModuleCategory.PLAYER));
+                     moduleManager.add(
+                        new Jesus("Jesus", "Jesus", "Turns water into solid blocks you can walk and climb on (NCP 3.15.3 paced)", ModuleCategory.MOVEMENT)
+                     );
                      moduleManager.add(new NoRotate("NoRotate", "No Rotate", "Prevents rotation sets on setback", ModuleCategory.PLAYER));
                      moduleManager.add(new PingSpoof("PingSpoof", "Ping Spoof", "Spoofs your ping by delaying packets", ModuleCategory.EXPLOIT));
                      moduleManager.add(

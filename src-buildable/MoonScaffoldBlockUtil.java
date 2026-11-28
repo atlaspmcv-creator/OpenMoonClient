@@ -9,6 +9,9 @@ import net.minecraft.block.BlockSoulSand;
 import net.minecraft.block.BlockTNT;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.BlockWorkbench;
+import net.minecraft.block.BlockGlass;
+import net.minecraft.block.BlockPistonBase;
+import net.minecraft.init.Blocks;
 
 public class MoonScaffoldBlockUtil {
    public static boolean isValidBlock(Block block) {
@@ -21,6 +24,20 @@ public class MoonScaffoldBlockUtil {
       }
    }
 
+   /** Held-block check: glass and pistons are valid scaffold blocks even though glass is not a full cube. */
+   public static boolean isPlaceableBlock(Block block) {
+      if (block == null) {
+         return false;
+      }
+      if (block instanceof BlockGlass) {
+         return true;
+      }
+      if (block == Blocks.piston || block == Blocks.sticky_piston) {
+         return true;
+      }
+      return isValidBlock(block);
+   }
+
    public static boolean isInteractableBlock(Block block) {
       return block instanceof BlockContainer
          || block instanceof BlockWorkbench
@@ -28,6 +45,7 @@ public class MoonScaffoldBlockUtil {
          || block instanceof BlockFenceGate
          || block instanceof BlockDoor
          || block instanceof BlockBed
-         || block instanceof BlockCake;
+         || block instanceof BlockCake
+         || block instanceof BlockPistonBase;
    }
 }

@@ -1,6 +1,6 @@
 # Moon Client 4.1.0 modules
 
-Recovered 64 Moon modules plus 2 ported modules (ChestAura, AutoPotion).
+Recovered 65 module classes from `src/ag.java`.
 
 ## Combat (9)
 
@@ -16,10 +16,11 @@ Recovered 64 Moon modules plus 2 ported modules (ChestAura, AutoPotion).
 | `Velocity` | Velocity | `gw` | Prevents you from receiving Knockback |
 | `WTap` | WTap | `gx` | Automatically sprints and un-sprints to give your target more knock-back |
 
-## Movement (11)
+## Movement (12)
 
 | Class | Display name | Obf | Description |
 |---|---|---|---|
+| `Jesus` | Jesus | `Jesus` | Vanilla: hovers with a non-zero Y delta to bypass NCP 3.15.x waterwalk; NCP 3.15.3: places real blocks, paced |
 | `AntiVoid` | Anti Void | `iy` | Prevents you from falling into the void |
 | `Flight` | Flight | `iz` | Lets you fly |
 | `LongJump` | Long Jump | `ja` | Lets you jump further |
@@ -32,7 +33,7 @@ Recovered 64 Moon modules plus 2 ported modules (ChestAura, AutoPotion).
 | `Step` | Step | `jh` | Allows you to move up blocks faster |
 | `TargetStrafe` | Target Strafe | `ji` | Strafes around the current kill aura target |
 
-## Player (22)
+## Player (20)
 
 | Class | Display name | Obf | Description |
 |---|---|---|---|
@@ -44,8 +45,6 @@ Recovered 64 Moon modules plus 2 ported modules (ChestAura, AutoPotion).
 | `AutoTool` | Auto Tool | `kw` | Automatically switch tools for you |
 | `BedBreaker` | Bed Breaker | `kx` | Breaks beds for you. Only for Watchdog and other bad anticheats right now! |
 | `ChestStealer` | Chest Stealer | `ky` | Steals all important chest content for you |
-| `ChestAura` | Chest Aura | ported | Automatically opens nearby chests |
-| `AutoPotion` | Auto Potion | ported | Uses potions automatically |
 | `FastPlace` | Fast Place | `kz` | Places blocks faster |
 | `GuiMove` | Gui Move | `la` | Allows you to move in guis and inventories |
 | `InventoryManager` | Inventory Manager | `lb` | Manages your inventory, keeping in clean and organized |
@@ -53,7 +52,7 @@ Recovered 64 Moon modules plus 2 ported modules (ChestAura, AutoPotion).
 | `NoFall` | No Fall | `ld` | Reduces or prevents fall damage |
 | `NoRotate` | No Rotate | `le` | Prevents rotation sets on setback |
 | `Phase` | Phase | `lf` | Allows you to phase through blocks |
-| `ScaffoldWalk` | Scaffold Walk | `lg` | Automatically places blocks below you |
+| `ScaffoldWalk` | Scaffold Walk | `lg` | Adapt Advanced scaffold: Stable/Hypixel rotations, tower/keep-Y and ground/air/speed motion; Speed overrides scaffold speed |
 | `SessionInformation` | Session Information | `lh` | Displays information about your current session |
 | `SpeedMine` | Speed Mine | `li` | Allows you to mine blocks faster |
 | `ThePit` | The Pit | `lj` | Automatically use pit-items for you |

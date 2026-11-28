@@ -6,7 +6,7 @@ Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, J
 
 | Path | What it is |
 |---|---|
-| `src-buildable/` | 1,174 readable, compilable root source files |
+| `src-buildable/` | 1,180 readable, compilable root source files |
 | `unrepresentable/` | 6 malformed anonymous-inner decompiler fragments, reference only |
 | `client-renamed-deobf.jar` | Rename-aware dependency jar used by the build |
 | `mappings/` | Class, member, nested-class and reverse rename maps |
@@ -26,11 +26,26 @@ Fully readable, buildable **Moon Client 4.1.0** source (Minecraft 1.8.9-style, J
 | Intentional obf exceptions | **5 methods / 6 fields** (`aL`/`aM` Minecraft overrides, `mc`, `of`) |
 | `varN` locals/parameters in `src-buildable` | **0** (71,409 renamed) |
 | Obfuscated source filenames | **0** |
-| Root source files compiling | **1,174 / 1,174** |
+| Root source files compiling | **1,180 / 1,180** |
 | javac errors | **0** |
-| Compiled class files | **1,572** |
+| Compiled class files | **1,593** |
 
 Methods, fields and nested classes were named from trusted library references, hierarchy propagation and 27 subagent batches. Locals and parameters were renamed with a type- and scope-aware AST pass. `src-buildable/` contains no `varN` and no obfuscated identifiers.
+
+## Moon x Adapt changes
+
+This tree is not a pure decompile; it includes the in-game changes made while testing:
+
+- **Scaffold Walk** — Adapt Advanced rotation/motion core, `Stable` and `Hypixel` rotation modes,
+  ground/air/speed motion settings, Adapt placement controls (multi-place, place chance, stop-at-blocks,
+  place delay, disable-on-setback), tower priority over Same-Y when space is held, and glass/piston support.
+- **Same-Y / Keep-Y** — background auto-jump, flat bridge level lock, and tower override.
+- **Inventory Manager** — background sorting/equipping after pickups and chest looting, without opening
+  the inventory.
+- **Jesus** — vanilla hover bypass and NCP 3.15.3 real-block water mode.
+- **Flight** — `Rewound` mode ported from Adjust v99 (self-damage glide, drop, hover/pearl/fireball
+  disabler paths, timer, bobbing).
+- **Phase / Rewound Blocks** — existing ports kept.
 
 ## Fonts
 

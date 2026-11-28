@@ -1,8 +1,10 @@
+import com.moon.events.priority.Priority;
 import com.moon.events.subscription.Subscribe;
 import java.util.Arrays;
 import lombok.Generated;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.item.ItemStack;
+import net.minecraft.network.play.server.S08PacketPlayerPosLook;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
@@ -49,8 +51,13 @@ public class ScaffoldWalk extends Module {
       .defaultValue("Keep Y on RMB", true)
       .visibility(this.keepY::getValue)
       .build();
+   private final BooleanSetting keepYAutoJump = BooleanSetting.builder("keep-y-auto-jump")
+      .defaultValue("Same-Y auto jump", true)
+      .tooltip("Jumps automatically while bridging so the bridge stays on one level")
+      .visibility(this.keepY::getValue)
+      .build();
    private final BooleanSetting disableSpeed = BooleanSetting.builder("disable-speed")
-      .defaultValue("Turn off Speed", true)
+      .defaultValue("Turn off Speed", false)
       .tooltip("Turns the Speed module off while bridging and restores it when Scaffold is disabled")
       .build();
    private final BooleanSetting breezlyPattern = BooleanSetting.builder("breezly-pattern").defaultValue("Breezly pattern", false).build();
@@ -66,6 +73,22 @@ public class ScaffoldWalk extends Module {
    private final FloatSetting speedLimit = FloatSetting.builder("speed-limit")
       .range("Speed limit", 0.2F, 0.01F, 0.5F, 0.001F)
       .visibility(this.limitMovementSpeed::getValue)
+      .build();
+   public final FloatSetting groundMotion = FloatSetting.builder("ground-motion")
+      .range("Ground motion", 100.0F, 50.0F, 150.0F, 1.0F)
+      .tooltip("Adapt motion multiplier on the ground. Ignored while the Speed module is enabled")
+      .build();
+   public final FloatSetting airMotion = FloatSetting.builder("air-motion")
+      .range("Air motion", 100.0F, 50.0F, 150.0F, 1.0F)
+      .tooltip("Adapt motion multiplier in the air. Ignored while the Speed module is enabled")
+      .build();
+   public final FloatSetting speedMotion = FloatSetting.builder("speed-motion")
+      .range("Speed motion", 100.0F, 50.0F, 150.0F, 1.0F)
+      .tooltip("Extra multiplier applied while sprinting. Ignored while the Speed module is enabled")
+      .build();
+   public final FloatSetting hypixelRotationSpeed = FloatSetting.builder("hypixel-rotation-speed")
+      .range("Hypixel rotation speed", 60.0F, 10.0F, 180.0F, 5.0F)
+      .visibility(() -> this.rotationMode.getValue() == RotationMode.HYPIXEL)
       .build();
    public final MultiSelectSetting<ScaffoldWalk.SneakFeature> sneakFeatures = MultiSelectSetting.builder("sneak-features", ScaffoldWalk.SneakFeature.class)
       .defaults("Sneak methods", ScaffoldWalk.SneakFeature.EDGE)
@@ -101,6 +124,34 @@ public class ScaffoldWalk extends Module {
       .range("Double click chance", 10, 1, 100, 1)
       .visibility(() -> this.missClickChance.getValue() > 0)
       .build();
+   public final BooleanSetting multiPlace = BooleanSetting.builder("multi-place")
+      .defaultValue("Multi place", true)
+      .tooltip("Places several blocks per tick while bridging, like Adapt")
+      .build();
+   public final IntegerSetting extraPlaces = IntegerSetting.builder("extra-places")
+      .range("Extra places", 3, 0, 3, 1)
+      .visibility(this.multiPlace::getValue)
+      .build();
+   public final IntegerSetting placeChance = IntegerSetting.builder("place-chance")
+      .range("Place chance", 100, 30, 100, 1)
+      .tooltip("Chance per tick that a placement is attempted")
+      .build();
+   public final IntegerSetting stopAtBlocks = IntegerSetting.builder("stop-at-blocks")
+      .range("Stop at blocks", 0, 0, 63, 1)
+      .tooltip("Stops placing when the current stack has this many blocks left (0 = never)")
+      .build();
+   public final IntegerSetting placeDelayMin = IntegerSetting.builder("place-delay-min")
+      .range("Place delay min", 0, 0, 8, 1)
+      .tooltip("Minimum ticks between placements (0 = every tick)")
+      .build();
+   public final IntegerSetting placeDelayMax = IntegerSetting.builder("place-delay-max")
+      .range("Place delay max", 0, 0, 8, 1)
+      .tooltip("Maximum ticks between placements (0 = every tick)")
+      .build();
+   public final BooleanSetting disableOnSetback = BooleanSetting.builder("disable-on-setback")
+      .defaultValue("Disable on setback", false)
+      .tooltip("Turns Scaffold off when the server sends a position setback")
+      .build();
    private final SettingGroup placementSettings = SettingGroup.builder()
       .settings("Placement Settings", this.swingAfterPlace, this.raytrace, this.missClickChance, this.doubleClickChance)
       .build();
@@ -110,6 +161,7 @@ public class ScaffoldWalk extends Module {
          this.tower,
          this.keepY,
          this.keepYOnPress,
+         this.keepYAutoJump,
          this.disableSpeed,
          this.allowSprinting,
          this.hypixelSlowSprint,
@@ -175,6 +227,13 @@ public class ScaffoldWalk extends Module {
    private final ScaffoldBlockSearch blockSearch = new ScaffoldBlockSearch();
    private final ScaffoldBlockInteractor blockInteractor = new ScaffoldBlockInteractor(this);
    private boolean rotationPending;
+   private int placementCooldown;
+   private final ScaffoldStableRotation stableRotation = new ScaffoldStableRotation();
+   private final ScaffoldAdjustRotation adjustRotation = new ScaffoldAdjustRotation();
+   private float adaptYaw;
+   private float adaptPitch;
+   private boolean adaptRotationInit;
+   private Speed speedModule;
    private int previousSlot;
    private double placementY;
    private boolean breezlyLeft;
@@ -192,6 +251,8 @@ public class ScaffoldWalk extends Module {
 
    @Override
    public void onEnable() {
+      this.adaptRotationInit = false;
+      this.stableRotation.reset();
       MoonClient client = MoonClient.getInstance();
       if (client != null && client.getModuleManager() != null) {
          Step step = client.getModuleManager().getByClass(Step.class);
@@ -225,6 +286,8 @@ public class ScaffoldWalk extends Module {
 
    @Override
    public void onDisable() {
+      this.adaptRotationInit = false;
+      this.stableRotation.reset();
       this.restoreStepAndSpeed();
       if (minecraft.thePlayer != null) {
          minecraft.thePlayer.itemSearch.selectSlot(this.previousSlot);
@@ -369,15 +432,66 @@ public class ScaffoldWalk extends Module {
       }
    }
 
-   /** Keep Y only freezes the placement height while RMB (use item) is held. */
+   /**
+    * Keep Y only freezes the placement height while RMB (use item) is held.
+    * Holding space with Tower enabled disables it entirely, so the tower takes
+    * priority whether the player is moving or standing still (Same-Y now auto-jumps).
+    */
    private boolean keepYActive() {
+      if (this.isTowerActive()) {
+         return false;
+      }
+
       return this.keepY.getValue() && (!this.keepYOnPress.getValue() || this.isUseItemKeyDown());
+   }
+
+   /** Tower is active while its setting is on and the jump key (space) is physically held. */
+   private boolean isTowerActive() {
+      return minecraft.gameSettings != null && this.tower.getValue() && minecraft.gameSettings.keyBindJump.isKeyDown();
    }
 
    /** Physical state of the use-item bind; mouse binds are read through the mouse helper, not KeyBinding.pressed. */
    private boolean isUseItemKeyDown() {
       int value = minecraft.gameSettings.keyBindUseItem.getKeyCode();
       return value < 0 ? e.kU(value + 100) : d.kR(value);
+   }
+
+   /**
+    * Jumps when the block ahead at the locked Same-Y level is missing. This keeps the
+    * bridge on a single level instead of walking off the edge and placing downwards.
+    */
+   private void autoJump() {
+      if (!minecraft.thePlayer.onGround || minecraft.thePlayer.motionY > 0.0) {
+         return;
+      }
+
+      double dx = minecraft.thePlayer.motionX;
+      double dz = minecraft.thePlayer.motionZ;
+      if (dx * dx + dz * dz < 1.0E-4) {
+         float forward = minecraft.thePlayer.moveForward;
+         float strafe = minecraft.thePlayer.moveStrafing;
+         if (forward == 0.0F && strafe == 0.0F) {
+            return;
+         }
+
+         double yaw = Math.toRadians(minecraft.thePlayer.rotationYaw);
+         dx = -Math.sin(yaw) * forward + Math.cos(yaw) * strafe;
+         dz = Math.cos(yaw) * forward + Math.sin(yaw) * strafe;
+      }
+
+      double length = Math.sqrt(dx * dx + dz * dz);
+      if (length < 1.0E-4) {
+         return;
+      }
+
+      BlockPos ahead = new BlockPos(
+         minecraft.thePlayer.posX + dx / length * 0.55,
+         this.placementY - 0.5,
+         minecraft.thePlayer.posZ + dz / length * 0.55
+      );
+      if (minecraft.theWorld.getBlockState(ahead).getBlock().isReplaceable(minecraft.theWorld, ahead)) {
+         minecraft.thePlayer.jump();
+      }
    }
 
    /** Feet level of the first solid block below the player, used when Scaffold is toggled mid-air. */
@@ -398,16 +512,23 @@ public class ScaffoldWalk extends Module {
    @Subscribe
    public void onTick(TickEvent tickEvent) {
       if (tickEvent.getPhase() == TickEvent.a.PRE && minecraft.thePlayer != null) {
+         double feetY = Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY);
          if (minecraft.thePlayer.onGround
             || this.tower.getValue() && minecraft.gameSettings.keyBindJump.isKeyDown() && !minecraft.thePlayer.Lx()
             || !this.keepYActive()) {
-            this.placementY = Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY);
+            this.placementY = feetY;
          }
 
-         // Same Y is a flat telly: the bridge stays at the last ground level while jumping.
-         // Never let a stale high level target a block at or above the feet (that is what
-         // made keep-y place one extra block under the player and climb).
-         this.placementY = Math.min(this.placementY, Math.floor(minecraft.thePlayer.getEntityBoundingBox().minY));
+         // Same Y is a flat telly: the placement level stays locked to the last ground
+         // level for the whole jump, even after the player has fallen below it. Only a
+         // stale level above the feet is clamped, so we never place into ourselves.
+         if (!this.keepYActive() && this.placementY > feetY) {
+            this.placementY = feetY;
+         }
+
+         if (this.keepYActive() && this.keepYAutoJump.getValue()) {
+            this.autoJump();
+         }
 
          this.placing = this.isPlacementRequired() || this.needsBlock();
          this.switchToPlacementSlot();
@@ -423,6 +544,9 @@ public class ScaffoldWalk extends Module {
          }
 
          this.rotationController.getRotationState().updateRotation(this.getRotationSpeed().getValue().intValue(), this.getUseSensitivity().getValue());
+         if (this.rotationMode.getValue() == RotationMode.STABLE || this.rotationMode.getValue() == RotationMode.HYPIXEL) {
+            this.updateAdaptRotation();
+         }
       }
    }
 
@@ -457,21 +581,38 @@ public class ScaffoldWalk extends Module {
       if (this.needsBlock() && this.blockSearch.getBlockPos() != null) {
          BlockPos pos = new BlockPos(minecraft.thePlayer.posX, this.placementY - 0.5, minecraft.thePlayer.posZ);
 
-         for (int value = 0; value < 3; value++) {
-            boolean flag = !this.getRaytrace().getValue() || this.rotationController.canPlace(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
-            if (!flag) {
-               break;
+         if (this.placementCooldown > 0) {
+            this.placementCooldown--;
+         } else {
+            int limit = this.multiPlace.getValue() ? this.extraPlaces.getValue() + 1 : 1;
+            for (int value = 0; value < limit; value++) {
+               ItemStack held = minecraft.thePlayer.getCurrentEquippedItem();
+               if (this.stopAtBlocks.getValue() > 0 && held != null && held.stackSize <= this.stopAtBlocks.getValue()) {
+                  break;
+               }
+               if (this.placeChance.getValue() < 100 && MathUtil.randomInt(1, 100) > this.placeChance.getValue()) {
+                  break;
+               }
+         
+               boolean flag = !this.getRaytrace().getValue() || this.rotationController.canPlace(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
+               if (!flag) {
+                  break;
+               }
+         
+               this.blockInteractor.placeBlock(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
+               if (this.hasGroundBelow()) {
+                  break;
+               }
+         
+               this.blockSearch.search(pos, this.searchRadius.getValue().floatValue());
+               if (this.blockSearch.getBlockPos() == null) {
+                  break;
+               }
             }
-
-            this.blockInteractor.placeBlock(this.blockSearch.getBlockPos(), this.blockSearch.getFacing());
-            if (this.hasGroundBelow()) {
-               break;
-            }
-
-            this.blockSearch.search(pos, this.searchRadius.getValue().floatValue());
-            if (this.blockSearch.getBlockPos() == null) {
-               break;
-            }
+         
+            int min = this.placeDelayMin.getValue();
+            int max = Math.max(min, this.placeDelayMax.getValue());
+            this.placementCooldown = max > 0 ? MathUtil.randomInt(min, max) : 0;
          }
 
          boolean flag2 = this.hasGroundBelow();
@@ -515,6 +656,100 @@ public class ScaffoldWalk extends Module {
       this.sneakController.update();
    }
 
+   /** Adapt's movement percentages, applied to sprinting diagonals after normalising them. */
+   @Subscribe
+   public void onMovementInput(MovementInputEvent movementInputEvent) {
+      if (this.isSpeedEnabled()) {
+         return;
+      }
+
+      float forward = movementInputEvent.getForward();
+      float strafe = movementInputEvent.getStrafe();
+      if (forward == 0.0F && strafe == 0.0F) {
+         return;
+      }
+      if (forward != 0.0F && strafe != 0.0F) {
+         float inverseRoot = 0.70710677F;
+         forward *= inverseRoot;
+         strafe *= inverseRoot;
+      }
+
+      float multiplier = minecraft.thePlayer.onGround ? this.groundMotion.getValue() / 100.0F : this.airMotion.getValue() / 100.0F;
+      if (minecraft.thePlayer.isSprinting()) {
+         multiplier *= this.speedMotion.getValue() / 100.0F;
+      }
+      movementInputEvent.setForward(forward * multiplier);
+      movementInputEvent.setStrafe(strafe * multiplier);
+   }
+
+   /**
+    * True when Moon's Speed module is active and scaffold should leave speed control
+    * to it. Tower is the exception: while space is held scaffold keeps its own motion,
+    * but Speed itself stays enabled and resumes normally as soon as the tower stops.
+    */
+   private boolean isSpeedEnabled() {
+      if (this.isTowerActive()) {
+         return false;
+      }
+      if (this.speedModule == null && MoonClient.getInstance() != null && MoonClient.getInstance().getModuleManager() != null) {
+         this.speedModule = MoonClient.getInstance().getModuleManager().getByClass(Speed.class);
+      }
+      return this.speedModule != null && this.speedModule.isEnabled();
+   }
+
+   private float movementYaw() {
+      float yaw = minecraft.thePlayer.rotationYaw;
+      float forward = minecraft.thePlayer.moveForward;
+      float strafe = minecraft.thePlayer.moveStrafing;
+      if (forward == 0.0F && strafe == 0.0F) {
+         return yaw;
+      }
+      float result = yaw;
+      if (forward < 0.0F) {
+         result += 180.0F;
+      }
+      float offset = forward < 0.0F ? -45.0F : (forward > 0.0F ? 45.0F : 90.0F);
+      if (strafe > 0.0F) {
+         result -= offset;
+      }
+      if (strafe < 0.0F) {
+         result += offset;
+      }
+      return result;
+   }
+
+   /** Adapt rotation modes: Stable walks a bounded ray search, Hypixel steps toward the aim point. */
+   private void updateAdaptRotation() {
+      BlockPos pos = this.blockSearch.getBlockPos();
+      EnumFacing facing = this.blockSearch.getFacing();
+      if (pos == null || facing == null) {
+         return;
+      }
+
+      float previousYaw = minecraft.thePlayer.rotationYaw;
+      float previousPitch = minecraft.thePlayer.rotationPitch;
+      if (this.rotationMode.getValue() == RotationMode.STABLE) {
+         this.stableRotation.initialize(previousYaw, this.movementYaw());
+         ScaffoldPlacement.Aim aim = this.stableRotation.find(new ScaffoldPlacement.Target(pos, facing), previousYaw, previousPitch);
+         float[] turn = this.stableRotation.turn(previousYaw, previousPitch, this.rotationSpeed.getValue().floatValue() / 10.0F);
+         this.rotationController.getRotationState().setRotation(turn[0], turn[1]);
+      } else {
+         ScaffoldPlacement.Aim aim = ScaffoldPlacement.aim(pos, facing, previousYaw, previousPitch, previousYaw, previousPitch);
+         if (aim == null) {
+            return;
+         }
+         if (!this.adaptRotationInit) {
+            this.adaptYaw = previousYaw;
+            this.adaptPitch = previousPitch;
+            this.adaptRotationInit = true;
+         }
+         float[] step = ScaffoldAdjustRotation.step(this.adaptYaw, this.adaptPitch, aim.yaw, aim.pitch, this.hypixelRotationSpeed.getValue());
+         this.adaptYaw = step[0];
+         this.adaptPitch = step[1];
+         this.rotationController.getRotationState().setRotation(this.adaptYaw, this.adaptPitch);
+      }
+   }
+
    @Subscribe
    public void onRotation(RotationEvent rotationEvent) {
       Vector2f vector2f = this.rotationController.getRotationState().getRotation();
@@ -552,6 +787,7 @@ public class ScaffoldWalk extends Module {
       }
 
       if (this.limitMovementSpeed.getValue()
+         && !this.isSpeedEnabled()
          && updateEvent.getPhase() == UpdateEvent.Phase.PRE
          && MoveUtils.getBaseSpeed() > this.speedLimit.getValue().floatValue()
          && minecraft.thePlayer.Lx()
@@ -576,15 +812,26 @@ public class ScaffoldWalk extends Module {
       }
    }
 
-   @Subscribe
+   @Subscribe(priority = Priority.LOWEST)
    public void onMove(MoveEvent moveEvent) {
-      if (this.tower.getValue() && (!this.keepYActive() || !minecraft.thePlayer.Lx())) {
+      if (this.isTowerActive()) {
+         // Runs after Speed's move handler: the tower owns vertical motion while
+         // its setting is on and space is held, even though Speed stays enabled.
+         this.towerMode.getValue().tower().onMove(moveEvent);
+      } else if (this.tower.getValue() && (!this.keepYActive() || !minecraft.thePlayer.Lx())) {
          this.towerMode.getValue().tower().onMove(moveEvent);
       }
 
       if (this.allowSprinting.getValue()) {
          this.sprintMode.getValue().sprint().setScaffold(this);
          this.sprintMode.getValue().sprint().onMove(moveEvent);
+      }
+   }
+
+   @Subscribe
+   public void onSetback(PacketEvent packetEvent) {
+      if (this.disableOnSetback.getValue() && !packetEvent.isOutgoing() && packetEvent.getPacket() instanceof S08PacketPlayerPosLook) {
+         this.setEnabled(false);
       }
    }
 
@@ -887,7 +1134,9 @@ public class ScaffoldWalk extends Module {
       BRUTEFORCE("Bruteforce"),
       BACKWARDS("Backwards (180°)"),
       STATIC("Static"),
-      ECONOMIC("Economic");
+      ECONOMIC("Economic"),
+      STABLE("Stable (Adapt)"),
+      HYPIXEL("Hypixel (Adapt)");
 
       private final String displayName;
 

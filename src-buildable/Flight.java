@@ -60,6 +60,66 @@ public class Flight extends Module {
       .visibility(() -> this.mode.getValue() == Flight.Mode.OLD_WATCHDOG && this.watchdogTimerBoost.getValue())
       .build();
    public final BooleanSetting viewBobbing = BooleanSetting.builder("view-bobbing").defaultValue("View bobbing", false).build();
+   public final FloatSetting rewoundSpeed = FloatSetting.builder("rewound-speed")
+      .range("Rewound speed", 1.0F, 0.5F, 5.0F, 0.05F)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final EnumSetting<FlightRewound.DamageMode> rewoundDamage = EnumSetting.builder("rewound-damage", FlightRewound.DamageMode.class)
+      .defaultValue("Rewound damage", FlightRewound.DamageMode.NORMAL)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final BooleanSetting rewoundTimer = BooleanSetting.builder("rewound-timer")
+      .defaultValue("Rewound timer", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final FloatSetting rewoundTimerSpeed = FloatSetting.builder("rewound-timer-speed")
+      .range("Rewound timer speed", 2.0F, 0.5F, 10.0F, 0.05F)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundTimer.getValue())
+      .build();
+   public final IntegerSetting rewoundTimerTime = IntegerSetting.builder("rewound-timer-time")
+      .range("Rewound timer time", 500, 5, 2000, 5)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundTimer.getValue())
+      .build();
+   public final BooleanSetting rewoundDrop = BooleanSetting.builder("rewound-drop")
+      .defaultValue("Rewound drop", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final FloatSetting rewoundDropSpeed = FloatSetting.builder("rewound-drop-speed")
+      .range("Rewound drop speed", 4.0F, 0.5F, 10.0F, 0.1F)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundDrop.getValue())
+      .build();
+   public final FloatSetting rewoundHorizontalSpeed = FloatSetting.builder("rewound-horizontal-speed")
+      .range("Rewound horizontal speed", 4.0F, 0.5F, 10.0F, 0.1F)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final FloatSetting rewoundVerticalSpeed = FloatSetting.builder("rewound-vertical-speed")
+      .range("Rewound vertical speed", 2.0F, 0.5F, 10.0F, 0.1F)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final IntegerSetting rewoundFlyTime = IntegerSetting.builder("rewound-fly-time")
+      .range("Rewound fly time", 3000, 500, 10000, 100)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final BooleanSetting rewoundDisabler = BooleanSetting.builder("rewound-disabler")
+      .defaultValue("Rewound disabler", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
+   public final BooleanSetting rewoundEnderPearl = BooleanSetting.builder("rewound-ender-pearl")
+      .defaultValue("Ender pearl", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundDisabler.getValue())
+      .build();
+   public final BooleanSetting rewoundFireball = BooleanSetting.builder("rewound-fireball")
+      .defaultValue("Fireball", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundDisabler.getValue())
+      .build();
+   public final BooleanSetting rewoundPacket = BooleanSetting.builder("rewound-packet")
+      .defaultValue("Packet", true)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND && this.rewoundDisabler.getValue())
+      .build();
+   public final EnumSetting<FlightRewound.BobbingMode> rewoundBobbing = EnumSetting.builder("rewound-bobbing", FlightRewound.BobbingMode.class)
+      .defaultValue("Rewound bobbing", FlightRewound.BobbingMode.NONE)
+      .visibility(() -> this.mode.getValue() == Flight.Mode.REWOUND)
+      .build();
 
    public Flight(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -190,7 +250,8 @@ public class Flight extends Module {
       NEGATIVITY("Negativity", new FlightNegativity()),
       COLLISION("Collision", new FlightCollision()),
       VERUS("Verus", new FlightVerus()),
-      OLD_WATCHDOG("Old Watchdog", new FlightOldWatchdog());
+      OLD_WATCHDOG("Old Watchdog", new FlightOldWatchdog()),
+      REWOUND("Rewound", new FlightRewound());
 
       final String name;
       final ModuleReference<Flight> mode;

@@ -27,6 +27,7 @@ Copy-Item -LiteralPath (Join-Path $base 'deobf\member_sub2_propagated.json') -De
 Copy-Item -LiteralPath (Join-Path $base 'deobf\member_sub3_propagated.json') -Destination (Join-Path $stage 'mappings\member-subagent-3.json') -Force
 Copy-Item -LiteralPath (Join-Path $base 'deobf\member_direct3.txt') -Destination (Join-Path $stage 'mappings\member-direct.txt') -Force
 Copy-Item -LiteralPath (Join-Path $base 'deobf\member_final_iface.txt') -Destination (Join-Path $stage 'mappings\member-final-interfaces.txt') -Force
+Copy-Item -LiteralPath (Join-Path $base 'deobf\member_names4_final.txt') -Destination (Join-Path $stage 'mappings\member-residual.txt') -Force
 Copy-Item -LiteralPath (Join-Path $base 'deobf\nested_names.json') -Destination (Join-Path $stage 'mappings\nested-classes.json') -Force
 Copy-Item -LiteralPath (Join-Path $base 'deobf\unrepresentable') -Destination (Join-Path $stage 'unrepresentable') -Recurse -Force
 
@@ -82,6 +83,7 @@ Notes
 - 1,174 root source files compile with 0 javac errors; 0 excluded files.
 - All 799 previously obfuscated top-level root classes are renamed. Methods,
   fields, 29 named nested classes and 71,409 locals/parameters are renamed too;
+  a second pass renamed 3,199 members of already-readable classes;
   the readability audit is 0 obfuscated top-level/nested methods and fields and
   src-buildable contains 0 varN locals. See mappings/root-class-renames.json,
   mappings/nested-classes.json and notes/member-renames.md.

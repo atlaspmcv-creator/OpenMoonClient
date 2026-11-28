@@ -138,6 +138,10 @@ public class InventoryManager extends Module {
    public final BooleanSetting dropTrash = BooleanSetting.builder("drop-trash")
       .defaultValue("Drop trash", false)
       .build();
+   public final BooleanSetting backgroundManage = BooleanSetting.builder("background-manage")
+      .defaultValue("Manage in background", true)
+      .tooltip("Sorts and equips automatically after pickups and chest looting, without opening the inventory")
+      .build();
    public final BooleanSetting autoSoup = BooleanSetting.builder("auto-soup")
       .defaultValue("Auto soup", true)
       .build();
@@ -224,6 +228,10 @@ public class InventoryManager extends Module {
    private boolean inventoryOpen;
    private int pendingPotionSlot = -1;
    private boolean throwPotion;
+   private long lastLayoutSignature;
+   private int backgroundDelayTicks;
+   private boolean backgroundSorting;
+   private int backgroundActions;
 
    public InventoryManager(String text, String text2, String text3, ModuleCategory moduleCategory) {
       super(text, text2, text3, moduleCategory);
@@ -240,6 +248,10 @@ public class InventoryManager extends Module {
       this.potionDelay.reset();
       this.potionCooldown.reset();
       this.soupDelay.reset();
+      this.lastLayoutSignature = 0L;
+      this.backgroundDelayTicks = 0;
+      this.backgroundSorting = false;
+      this.backgroundActions = 0;
    }
 
    @Override
@@ -247,6 +259,8 @@ public class InventoryManager extends Module {
       this.pendingPotionSlot = -1;
       this.throwPotion = false;
       this.inventoryOpen = false;
+      this.backgroundSorting = false;
+      this.backgroundDelayTicks = 0;
    }
 
    /** Keeps KillAura from attacking while a potion throw is armed. */
@@ -288,8 +302,11 @@ public class InventoryManager extends Module {
 
       if (!this.isInventoryGuiOpen()) {
          this.inventoryOpen = false;
+         this.runBackgroundManage();
          return;
       }
+      this.backgroundSorting = false;
+      this.backgroundDelayTicks = 0;
       if (!this.inventoryOpen) {
          this.inventoryOpen = true;
          this.openDelayTicks = this.openDelay.getValue() + 1;
@@ -308,6 +325,96 @@ public class InventoryManager extends Module {
       } else if (this.actionDelayTicks <= 0) {
          this.doOneAction();
       }
+   }
+
+   /**
+    * Silent management: when the player inventory changes (pickup, chest loot, crafting)
+    * the manager waits a few ticks and then sorts/equips through window id 0, without
+    * opening the inventory screen. It never clicks while another container is open, so
+    * chest slots and chest-stealer clicks are left alone.
+    */
+   private void runBackgroundManage() {
+      if (!this.backgroundManage.getValue() || !this.isSupportedGameMode()) {
+         this.backgroundSorting = false;
+         this.backgroundDelayTicks = 0;
+         return;
+      }
+
+      boolean containerOpen = minecraft.thePlayer.openContainer != minecraft.thePlayer.inventoryContainer;
+      if (minecraft.currentScreen != null) {
+         this.backgroundSorting = false;
+         this.backgroundDelayTicks = 0;
+         if (containerOpen) {
+            // Re-arm when the chest/container closes so loot is managed right away.
+            this.lastLayoutSignature = 0L;
+         }
+         return;
+      }
+      if (containerOpen || minecraft.thePlayer.inventory.getItemStack() != null) {
+         return;
+      }
+
+      long signature = this.layoutSignature();
+      if (!this.backgroundSorting) {
+         if (signature != this.lastLayoutSignature) {
+            this.lastLayoutSignature = signature;
+            this.backgroundDelayTicks = 4;
+         }
+         if (this.backgroundDelayTicks > 0) {
+            this.backgroundDelayTicks--;
+            return;
+         }
+         this.backgroundSorting = true;
+         this.backgroundActions = 0;
+      }
+
+      if (this.actionDelayTicks > 0) {
+         return;
+      }
+
+      boolean didWork = false;
+      boolean pacing = false;
+      if (this.mode.getValue() == SortMode.INSTANT) {
+         long now = System.currentTimeMillis();
+         int guard = 0;
+         while (guard++ < MAX_CLICKS_PER_TICK) {
+            if (!this.ncpAllows(now)) {
+               pacing = true;
+               break;
+            }
+            if (!this.doOneAction()) {
+               break;
+            }
+            this.ncpRecord(now);
+            didWork = true;
+            if (++this.backgroundActions >= 200) {
+               break;
+            }
+         }
+      } else {
+         didWork = this.doOneAction();
+         if (didWork) {
+            this.backgroundActions++;
+         }
+      }
+
+      if ((!didWork && !pacing) || this.backgroundActions >= 200) {
+         this.backgroundSorting = false;
+         this.backgroundDelayTicks = 0;
+         this.backgroundActions = 0;
+         this.lastLayoutSignature = this.layoutSignature();
+      }
+   }
+
+   /** Order-sensitive item-type signature, used to detect new items without reacting to stack counts. */
+   private long layoutSignature() {
+      long hash = 1125899906842597L;
+      for (int slot = 0; slot < 40; slot++) {
+         ItemStack stack = minecraft.thePlayer.inventory.getStackInSlot(slot);
+         long id = stack == null ? 0L : Item.getIdFromItem(stack.getItem()) + 1L;
+         hash = hash * 31L + id * 17L + slot;
+      }
+      return hash;
    }
 
    /** Soup/potion automation. Kept on Moon's player-update event because it sets the throw pitch. */

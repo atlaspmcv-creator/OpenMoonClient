@@ -76,7 +76,7 @@ public class ScaffoldBlockInventory {
    public boolean isBlockStack(ItemStack stack) {
       if (stack != null && stack.getItem() instanceof ItemBlock) {
          Block block = ((ItemBlock)stack.getItem()).getBlock();
-         return MoonScaffoldBlockUtil.isValidBlock(block);
+         return MoonScaffoldBlockUtil.isPlaceableBlock(block);
       } else {
          return false;
       }

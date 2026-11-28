@@ -91,7 +91,7 @@ Renames are source-level. The shipped runtime jar remains the original client pl
 - Decompiler: Vineflower 1.12.0
 - Remapper: ASM 9.10.1
 - Model: **DeepSeek V4.1 Flash 1017**
-- Subagents used: **52** across class naming, member naming, nested-class naming, mapping, audit and port work.
+- Subagents used: **259** across class naming, member naming, nested-class naming, mapping, audit and port work.
 
 ## Legal
 
